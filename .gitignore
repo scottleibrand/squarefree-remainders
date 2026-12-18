@@ -1,0 +1,7 @@
+*.olean
+*.ilean
+__pycache__/
+.lake/
+lake-manifest.json
+search/build/
+search/fresh-*/

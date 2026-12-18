@@ -1,0 +1,104 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Pratt
+Rare
+Basic
+Coverage
+'Sieve.Coverage.filter_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Small
+'Sieve.Small.small14' depends on axioms: [propext, Classical.choice, Quot.sound]
+Construct
+'Sieve.Construct.first14at2538017120002184237' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.Construct.first15at1360675580689536562921' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.Construct.first17at9649379596376963858053' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.Construct.first17at26065096505364063025433' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.Construct.first17at40268952562937411016281' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.Construct.first17at69745347826230911880161' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.Construct.first17at78645454834875830097289' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.Construct.first17at52080404577848054699038409' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.Construct.first18at7930923433346968741514397161' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.Construct.first20at1076548228694715265327196767649' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.Construct.first22at16982456792016751005745155764330977' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Sieve.Construct.first24at74057635047510720752933495922790443577' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Sieve.Construct.first25at2303838812206009080123516637725733904077' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Sieve.Construct.first26at21311746693818362960324043373038163395929' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Rem7b0
+Rem7b1
+Rem7b2
+Rem7b3
+Rem7b4
+Rem7b5
+Rem7b6
+Rem7b7
+Rem7b8
+Rem7b9
+Rem7b10
+Rem7b11
+Rem7b12
+Rem7b13
+Rem7b14
+Rem7b15
+Rem7b16
+Rem7b17
+Rem7b18
+Rem7b19
+Rem7b20
+Rem7b21
+Rem7b22
+Rem7b23
+Rem7b24
+Rem7b25
+Rem7b26
+Rem7b27
+Rem7b28
+Rem7b29
+Rem7b30
+Rem7b31
+Rem7b32
+Rem7b33
+Rem7b34
+Rem7b35
+Rem7b36
+Rem7b37
+AllRem7
+'Sieve.Residual7.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rem14b0
+Rem14b1
+Rem14b2
+Rem14b3
+Rem14b4
+Rem14b5
+Rem14b6
+Rem14b7
+Rem14b8
+Rem14b9
+Rem14b10
+Rem14b11
+Rem14b12
+Rem14b13
+Rem14b14
+Rem14b15
+Rem14b16
+Rem14b17
+AllRem14
+'Sieve.Residual14.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Finish
+'Sieve.Finish.lower14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.Finish.lower7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.Finish.endpoint14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.Finish.endpoint7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.Finish.at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Results
+'Sieve.Finish.minimum14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.Finish.minimumClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.Finish.throughN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.Finish.throughP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.Finish.nextWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.Finish.nextBounds' depends on axioms: [propext, Classical.choice, Quot.sound]

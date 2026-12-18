@@ -1,0 +1,13 @@
+Finish
+'Sieve.Finish.lower14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.Finish.lower7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.Finish.endpoint14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.Finish.endpoint7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.Finish.at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Results
+'Sieve.Finish.minimum14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.Finish.minimumClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.Finish.throughN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.Finish.throughP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.Finish.nextWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.Finish.nextBounds' depends on axioms: [propext, Classical.choice, Quot.sound]

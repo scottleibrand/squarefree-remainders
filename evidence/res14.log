@@ -1,0 +1,27 @@
+14 A 8468670 1541297940 18346791781075328012 9351089051292939512 927737805199 printed 6 matched
+14 B 52394 114428496 6831505390981769876 6935774308869616994 662486624646 printed 97 matched
+14 C 140745 3381257880 13989055414697550114 10432762946410765798 1542028054883 printed 1531 matched
+14 377 exclusions, endpoint 218243035014578023
+Endpoint certificates passed.
+Verified exclusions 14 377 0 composites
+Verified exclusions 7 2870 2415 composites
+Rem14b0
+Rem14b1
+Rem14b2
+Rem14b3
+Rem14b4
+Rem14b5
+Rem14b6
+Rem14b7
+Rem14b8
+Rem14b9
+Rem14b10
+Rem14b11
+Rem14b12
+Rem14b13
+Rem14b14
+Rem14b15
+Rem14b16
+Rem14b17
+AllRem14
+'Sieve.Residual14.checked' depends on axioms: [propext, Classical.choice, Quot.sound]

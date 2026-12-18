@@ -1,0 +1,3 @@
+scope,excluded_exponents_inclusive,computed_minimum,next_successful_exponent,small_prime_cutoff,excluded_centres,search_premise,lean_result
+odd greater than one,1..14,218243035014578023,15,40000,377,Census14,minimum14
+prime congruent to 7 modulo 36,0..11,118108586701384927,12,22000,2870,Census7,minimumClass

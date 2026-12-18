@@ -1,0 +1,28 @@
+name: Check the archived arithmetic
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify the files from the evidence deposit
+        run: sha256sum --check --quiet SHA256SUMS
+      - name: Check the endpoints, exclusions and Lean list correspondence
+        run: |
+          python3 verify.py
+          python3 search/compare_lists.py
+      - name: Exhaust the interval filter masks in a portable build
+        run: |
+          g++ -O2 -std=c++20 -Wall -Wextra -Werror search/replay_masks.cpp -o "$RUNNER_TEMP/truth"
+          "$RUNNER_TEMP/truth"
