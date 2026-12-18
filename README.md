@@ -8,6 +8,8 @@
 
 [Plain-language overview](START.md) · [Exact numbers](results.csv) · [Reproduction](REPRODUCE.md) · [Lean statements for a(15)](A15/lean/Minimum15.lean) · [Earlier assumptions](lean/Finish.lean)
 
+[From the Republic of Factors to Erdős problem 11](blog/republic-of-factors/README.md) follows the idea from a merchant’s packing slip to the search for a(15). It includes the four-part illustrated story and a downloadable EPUB.
+
 ## From fourteen to fifteen
 
 The first 15 positive exponents fail at **2196376850869726373**. Subtracting 2^16 succeeds. [Lean checks the example](A15/lean/Minimum15.lean) unconditionally. The minimum theorem uses two coverage assumptions, `Census14` for the earlier result and `MoreCoverage` for the extension.

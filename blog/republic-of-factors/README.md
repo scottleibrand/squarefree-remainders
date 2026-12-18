@@ -6,6 +6,26 @@ To help me really internalize how that would all work, I had GPT-6.3 Astra write
 
 After getting to the point where the alternate history switched from plausible to more just-so stories, I switched to straightforwardly applying “base-prime” math to real-world problems, up to and including a Diffie-Hellman key exchange. Then, I asked Codex to go off and start looking for real-world problems that could be solved with the algorithms we'd developed. It settled on a famous conjecture, [Erdős #11](https://www.erdosproblems.com/11). Can you start with any odd integer greater than 1 and subtract 2, 4, 8, 16, … to get a positive squarefree number? That is a genuine open mathematical problem using the tension between two representations of the same numbers, and it had open work we could tackle. [OEIS A377587](https://oeis.org/A377587) records the smallest odd integer greater than 1 that defeats the first *n* attempts. Our base-prime arithmetic proved useful to Codex in developing an efficient sieving algorithm to extend that computation beyond 2 × 10¹⁸. Codex also proved parts of the argument in Lean.
 
+## The Spare Button
+
+*A merchant can take a square root at sight. To add one button to an order she may have to send for help.*
+
+In the story, the “I” belongs to the Republic’s fictional historian. The examination papers and disputes are invented. You can check the arithmetic.
+
+Our narrator uses ordinary numerals to translate the merchants’ conversations. On a packing slip, though, each column counts copies of a prime. Read from the right, starting with twos, then threes, then fives. So the factor list [2, 2, 2, 2, 3, 3] fits into two columns. The merchants write `24`.
+
+1. **[The packing slips](01-packing-slips.md)** — Why give a senior clerk a single button to put away?
+
+2. **[The boxmakers](02-boxmakers.md)** — Nell would like to buy her uncle’s business. How much is a customer worth if he makes boxes that hold ninety-seven bottles?
+
+3. **[The price list](03-price-list.md)** — A woman with a trunk full of buttons and a printer with three scraps of paper go into business. The musicians reopen an old dispute.
+
+4. **[Two columns on the manifest](04-manifest.md)** — How much of a sum can you know before you add it up? The question goes to a vote.
+
+[The historian’s shelf](notes.md) collects the mathematical explanations and sources. You can also [download the illustrated EPUB](The-Spare-Button.epub).
+
+If you’d like to see where this led in our world, keep reading.
+
 ## What comes after a gross?
 
 Suppose I have a gross of something. In the Republic I can write the quantity as
@@ -20,7 +40,7 @@ Now suppose somebody finds one more in the bottom of the boat.
 
 Where'd the 5 and the 29 come from? If you're like me, you multiplied out the first list, added one, and factored 145. In other words, you left the Republic to do the arithmetic and came back with the answer.
 
-There's a bit of cheating going on even in the way I wrote the answer. I wrote the tenth prime, 29, **in decimal**. If you already know that symbol means 29, converting [5, 29] back to decimal is just multiplication. What if all you know is that it's the tenth prime? Where do you get the translation table in the first place?
+There's a bit of cheating going on even in the way I wrote the answer. I wrote the tenth prime, 29, **in decimal**. The merchants can just put a stroke in the tenth column. The merchants can just put a stroke in the tenth column. The merchants can just put a stroke in the tenth column. If you already know that symbol means 29, converting [5, 29] back to decimal is just multiplication. What if all you know is that it's the tenth prime? Where do you get the translation table in the first place?
 
 And it's no accident that every factor changed. If a prime divided both 144 and 145, it would divide their difference, 1. Every time you count up by one, you have to replace the entire list.
 
@@ -47,6 +67,10 @@ Look again at the first row. To know that subtracting 2 won't work, we didn't ne
 
 The third row gives us another condition. We want numbers that are 8 more than a multiple of 25. Once we've found 533, we can add 9 × 25 = 225 as many times as we like and keep both failures. To stay odd, take every other step. Try 983. Subtract 2 and you get 981, or 9 × 109. Subtract 8 and you get 975, or 25 × 39.
 
+If you've read [the story of Bess’s counters](04-manifest.md#bess), imagine fitting one wheel with 9 positions and another with 25. At 533 they read 2 and 8. At 983 they read 2 and 8 again. Bess wanted to know how many buttons had come through the gate. We want to know when the wheels will show those two readings together, however many buttons go through.
+
+If you've read [the story of Bess’s counters](04-manifest.md#bess), imagine fitting one wheel with 9 positions and another with 25. At 533 they read 2 and 8. At 983 they read 2 and 8 again. Bess wanted to know how many buttons had come through the gate. We want to know when the wheels will show those two readings together, however many buttons go through.
+
 That's a small example of how to turn the search around. Pick repeated factors and see which numbers they rule out for particular exponents. The [search algorithm](../../METHODS.md) combines conditions like these for small primes. For large primes, multiples of their squares are far apart, so the program looks for pairs of multiples spaced exactly the right distance apart to be remainders of the same number.
 
 [James Kerr](https://github.com/QuantQJ/palomar-oeis-a377587) had computed a(13). We computed the next two terms.
@@ -60,7 +84,7 @@ Between those two numbers are 989,066,907,927,574,174 odd integers. We already h
 
 In [80 runs](../../A15/README.md) the sieve left 3,223 distinct candidates to check. Only six of those actually needed that fifteenth test. All six passed.
 
-That means every odd integer greater than 1 below a(15) works with one of the first 15 powers of two. And a(15) itself works with the sixteenth. So we've checked the conjecture through **2,196,376,850,869,726,373**.
+That means every odd integer greater than 1 below a(15) works with one of the first 15 positive powers of two. And a(15) itself works with the sixteenth. So we've checked the conjecture through **2,196,376,850,869,726,373**.
 
 ## What did we prove?
 
