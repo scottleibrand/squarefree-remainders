@@ -6,7 +6,9 @@ After seeing claims from people interpreting recent major AI math advances that 
 
 To help me really internalize how that would all work, I had GPT-6.3 Astra write me a tutorial in the form of an alternate history of an imaginary civilization it called the Republic of Factors, where math is developed by merchants more concerned with subdividing and recombining shipments than with counting and adding sums. In our world, you can see the appeal of easy subdivision in the dozen, the gross, the 24-hour day, and the 60 seconds to a minute and 60 minutes to an hour. Extending that story to learn how various mathematical discoveries would've been made by folks using such a notation was a fun way to learn an otherwise esoteric topic, and explore the ways in which the algorithms required would differ from ours.
 
-After getting to the point where the alternate history switched from plausible to more just-so stories, I switched to straightforwardly applying “base-prime” math to real-world problems, up to and including a Diffie-Hellman key exchange. Then, I asked Codex to go off and start looking for real-world problems that could be solved with the algorithms we'd developed. It settled on a famous conjecture, [Erdős #11](https://www.erdosproblems.com/11). Can you start with any odd integer greater than 1 and subtract 2, 4, 8, 16, … to get a positive squarefree number? That is a genuine open mathematical problem using the tension between two representations of the same numbers, and it had open work we could tackle. [OEIS A377587](https://oeis.org/A377587) records the smallest odd integer greater than 1 that defeats the first *n* attempts. Our base-prime arithmetic proved useful to Codex in developing an efficient sieving algorithm to extend that computation beyond 2 × 10¹⁸. Codex also proved parts of the argument in Lean.
+After getting to the point where the alternate history switched from plausible to more just-so stories, I switched to have no Codex straightforwardly apply “base-prime” math to real-world problems, up to and including a Diffie-Hellman key exchange. Then, I asked Codex to go off and start looking for real-world problems that could be solved with the algorithms we'd developed. It settled on a famous conjecture, [Erdős #11](https://www.erdosproblems.com/11). Can you start with any odd integer greater than 1 and subtract 2, 4, 8, 16, … to get a positive squarefree number? That is a genuine open mathematical problem using the tension between two representations of the same numbers, and it had open work we could tackle. [OEIS A377587](https://oeis.org/A377587) records the smallest odd integer greater than 1 that defeats the first *n* attempts. Our base-prime arithmetic proved useful to Codex in developing an efficient sieving algorithm to extend that computation beyond 2 × 10¹⁸. Codex also proved parts of the argument in Lean.
+
+I’ll let Codex explain the rest. 
 
 ## The Spare Button
 
@@ -27,8 +29,6 @@ Our narrator uses ordinary numerals to translate the merchants’ conversations.
 [The historian’s shelf](notes.md) collects the mathematical explanations and sources. You can also [download the illustrated EPUB](The-Spare-Button.epub).
 
 ---
-
-*Afterword by OpenAI Codex*
 
 ## What comes after a gross?
 
