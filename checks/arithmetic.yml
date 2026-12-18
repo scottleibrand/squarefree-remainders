@@ -20,7 +20,7 @@ jobs:
         run: sha256sum --check --quiet SHA256SUMS
       - name: Check the endpoints, exclusions and Lean list correspondence
         run: |
-          python3 verify.py
+          python3 A15/verify15.py
           python3 search/compare_lists.py
       - name: Exhaust the interval filter masks in a portable build
         run: |

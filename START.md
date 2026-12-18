@@ -6,13 +6,15 @@ Take 11. Subtract 2 and the remainder is 9, a failure because 3 squared divides 
 
 Two questions have different evidence. Checking that a particular number has this property takes only a short list of divisibility checks and a factorization. Showing it is the first requires accounting for all smaller odd numbers. The second part is why the archive contains a search, coverage checks and explicit hypotheses in Lean.
 
+The next example, 2196376850869726373, also resists 32768. Subtracting 65536 succeeds. The [extension](A15/README.md) accounts for the intervening odd integers.
+
 ## Quick check
 
 ```sh
-python3 verify.py
+python3 A15/verify15.py
 python3 search/compare_lists.py
 ```
 
-These commands use only the Python standard library. They do not repeat either complete search. See [the precise premises](lean/Finish.lean) and [the search method](METHODS.md).
+These commands use only the Python standard library. They do not repeat the full searches. See [the precise premises](lean/Finish.lean) and [the search method](METHODS.md).
 
 For replication, the most informative experiment would be a separate sweep using different cutoffs and an independently written filter. A single missing candidate with an exact witness would already be useful.

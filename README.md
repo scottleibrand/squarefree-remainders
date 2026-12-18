@@ -1,19 +1,29 @@
-# a(14) of OEIS A377587 is 218243035014578023
+# a(15) of OEIS A377587 is 2196376850869726373
 
-[OEIS A377587](https://oeis.org/A377587) asks for the least odd integer `m > 1` for which none of the first `n` positive powers of two leaves a positive squarefree remainder. We extended [James Kerr’s computation of a(13) = 9579717479644589](https://github.com/QuantQJ/palomar-oeis-a377587) by one term.
+[OEIS A377587](https://oeis.org/A377587) asks for the least odd integer `m > 1` for which none of the first `n` positive powers of two leaves a positive squarefree remainder. We extended [James Kerr’s computation of a(13) = 9579717479644589](https://github.com/QuantQJ/palomar-oeis-a377587) by two terms.
 
 **Lean 4 proves that this example works. Establishing that it is the least such integer also requires the exhaustive C++ search.**
 
-[Paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Evidence archive](https://github.com/scottleibrand/squarefree-remainders/releases/download/v1.1.0/Erdos-evidence-v1.1.zip)
+[Paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Evidence archive](https://github.com/scottleibrand/squarefree-remainders/releases/download/v1.2.0/Erdos-evidence-v1.2.zip)
 
-[Plain-language overview](START.md) · [Exact numbers](results.csv) · [Reproduction](REPRODUCE.md) · [Lean statements](lean/Results.lean) · [Search assumptions](lean/Finish.lean)
+[Plain-language overview](START.md) · [Exact numbers](results.csv) · [Reproduction](REPRODUCE.md) · [Lean statements for a(15)](A15/lean/Minimum15.lean) · [Earlier assumptions](lean/Finish.lean)
 
-## What Lean proves without assuming search coverage
+## From fourteen to fifteen
+
+The first 15 positive exponents fail at **2196376850869726373**. Subtracting 2^16 succeeds. [Lean checks the example](A15/lean/Minimum15.lean) unconditionally. The minimum theorem uses two coverage assumptions, `Census14` for the earlier result and `MoreCoverage` for the extension.
+
+Every failure through 15 must also fail through 14. We reused the 14-exponent search between the two endpoints. The [80 parts](A15/logs) produced 14,004 rows and [3,223 distinct candidates](A15/candidates.csv). Six required exponent 15. None required more. The [audit](A15/audit.txt) checks ranges and counts against a separate census. A shared omission could still evade these checks.
+
+The exponent convention matters. Among primes, the first computed failure through positive exponents 1 to 14 is **1412264728428917323**. Subtracting 1 succeeds there. Allowing exponent zero, every prime below the new endpoint has a success through 14, under the same coverage assumptions. Among odd integers greater than one the computed least failure for 0 through 14 is **283730850597604673**. See Sections 7 and 8 of the [paper](paper/main.pdf).
+
+Run `python3 A15/verify15.py` from the repository root to check the old and new certificates arithmetically. See the [extension instructions](A15/README.md) and [Lean checks](A15/lean.log). The [v1.1.0 deposit](https://doi.org/10.5281/zenodo.25367277) covers the original two searches.
+
+## What Lean proves for a(14) without assuming search coverage
 
 - **The run has length exactly 14.** For `N = 218243035014578023`, each `N − 2^k` for `k = 1, …, 14` has a prime-square divisor. At `k = 15` the remainder is squarefree. This gives the upper bound `a(14) ≤ N`. Exponent zero also succeeds and is outside the sequence’s definition. See the [arithmetic certificates](lean/Rare.lean#L33-L62) and [endpoint theorem](lean/Finish.lean#L88-L91).
 - **The small cases and all 377 listed exclusions check out.** Lean proves that every odd integer from 3 through 16383 has a successful exponent at most 14. It also verifies a successful exponent for each smaller candidate on the [search list](evidence/exclusions14.csv). See [Small.lean](lean/Small.lean) and [AllRem14.lean](lean/AllRem14.lean).
 
-## What the exhaustive search establishes
+## Coverage for a(14)
 
 The remaining question is whether a smaller example could have escaped the list. For odd integers between 16384 and `N`, Lean [splits any possible example into two cases](lean/Finish.lean#L17-L43). The search uses a cutoff of 40000 on the prime `p` in a square divisor `p²`.
 
@@ -25,7 +35,7 @@ These are the two requirements of [`Census14`](lean/Finish.lean#L45-L48). The [s
 See [Methods](METHODS.md) for the algorithm and [Reproduction](REPRODUCE.md) for the full search and Lean replay. For a quick arithmetic and list check, run
 
 ```sh
-python3 verify.py
+python3 A15/verify15.py
 python3 search/compare_lists.py
 ```
 
@@ -33,12 +43,11 @@ python3 search/compare_lists.py
 
 | Input | Exponents that all fail | Computed least example | First succeeding exponent in that convention |
 |---|---|---:|---:|
+| Odd integers greater than one | 1 through 15 | 2196376850869726373 | 16 |
 | Odd integers greater than one | 1 through 14 | 218243035014578023 | 15 |
 | Primes congruent to 7 modulo 36 | 0 through 11 | 118108586701384927 | 12 |
 
 The prime-class search follows the exponent convention of [Harman and Paquin](https://arxiv.org/abs/2610.07214). Lean verifies the endpoint and excludes 2,870 smaller candidates using 2,415 proper divisors and 455 squarefree witnesses. [`minimumClass`](lean/Results.lean#L16-L20) assumes the separate [`Census7`](lean/Finish.lean#L50-L53) coverage statement. Read the CSV integers as exact integers or text to preserve every digit.
-
-For the next term, [`nextWitness`](lean/Results.lean#L37-L40) gives `a(15) ≤ 2196376850869726373` unconditionally. The [lower bound](lean/Results.lean#L42-L50) `a(15) > 218243035014578023` depends on `Census14`.
 
 [Fourteen constructed integers](search/construct/examples.csv) have certified first successes as late as exponent 26 under the convention including exponent zero. Their [Lean certificates](lean/Construct.lean) establish these individual properties. The searches over selected assignments make no minimum claim.
 

@@ -4,7 +4,7 @@
 \usepackage[letterpaper,textwidth=6.15in,textheight=8.92in,footskip=29pt]{geometry}
 \definecolor{ink}{RGB}{24,57,82}
 \usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
-\hypersetup{pdftitle={The fourteenth term of A377587 and a prime-class search for squarefree remainders}}
+\hypersetup{pdftitle={Two terms of A377587 and a prime-class search for squarefree remainders}}
 \setlength\parskip{4pt plus 1pt}
 \setlength\parindent{1.15em}
 \setlength\abovedisplayskip{6pt plus 1pt}
@@ -16,14 +16,14 @@
 \newcommand{\Nval}{218243035014578023}
 \newcommand{\Pval}{118108586701384927}
 \newcommand{\Tval}{2196376850869726373}
-\newcommand{\archive}{\textit{Squarefree remainders after subtracting powers of two}, computational evidence, v1.1.0, file \texttt{Erdos-evidence-v1.1.zip} (SHA-256 prefix \texttt{87125092d80facb5}).}
+\newcommand{\archive}{\textit{Squarefree remainders after subtracting powers of two}, computational evidence, v1.1.0, \href{https://doi.org/10.5281/zenodo.25367277}{doi:10.5281/zenodo.25367277}, \texttt{Erdos-evidence-v1.1.zip} (SHA-256 prefix \texttt{87125092d80facb5}).}
 \pagestyle{myheadings}
 \markright{\normalfont\small\textsc{Squarefree remainders after subtracting powers of two}}
 \raggedbottom
 \begin{document}
 \thispagestyle{plain}
 \begin{center}
-{\Large\bfseries\color{ink}The fourteenth term of A377587 and a\\[3pt]
+{\Large\bfseries\color{ink}Two terms of A377587 and a\\[3pt]
 prime-class search for squarefree remainders\par}
 \smallskip
 {\small 18 December 2026}
@@ -33,13 +33,12 @@ prime-class search for squarefree remainders\par}
 An exhaustive search gives $218243035014578023$ as the least odd integer
 greater than one for which none of the exponents $1,\ldots,14$ leaves a
 positive squarefree remainder after subtracting a power of two.
-Exponent 15 succeeds. Among primes congruent to 7 modulo 36, the least
+The corresponding minimum for exponents 1 through 15 is $2196376850869726373$. Among primes congruent to 7 modulo 36, the least
 such failure for exponents $0,\ldots,11$ is $118108586701384927$.
 Exponent 12 succeeds there. We find these minima by combining sparse
 coincidences of large prime squares with congruence progressions from small
-ones. Lean verifies both endpoints, 3247 exclusions and the implications
-from explicit search hypotheses. Minimality relies on the coverage of two
-C++ searches, one for each problem.
+ones. Lean verifies the endpoints, 6470 exclusions and the implications
+from explicit search hypotheses. Minimality relies on the coverage of the C++ searches.
 \end{abstract}
 \head{1}{Two finite questions}
 For a positive integer $n$, call an exponent $e$ successful when
@@ -50,9 +49,9 @@ integers. For $k\geq 1$ define
 \]
 This is the convention of A377587 \cite{oeis}. Allowing $e=0$ changes the
 question. We use that convention for the prime class studied by Harman
-and Paquin \cite{hp}. The two results of the computation are
+and Paquin \cite{hp}. Our computations give
 \begin{align*}
- a(14)&=N=\Nval,\\
+ a(14)&=N=\Nval,\\ a(15)&=2196376850869726373,\\
  \min\{p\text{ prime}:p\equiv7\bmod 36,\,
    \text{no }0\le e\le11\text{ succeeds}\}
    &=P=\Pval.
@@ -64,7 +63,7 @@ the general conjecture of Erd\H{o}s \cite{erdos,gs} open.
 
 Hercher \cite[Theorem 5 and Table 3]{hercher} checked odd integers below
 $2^{50}$ and computed the first twelve terms. Kerr \cite{kerr} reports
-$a(13)=9579717479644589$. The present upper endpoint is about $22.78$
+$a(13)=9579717479644589$. The fourteenth term is about $22.78$
 times that value. Our search starts below both bounds and uses neither
 as a premise. Harman and Paquin \cite[Theorem 7]{hp} verified their class
 below $10^8$ and asked for a prime requiring an exponent of at least 6.
@@ -116,7 +115,7 @@ with the first search and the success at $N$ yields
 \[
  \boxed{\quad \Nval < a(15) \le \Tval .\quad}
 \]
-The upper endpoint is a witness only. The companion archive also gives
+Section 7 sharpens this bound to equality. The companion archive also gives
 constructions with longer runs of failures. These are searches in
 restricted families of congruence assignments.
 
@@ -308,7 +307,7 @@ and the certificates on page 2. In \texttt{Results.lean},
 The C++ enumeration supplies the evidence for the premises outside Lean.
 
 \sub{Reproduction.}
-The companion is \archive{}
+The first two searches use the original evidence in \archive{}
 Run \texttt{python3 verify.py} for an arithmetic check of both lists. The file \texttt{results.csv} records the two minima as decimal integers.
 Run \texttt{bash search/audit.sh} with Python and SymPy for the log audit.
 In \texttt{lean/}, use Lean and mathlib 4.35.0 and run
@@ -319,7 +318,7 @@ recover each endpoint locally via each of the four cases.
 
 \sub{Provenance.}
 OpenAI Codex generated the manuscript, new software and formal proofs
-under human direction. After loss of the original archive, the searches
+under human direction. After loss of the first archive, the original searches
 were reconstructed and rerun. No human verification is claimed.
 
 \begingroup\small\raggedright
@@ -340,4 +339,122 @@ Zenodo, 6 December 2026, \href{https://doi.org/10.5281/zenodo.24889451}{doi:10.5
 \href{https://oeis.org/A377587}{A377587}.
 \end{thebibliography}
 \endgroup
+\newpage
+\head{7}{Extending the search to fifteen exponents}
+Write $T=\Tval$ as on page 2. Our additional computation gives
+\[
+                         \boxed{a(15)=2196376850869726373.}
+\]
+The first success there is at exponent 16. By Section 2, the upper
+bound uses only the explicit square divisors. The lower bound uses
+the following reduction and an additional interval search.
+
+\sub{Reusing the fourteen tests.}
+Section 1 covers odd integers through $N$ with at most fifteen positive
+exponents. A failure of all fifteen tests above $N$ must in particular
+fail the first fourteen. We therefore apply the odd search of
+Sections 3--5 to $N<n<T$, with the same cutoffs and fourteen slots.
+There are $989{,}066{,}907{,}927{,}574{,}174$ odd integers in this interval.
+Extra candidates are harmless provided each has a verified success.
+This avoids increasing the space of assigned exponents in the
+progression search.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Case & Assignments & Positions & Emitted rows\\
+\midrule
+A & 1,541,297,940 & 8,408,926,269,102 & 51\\
+B & 114,428,496 & 6,004,714,889,877 & 1,000\\
+C & 3,381,257,880 & 13,976,793,637,207 & 12,953\\
+\bottomrule
+\end{tabular}
+\end{center}
+The progression cases split prime tuples cyclically into 24, 12 and
+12 parts, respectively. Case H uses 32 consecutive disjoint intervals
+of centres, each with a guard of 8192 preceding odd positions for event
+generation. Counting guards with multiplicity gives 2,141,621,067,907 events,
+422,126,952 compatible pairs and 0 emitted rows in H.
+An ascending CRT enumeration checks progression totals. An independent
+count of square multiples checks event counts and index sums in each part.
+
+\sub{Closing the list.}
+The union contains 3223 distinct candidates. Exactly 6
+require the fifteenth test. Every candidate has a positive squarefree
+remainder by that test. The arithmetic checker verifies the supplied
+successes. The first-success counts use the factorization run.
+In \texttt{Minimum15.lean}, the theorem \texttt{minimum15} uses
+\texttt{Census14} and \texttt{MoreCoverage}. The latter states that
+every failure of the first fourteen tests strictly between $N$ and
+$T$ belongs to the cleared list. As before, the enumerator is outside
+Lean. Reproducing the counts cannot exclude a shared filtering error.
+
+\sub{Extended evidence.}
+\raggedright Version 1.2.0 includes the earlier search files and this extension
+in \texttt{Erdos-evidence-v1.2.zip} (SHA-256 prefix
+\texttt{e3420f17969858a7}).
+Run \texttt{python3 A15/verify15.py} in the extracted project.
+See \texttt{A15/README.md} for the full audit and Lean commands.
+The original version is available from the
+\href{https://github.com/scottleibrand/squarefree-remainders/releases/tag/v1.1.0}{v1.1.0 release}.
+
+\newpage
+\head{8}{What changes when exponent zero is allowed?}
+A failed positive-exponent test tells us nothing directly about
+$n-1$. For the present interval we can account for this distinction
+exactly. The following table lists every odd integer $1<n<T$ with
+no successful exponent from 1 through 14. The first row comes from
+the original search. The other rows come from the extension.
+All have a squarefree remainder at exponent 15.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rll@{}}
+\toprule
+$n$ & Primality or a proper divisor & Is $n-1$ squarefree?\\
+\midrule
+218243035014578023  & 42437 & Yes\\
+283730850597604673  & 37 & No\\
+934335152568617017  & 643 & No\\
+1365552753322785133 & 127 & No\\
+1412264728428917323 & Prime & Yes\\
+1650637830497521457 & 59 & No\\
+1968863020431454417 & 283 & No\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Odd integers.}
+The five negative entries in the last column all have $4\mid n-1$.
+Consequently the least odd integer greater than one with no success
+among $0,\ldots,14$ is $283730850597604673$. The strict condition
+$n>2^e$ still applies.
+
+\sub{Prime inputs.}
+The first prime failing exponents 1 through 14 is
+$Q=1412264728428917323$. In particular $Q\equiv31\bmod36$, outside
+the restricted prime class of Section 1. The square divisors for
+those fourteen tests have prime bases
+\[
+ 37,3,19,29,103,13,7,3,17,31,5,11,79,3.
+\]
+At zero the result reverses, since
+\[
+ Q-1=2\cdot3\cdot31\cdot10926847\cdot694877591
+\]
+is squarefree. Thus \emph{every} prime below $T$ has a successful
+exponent among $0,\ldots,14$. This includes $2$, where the remainder
+at zero is 1. It says nothing about how often zero is necessary
+beyond the interval.
+
+\sub{Verification.}
+The Lean theorem \texttt{fullList} combines the original coverage
+premise and the additional premise from Section 7 with certificates
+for the failures and the successes at the other candidates.
+Theorems \texttt{minimumZero}, \texttt{minimumPrimePositive} and
+\texttt{allPrimes} give the three consequences above under the same
+two premises. These are deductions from the existing searches.
+There is no separate sieve through the primes below $T$.
+
 \end{document}

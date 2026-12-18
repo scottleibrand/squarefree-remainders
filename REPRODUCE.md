@@ -1,3 +1,7 @@
+# Reproducing v1.2.0
+
+See [A15](A15/README.md) for the additional interval, its CSV and certificate replay. Quick check from the repository root with `python3 A15/verify15.py`. The remaining instructions cover the original searches.
+
 # Reproduction from the research directory
 
 Python 3.10 or newer is sufficient for the first two commands. The full audit also uses SymPy. All newly generated primality certificates are checked by the Lean kernel. The independent fast Python check uses the twelve-base bound of Sorenson and Webster, Strong pseudoprimes to twelve prime bases, Math. Comp. 86 (2017), 985–1003.
