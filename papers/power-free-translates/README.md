@@ -1,6 +1,6 @@
 # Growth thresholds for power-free translates
 
-[Paper](translates.pdf) · [LaTeX](translates.tex) · [Lean proof](PropertyQ.lean)
+[Paper](translates.pdf) · [LaTeX](translates.tex) · [Lean proof](PropertyQ.lean) · [Zenodo DOI 10.5281/zenodo.25403847](https://doi.org/10.5281/zenodo.25403847)
 
 For a strictly increasing sequence of positive integers, property Q_k means that infinitely many positive integers n have n+a free of prime kth powers for every term a < n. Admissibility means that the sequence misses a residue class modulo p^k for each prime p.
 

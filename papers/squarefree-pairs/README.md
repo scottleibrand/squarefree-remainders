@@ -1,6 +1,6 @@
 # Squarefree pairs in progressions with error exponent 36/65
 
-[Paper](degree.pdf) · [LaTeX](degree.tex) · [Lean proof](DegreePairs.lean)
+[Paper](degree.pdf) · [LaTeX](degree.tex) · [Lean proof](DegreePairs.lean) · [Zenodo DOI 10.5281/zenodo.25403888](https://doi.org/10.5281/zenodo.25403888)
 
 ## Main result
 

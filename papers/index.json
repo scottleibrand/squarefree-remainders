@@ -19,7 +19,9 @@
       "Translate.square_fast",
       "Translate.square_counterexample"
     ],
-    "instructions": "power-free-translates/README.md"
+    "instructions": "power-free-translates/README.md",
+    "doi": "10.5281/zenodo.25403847",
+    "doi_url": "https://doi.org/10.5281/zenodo.25403847"
   },
   {
     "title": "Squarefree pairs in progressions with error exponent 36/65",
@@ -45,6 +47,8 @@
       "SquarefreePairs.degree_smooth",
       "SquarefreePairs.degree_exponents"
     ],
-    "instructions": "squarefree-pairs/README.md"
+    "instructions": "squarefree-pairs/README.md",
+    "doi": "10.5281/zenodo.25403888",
+    "doi_url": "https://doi.org/10.5281/zenodo.25403888"
   }
 ]

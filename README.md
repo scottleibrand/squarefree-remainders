@@ -8,7 +8,10 @@
 
 [Plain-language overview](START.md) · [Exact numbers](results.csv) · [Reproduction](REPRODUCE.md) · [Lean statements for a(15)](A15/lean/Minimum15.lean) · [Earlier assumptions](lean/Finish.lean)
 
-**Related Lean 4 papers** · [Growth thresholds for power-free translates (Property Q)](papers/power-free-translates/) · [Squarefree pairs in progressions with error exponent 36/65](papers/squarefree-pairs/) · [Theorem index](papers/index.json)
+**Related Lean 4 papers** · [Theorem index](papers/index.json)
+
+- [Growth thresholds for power-free translates (Property Q)](papers/power-free-translates/) · [Zenodo DOI 10.5281/zenodo.25403847](https://doi.org/10.5281/zenodo.25403847)
+- [Squarefree pairs in progressions with error exponent 36/65](papers/squarefree-pairs/) · [Zenodo DOI 10.5281/zenodo.25403888](https://doi.org/10.5281/zenodo.25403888)
 
 [From the Republic of Factors to Erdős problem 11](blog/republic-of-factors/README.md) follows the idea from a merchant’s packing slip to the search for a(15). It includes the four-part illustrated story and a downloadable EPUB.
 
