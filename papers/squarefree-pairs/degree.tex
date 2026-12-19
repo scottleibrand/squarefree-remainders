@@ -1,0 +1,741 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25.5mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr,booktabs,array}
+\definecolor{ink}{RGB}{18,65,86}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Squarefree pairs in progressions with error exponent 36/65}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Squarefree pairs}
+\fancyhead[R]{\small\color{ink}18 December 2026}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\size}{\preccurlyeq}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\newcommand{\ee}{\frac{36}{65}}
+\newcommand{\HH}{X^{42/65}}
+\newcommand{\tw}{\mathcal T}
+\begin{center}
+{\huge\bfseries\color{ink} Squarefree pairs in progressions\\[4pt]with error exponent $36/65$\par}
+\vspace{9pt}
+{\small Generated with OpenAI Codex \qquad Lean 4 proof supplied}
+\end{center}
+
+\begin{abstract}
+For every fixed positive integer $h$ we obtain an error
+$O_{h,\eps}(x^{36/65+\eps})$ in counting squarefree pairs $n,n+h$.
+The same absolute error holds on arbitrary arithmetic progressions and
+uniformly over a family of shifts that includes all powers of two
+up to $x$. The argument uses a determinant of arbitrary degree to
+produce a curve, then works in residue classes at an auxiliary prime
+to obtain a relation linear in the cofactors. Pure powers of linear
+forms require a separate estimate over all classes together.
+\end{abstract}
+
+\section{Results}
+Write $S(Y;h,W,a)$ for the number of integers $1\le n\le Y$ with
+$n\equiv a\bmod W$ such that $n,n+h$ are both squarefree.
+At a prime $p$ put $g_p=\gcd(W,p^2)$ and let $\nu_p$ count the
+\emph{distinct} members of $\{0,-h\}\bmod p^2$ that reduce to
+$a\bmod g_p$. Put
+\[
+ c(W,a,h)=\prod_p\left(1-\frac{\nu_p g_p}{p^2}\right).
+\]
+This product converges and may be zero. At primes $p\nmid W$ we have
+$g_p=1$ and $\nu_p$ is one or two.
+
+\begin{theorem}\label{t:main}
+Fix $B\ge1$ and $\eps>0$. Suppose $h=b_0^2d_0$ with $b_0,d_0$
+positive integers satisfying
+\[
+ b_0\le Bx^{6/13},\qquad d_0\le Bx^{1/13}.
+\]
+Uniformly for $0\le Y\le x$, $W\ge1$ and every residue $a$,
+\[
+ S(Y;h,W,a)=\frac{Y}{W}c(W,a,h)+O_{\eps,B}(x^{36/65+\eps}).
+\]
+\end{theorem}
+
+In particular, all shifts $1\le h\le x^{1/13}$ qualify. With $W=1$
+and $Y=x$ the main term is $x\prod_p(1-\rho_h(p)/p^2)$ where
+$\rho_h(p)=1$ if $p^2\mid h$ and $2$ otherwise. Its constant is at
+least $1/8$, since $1-2/p^2\ge(1-1/p^2)^3$ for primes $p$ and
+$\prod_{j\ge2}(1-1/j^2)=1/2$. When $Y/W$ is small the absolute
+error in the theorem can exceed the main term.
+\newpage
+
+\paragraph{Smooth factors and powers of two.}
+Suppose $h=md\le x$, $d\le x^{1/13}$ and every prime divisor of $m$
+is at most a fixed $B$. Take the largest $b_0\le x^{6/13}$ with
+$b_0^2\mid m$. If $m/b_0^2$ is squarefree, it divides the product
+of all primes up to $B$. Otherwise $b_0>x^{6/13}/B$, since we
+could multiply by a prime with square dividing $m/b_0^2$. In either case
+$d_0=h/b_0^2\ll_B x^{1/13}$ and Theorem~\ref{t:main} applies after
+enlarging the fixed constant.
+
+For $1\le i<j$ and $2^j\le x$ set $k=j-i$ and suppose
+$(2^k-1)^{13}\le x$. The number of odd $n$ in $(2^j,x]$ with
+both $n-2^i$ and $n-2^j$ squarefree is
+\[
+ \frac{x-2^j}{2}\prod_{p>2}\left(1-\frac{\rho_{2^k-1}(p)}{p^2}\right)
+   +O_\eps(x^{36/65+\eps}).
+\]
+Indeed take $n-2^j$ as the variable, $W=2$, $a=1$ and
+$h=2^i(2^k-1)$. There is no restriction from the prime two and
+$2^i$ is invertible at all odd primes. This is a joint count for
+two choices of positive exponent. \href{https://www.erdosproblems.com/11}{Erd\H{o}s problem 11} asks for a successful
+choice for every sufficiently large odd input, allowing exponent zero.
+That remains open here.
+
+\paragraph{Context.}
+Mirsky~\cite{M} studied the main term. Heath-Brown~\cite{HB}
+applied the square sieve to consecutive squarefree numbers.
+For the individual pair count Reuss~\cite[Theorem 2]{R} gives the
+exponent $(26+\sqrt{433})/81=0.57788\ldots$, compared with
+$36/65=0.55384\ldots$ here.
+
+We use the ratio method of Heath-Brown~\cite{HB2} and
+Reuss~\cite[\S3]{R}. Our first partition in the divisor ratio has
+about $X^{7/13+\delta}$ parts at an ambient scale $X$. On the curve
+from the first determinant, a suitable prime of size $X^{1/65}$
+costs only $O(X^{1/65})$ subclasses. The second determinant
+gains the fifteenth power of that prime in the critical range.
+The limiting cost exponent is $7/13+1/65=36/65$.
+
+The local principle behind this second step is classical
+\cite[\S3]{HBL}. Adaptive auxiliary primes are also used in
+\cite[\S3]{OA} and \cite{T} for power-free polynomial values.
+We give the short argument for our particular curves below.
+The proof uses no theorem from those two manuscripts.
+\newpage
+
+\section{Reduction to large square divisors}
+Take $x$ integral. Write $X=x^{1+4\delta}$ with $0<\delta<1/100$.
+Then $Y+h\le X$ for large $x$. Write $A\size B'$ when
+$A\ll_{\eta,\delta,B}X^\eta B'$ for every $\eta>0$. Thus
+$\tau(m)\size 1$ for all positive integers $m\le X^{O(1)}$, where
+$\tau$ counts divisors. Indeed $a+1\le p^{a\alpha}$ for every
+$a\ge0$ once $p\ge2^{1/\alpha}$, and the finitely many smaller
+primes cost bounded factors for fixed $\alpha>0$.
+
+\begin{lemma}\label{l:large}
+With $h$ as in Theorem~\ref{t:main}, the number of positive integral
+quadruples satisfying
+\begin{equation}\label{eq:quad}
+ q^2s-r^2v=h,\quad q^2s,r^2v\le X,\quad
+ qr>\sqrt X,\quad (qr,h)=1
+\end{equation}
+is $\size X^{36/65+\delta}$.
+\end{lemma}
+
+\begin{proof}[Deduction of Theorem~\ref{t:main}]
+Expand the two squarefree indicators by inclusion-exclusion over
+primes up to $Z\ge Y+h$. A term corresponds to squarefree
+$Q,R$ with $Q^2\mid n+h$, $R^2\mid n$, and the imposed progression.
+It is empty or one class modulo $\operatorname{lcm}(Q^2,R^2,W)$.
+Hence the count differs from $Y$ times its density by at most one.
+The signed sum of densities is $1/W$ times the product defining
+$c(W,a,h)$ truncated at $Z$. Indeed the imposed class permits
+$p^2/g_p$ equally likely residues at $p$ and the choices for
+different primes are independent by the Chinese remainder theorem.
+
+Delete from $Q,R$ all primes dividing $h$, giving $q,r$. A reduced
+pair has at most $\tau(h)^2$ preimages and is coprime whenever the
+term is compatible. For $qr\le\sqrt X$ sum the unit errors to get
+$\size\sqrt X$. For $qr>\sqrt X$ bound count and main term separately.
+Dropping all deleted primes and the progression only increases them.
+The counts are then covered by Lemma~\ref{l:large}. The total main
+term is at most
+\[
+ X\tau(h)^2\sum_{m>\sqrt X}\frac{\tau(m)}{m^2}
+ \size\sqrt X.
+\]
+Let $Z\to\infty$. Taking $\delta,\eta$ sufficiently small in terms
+of $\eps$ proves the theorem.
+\end{proof}
+\newpage
+\section{An elementary bound on homogeneous levels}
+A binary form is an integral homogeneous polynomial in two variables.
+We use a bound independent of the size of its coefficients.
+
+\begin{lemma}\label{l:forms}
+Let $F$ be a binary form of degree $d\ge1$ and $K$ a nonzero integer.
+Suppose $F$ is not a rational multiple of a $d$th power of a rational
+linear form. In the box $|x|\le P$, $0<y\le P$, the equation
+$F(x,y)=K$ has at most
+\[
+ (1+d^2)\,[4(32J+1)]^d\,\tau(|K|)^{d+1}
+\]
+integer solutions, where $J$ is a positive integer with $2^J>2P^2$.
+\end{lemma}
+
+\begin{proof}
+Put $N=|K|$. We first work with primitive vectors. We give two
+partitions of the set of solutions, one controlling divisibility
+and one controlling size.
+
+\emph{Divisibility.}
+More generally, for primitive vectors with $N\mid F(x,y)$, there is
+a partition into at most $\tau(N)^d$ classes in which
+$N\mid F(z-z')$ for any two members. This holds at degree zero.
+For a nonempty set at positive degree choose a member $(a,b)$ and
+integers $c,e$ with $ca+eb=1$. Put $L=cx+ey$ and $T=bx-ay$.
+Since $x=aL+eT$ and $y=bL-cT$,
+\[
+ F(x,y)=F(a,b)L^d+T G(x,y)
+\]
+for an integral form $G$ of degree $d-1$. Group by $g=\gcd(N,T)$.
+Then $N/g\mid G(x,y)$, so partition further by induction for $G$
+modulo $N/g$. Differences retain $g\mid T$, and the identity proves
+the assertion.
+
+\emph{Size.}
+For vectors with $|F|\le B$, there is a partition into at most
+$[4(32J+1)]^d$ classes such that $|F(z-z')|\le B/2$ within a class.
+At degree zero use $B$ in place of $B/2$. Choose a member $(a,b)$
+with maximum second coordinate. For $T=bx-ay$ we have
+\[
+ b^d F(x,y)=F(a,b)y^d+T G(x,y)
+\]
+with a possibly different integral form $G$ of degree $d-1$.
+Partition $0<y\le b$ into four equal intervals. Group $T=0$
+separately, and on each signed range $M\le |T|<2M$, $M=2^i$,
+$0\le i<J$, take intervals of length at most $M/8$.
+This uses at most $4(32J+1)$ groups. In a nonzero range
+$|G|\le 2Bb^d/M$, so use the inductive partition for $G$ with
+this bound. At a difference the first term has absolute value at
+most $Bb^d/4$, and the second at most $(M/8)(2Bb^d/M)$.
+For $T=0$ the second term vanishes. This proves the partition bound.
+\newpage
+
+\emph{Lines.}
+Intersect the partitions with $B=N$. Every within-class difference
+is an exact zero of $F$. From one point all others therefore lie on
+at most $d$ rational lines, since a nonzero binary form has at most
+$d$ projective roots. Each such line contains at most $d$ other
+solutions. Indeed the line can be written $L(x,y)=t$ with a rational
+linear form $L$. We have $t\ne0$ for any line carrying two solutions
+since distinct primitive vectors with $y>0$ are nonproportional.
+If there were more than $d$ solutions, the form
+$t^d F-KL^d$ would vanish in more than $d$ directions and hence
+identically, contrary to hypothesis.
+
+For general vectors, group by the positive gcd $g$ of the two
+coordinates. Then $g^d\mid K$, giving at most $\tau(N)$ choices.
+Divide both coordinates by $g$ and apply the primitive result on the
+level $K/g^d$.
+\end{proof}
+
+\section{Subdivision and scales}
+We prove Lemma~\ref{l:large} in dyadic boxes
+$D\le q<2D$, $E\le r<2E$. Write
+\[
+ H=DE,\qquad U=X/D^2,\qquad V=X/E^2.
+\]
+There are $O(\log^2 X)$ boxes with $D,E\le\sqrt X$.
+Since $(qr,h)=1$, equation~\eqref{eq:quad} forces $(q,r)=1$.
+Each $q,r$ determines at most one solution by the congruences on
+$r^2v$ modulo $(qr)^2>X$. Consequently each rational direction
+$(q:r)$ also determines at most one solution.
+
+For $H\le X^{36/65}$ this suffices. For $H\ge X^{47/65}$ there
+are at most $UV=X^2/H^2\le X^{36/65}$ choices of $s,v$. Apply
+Lemma~\ref{l:forms} to $sq^2-vr^2=h$ at each choice, since this is
+a nondegenerate quadratic form. These estimates cover both ends.
+\newpage
+
+In the remaining boxes, take the same $\delta$ as before and set
+\[
+ M=X^{7/13+\delta},\qquad P_0=X^{1/65},\qquad
+ N=b_0d_0,\qquad A=M/N,\qquad \Lambda=H/M.
+\]
+We have $N\mid h\mid N^2$ and, for sufficiently large $x$,
+\[
+ A\ge1,\qquad hA=b_0M\le X,\qquad hA^2=M^2/d_0\ge X.
+\]
+This follows from $(1+4\delta)(6/13-\delta)>6/13$.
+Group points by the residue of $q/r\bmod N$ and by an interval of
+length $1/A$ containing $\xi=Eq/(Dr)$, with $1/2<\xi<2$.
+There are $O(M)$ groups. In a group any two points satisfy
+\begin{equation}\label{eq:wedge}
+ N\mid qr'-q'r,\qquad |qr'-q'r|\le4H/A=4N\Lambda .
+\end{equation}
+
+\section{Three determinants}
+Use $(m,\ell)=(1,1)$ or $(2\ell,\ell)$ for any fixed $\ell\ge1$.
+Form the square
+determinant on $(m+1)(\ell+1)$ points of one group using the rows
+\[
+ \left(r^m s^\ell (q/r)^i(v/s)^j\right)_
+       {0\le j\le\ell,\ 0\le i\le m}.
+\]
+Denote the integral determinant by $\Delta_n$ according to its number
+$n$ of columns. We claim the following bounds and divisibilities.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$n$ & Upper bound for $|\Delta_n|$ up to constants & Divisor of $\Delta_n$\\
+\midrule
+$4$  & $X^3 h/(H^2 A^3)$ & $hN^3$\\
+$6$  & $X^4 h^2/A^7$ & $h^2N^7$\\
+$(2\ell+1)(\ell+1)$ & $X^{w_H} h^{w_G}/A^{w_X}$ & $h^{w_G}N^{w_X}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Real estimates.}
+Write $L=(D/E)^2r^2s$, $T=r^2v=\xi^2 L-h$, so $0<L\le4X$.
+Scale the six columns by $(D/E)^2,D/E,1,1,E/D,(E/D)^2$
+respectively, preserving the determinant. The row becomes
+$(L,\xi L,\xi^2 L,T,\xi T,\xi^2 T)$.
+For $u=\xi-c$ with $|u|\le1/A$ center the columns to obtain
+\[
+ (L,uL,u^2L,-h,u^3L-hu,2cu^3L+u^4L-hu^2).
+\]
+Each new column is the corresponding old column plus a linear
+combination of preceding columns. For example the fifth is
+$uT-c^2uL-2cu^2L$. Their bounds are
+\[
+ X,\quad X/A,\quad X/A^2,\quad h,\quad h/A,\quad X/A^3
+\]
+up to constant factors by $hA\le X\le hA^2$. Multiplication gives
+the estimate for $\Delta_6$.
+\newpage
+
+For $\Delta_4$ multiply each row by $r$ and scale the columns by
+$(D/E)^2,D/E,1,E/D$. The determinant has been multiplied by
+$(D/E)^2\prod r\asymp H^2$. The row $(L,\xi L,T,\xi T)$ centers to
+\[
+ (L,uL,u^2L-h,2cu^2L+u^3L-hu)
+\]
+with bounds $X,X/A,h,X/A^2$ up to constant factors.
+
+\paragraph{Divisibility at primes dividing the shift.}
+Work with the original integral rows. Take an independent integer
+center $c$ representing the group residue modulo $N$. Now use
+$L=r^2s$, $\xi=q/r$, $u=\xi-c$ and $T=r^2v=\xi^2 L-h$.
+The same six-column operations have integer coefficients. Since $r$
+is coprime to $h$, the divisibility of $q-cr$ by $N$ and
+$N\mid h\mid N^2$ give column factors
+\[
+ 1,\ N,\ N^2,\ h,\ Nh,\ N^3.
+\]
+For example the fifth entry is $u^3 L-hu$, and $Nh\mid N^3$.
+The four-column row after multiplication by $r$ has factors
+$1,N,h,N^2$. The multiplier $r$ is a unit at the relevant primes.
+
+\paragraph{Arbitrary degree.}
+For $(m,\ell)=(2\ell,\ell)$ each unscaled row entry is a product
+of $\ell$ entries of the unscaled six-column row. Label each of
+those six factors by its horizontal and vertical degrees $(i,j)$,
+with $i=0,1,2$ and $j=0,1$. To build the entry of degrees $(i,j)$
+in the larger row, choose the last factor, of degrees $(2,1)$,
+exactly
+\[
+ e_{ij}=\max(i+j-2\ell,0)
+\]
+times. To see that this is possible, give $j$ of the $\ell$ factors
+vertical degree one. Without using the last factor, the available
+horizontal degrees run from zero to $j+2(\ell-j)$. Each further
+unit of horizontal degree uses one last factor.
+
+Apply the same products to the six centered columns. Ordered by
+vertical degree and then horizontal degree, this is a unit triangular
+change of the larger columns. In the product expansion, replacing
+any factor by an earlier one and none by a later one strictly
+decreases the sum of the degrees in lexicographic order. The product
+of the real rescalings is one, since the exponent of $E/D$ for
+degrees $(i,j)$ is $i+2j-2\ell$, which sums to zero on the rectangle.
+
+The six individual estimates show that at $(i,j)$ the real size and
+the integral divisor are, respectively,
+\[
+ \ll_\ell X^{\ell-j+e_{ij}}h^{j-e_{ij}}A^{-i-e_{ij}},
+ \qquad h^{j-e_{ij}}N^{i+e_{ij}}.
+\]
+Summing $e_{ij}$ first over $i$ gives $j(j+1)/2$. Thus its full
+sum is $\ell(\ell+1)(\ell+2)/6$. The three exponents are
+\begin{align*}
+ w_X&=\sum(i+e_{ij})=\ell(\ell+1)(13\ell+8)/6,\\
+ w_G&=\sum(j-e_{ij})=\ell(\ell+1)(5\ell+1)/6,\\
+ w_H&=\sum(\ell-j+e_{ij})=\ell(\ell+1)(7\ell+5)/6 .
+\end{align*}
+This proves the table, including $\ell=1$ as a check.
+\newpage
+
+\paragraph{The first relation.}
+Choose $\ell$ large enough in terms of $\delta$ that
+\[
+ \frac{w_H}{w_X}=\frac{7\ell+5}{13\ell+8}<7/13+\delta.
+\]
+The ratio of the upper bound to the divisor is
+$\ll_\ell X^{w_H}/M^{w_X}=o(1)$. All these determinants vanish.
+Taking minors of a maximal independent set of rows in a group
+gives a nonzero integral polynomial $F$ of bidegree at most
+$(2\ell,\ell)$ and height $X^{O_\ell(1)}$ satisfying
+\[
+ F(q/r,v/s)=0 .
+\]
+This holds also when the group has fewer points than columns.
+
+\section{Refinement at an auxiliary prime}
+Write $z=q/r$, $w=v/s$. Set aside the directions $z$ for which
+$F(z,\cdot)$ is identically zero. There are at most $2\ell$ per
+group, since some coefficient is a nonzero polynomial of degree at
+most $2\ell$. Put $\mathcal D=w\partial_w$.
+
+At a remaining point choose $f=\mathcal D^a F$ with $0\le a<\ell$,
+$f(z,w)=0$ and $\mathcal D f(z,w)\ne0$. Indeed, write
+$F(z,w)=\sum_{j=0}^{\ell}c_j(z)w^j$. If all the values
+$\mathcal D^a F(z,w)$ vanished for $0\le a\le\ell$, the invertible
+Vandermonde matrix on $0,\ldots,\ell$ would give $c_j(z)w^j=0$
+for every $j$. This is impossible since $w>0$ and the chosen
+direction is nonexceptional. Take $a$ one less than the first
+index with nonzero value. This treats repeated factors as well.
+
+Choose a prime $p\asymp_\ell P_0$ avoiding $hrs$ and the nonzero
+integer $r^{2\ell}s^\ell\mathcal D f(z,w)$. This is possible
+from a list of bounded length depending only on $\ell$. Indeed the
+product to avoid has absolute value at most $X^{C_\ell}$. More
+than $65C_\ell$ distinct primes larger than $P_0$ suffice.
+Bertrand's postulate supplies them with maximum $O_\ell(P_0)$.
+
+Subdivide according to the choice of $a$, $p$, and $(z,w)\bmod p$.
+For a given $z\bmod p$ the polynomial $f(z,\cdot)$ is nonzero
+modulo $p$ whenever the subclass is occupied, since $\mathcal D f$
+is a unit. There are at most $\ell$ choices of $w\bmod p$. Thus
+each group has $O_\ell(P_0)$ subclasses.
+\newpage
+
+Within a subclass write $(z,w)\equiv(a_0,b_1)\bmod p$.
+There is a single integer polynomial $L_*$ such that
+\[
+ w\equiv L_*(z)\pmod {p^{15}}
+\]
+throughout the subclass. Start with $L=b_1$. Choose an inverse
+$u$ of $\mathcal D f(a_0,b_1)$ modulo $p$ and replace $L(Z)$ by
+\[
+ L(Z)-u L(Z) f(Z,L(Z)).
+\]
+If $L(z)\equiv w\bmod p^i$ for $i\ge1$, Taylor expansion at $w$
+shows that the new difference from $w$ is
+$(L(z)-w)(1-u\mathcal D f(z,w))$ modulo $p^{i+1}$. Thus the
+precision increases by one power at each step. All denominators
+are units here.
+
+For $n=4,6$ remove the unit row factors $r^m s$. Modulo $p^{15}$
+the determinant becomes an evaluation determinant of integer
+polynomials in $z$. As a polynomial in the $n$ inputs it is divisible
+by the Vandermonde product, since it vanishes when any two inputs
+coincide. Thus $p^{\binom n2}\mid\Delta_n$. As $p\nmid h$, these
+factors multiply the divisors in the table. It follows that
+\[
+ \Delta_6=0\quad\text{if } M^7p^{15}\gg X^4,\qquad
+ \Delta_4=0\quad\text{if } H^2M^3p^6\gg X^3
+\]
+with sufficiently large implied thresholds.
+Use six columns for $H\le\HH$ and four above it. Indeed,
+\[
+ 7\cdot35+15=4\cdot65,\qquad
+ 2\cdot42+3\cdot35+6=3\cdot65 .
+\]
+Both inequalities have slack from $M=X^{35/65+\delta}$.
+The second determinant therefore uses the larger curve only
+through this residue-class argument. The degree of the final
+relation is bounded independently of $\ell$.
+
+\paragraph{Why use two determinants?}
+With six columns alone, before passing to the curve, the condition
+for vanishing would require $M^7$ to exceed a constant times $X^4$,
+corresponding to the exponent $4/7$. The large determinant reduces
+the initial cost exponent to just above $7/13$. In the refinement
+the price is linear in $p$ since the points already lie on a curve.
+At the limiting choice of $M$, the least extra exponent allowed by
+the six-column bound is
+\[
+ (4-7\cdot 7/13)/15=1/65.
+\]
+The four-column bound then sets the threshold $H=X^{42/65}$ for
+handling the larger boxes without a quartic equation.
+\newpage
+
+\section{Reduction to homogeneous levels}
+Within one subclass the vanishing minors give a nontrivial relation
+\begin{equation}\label{eq:rel}
+ B_1(q,r)v=A_1(q,r)s .
+\end{equation}
+Here $A_1,B_1$ are integral homogeneous forms of degree two in the
+six-column range and one in the four-column range. Taking minors
+as before gives coefficients of size $X^{O(1)}$.
+
+Each rational direction $(q:r)$ accounts for at most one point.
+If either form is identically zero, the other restricts us to at
+most two directions. Likewise discard the directions where a common
+factor vanishes and cancel such factors. The remaining pair is
+coprime over $\mathbb Q$, of common degree $d\le2$, and still has
+polynomially bounded coefficients. Indeed a common quadratic
+factor at degree two leaves a constant ratio. A primitive linear
+factor has coefficients bounded by the rational root test after
+removing coordinate factors. Division by it gives integral forms of
+polynomial height by comparing coefficients.
+
+Define a new form of degree $d+2$ by
+\[
+ F_1(q,r)=q^2B_1(q,r)-r^2A_1(q,r).
+\]
+At each remaining point
+\begin{equation}\label{eq:fs}
+ F_1 s=h B_1,\qquad F_1 v=h A_1 .
+\end{equation}
+Consequently $F_1$ cannot vanish there. There are only $\size 1$
+possible values $K_1=F_1(q,r)$ in the subclass. Indeed for $d>0$
+the Sylvester matrix for $A_1,B_1$ is invertible and its determinant
+$\Delta$ is a nonzero integer of size $X^{O(1)}$. Its adjugate gives
+integer linear combinations of $A_1,B_1$, with form coefficients
+of degree $d-1$, equal to $\Delta q^{2d-1}$ and $\Delta r^{2d-1}$.
+Hence $K_1\mid h\Delta$ since $(q,r)=1$. For $d=0$ simply use
+$K_1\mid h B_1$. The divisor bound proves the claim.
+
+Lemma~\ref{l:forms} gives $\size 1$ points per level unless
+$F_1$ is a pure power up to a scalar. Over all subclasses the cost
+so far is $\size MP_0=X^{36/65+\delta}$. The case $d=0$ cannot give
+a pure power, since $A_1,B_1$ are both nonzero constants.
+
+\section{The exceptional lines}
+Write $F_1=C(bq-ar)^{d+2}$ with $(a,b)=1$ and
+$C\in\mathbb Q^\times$. For a fixed nonzero level there are at
+most two integral intercepts $t=bq-ar\ne0$. Charge a line with
+only one point for this subclass and level to the previous budget.
+Otherwise choose two distinct points on it and write
+\[
+ q'=q+ka,\qquad r'=r+kb,\qquad k\in\mathbb Z\setminus\{0\}.
+\]
+\newpage
+
+Since $kt=qr'-q'r$, equation~\eqref{eq:wedge} gives
+\[
+ t=g u,\qquad g=N/\gcd(N,k),\qquad 0<|u|\le4\Lambda.
+\]
+All four coordinates $q,r,q',r'$ are units modulo $g$. So are $a,b$,
+by primitivity and $bq\equiv ar\bmod g$. Neither $a$ nor $b$ can be
+zero. Indeed then one of $q,r$ would divide $u$, whereas
+$\Lambda/\min(D,E)\le\sqrt X/M=o(1)$.
+
+Throughout the box the line has at most
+\begin{equation}\label{eq:cost}
+ 1+\min(D/|a|,E/|b|)\ll\sqrt{H/|ab|}
+\end{equation}
+points. Here the existence of two points absorbs the initial one.
+We count the union of all qualifying lines over the whole box.
+For each $m=|ab|$ there are at most $4\tau(m)$ ordered choices
+of signed $(a,b)$, and $m\le H$.
+
+Two observations will control the intercepts. First, if $g\mid L+2z$
+with $\gcd(g,z)=1$ and $g^3\mid P L$, then $g^3\mid 8P$.
+Indeed expand $P(L+2z)^3$ and cancel $z^3$. Second, for
+$Z=\max(|z|,|w|)$ and $\lambda,\mu$ in a fixed compact subinterval
+of $(1,\infty)$, one has for $i=2,3$
+\[
+ \max\bigl(|z|^i|z-\lambda w|,\ |w|^i|w-\mu z|\bigr)
+ \gg Z^{i+1}.
+\]
+On normalizing $Z=1$, simultaneous vanishing is impossible since
+$\lambda\mu>1$. Below take $z=bq$ and $w=ar$.
+
+\subsection{Cubic levels}
+For $d=1$ comparing coefficients in $F_1=C(bq-ar)^3$ gives
+\[
+ B_1=Cb^2(bq-3ar),\qquad A_1=Ca^2(ar-3bq).
+\]
+It follows that
+\[
+ t^3s=h b^2(z-3w),\qquad t^3v=h a^2(w-3z).
+\]
+Since $z-3w=3t-2z$ and $z,b$ are units modulo $g$, the first
+observation gives $g^3\mid8h$. Thus $|t|^3\ll h\Lambda^3$.
+Multiplying the two equations by $q^2$ and $r^2$ respectively and
+applying the second observation yields
+\[
+ Z^3\ll X\Lambda^3,\qquad m\ll X^{2/3}\Lambda^2/H.
+\]
+\newpage
+
+Reduction modulo $t$ gives $t\mid 2hb^2z$ and $t\mid2ha^2z$,
+since $w\equiv z\bmod t$. Hence $t\mid2hz,2hw$ and
+\[
+ t\mid (2hbq)(aqs)-(2har)(brv)=2h^2ab .
+\]
+For each direction this allows $\size 1$ intercepts.
+Consequently~\eqref{eq:cost} gives a total
+\[
+ \size\sum_{m\ll X^{2/3}\Lambda^2/H}\sqrt{H/m}
+ \ll X^{1/3}\Lambda \ll X^{1/3+47/65-7/13}.
+\]
+
+\subsection{Quartic levels}
+Now $d=2$ and $H\le\HH$. The two leading coefficients force
+$B_1=Cb^4q^2-4Cab^3qr+B_2r^2$ with $B_2$ constant.
+Substitute $bq=t+ar$ in~\eqref{eq:fs} to obtain
+\[
+ t^3s=h b^2(t-2ar)+C_1r^2,\qquad
+ C_1=\frac h t\left(\frac{B_2}{C}-3a^2b^2\right).
+\]
+Eliminate $C_1$ between the two points to get
+\begin{equation}\label{eq:cancel}
+ t^3(sr'^2-s'r^2)=hk b^3\bigl(t(r+r')-2arr'\bigr).
+\end{equation}
+There is also the exchanged identity, interchanging $q,r$ and
+$s,v$ and $a,b$, with $h,t$ negated. Now $arr'$ is a unit
+modulo $g$. The first observation applied to~\eqref{eq:cancel}
+gives $g^3\mid8hk$ and so $|t|^3\ll h|k|\Lambda^3$.
+
+Write the bracket as $(r+r')(z-\lambda w)$ with
+$\lambda=(r+3r')/(r+r')$. It follows that
+$|b|^3|z-\lambda w|\ll\Lambda^3 XE/D^2$.
+Multiplying by $q^3$, using the exchanged estimate with
+$\mu=(q+3q')/(q+q')$, and applying the second observation gives
+\[
+ Z^4\ll XH\Lambda^3,\qquad m\ll(X\Lambda^3/H)^{1/2}.
+\]
+
+The range $|u|\le4\Lambda$ alone would now cost too much.
+We refine the intercept count using another consequence of
+\eqref{eq:cancel}. We have used only
+pairs of points on the \emph{same} pure level in a single subclass.
+The resulting bound on possible directions and intercepts will be
+summed over the entire box.
+\newpage
+
+\subsection{Divisibility of the full intercept}
+Write $L=t(r+r')-2arr'$. We claim
+\begin{equation}\label{eq:full}
+ t^3\mid 8hk\,(h^2m^5)^3 .
+\end{equation}
+Indeed set $l=r(a^2s-b^2v)$ and define $l'$ using the second point.
+By $bq\equiv ar\bmod t$ and~\eqref{eq:quad},
+\[
+ rl\equiv b^2h,\qquad r'l'\equiv b^2h,\qquad
+ Lll'\equiv -2ab^4h^2\pmod t.
+\]
+Cube $Lll'+2ab^4h^2$ and multiply by $hkb^3$.
+By~\eqref{eq:cancel}, $t^3$ divides every term containing $L$.
+It therefore divides $8hk (h^2ab^5)^3$. Multiplying by $a^{12}$
+gives~\eqref{eq:full} up to sign.
+
+Put $c_*=\gcd(|u|,h^2m^5)$. Since $t=gu$ and $g^3\mid8hk$,
+\eqref{eq:full} implies $(|u|/c_*)^3\mid 8hk/g^3$ by coprimality.
+Consequently
+\[
+ |t|^3\le 8h|k|c_*^3,\qquad
+ m\ll (X c_*^3/H)^{1/2}.
+\]
+The latter follows by repeating the two bracket estimates with
+$c_*$ replacing $\Lambda$.
+
+\paragraph{Small common divisor.}
+For $c_*\le X^{3/65}$ use $m\ll (X^{1+9/65}/H)^{1/2}$. For each
+direction the possible $g\mid N$ and $|u|\le4\Lambda$ give
+$\size\Lambda$ intercepts. By~\eqref{eq:cost}, summing over
+directions by $m$ gives
+\[
+ \size (XH)^{1/4} X^{9/260}\Lambda\le X^{36/65},
+\]
+using $H\le X^{42/65}$ and $\Lambda\le X^{7/65}$.
+
+\paragraph{Large common divisor.}
+For $c_*>X^{3/65}$ the quotient $|u|/c_*$ is at most $4X^{4/65}$.
+At fixed $m$ there are $\size1$ choices for $g\mid N$ and
+$c_*\mid h^2m^5$. Thus the number of intercepts per direction is
+$\size X^{4/65}$. Use $m\ll(X\Lambda^3/H)^{1/2}$ in
+\eqref{eq:cost} to obtain
+\[
+ \size (XH)^{1/4} \Lambda^{3/4} X^{4/65}\le X^{36/65}.
+\]
+These two bounds charge each allowed line over its entire box,
+regardless of how many groups could have produced it.
+This finishes Lemma~\ref{l:large} and Theorem~\ref{t:main}.
+\hfill$\square$
+\newpage
+
+\section{Guide to the formal proof}
+The supplied \texttt{DegreePairs.lean} uses Lean and mathlib 4.35.0.
+The last five theorems, in the namespace \texttt{SquarefreePairs},
+are stated in mathlib notation. The counts use \texttt{Squarefree}
+and the constants are specified by limits of finite Euler products.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declaration & Statement\\
+\midrule
+\texttt{degree\_fixed} & Each fixed positive shift\\
+\texttt{degree\_uniform} & All $h^{13}\le X$, uniformly in $Y\le X$\\
+\texttt{degree\_progressions} & Theorem~\ref{t:main}, including zero local factors\\
+\texttt{degree\_smooth} & A bounded-prime factor times a small cofactor\\
+\texttt{degree\_exponents} & Two positive exponents and odd inputs\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Source section names in the file locate the arguments. The homogeneous
+bound is in \texttt{FormAll}. The arbitrary determinant is in
+\texttt{MeshBasis} through \texttt{MeshZero}. In particular,
+\texttt{MeshRows} proves triangularity, \texttt{MeshWeights} sums the
+exponents, and \texttt{MeshExact} proves the integral scalings.
+See \texttt{MeshBranch} through \texttt{MeshBin} for the choice of
+Euler derivative and the lift, and \texttt{LiftEvaluation} for the
+Vandermonde divisibility. The common-level argument uses
+\texttt{TwinLevels}. The extra quartic saving is in \texttt{MeshDiv}
+through \texttt{MeshPrune}. See \texttt{MeshPrice} for the costs.
+
+The formal proof uses integer scales. Fix $k$ sufficiently large in
+terms of $\eps$ and let $R=2^j$ be sufficiently large in terms of $k$.
+With $x\le R^{2730k-130}$ take
+\[
+ X=R^{2730k},\quad \ell=7k,\quad P_0=R^{42k},\quad
+ A=1+\left\lfloor R^{1470k+40}/N\right\rfloor .
+\]
+The boxes have ratio $R$, and the four-column range starts at
+$H=R^{1764k}$. The two intercept cutoffs are $R^{126k}$ and
+$R^{168k}$. The sieve uses $R^{1470k}$ in place of $\sqrt X$,
+so that its density tail can use the convergent series
+$\sum m^{-8/7}$. The resulting error is at most a constant times
+$R^{1512k+90}$. Taking the least sufficient dyadic $R$ gives
+exponent $(1512k+90)/(2730k-130)$, tending to $36/65$.
+The prose proof uses dyadic boxes and absorbs the same slack via
+$\delta$ and $\eta$.
+
+\newpage
+\begin{thebibliography}{9}\small
+\bibitem{M}
+L. Mirsky, \emph{On the frequency of pairs of square-free numbers
+with a given difference}, Bull. Amer. Math. Soc. \textbf{55} (1949),
+936--939. \href{https://doi.org/10.1090/S0002-9904-1949-09313-8}{DOI}.
+\bibitem{HB}
+D. R. Heath-Brown, \emph{The square sieve and consecutive square-free
+numbers}, Math. Ann. \textbf{266} (1984), 251--259.
+\bibitem{HB2}
+D. R. Heath-Brown, \emph{Square-free values of $n^2+1$},
+\href{https://arxiv.org/abs/1010.6217}{arXiv:1010.6217}.
+\bibitem{R}
+T. Reuss, \emph{Pairs of $k$-free numbers, consecutive square-full numbers},
+\href{https://arxiv.org/abs/1212.3150v2}{arXiv:1212.3150v2} (2014).
+\bibitem{HBL}
+D. R. Heath-Brown, \emph{The density of rational points on curves and
+surfaces}, Ann. of Math. (2) \textbf{155} (2002), 553--598.
+\bibitem{OA}
+OpenAI, \emph{Squarefree values of quartics and power-free values
+of polynomials}, 24 September 2026.
+\href{https://github.com/openai/math/blob/main/preprints/Squarefree-values-of-quartics-and-power-free-values-of-polynomials-September-24-2026/manuscript.pdf}{Manuscript}.
+\bibitem{T}
+T. S. Tomar, \emph{Power-free values of polynomials below the
+three-quarters barrier, at integers and at primes},
+\href{https://hexagonmath.org/2612.01221}{Hexagon 2612.01221}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Growth thresholds for power-free translates",
+    "summary": "For admissible sequences the growth threshold for property Q_k is log a_j of order j^(1/k), up to constants. For squarefree translates this gives √j.",
+    "release": "https://github.com/scottleibrand/squarefree-remainders/releases/tag/property-q-v1.0.0",
+    "version": "1.0.0",
+    "date": "2026-12-18",
+    "license": "Apache-2.0",
+    "pdf": "power-free-translates/translates.pdf",
+    "tex": "power-free-translates/translates.tex",
+    "lean": "4.35.0",
+    "mathlib": "v4.35.0",
+    "sources": [
+      "power-free-translates/PropertyQ.lean"
+    ],
+    "declarations": [
+      "Translate.fast",
+      "Translate.slow_example",
+      "Translate.square_fast",
+      "Translate.square_counterexample"
+    ],
+    "instructions": "power-free-translates/README.md"
+  },
+  {
+    "title": "Squarefree pairs in progressions with error exponent 36/65",
+    "summary": "The count of squarefree pairs n and n+h has error O(x^(36/65+ε)) for fixed positive h. The paper also treats arithmetic progressions and families of shifts including powers of two.",
+    "release": "https://github.com/scottleibrand/squarefree-remainders/releases/tag/degree-pairs-v1.0.0",
+    "version": "1.0.0",
+    "date": "2026-12-18",
+    "license": "Apache-2.0",
+    "pdf": "squarefree-pairs/degree.pdf",
+    "tex": "squarefree-pairs/degree.tex",
+    "lean": "4.35.0",
+    "mathlib": "v4.35.0",
+    "sources": [
+      "squarefree-pairs/DegreePairs.lean",
+      "squarefree-pairs/PairAnswer.lean",
+      "squarefree-pairs/PairQuestion.lean"
+    ],
+    "declarations": [
+      "PairQuestion.answer",
+      "SquarefreePairs.degree_fixed",
+      "SquarefreePairs.degree_uniform",
+      "SquarefreePairs.degree_progressions",
+      "SquarefreePairs.degree_smooth",
+      "SquarefreePairs.degree_exponents"
+    ],
+    "instructions": "squarefree-pairs/README.md"
+  }
+]

@@ -1,0 +1,7 @@
+.lake/
+*.olean
+*.ilean
+axioms.log
+lake-manifest.json
+pair.ndjson
+nanoda.json

@@ -1,0 +1,233 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{24,64,86}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Growth thresholds for power-free translates}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Power-free translates}
+\fancyhead[R]{\small\color{ink}18 December 2026}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\huge\bfseries\color{ink} Growth thresholds for\\[3pt]power-free translates\par}
+\vspace{8pt}
+{\small Generated with OpenAI Codex \qquad Lean 4 proof supplied}
+\end{center}
+\begin{abstract}
+For each fixed $k\ge2$ we identify, up to constant factors, the scale of
+$\log a_j$ that forces simultaneous $k$-freeness on growing initial
+segments of an admissible sequence. The scale is $j^{1/k}$. A truncated
+sieve in one progression proves the sufficient direction. For the reverse
+direction a deterministic construction realizes many nonzero residue
+classes with the same $k$-free integer.
+\end{abstract}
+
+\section{Statement}
+Let $A=\{a_1<a_2<\cdots\}$ consist of positive integers. An integer is
+$k$-free if no prime $k$th power divides it. Call $A$ admissible for $k$
+if it omits at least one residue modulo $p^k$ for every prime $p$. Write
+$Q_k$ for the property
+\[
+  \text{infinitely many }n\in\N_{>0}\text{ satisfy }\quad
+  n+a\text{ is } k\text{-free for all }a\in A,\ a<n.
+\]
+This is property $Q$ of van Doorn and Tao~\cite{VT} when $k=2$, arising
+from a question of Erd\H os~\cite{E}. Admissibility is necessary since
+any complete set of residues is already present in a finite prefix.
+
+\begin{theorem}\label{thm}
+Let $k\ge2$ be an integer.
+\begin{enumerate}
+\item If $A$ is admissible for $k$ and $a_j\ge \exp(49152\,k\,j^{1/k})$
+for infinitely many $j$, then $A$ has $Q_k$.
+\item There is an admissible sequence of $k$-free numbers without $Q_k$\\
+with $a_j\ge \exp(j^{1/k}/32768)$ for every $j\ge2$.
+\end{enumerate}
+\end{theorem}
+
+For squares, Theorems 4 and 6 of~\cite{VT} give sufficient growth
+$\exp(Cj/\log j)$ infinitely often and an example without $Q$ growing at
+least as fast as $\exp(c\sqrt{j/\log j})$. They also discuss the extension
+to $k$-free numbers in their \S1.7. Theorem~\ref{thm} brings the two
+growth exponents together. The constants differ.
+
+Two changes reduce the required sizes. We truncate
+the sieve only after fixing the small primes. For the example, we retain
+the residue saturation idea of \cite[\S4.4]{VT} and replace random sampling
+by a simultaneous assignment within each group of primes.
+
+\newpage
+\section{A sieve in a progression}
+In an interval of $N$ consecutive integers, fix a residue class modulo
+$d\ge1$. For each prime $p$ in a finite set $S$ coprime to $d$, forbid
+$r_p$ distinct residues modulo $p^k$. Write
+\[
+ z_p=r_p/p^k,\qquad V_S=\prod_{p\in S}(1-z_p),\qquad
+ Z_S=\prod_{p\in S}(1+4z_p),\qquad w_S=\sum_{p\in S}r_p .
+\]
+Let $F$ count the integers in the progression avoiding all the forbidden
+classes on $S$.
+
+\begin{lemma}\label{trunc}
+If $z_p\le1/4$ on $S$, then for each integer $h\ge0$,
+\[
+ \left|F-\frac{N}{d}V_S\right|
+ \le (1+w_S)^h+\frac{N}{d}\,4^{-h}Z_S.
+\]
+\end{lemma}
+\begin{proof}
+Induct on $|S|$, for all progressions and depths simultaneously. For the
+empty set use the error of at most one in counting a progression. At depth
+zero use $0\le F\le N/d+1$, $0\le V_S\le1$ and $Z_S\ge1$.
+
+Otherwise remove $p$, leaving $T$. From the count for $T$ subtract a sum
+of $r_p$ counts for $T$ in progressions modulo $dp^k$, one per forbidden
+class by the Chinese remainder theorem. The main terms give exactly
+$(N/d)V_S$. Use depth $h$ in the first count and $h-1$ in the rest. The
+absolute errors of the first type total at most
+\[
+ (1+w_T)^h + r_p(1+w_T)^{h-1}\le (1+w_S)^h.
+\]
+The other errors total at most $(N/d)4^{-h}Z_T(1+4z_p)$, as required.
+\end{proof}
+
+Fix the following parameters for the sufficient direction.
+\[
+ s\ge16,\quad P=2^s,\quad u=sP,\quad B=2^{512ku},\quad Y=16u^k
+ \qquad (s\in\N).
+\]
+\begin{lemma}\label{finite}
+Suppose $r_p\le u^k$ and $r_p<p^k$ for every prime. For every integer
+$H\ge0$ and every interval of $N\ge B^5(H+1)$ consecutive nonnegative
+integers, at least $N/(2B^2)$ integers avoid the forbidden classes at
+every prime $p\le H$.
+\end{lemma}
+\begin{proof}
+Select one allowed class for every $p\le2u$ and combine them into one
+progression modulo $D=\prod_{p\le2u}p^k$. The Chebyshev bound
+$\sum_{p\le t}\log p\le2t\log 2$ gives $D\le 2^{4ku}\le B$.
+For $S=\{2u<p\le Y\}$, restricting throughout to primes,
+$z_p\le(u/p)^2\le1/4$. For $t\ge u$ we have
+\[
+ \sum_{t<p\le2t}\frac{\log p}{p^2}\le\frac{4\log 2}{t}.
+\]
+Summing over $t=2^i u$, $i\ge0$, and using $\log p\ge s\log2$ gives
+$\sum_{p\in S}z_p\le8u/s=8P$.
+\newpage
+Thus $V_S\ge\exp(-16P)\ge2^{-32P}$ and
+$Z_S\le\exp(32P)\le2^{64P}$. Take $h=64P$. Then
+$4^{-h}Z_S\le V_S/8$ and
+\[
+ (1+w_S)^h\le (1+(16u^k+1)u^k)^h
+ \le (2^{5ks})^{64P}\le B,
+\]
+using $u\le2^{2s}$. Put $v=NV_S/D\ge N/B^2$. Lemma~\ref{trunc}
+leaves at least $7v/8-B$ candidates.
+
+For each $Y<q\le H$ apply the upper side of Lemma~\ref{trunc} with
+$d=Dq^k$ to each forbidden class at $q$, keeping the restrictions of
+$S$. Their total cost over all such $q$ is at most
+\[
+  2v u^k\sum_{m>Y}m^{-2}+(H+1)u^k B
+  \le v/8+(H+1)u^k B .
+\]
+Since $B\ge32$, $u^k\le B$ and $v\ge B^3(H+1)$, the two absolute
+errors $B+(H+1)u^kB$ sum to at most $v/4$. At least $v/2$ remain.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm}, part 1]
+Take $X=a_j$ arbitrarily large satisfying the growth hypothesis. Let $s$
+be maximal with $8192ku\le L=\floor{\log_2 X}$. For $X$ sufficiently
+large, $s\ge16$. Since $u_{s+1}\le3u_s$, we have
+\[
+ 24576\,k\,j^{1/k}\le \tfrac12\log X\le L\le24576\,k\,u.
+\]
+Thus $j-1\le u^k$ and $B^{16}\le X$. Forbid $-a_i\bmod p^k$ for
+$i<j$. Admissibility leaves an allowed residue at each prime. Take
+$H=\floor{\sqrt{2X}}$, $N=\floor{X/2}$ and the interval $[X-N,X)$.
+The length hypothesis holds since $B^5(H+1)\le X^{5/16}(\sqrt{2X}+1)
+\le\floor{X/2}$ for large $X$. Every survivor $n$ has all the $n+a_i$,
+$i<j$, $k$-free since they are positive and below $2X$. Each term of
+$A$ below $n$ has index $i<j$, and $n\ge X/2$ is unbounded.
+\end{proof}
+
+\section{Packing nonzero residues}
+\begin{lemma}\label{lift}
+Let $G$ be a finite set of primes, $D=\prod_{p\in G}p^k\le R$ and $R\ge16$
+an integer. Every choice of one nonzero residue modulo $p^k$ for each
+$p\in G$ is realized by a $k$-free $a\in[R^4,2R^4)$.
+\end{lemma}
+\begin{proof}
+There are at least $R^4/D-1$ representatives by the Chinese remainder
+theorem. Primes $q\notin G$ can remove at most $R^4/(Dq^k)+1$ each,
+and only $q\le2R^2$ matter. Since
+$\sum_{m\ge2}m^{-2}\le1/4+\sum_{m\ge3}1/(m(m-1))=3/4$,
+the remaining count is at least $R^3/4-1-(2R^2+1)>0$.
+\end{proof}
+\newpage
+\begin{proof}[Proof of Theorem~\ref{thm}, part 2]
+For each $s\ge16$ set
+\[
+ P=2^s,\quad u=sP,\quad R=2^{2ku},\quad T_s=R^4,\quad Y=1024u.
+\]
+Since $Y\le P^2$ and $\pi(Y)\ge Y/(4\log Y)$ for $Y\ge128$,
+there are at least $32P$ primes in $(P,Y]$. Choose that many and
+split them into $32$ groups of $P$ primes each. In any one group the
+product of their $k$th powers is at most $(P^2)^{kP}=R$.
+
+For a group $G$ and an integer $0\le i<Y^k$ use
+Lemma~\ref{lift} to choose a $k$-free integer $a\in[T_s,2T_s)$ with
+\[
+ a\equiv 1+(i\bmod (p^k-1))\pmod{p^k}\quad (p\in G).
+\]
+Let $A_s$ collect these integers over all $i$ and all groups.
+Thus $|A_s|\le32Y^k$, and $A_s$ occupies every nonzero residue
+modulo $p^k$ for each chosen prime $p$. Duplicates do no harm.
+
+If $n>0$ has $n+a$ $k$-free for every $a\in A_s$, then $n$ must be
+divisible by $p^k$ for every chosen $p$, since otherwise some
+$a$ is congruent to $-n$. Consequently
+\[
+ n\ge\prod_{p\ {\rm chosen}}p^k>P^{32kP}=R^{16}>2T_{s+1}.
+\]
+The last inequality follows from $u_{s+1}\le3u_s$.
+Every $n>2T_{16}$ lies in some $(2T_s,2T_{s+1}]$. The elements
+of $A_s$ are all below this $n$, so $A=\bigcup_{s\ge16} A_s$ fails $Q_k$.
+
+Each stage is nonempty, its lower endpoint tends to infinity and all
+the elements are $k$-free. Thus $A$ is infinite and admissible. Only
+stages with $u_s\le\floor{\log_2 x}$ can contribute below $x$. As
+$u_{s+1}\ge2u_s$, summing a geometric series gives
+\[
+ |A\cap[1,x)|\le64(1024\floor{\log_2 x})^k.
+\]
+For its $j$th element, $j\ge2$, we obtain
+$j\le2(j-1)\le128(2048\log a_j)^k\le(32768\log a_j)^k$.
+\end{proof}
+
+\small
+\noindent\textbf{Verification.} In \texttt{PropertyQ.lean} see the main results\\
+\texttt{Translate.fast} and \texttt{Translate.slow\_example}. Two
+corollaries use mathlib's \texttt{Squarefree}. Indices in Lean start at zero.
+The prime estimates use \href{https://github.com/leanprover-community/mathlib4/blob/v4.35.0/Mathlib/NumberTheory/Chebyshev.lean}{mathlib's Chebyshev bounds} for $\theta$ and $\pi$
+(see also \texttt{ShiftGap.Window.cheb}).
+These proofs concern the growing prefix. They do not address translates
+of the whole infinite set or the pointwise assertion in Erd\H os problem 11.
+
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem[E]{E} P. Erd\H os, Some problems and results on additive and multiplicative
+number theory, \emph{Lecture Notes in Mathematics} \textbf{899} (1981), 171--182.
+\bibitem[VT]{VT} W. van Doorn and T. Tao, Growth rates of sequences governed by
+the squarefree properties of their translates, \emph{Acta Arithmetica}
+(2026), \href{https://doi.org/10.4064/aa251207-28-5}{doi:10.4064/aa251207-28-5}.
+Numbering follows \href{https://arxiv.org/abs/2512.01087v2}{arXiv:2512.01087v2}.
+\end{thebibliography}
+\end{document}
