@@ -1,0 +1,48 @@
+diff --git a/odoo/_monkeypatches/reportlab.py b/odoo/_monkeypatches/reportlab.py
+new file mode 100644
+index 00000000..6de797fb
+--- /dev/null
++++ b/odoo/_monkeypatches/reportlab.py
+@@ -0,0 +1,18 @@
++from reportlab.graphics.barcode import getCodes
++
++
++def patch_module():
++    # In affected versions of the Data Matrix widget, C40 Shift 2 counts
++    # the ten digits between '/' and ':'. This changes printed serials
++    # containing punctuation (e.g. '<' becomes a separator, odoo/odoo#238072).
++    widget = getCodes().get('ECC200DataMatrix')
++    encode = getattr(widget, '_encode_c40_char', None)
++    if not encode or widget()._encode_c40_char(':') != [1, 25]:
++        return
++
++    def encode_char(self, char):
++        if ':' <= char <= '@':
++            return [1, 15 + ord(char) - ord(':')]
++        return encode(self, char)
++
++    widget._encode_c40_char = encode_char
+diff --git a/odoo/addons/test_base/tests/test_tools/test_barcode.py b/odoo/addons/test_base/tests/test_tools/test_barcode.py
+--- a/odoo/addons/test_base/tests/test_tools/test_barcode.py
++++ b/odoo/addons/test_base/tests/test_tools/test_barcode.py
+@@ -1,4 +1,6 @@
+ # Part of Odoo. See LICENSE file for full copyright and licensing details.
++
++from reportlab.graphics.barcode import getCodes
+ 
+ from odoo.tests.common import TransactionCase, tagged
+ from odoo.tools.barcode import check_barcode_encoding, get_barcode_check_digit
+@@ -6,6 +8,13 @@
+ 
+ @tagged('at_install', '-post_install')  # LEGACY at_install
+ class TestBarcode(TransactionCase):
++    def test_datamatrix_punctuation(self):
++        # C40 Shift 2 skips digits between '/' and ':' in the ASCII table.
++        matrix = getCodes()['ECC200DataMatrix']()
++        for index, char in enumerate('/:;<=>?@[', start=14):
++            with self.subTest(char=char):
++                self.assertEqual(matrix._encode_c40_char(char), [1, index])
++
+     def test_barcode_check_digit(self):
+         ean8 = "87111125"
+         self.assertEqual(get_barcode_check_digit("0" * 10 + ean8), int(ean8[-1]))
