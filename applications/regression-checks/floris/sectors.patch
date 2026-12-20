@@ -1,0 +1,106 @@
+diff --git a/floris/wind_data.py b/floris/wind_data.py
+index 4c5adb9..2c1307b 100644
+--- a/floris/wind_data.py
++++ b/floris/wind_data.py
+@@ -2407,24 +2407,25 @@ class TimeSeries(WindDataBase):
+             heterogeneous_inflow_config,
+         )
+ 
+-    def _wrap_wind_directions_near_360(self, wind_directions, wd_step):
+-        """
+-        Wraps the wind directions using `wd_step` to produce a wrapped version
+-        where values between [360 - wd_step/2.0, 360] get mapped to negative numbers
+-        for binning.
+-
+-        Args:
+-            wind_directions (NDArrayFloat): NumPy array of wind directions.
+-            wd_step (float): Step size for wind direction.
+-
+-        Returns:
+-            NDArrayFloat: Wrapped version of wind directions.
+-
+-        """
+-        wind_directions_wrapped = wind_directions.copy()
+-        mask = wind_directions_wrapped >= 360 - wd_step / 2.0
+-        wind_directions_wrapped[mask] = wind_directions_wrapped[mask] - 360.0
+-        return wind_directions_wrapped
++    def _wrap_wind_directions_near_360(self, wind_directions, wd_step, first_edge=None):
++        """
++        Represent directions in the turn starting at the first bin edge.
++        By default the first bin is centered on north.
++        """
++        if first_edge is None:
++            first_edge = -wd_step / 2.0
++        start = float(first_edge)
++        stop = start + 360.0
++        # Leave in-range observations untouched, including those next to a bin edge.
++        wrapped = wind_directions.astype(float)
++        outside = (wrapped < start) | (wrapped >= stop)
++        original = wrapped[outside]
++        shifted = (original - start) % 360.0 + start
++        # Adding a turn can round a value just below an edge up to that edge.
++        rounded_up = (original >= 0.0) & (original < start) & (shifted - 360.0 > original)
++        shifted[rounded_up] = np.nextafter(shifted[rounded_up], -np.inf)
++        wrapped[outside] = np.minimum(shifted, np.nextafter(stop, -np.inf))
++        return wrapped
+ 
+     def assign_ti_using_wd_ws_function(self, func):
+         """
+@@ -2558,9 +2559,8 @@ class TimeSeries(WindDataBase):
+         if wd_edges is not None:
+             wd_step = wd_edges[1] - wd_edges[0]
+ 
+-            # use wd_step to produce a wrapped version of wind_directions
+             wind_directions_wrapped = self._wrap_wind_directions_near_360(
+-                self.wind_directions, wd_step
++                self.wind_directions, wd_step, first_edge=wd_edges[0]
+             )
+ 
+         # Else, determine wd_edges from the step and data
+@@ -2710,9 +2710,8 @@ class TimeSeries(WindDataBase):
+         if wd_edges is not None:
+             wd_step = wd_edges[1] - wd_edges[0]
+ 
+-            # use wd_step to produce a wrapped version of wind_directions
+             wind_directions_wrapped = self._wrap_wind_directions_near_360(
+-                self.wind_directions, wd_step
++                self.wind_directions, wd_step, first_edge=wd_edges[0]
+             )
+ 
+         # Else, determine wd_edges from the step and data
+diff --git a/tests/wind_data_integration_test.py b/tests/wind_data_integration_test.py
+index 263d7e5..3c97206 100644
+--- a/tests/wind_data_integration_test.py
++++ b/tests/wind_data_integration_test.py
+@@ -772,6 +772,31 @@ def test_time_series_to_WindRose_wrapping():
+     np.testing.assert_almost_equal(wind_rose.freq_table[0, 0], wind_rose.freq_table[-1, 0])
+ 
+ 
++@pytest.mark.parametrize("convert", [TimeSeries.to_WindRose, TimeSeries.to_WindTIRose])
++@pytest.mark.parametrize("start", [-15.0, -5.0, 0.0, 5.0])
++def test_custom_wind_direction_edges(convert, start):
++    # A complete circle of one-degree observations fills every 30-degree bin equally.
++    wind_directions = np.arange(360.0)
++    ts = TimeSeries(wind_directions, 8.0, 0.06)
++    rose = convert(ts, wd_edges=np.linspace(start, start + 360, 13))
++    np.testing.assert_allclose(rose.freq_table.ravel(), np.full(12, 1 / 12))
++    np.testing.assert_array_equal(wind_directions, np.arange(360.0))
++
++
++@pytest.mark.parametrize("convert", [TimeSeries.to_WindRose, TimeSeries.to_WindTIRose])
++def test_custom_wind_direction_edges_partial(convert):
++    # 345 is included. Neither 329 nor the excluded upper edge 360 is in the sector.
++    ts = TimeSeries(np.array([329.0, 330.0, 345.0, 360.0]), 8.0, 0.06)
++    rose = convert(ts, wd_edges=np.array([330.0, 345.0, 360.0]))
++    np.testing.assert_allclose(rose.freq_table.ravel(), [0.5, 0.5])
++
++
++def test_wind_direction_just_below_wrapped_edge():
++    ts = TimeSeries(np.array([330.0, np.nextafter(5.0, 0.0), 5.0]), 8.0, 0.06)
++    rose = ts.to_WindRose(wd_edges=np.array([325.0, 345.0, 365.0]))
++    np.testing.assert_allclose(rose.freq_table.ravel(), [0.5, 0.5])
++
++
+ def test_time_series_to_WindRose_with_ti():
+     wind_directions = np.array([259.8, 260.2, 260.3, 260.1])
+     wind_speeds = np.array([5.0, 5.0, 5.1, 7.2])
