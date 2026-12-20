@@ -1,4 +1,4 @@
-# Squarefree and power-free numbers · Lean 4 papers
+# Number theory · Lean 4 papers
 
 Each preprint includes a standalone proof project. The [machine-readable index](index.json) lists files, theorem names and pinned versions.
 
@@ -13,3 +13,9 @@ For admissible sequences the growth threshold for property Q_k is log a_j of ord
 The count of squarefree pairs n and n+h has error O(x^(36/65+ε)) for fixed positive h. The paper also treats arithmetic progressions and families of shifts including powers of two.
 
 [PDF](squarefree-pairs/degree.pdf) · [Release](https://github.com/scottleibrand/squarefree-remainders/releases/tag/degree-pairs-v1.0.0) · [Zenodo DOI 10.5281/zenodo.25403888](https://doi.org/10.5281/zenodo.25403888)
+
+## [How often does a power of two leave a squarefree remainder?](one-power-law/README.md)
+
+The fraction of positive powers of two leaving a squarefree remainder has a limiting distribution on odd inputs. Its mean is 8/π². A point mass can occur only at zero.
+
+[PDF](one-power-law/one-power.pdf) · [Release](https://github.com/scottleibrand/squarefree-remainders/releases/tag/one-power-law-v1.0.0)

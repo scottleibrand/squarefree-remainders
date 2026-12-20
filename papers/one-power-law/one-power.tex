@@ -1,0 +1,228 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt,headsep=15pt]{geometry}
+
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{17,67,84}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={How often does a power of two leave a squarefree remainder?}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Squarefree remainders}
+\fancyhead[R]{\small\color{ink}19 December 2026}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\av}{\mathbb E}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\topic}[1]{\par\noindent{\Large\bfseries\color{ink} #1}\par\medskip}
+\newcommand{\tagline}[1]{\par\noindent{\large\color{ink} #1}\par\medskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\raggedbottom
+\begin{document}
+
+{\LARGE\bfseries\color{ink} How often does a power of two leave\\[4pt] a squarefree remainder?\par}
+\medskip
+\tagline{A limiting distribution for odd inputs}
+{\small Generated with OpenAI Codex. Lean 4 proofs accompany the paper.}
+
+For odd \(n>1\) put \(h=\lfloor\log_2 n\rfloor\) and define
+\[
+ A(n)=\frac{1}{h}\#\{1\le e\le h:n-2^e\ \text{is squarefree}\}.
+\]
+Set \(A(1)=0\). All the remainders being tested are positive and odd.
+\href{https://www.erdosproblems.com/11}{Erd\H{o}s problem 11} concerns
+existence of a representation. The statistic here measures how often
+the available choices work. Its distribution leaves the individual
+exceptional integers unresolved.
+
+\begin{theorem}
+Among odd inputs up to \(X\), the distribution functions of \(A\)
+converge uniformly as \(X\to\infty\). The limiting random variable \(F\)
+has expectation \(8/\pi^2\) and no atom at a positive value. Its possible
+mass at zero is at most \(4\cdot10^{-514}\). It is positive if and only
+if finitely many odd primes \(p\), each contributing one residue class
+modulo \(\operatorname{ord}_{p^2}(2)\), can cover all exponents.
+\end{theorem}
+
+The same limiting mass at zero is obtained by counting failures when
+exponent zero is also allowed, or by asking for \(A(n)\le u(X)\) for any
+nonnegative \(u(X)\to0\). Our Lean statements count odd inputs divided
+by \emph{all} integers up to \(X\). The theorem and tables here condition
+on odd inputs, doubling the limiting densities.
+
+\textbf{What the distribution says.} Exact finite histograms and
+outward-rounded bounds give the following enclosures for
+\(\Prob(F\le z)\). They describe a limiting population.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{rrr}
+\hline
+Share \(z\) of working exponents&Lower bound&Upper bound\\
+\hline
+76\%&26.171483\%&43.245683\%\\
+79\%&57.673158\%&61.885793\%\\
+80\%&59.053823\%&63.857061\%\\
+\hline
+\end{tabular}
+\end{center}
+Consequently every median lies strictly between 76\% and 79\%.
+The numerical histogram is external to Lean. The analytic inequalities
+and safety of the rounding are formalized. No effective accuracy at a
+specific finite \(X\) is asserted by this table.
+
+\newpage
+\topic{1 \enspace An exact finite probability model}
+
+For each odd prime \(p\) let \(d_p=\operatorname{ord}_{p^2}(2)\) and
+\(r_p=d_p/p^2\). Take independent uniform residues \(N_p\bmod p^2\).
+If \(N_p\) is a power of 2 modulo \(p^2\), mark the unique exponent class
+giving it. Otherwise mark nothing. Each of the \(d_p\) active labels has
+probability \(1/p^2\). The probability of inactivity is \(1-r_p\).
+
+Take the odd primes through \(B\) and set
+\(T_B=\operatorname{lcm}_{p\le B,\ p>2} d_p\).
+Let \(F_B\) be the fraction of one period of exponents avoiding all marked
+classes. The Chinese remainder theorem identifies this law exactly with
+the fraction obtained from uniform inputs modulo
+\(M_B=\prod_{2<p\le B}p^2\), with products here and below over primes.
+Conditioning on odd inputs preserves this limiting uniform law since
+\(M_B\) is odd. Using a multiple of \(T_B\) gives the same fraction.
+
+On the common product space, \(F_B\) decreases to a limit \(F\). Each
+fixed exponent survives independently across primes with probabilities
+\(1-1/p^2\). Thus, for \(D\le B\), writing \(\mathcal F_D\) for the
+information through \(D\),
+\[
+ K_B=\prod_{2<p\le B}(1-1/p^2),\quad
+ \av F_B=K_B,\qquad
+ \av(F_B\mid\mathcal F_D)=F_D K_B/K_D.
+\]
+Bounded convergence gives the analogous formula for \(F\) with
+\(K_\infty=8/\pi^2\). In particular, on \(F_D=v>0\),
+\[
+ \Prob(F=0\mid\mathcal F_D)
+ \le \frac{\av(v-F\mid\mathcal F_D)}{v}
+ =1-K_\infty/K_D\le\sum_{n>D}n^{-2}\le1/D
+\]
+for positive integer \(D\). It follows that \(\Prob(F=0)=
+\lim_D\Prob(F_D=0)\). A finite covering of the exponent classes occurs
+with positive probability by prescribing its labels, and \(F_D=0\)
+itself gives such a covering. This proves the criterion at zero.
+
+\textbf{Returning to actual integers.} For fixed \(B\), the fraction of
+legal exponents passing the small-square tests differs from the
+full-cycle value by at most \(T_B/h\). Discard \(n<\sqrt X\). For each
+\(e\le\log_2 X\) at most \(X/B\) positive remainders up to \(X\) are
+multiples of squares of primes exceeding \(B\), by summing \(X/q^2\).
+Summing over exponents and dividing by the minimum remaining \(h\) gives
+mean discrepancy \(O(1/B)+o_B(1)\) among odd inputs. First letting \(X\)
+and then \(B\) grow yields weak convergence to the law of \(F\).
+
+\newpage
+\topic{2 \enspace Why no positive success fraction has an atom}
+
+Here is a direct finite argument. Fix \(0<z\le1\) and a finite nonempty
+set \(J\) of odd primes through \(B\). Let \(I_p\) indicate activity and
+put \(V=\sum_{p\in J}r_p(1-r_p)\). Choose \(\epsilon>0\) so that
+\(6\epsilon d_p\le z\) for every \(p\in J\). Write
+\[
+ H=\mathbf 1_{\{F_B\ge z-\epsilon\}},\qquad
+ E=\mathbf 1_{\{|F_B-z|\le\epsilon\}}.
+\]
+Condition on all primes except \(p\in J\). If inactive, the surviving
+fraction is \(v\). The possible active labels reduce it by amounts
+\(\Delta_i\in[0,1/d_p]\) with \(\sum_i\Delta_i=v\), since those labels
+partition the cycle.
+
+When \(|v-z|\le\epsilon\), at least a fraction \(z/2\) of the labels
+force the value below \(z-\epsilon\). Indeed, if this fraction is \(a\),
+the other labels each remove at most \(2\epsilon\), so
+\(v\le a+2\epsilon d_p\). Thus \(a\ge z-\epsilon-2\epsilon d_p\ge z/2\),
+using \(d_p\ge2\). For other \(v\), activation still cannot increase \(H\).
+Taking conditional expectations therefore gives
+\[
+ \av[H(r_p-I_p)]\ \ge\ (z/2)\av[E r_p(1-I_p)].
+\]
+The centered sums of \(r_p-I_p\) and of \(r_p(r_p-I_p)\) over \(J\)
+each have variance at most \(V\), by independence. Summing the inequality,
+writing \(r_p(1-I_p)=r_p(1-r_p)+r_p(r_p-I_p)\), and applying
+Cauchy--Schwarz on both sides gives
+\[
+ \sqrt V\ge(z/2)(V\av E-\sqrt V),\qquad
+ \Prob(|F_B-z|\le\epsilon)\le\frac{2+z}{z\sqrt V}.
+\]
+
+For a non-Wieferich prime, \(2^{p-1}\not\equiv1\bmod p^2\), so \(p\)
+divides \(d_p\) and \(1/p\le r_p\le1-1/p\). A positive lower proportion
+of such primes makes \(V\) unbounded by partial summation and divergence
+of the prime reciprocal series. We use
+\href{https://github.com/davidamartinez/non-wieferich-density/tree/92cab52cc817d28910149a2696a3158f805a257d}{David Martinez's Lean project},
+building on \href{https://arxiv.org/abs/2612.09531}{Henrik Bachmann}.
+For each fixed \(J\), almost sure convergence bounds \(\Prob(F=z)\)
+by the same expression. Now enlarge \(J\).
+
+At zero, every finite full obstruction forces actual failure for its
+corresponding residues, even if exponent zero is allowed. This supplies
+the lower bound. Weak convergence gives the upper bound using any fixed
+positive threshold and then taking it down to zero. This also sandwiches
+shrinking nonnegative thresholds. A finite mesh of continuity points
+away from zero, combined with convergence at zero and monotonicity,
+gives uniform convergence of the distribution functions.
+
+\newpage
+\topic{3 \enspace Computing enclosures and checking the result}
+
+At cutoff \(D\) each choice of active phase has multiplicity one and
+inactivity has multiplicity \(p^2-d_p\). Accumulating the resulting
+integer counts gives a histogram with total \(M_D\). To count simultaneous
+hits in an inclusion--exclusion term, the chosen exponent classes must
+agree pairwise modulo the gcd of their periods. If they do, the common
+density is the reciprocal of their least common multiple. Thus the
+calculation can merge configurations that have identical compatibility
+data, retaining their multiplicities. At cutoff 37 the resulting histogram
+has 2,493,283 distinct bins.
+
+For \(v>z\), conditional on the data through \(D\) with \(F_D=v\), a
+value \(F\le z\) requires a loss of at least \(v-z\). Markov's inequality
+and the mean on page 2 give
+\[
+ \Prob(F_D\le z)\ \le\ \Prob(F\le z)\ \le\ \av\, b_z(F_D),
+\]
+where
+\[
+ b_z(v)=
+ \begin{cases}
+  1 & v\le z,\\
+  \min\{1,(1-K_\infty/K_D)v/(v-z)\}& v>z.
+ \end{cases}
+\]
+For the upper bound replace \(\pi\) by \(3.14159265358979323847\) and
+round each cost up to a multiple of \(10^{-14}\). The table on page 1
+rounds the final percentages outwards.
+
+\textbf{The bound at zero.} A separate certificate checks gaps through
+256. In any 257 consecutive exponents the only primes whose squares may
+block two or more tests are \(3,5,7,11,13,17,23,31\). Their combined
+capacity beyond their first hits is at most 72. Thus 185 different prime
+squares are needed. For \(B^{370}\le X\), an ordered-choice sieve and an
+Euler-product certificate bound the number of failing odd inputs by
+\[
+ 2^{257}+2X/10^{514}+257X/B.
+\]
+See \code{lean/WindowDensity.lean} and its imports for the details.
+Let \(X\) and then \(B\) tend to infinity. Conditioning on odd inputs
+gives the stated bound.
+
+\textbf{Scope and attribution.} The finite-cover criterion has a precursor
+in \href{https://arxiv.org/abs/2609.13894}{Sun and Zhao, Theorem 6.2}.
+See also \href{https://arxiv.org/abs/2411.01964}{Hercher's finite computation}
+and \href{https://arxiv.org/abs/2610.07214}{Harman and Paquin's work on prime inputs}.
+This note gives a probability-space exposition.
+The accompanying Lean proof uses finite statements and limits and
+formalizes a more general dichotomy. The combined target is
+\code{LocalLaw.checked\_distribution}. The verification log in
+\code{CHECKS.md} distinguishes the formal proof from the external
+histogram computation. Full third-party credits accompany the sources.
+\end{document}

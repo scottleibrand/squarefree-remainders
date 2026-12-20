@@ -10,6 +10,7 @@
 
 **Related Lean 4 papers** · [Theorem index](papers/index.json)
 
+- [How often does a power of two leave a squarefree remainder?](papers/one-power-law/)
 - [Growth thresholds for power-free translates (Property Q)](papers/power-free-translates/) · [Zenodo DOI 10.5281/zenodo.25403847](https://doi.org/10.5281/zenodo.25403847)
 - [Squarefree pairs in progressions with error exponent 36/65](papers/squarefree-pairs/) · [Zenodo DOI 10.5281/zenodo.25403888](https://doi.org/10.5281/zenodo.25403888)
 

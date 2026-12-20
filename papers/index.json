@@ -50,5 +50,25 @@
     "instructions": "squarefree-pairs/README.md",
     "doi": "10.5281/zenodo.25403888",
     "doi_url": "https://doi.org/10.5281/zenodo.25403888"
+  },
+  {
+    "title": "How often does a power of two leave a squarefree remainder?",
+    "summary": "The fraction of positive powers of two leaving a squarefree remainder has a limiting distribution on odd inputs. Its mean is 8/π². A point mass can occur only at zero.",
+    "release": "https://github.com/scottleibrand/squarefree-remainders/releases/tag/one-power-law-v1.0.0",
+    "version": "1.0.0",
+    "date": "2026-12-19",
+    "license": "Apache-2.0",
+    "pdf": "one-power-law/one-power.pdf",
+    "tex": "one-power-law/one-power.tex",
+    "lean": "4.35.0",
+    "mathlib": "v4.35.0",
+    "sources": [
+      "one-power-law/lean/AtomRound.lean",
+      "one-power-law/lean/AtomLawQuestion.lean"
+    ],
+    "declarations": [
+      "LocalLaw.checked_distribution"
+    ],
+    "instructions": "one-power-law/README.md"
   }
 ]
