@@ -1,0 +1,7 @@
+'RunSpacing.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunSpacing.spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunSpacing.permanent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunSpacing.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunSpacing.assignment_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunSpacing.harmonic_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunSpacing.averaged' depends on axioms: [propext, Classical.choice, Quot.sound]

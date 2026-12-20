@@ -175,5 +175,35 @@
     "instructions": "exception-tests/README.md",
     "license": "Apache-2.0",
     "note": "exception-tests/Cover-cost.md"
+  },
+  {
+    "title": "Long runs of nonsquarefree remainders in shorter intervals",
+    "summary": "A bound on the first odd integer for which subtracting each of the first L positive powers of two leaves a nonsquarefree remainder. Lean verifies the finite estimates, including the harmonic averaging step. The asymptotic theorem is proved in the paper.",
+    "release": "https://github.com/scottleibrand/squarefree-remainders/releases/tag/run-spacing-v1.0.0",
+    "version": "1.0.0",
+    "date": "2026-12-20",
+    "license": "Apache-2.0",
+    "lean": "4.35.0",
+    "mathlib": "v4.35.0",
+    "sources": [
+      "run-spacing/SpaceAnswer.lean",
+      "run-spacing/SpaceKernel.lean",
+      "run-spacing/SpaceMass.lean",
+      "run-spacing/SpacePermanent.lean",
+      "run-spacing/SpaceRows.lean",
+      "run-spacing/SpaceSmooth.lean",
+      "run-spacing/SpaceWeights.lean"
+    ],
+    "declarations": [
+      "RunSpacing.mass",
+      "RunSpacing.spacing",
+      "RunSpacing.permanent_bound",
+      "RunSpacing.smooth",
+      "RunSpacing.assignment_spacing",
+      "RunSpacing.harmonic_product",
+      "RunSpacing.averaged"
+    ],
+    "instructions": "run-spacing/README.md",
+    "pdf": "run-spacing/runs.pdf"
   }
 ]

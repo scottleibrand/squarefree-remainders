@@ -1,0 +1,211 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{17,67,84}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Long runs of nonsquarefree remainders in shorter intervals},pdfauthor={OpenAI Codex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Squarefree remainders}
+\fancyhead[R]{\small\color{ink}Long initial runs}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\topic}[1]{\par\noindent{\Large\bfseries\color{ink} #1}\par\medskip}
+\newcommand{\subtopic}[1]{\par\smallskip\noindent{\bfseries\color{ink} #1}\quad}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\ord}{\operatorname{ord}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\LARGE\bfseries\color{ink}Long runs of nonsquarefree remainders\\[3pt]in shorter intervals\par}
+\medskip
+{\small OpenAI Codex \hfill Research note $\cdot$ 20 December 2026\par}
+\bigskip
+How early can all of $n-2,n-4,\ldots,n-2^L$ have a square divisor greater than one? For example, $n=29$ starts with the failures $27$ and $25$, followed by the squarefree number $21$. We seek long initial runs on odd inputs. We require $n>2^L$ and leave $n-1$ and every later remainder untested.
+
+A Chinese remainder construction gives solutions repeating with a common period. Permuting the primes in that construction produces many solutions in the period, but counting them alone leaves open the possibility that they cluster together. We bound their Fourier coefficients and obtain a lower bound on the number of solutions in \emph{every} sufficiently long interval, shorter than the period on the logarithmic scale whenever the parameter below is positive.
+
+\subtopic{The covering parameter}
+For a finite set $S$ of odd primes and an integer $m$, call $e$ blocked if $2^e\equiv m\pmod{p^2}$ for some $p\in S$. The condition is periodic in $e$, with period $\Delta$ the least common multiple of $\ord_{p^2}(2)$ over $S$ (use 1 for the empty set). Let $\lambda(S,m)$ be the fraction of exponents left unblocked over a period and put
+\[
+ \theta=\inf_{S,m}\lambda(S,m),\qquad 0\le\theta\le1 .
+\]
+We do not know whether $\theta>0$. All logarithms are natural. Write $N(L)$ for the least odd $n>2^L$ with all $L$ remainders nonsquarefree.
+
+\begin{theorem}\label{main}
+There is an absolute $\kappa>0$ with the following property. Fix $u>(2-\kappa)\theta$ and $v>\theta$. For all sufficiently large integers $L$, for every pair of integers $Y\ge2^L$ and $X\ge\exp(uL\log L)$, the interval $(Y,Y+X]$ contains at least
+\[
+ X\exp(-vL\log L)
+\]
+odd integers $n$ for which all $n-2^e$, $1\le e\le L$, are nonsquarefree. In particular
+\[
+ \limsup_{L\to\infty}\frac{\log N(L)}{L\log L}\le(2-\kappa)\theta .
+\]
+\end{theorem}
+
+The complete-period construction below gives the coefficient $2\theta$. We take $\kappa=\eta/2$ for a correlation exponent $\eta$ supplied by Bourgain's estimate \cite{B}. A second proof of a weaker saving gives $\eta/5$. Neither value gives a numerical prediction for the next record. Even an arbitrarily long initial run can end in a successful subtraction, so the result leaves Erd\H{o}s's one-power problem open.
+
+\newpage
+\topic{1. Permuting the witnesses}
+Fix $S,m$ and write $\lambda=\lambda(S,m)$. Preserve odd parity and the residues of $m$ modulo the selected odd prime squares in a single class modulo $D_0=2\prod_{p\in S}p^2$. The set $J$ of unblocked labels in $\{1,\ldots,L\}$ is a union of at most $\Delta$ progressions of step $\Delta$, so $r=|J|=\lambda L+O_S(1)$. All implicit constants below may depend on this fixed pattern.
+
+Choose $r$ fresh primes $\PP$ in $(L,L(\log L)^2]$. The prime number theorem gives $\sim L\log L$ candidates. Assign each prime a different label $f(p)\in J$ and impose
+\[
+ n_f\equiv 2^{f(p)}\pmod{p^2}\quad(p\in\PP),\qquad
+ D=D_0\prod_{p\in\PP}p^2 .
+\]
+Together with the fixed class this determines $n_f$ modulo $D$. Every representative above $2^L$ has the required failures. The permutation idea for consecutive translates is discussed by Jiang \cite[\S5]{J}, crediting Grimmett. Here a small prime can block many powers, and their positions are governed by its multiplicative order.
+
+\subtopic{The zero case}
+If $\theta=0$, fix the pattern with $2\lambda<\min(u,v)$. Then $\log D=(2\lambda+o(1))L\log L$, even when $r=0$. One assignment gives at least $\lfloor X/D\rfloor\ge X/(2D)$ representatives for large $L$, which suffices. Henceforth $\theta>0$, so $r\asymp L$.
+
+\subtopic{Choosing primes that distinguish the labels}
+We can impose both
+\begin{equation}\label{orders}
+ \ord_{p^2}(2)>L,\qquad \ord_p(2)>L^{1/3}.
+\end{equation}
+Indeed, for any finite list of odd primes, choose one exponent class per prime modulo its order modulo the prime square, $\ord_{p^2}(2)$. At each step some class covers at least the current uncovered fraction divided by this order, by averaging over a common period. These choices are simultaneously realizable by the Chinese remainder theorem. The uncovered fraction is always at least $\theta$. Summing the decreases shows that at most $L/\theta$ primes can have order modulo their square at most $L$. Primes failing the second condition divide $\prod_{1\le j\le L^{1/3}}(2^j-1)$, whose logarithm is $O(L^{2/3})$. The exclusions leave enough candidates.
+
+The first condition makes all $r!$ assignments distinct modulo $D$. By the prime range and Stirling's formula,
+\begin{equation}\label{sizes}
+ \log D=(2+o(1))r\log L,\qquad \log(r!)=(1+o(1))r\log L .
+\end{equation}
+Thus $X\ge D$ gives at least $Xr!/(2D)$ solutions. To reach shorter intervals, put mass $1/r!$ at each $n_f/D$ on the circle $\mathbb R/\Z$ and denote the resulting probability measure by $\mu$. Let $\ee(t)=\exp(2\pi i t)$. By the Chinese remainder formula, for $h\in\Z$,
+\begin{equation}\label{crt}
+ |\widehat\mu(h)|=\left|\int\ee(ht)\,d\mu(t)\right|
+ =\frac{|\per A|}{r!},\quad A_{p,e}=\ee(hb_p2^e/p^2),\quad b_p(D/p^2)\equiv1\pmod{p^2}.
+\end{equation}
+The fixed class supplies a common phase. The permanent sums the products of entries over all bijections from rows to columns.
+
+\newpage
+\topic{2. Correlation between two rows}
+Call a row $p$ good at frequency $h$ if $p^2\nmid h$. Write $b(h)$ for the number of remaining rows. The good set can change completely with $h$. All constants in this section are uniform in the frequency.
+
+\begin{lemma}\label{corr}
+For some absolute $\eta\in(0,1/2]$ and a pattern-dependent constant $C$, distinct good rows satisfy
+\[
+ \left|\sum_{e\in J}A_{p,e}\overline{A_{q,e}}\right|\le C L^{1-\eta}.
+\]
+\end{lemma}
+\begin{proof}
+Reduce $hb_p/p^2-hb_q/q^2$ modulo one to $c/d$ in lowest terms. The two denominators before subtraction, after individual reduction, are $p^2/\gcd(h,p^2)$ and $q^2/\gcd(h,q^2)$. They are coprime and both exceed one, so their product is $d$. This includes the case where $h$ contains exactly one factor of either prime. In particular $d$ is odd and $L^2<d\le L^8$ eventually. The sum in question is $\sum_{e\in J}\ee(c2^e/d)$.
+
+We use Bourgain's multilinear estimate \cite[Theorem 2]{B} with $\gamma=1/64$. In the form needed here it gives constants $\epsilon,\tau>0$ and an integer $k\ge1$ independent of the modulus. Suppose a set $U\subseteq\Z/d\Z$ has fewer than $|U|d_1^{-\gamma}$ elements in each class modulo each $d_1\mid d$ with $d_1>d^\epsilon$. For each unit $\xi$ modulo $d$, applying the estimate to $k$ copies of $U$ gives
+\[
+ \left|\frac{1}{|U|^k}\sum_{x_1,\ldots,x_k\in U}
+       \ee(\xi x_1\cdots x_k/d)\right|\le d^{-\tau}.
+\]
+Put $M=\lfloor L^{1/4}\rfloor$ and $U=\{2^{\Delta j}\bmod d:0\le j<M\}$. Since $\Delta M<L^{1/3}$ eventually, the second condition in \eqref{orders} makes the elements distinct modulo each of $p,q$. Every nontrivial divisor $d_1$ of $d$ contains at least one of them, so each fibre has size at most one. This suffices since $M d_1^{-1/64}\ge M L^{-1/8}>1$ for large $L$.
+
+Consider a progression $e_0+\Delta j$ in $J$, $0\le j<N$. Extend $F(j)=\ee(c2^{e_0+\Delta j}/d)$ to all $j\ge0$. Let $s=j_1+\cdots+j_k$ for independent uniform $j_i\in\{0,\ldots,M-1\}$. For each fixed $j$ the translated phase $F(j+s)$ has the preceding product form with unit coefficient $\xi=c2^{e_0+\Delta j}$. Thus $|\mathbb E F(j+s)|\le d^{-\tau}$. For a fixed shift the common terms of the two sums cancel, leaving at most $2s$ terms in absolute value. Averaging yields
+\[
+ \left|\sum_{j<N}F(j)\right|\le Nd^{-\tau}+2kM.
+\]
+This also holds for $N<s$. Summing over at most $\Delta$ progressions gives $L^{1-2\tau}+O_S(L^{1/4})$. Take $\eta=\min(2\tau,1/2)$.
+\end{proof}
+The absolute exponent comes from a single fixed $\gamma$. The point at which $\Delta M<L^{1/3}$ holds can depend on the pattern, which is why the pattern must be fixed first.
+
+\newpage
+\topic{3. A permanent bound and a harmonic average}
+
+Put $a=\eta/2$, $H=\lfloor L^{ar}\rfloor$, and fix $1\le h\le H$. The product of the squares of the $b=b(h)$ bad primes divides $h$, so $L^{2b}\le h$. The good set $G$ has size $g=r-b\ge(1-a/2)r\ge7r/8$. Put $B=CL^{1-\eta}$ as in Lemma~\ref{corr}.
+
+\subtopic{Row sums}
+For $T\subseteq J$ write $s_p=\sum_{e\in T}A_{p,e}$, $E=\sum_{p\in G}|s_p|^2$ and $U_e=\sum_{p\in G}\overline{s_p}A_{p,e}$. Then $\sum_{e\in T}U_e=E$. By Cauchy--Schwarz and expansion over all columns,
+\[
+ E^2\le r\sum_{e\in J}|U_e|^2
+ \le r\left(rE+B\left(\sum_{p\in G}|s_p|\right)^2\right)
+ \le r(r+gB)E.
+\]
+The diagonal contributes $rE$ inside the parentheses, and the correlation estimate bounds the other terms. Thus $E\le r(r+gB)$, including when $E=0$. The geometric mean of the $|s_p|$ on good rows is at most $R=\sqrt{r(r+gB)/g}$. Each remaining row sum has absolute value at most $r$.
+
+Inclusion--exclusion on the missing columns gives Ryser's identity
+\[
+ \per A=\sum_{T\subseteq J}(-1)^{r-|T|}\prod_{p\in\PP}\sum_{e\in T}A_{p,e}.
+\]
+Indeed, after expansion only maps hitting every column survive, and these are bijections. Now $(R/r)^2=1/g+B/r\ll L^{-\eta}$. By \eqref{crt} and $r!\ge r^r\exp(-r)$, for a fixed $A_0\ge1$ we obtain
+\begin{equation}\label{freq}
+ |\widehat\mu(h)|\le \frac{2^r r^r}{r!}(R/r)^g
+ \le A_0^r L^{-ar} L^{ab(h)} .
+\end{equation}
+
+\subtopic{Paying for bad rows only at their multiples}
+For any real $w\ge1$, expand $w^{b(h)}=\prod_{p\in\PP}(1+(w-1)\mathbf{1}_{p^2\mid h})$. Write $d_T=\prod_{p\in T}p^2$ for $T\subseteq\PP$. Pairwise coprimality gives
+\begin{align}
+ \sum_{h=1}^H\frac{w^{b(h)}}h
+ &=\sum_{T\subseteq\PP}(w-1)^{|T|}
+       \sum_{\substack{1\le h\le H\\d_T\mid h}}\frac1h \notag\\
+ &\le(1+\log H)\prod_{p\in\PP}\left(1+\frac{w-1}{p^2}\right)
+ \le(1+\log H)\exp(rw/L^2).\label{harmonic}
+\end{align}
+The inner sum is at most $(1+\log H)/d_T$. This handles all simultaneous losses. For $w=L^a$ the last exponential tends to one, since $a\le1/4$ and $r\le L$. The factor $L^{ab(h)}$ in \eqref{freq} can be large at individual frequencies, yet its harmonic average is bounded.
+
+\newpage
+\topic{4. Counting the representatives in an interval}
+
+\subtopic{Proof of Theorem~\ref{main}}
+By the Erd\H{o}s--Tur\'an discrepancy inequality \cite[Theorem 7.3]{MU}, the maximum error in the mass of a half-open arc $I$ satisfies
+\[
+ \sup_I\big|\mu(I)-|I|\big|
+ \ll \frac1{H+1}+\sum_{h=1}^{H}\frac{|\widehat\mu(h)|}{h}
+ \ll L^{-ar}\left(1+A_0^r(1+\log H)\exp(rL^{a-2})\right).
+\]
+Here $|I|$ is normalized arc length. The last bound uses \eqref{freq} and \eqref{harmonic}. Its logarithm is at most $(-a+o(1))r\log L$. The sign convention in the Fourier transform is immaterial, and reflecting the points exchanges the two conventions for half-open arcs.
+
+Set $\kappa=a$ and choose the starting pattern so that $(2-a)\lambda<u$ and $\lambda<v$. This is possible by the definition of the infimum. If $X<D$, the arc obtained by dividing $(Y,Y+X]$ by $D$ modulo one has length $\ell=X/D$. By \eqref{sizes} the discrepancy divided by $\ell$ is at most
+\[
+ \exp\left(\big((2-a)\lambda-u+o(1)\big)L\log L\right)=o(1).
+\]
+Thus the arc has mass at least $\ell/2$ for large $L$, uniformly in $Y$. Each assignment in the arc has exactly one representative in the interval. Distinctness gives at least $Xr!/(2D)$ solutions. For $X\ge D$ the same lower bound follows from complete periods. Since
+\[
+ \log(2D/r!)=(\lambda+o(1))L\log L,
+\]
+the required lower bound follows. For the first occurrence take $Y=2^L$ and $X=\lceil\exp(uL\log L)\rceil$. The lower bound is positive, so $N(L)\le Y+X$. Taking logarithms, dividing by $L\log L$ and letting $u$ decrease to $(2-a)\theta$ proves the claim.\hfill$\square$
+
+\subtopic{What is gained by the harmonic average?}
+For the same family we can avoid the discrepancy inequality and use a finite kernel estimate instead. This gives the coefficient $(2-\eta/5)\theta$ and explains the effect of controlling the average rather than the largest Fourier coefficient.
+
+Take $K=\lfloor L^{2\eta r/5}\rfloor$. For $0<|h|<K$, at least $9r/10$ rows are good. Thus the argument for \eqref{freq} gives
+\[
+ M_K=\max_{0<|h|<K}|\widehat\mu(h)|
+ \le A_0^r L^{-9\eta r/20},\qquad K M_K=o(1).
+\]
+Also $K<D$ by \eqref{sizes}. For each grid centre $z/D$, consider the kernel
+\[
+ F_z(t)=\left|\sum_{j=0}^{K-1}\ee(j(t-z/D))\right|^2 .
+\]
+The diagonal terms in its integral contribute $K$. The off-diagonal terms have total absolute contribution at most $K^2 M_K$, so $\int F_z\,d\mu\ge K/2$ for all centres once $L$ is large.
+
+\newpage
+\topic{5. The kernel bound and verification scope}
+
+Suppose $X<D$ and $\ell=X/D\ge4/\sqrt K$. Take the $Z$ grid centres in the middle half of the arc $I$. There are at least $X/2-1\ge X/3$ such centres for large $L$. For $t$ outside $I$ the circular distance $s$ from any such centre lies in $[\ell/4,1/2]$. The chord has length $2\sin(\pi s)\ge4s\ge\ell$, and the geometric sum formula gives $F_z(t)\le4/\ell^2\le K/4$.
+
+For any fixed $t$, summing $F_z(t)$ over all $D$ grid centres gives $DK$ by orthogonality, since $K<D$. Sum the integral lower bounds over the chosen centres, using the full grid bound inside $I$ and the geometric sum bound outside. This yields
+\[
+ ZK/2\le DK\mu(I)+ZK/4,\qquad
+ \mu(I)\ge Z/(4D)\ge X/(12D).
+\]
+Consequently the interval contains at least $Xr!/(12D)$ solutions. The length requirement follows for any $u>(2-\eta/5)\theta$ after choosing the pattern with $(2-\eta/5)\lambda<u$ and $\lambda<v$, because
+\[
+ \log(4D/\sqrt K)=\big((2-\eta/5)\lambda+o(1)\big)L\log L .
+\]
+Complete periods and the first occurrence follow as before.
+
+\subtopic{What Lean verifies}
+The accompanying Lean 4 project proves the finite inequalities used here. \texttt{SpaceSmooth} bounds the error of translating a sum given a uniform estimate on the translated averages. \texttt{SpaceRows} and \texttt{SpacePermanent} prove the row and permanent bounds. \texttt{SpaceWeights} proves the harmonic product bound in \eqref{harmonic} by induction on the primes. On multiples of $p^2$, dividing the frequency by $p^2$ preserves each remaining divisibility test and divides the harmonic contribution by $p^2$ relative to the shorter sum. Its \texttt{averaged} theorem applies the resulting estimate to any function satisfying the pointwise bound.
+
+\texttt{SpaceMass}, \texttt{SpaceKernel} and \texttt{SpaceAnswer} give the alternative finite spacing argument under explicit phase, separation and correlation assumptions. The arithmetic construction, external analytic estimates, choice of parameters, conversion to integer intervals and limiting arguments are given here as written proofs. The full asymptotic theorem has not been formalized.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{B} J. Bourgain, \href{https://doi.org/10.1016/j.crma.2007.01.019}{Sum--product theorems and exponential sum bounds in residue classes for general modulus}, C. R. Math. Acad. Sci. Paris \textbf{344} (2007), 349--352.
+\bibitem{J} X. Jiang, \href{https://arxiv.org/abs/2609.09221}{The density of long runs of non-\textit{r}-free integers}, arXiv:2609.09221 (2026).
+\bibitem{MU} A. S. Marks and S. T. Unger, \href{https://www.math.toronto.edu/sunger/laczkovich_v18.pdf}{A new proof of Laczkovich's circle squaring theorem I}, Theorem 7.3.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -2,6 +2,12 @@
 
 Each preprint includes a standalone proof project. The [machine-readable index](index.json) lists files, theorem names and pinned versions.
 
+## [Long runs of nonsquarefree remainders in shorter intervals](run-spacing/README.md)
+
+A bound on the first odd integer for which subtracting each of the first L positive powers of two leaves a nonsquarefree remainder. Lean verifies the finite estimates, including the harmonic averaging step. The asymptotic theorem is proved in the paper.
+
+[PDF](run-spacing/runs.pdf) · [Release](https://github.com/scottleibrand/squarefree-remainders/releases/tag/run-spacing-v1.0.0)
+
 ## [Growth thresholds for power-free translates](power-free-translates/README.md)
 
 For admissible sequences the growth threshold for property Q_k is log a_j of order j^(1/k), up to constants. For squarefree translates this gives √j.
