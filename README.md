@@ -16,6 +16,8 @@
 - [Squarefree pairs in progressions with error exponent 36/65](papers/squarefree-pairs/) · [Zenodo DOI 10.5281/zenodo.25403888](https://doi.org/10.5281/zenodo.25403888)
 - [Squarefree tuples of growing size and joint prime-square divisibility](papers/squarefree-tuples/) · [Lean proof](papers/squarefree-tuples/Standalone.lean)
 - [Sparse rulers in integer grids — exact two-set minimum and fixed-side growth rate](papers/sparse-rulers/) · [Lean bounds](papers/sparse-rulers/Grid.lean) · [Lean limit](papers/sparse-rulers/Limits.lean)
+- [One squarefree residue class per block suffices](papers/exception-tests/Single-class.md) · [Lean proof](papers/exception-tests/lean/LinkPublic.lean)
+- [A power saving from the cost of partial prime-square covers](papers/exception-tests/Cover-cost.md) · [Lean proof](papers/exception-tests/lean/CoreAnswer.lean)
 
 [From the Republic of Factors to Erdős problem 11](blog/republic-of-factors/README.md) follows the idea from a merchant’s packing slip to the search for a(15). It includes the four-part illustrated story and a downloadable EPUB.
 

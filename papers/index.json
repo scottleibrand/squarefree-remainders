@@ -135,5 +135,45 @@
     ],
     "instructions": "sparse-rulers/README.md",
     "license": "Apache-2.0"
+  },
+  {
+    "title": "One squarefree residue class per block suffices",
+    "summary": "Erdős #11 exception bounds transfer from the least populated reduced squarefree class modulo 36 in each dyadic block for every exponent above 28/43.",
+    "lean": "4.35.0",
+    "mathlib": "v4.35.0",
+    "sources": [
+      "exception-tests/lean/FibreQuestion.lean",
+      "exception-tests/lean/LinkQuestion.lean",
+      "exception-tests/lean/LinkPublic.lean",
+      "exception-tests/lean/LinkAnswer.lean"
+    ],
+    "declarations": [
+      "ExceptionQuestion.sharper",
+      "ExceptionQuestion.varying",
+      "ExceptionQuestion.comparison",
+      "PairBound.Law.Link.fixed"
+    ],
+    "instructions": "exception-tests/README.md",
+    "license": "Apache-2.0",
+    "note": "exception-tests/Single-class.md"
+  },
+  {
+    "title": "A power saving from the cost of partial prime-square covers",
+    "summary": "A power saving in the Erdős one-power problem is equivalent to linear growth of a partial cover cost using small primes and selected base-2 Wieferich primes.",
+    "lean": "4.35.0",
+    "mathlib": "v4.35.0",
+    "sources": [
+      "exception-tests/lean/CoreAnswer.lean",
+      "exception-tests/lean/CoreFree.lean",
+      "exception-tests/lean/PriceGrowth.lean"
+    ],
+    "declarations": [
+      "ShiftGap.Price.Shortlist.criterion",
+      "ShiftGap.Price.Shortlist.sandwich",
+      "ShiftGap.Price.Shortlist.candidate"
+    ],
+    "instructions": "exception-tests/README.md",
+    "license": "Apache-2.0",
+    "note": "exception-tests/Cover-cost.md"
   }
 ]
