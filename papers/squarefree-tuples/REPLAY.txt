@@ -1,0 +1,9 @@
+'PairBound.Law.approximate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairBound.Law.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairBound.Law.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairBound.Law.tuples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarefreePatterns.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	2m32.428s
+user	1m1.890s
+sys	0m13.420s

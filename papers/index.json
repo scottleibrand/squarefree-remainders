@@ -97,5 +97,23 @@
       "GoldbachResidueCoverings.both89"
     ],
     "instructions": "prime-coverings/README.md"
+  },
+  {
+    "title": "Squarefree tuples of growing size with error exponent 423/709",
+    "summary": "Uniform error bound for simultaneous squarefree shifts, including squarefree triples and r-tuples. The same bound controls every bounded statistic of the joint prime-square residue record. Includes an independent Lean statement and a self-contained proof.",
+    "lean": "4.35.0",
+    "mathlib": "v4.35.0",
+    "sources": [
+      "squarefree-tuples/Standalone.lean"
+    ],
+    "declarations": [
+      "SquarefreePatterns.answer",
+      "PairBound.Law.tuples",
+      "PairBound.Law.uniform",
+      "PairBound.Law.approximate",
+      "PairBound.Triple.inverse_square"
+    ],
+    "instructions": "squarefree-tuples/README.md",
+    "license": "Apache-2.0"
   }
 ]
