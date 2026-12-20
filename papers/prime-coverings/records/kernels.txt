@@ -1,0 +1,4 @@
+endpoints 50135885 nanoda_bin
+exit 0 seconds 58.12
+endpoints 50135885 lean4lean
+exit 0 seconds 257.971

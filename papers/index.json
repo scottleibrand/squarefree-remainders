@@ -70,5 +70,32 @@
       "LocalLaw.checked_distribution"
     ],
     "instructions": "one-power-law/README.md"
+  },
+  {
+    "title": "Exact odd-prime residue covering endpoints from 61 to 89",
+    "summary": "Strict and relaxed residue covering endpoints coincide at each of the seven primes from 61 through 89. At 89 both endpoints are 1373.",
+    "release": "https://github.com/scottleibrand/squarefree-remainders/releases/tag/prime-coverings-v1.0.0",
+    "version": "1.0.0",
+    "date": "2026-12-19",
+    "license": "Apache-2.0",
+    "pdf": "prime-coverings/coverings.pdf",
+    "tex": "prime-coverings/coverings.tex",
+    "lean": "4.35.0",
+    "mathlib": "v4.35.0",
+    "sources": [
+      "prime-coverings/Bridge.lean",
+      "prime-coverings/Check.lean",
+      "prime-coverings/Packed.lean"
+    ],
+    "declarations": [
+      "GoldbachResidueCoverings.both61",
+      "GoldbachResidueCoverings.both67",
+      "GoldbachResidueCoverings.both71",
+      "GoldbachResidueCoverings.both73",
+      "GoldbachResidueCoverings.both79",
+      "GoldbachResidueCoverings.both83",
+      "GoldbachResidueCoverings.both89"
+    ],
+    "instructions": "prime-coverings/README.md"
   }
 ]

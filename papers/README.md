@@ -19,3 +19,9 @@ The count of squarefree pairs n and n+h has error O(x^(36/65+ε)) for fixed posi
 The fraction of positive powers of two leaving a squarefree remainder has a limiting distribution on odd inputs. Its mean is 8/π². A point mass can occur only at zero.
 
 [PDF](one-power-law/one-power.pdf) · [Release](https://github.com/scottleibrand/squarefree-remainders/releases/tag/one-power-law-v1.0.0)
+
+## [Exact odd-prime residue covering endpoints from 61 to 89](prime-coverings/README.md)
+
+Strict and relaxed residue covering endpoints coincide at each of the seven primes from 61 through 89. At 89 both endpoints are 1373.
+
+[PDF](prime-coverings/coverings.pdf) · [Release](https://github.com/scottleibrand/squarefree-remainders/releases/tag/prime-coverings-v1.0.0)

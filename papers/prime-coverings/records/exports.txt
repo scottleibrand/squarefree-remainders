@@ -1,0 +1,11 @@
+endpoints 50135885 bytes b2acb14c126777591ec4fa2cec3265488301ad9bf85959e13fdce3e589e8f35b
+Explicit axiom declarations ['Classical.choice', 'Quot.sound', 'propext']
+present Endpoint.Y53.exact_53
+present Endpoint.Y59.exact_59
+present Endpoint.Y61.exact_61
+present Endpoint.Y67.exact_67
+present Endpoint.Y71.exact_71
+present Endpoint.Y73.exact_73
+present Endpoint.Y79.exact_79
+present Endpoint.Y83.exact_83
+present Endpoint.Y89.exact_89

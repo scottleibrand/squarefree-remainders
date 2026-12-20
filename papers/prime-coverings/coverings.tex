@@ -1,0 +1,115 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{RGB}{18,65,86}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Exact odd-prime residue covering endpoints from 61 to 89}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Odd-prime residue coverings}
+\fancyhead[R]{\small\color{ink}19 December 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\begin{center}
+{\huge\bfseries\color{ink}Exact odd-prime residue covering\\[4pt]endpoints from 61 to 89\par}
+\medskip
+{\small Generated with OpenAI Codex \qquad Lean 4 proofs and integer certificates}
+\end{center}
+\begin{abstract}
+For each prime cutoff $y$ from 61 to 89 we determine the longest initial
+segment of odd primes covered by choosing one residue class for each
+odd prime up to $y$. Forbidding a prime to cover itself leaves each
+endpoint unchanged. At $y=89$ a strict witness covers all 219 odd
+primes through 1,373. Even with self-coverage allowed, no choice
+reaches 1,381. We provide the witnesses, weighted exclusion trees,
+and proofs using the definitions of Hughes.
+\end{abstract}
+\section*{The two endpoints}
+Let $P(u)$ denote the odd primes at most $u$. Choose $a_q$ modulo
+each $q\in P(y)$. A target $p$ is covered if some $q\in P(y)$
+satisfies $p\equiv a_q\pmod q$. For strict coverage require also $q\ne p$.
+Write $z^*(y)$ and $Z(y)$ for the greatest odd prime $z$ for which one
+choice covers $P(z)$ under the relaxed and strict rules respectively.
+These are the endpoints in Question 6(1) of Hughes~\cite{hughes}.
+
+\textbf{Result.} For each of the seven cutoffs below the two endpoints
+coincide at the indicated value. Here $t$ is the next prime after the
+endpoint and the last column counts the leaves in the exclusion tree for $t$.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$y$ & $Z(y)=z^*(y)$ & $t$ & $|P(Z(y))|$ & Leaves\\
+\midrule
+61 & 733 & 739 & 129 & 335\\
+67 & 857 & 859 & 147 & 309\\
+71 & 887 & 907 & 153 & 1,165\\
+73 & 1,049 & 1,051 & 175 & 751\\
+79 & 1,201 & 1,213 & 196 & 475\\
+83 & 1,277 & 1,279 & 205 & 1,505\\
+89 & 1,373 & 1,381 & 219 & 3,295\\
+\bottomrule
+\end{tabular}
+\end{center}
+The same checks recover the endpoints 607 for $y=53$ and 701 for
+$y=59$ from Hughes~\cite{hughes} and Ununi1~\cite{ununi}, respectively.
+The finite table leaves equality at general cutoffs open.
+
+\textbf{Example.} At $y=89$ take, in increasing order of $q$,
+\[
+(2,2,6,2,5,16,10,15,2,30,19,3,12,5,2,33,12,28,70,43,24,80,85).
+\]
+Every entry is nonzero, so any hit is strict. For instance, 1,373
+is hit modulo 3. The full check tests every member of $P(1373)$.
+\newpage
+\section*{Proof by finite certificates}
+For each row put $z$ equal to the proposed endpoint. The supplied
+vector in \texttt{endpoints/} has one entry for each $q\in P(y)$,
+after the three header entries $y,z,t$. Checking the hit condition
+for each member of $P(z)$ gives $Z(y)\ge z$.
+
+For the opposite inequality, start with the targets $P(t)$ and
+the available moduli $P(y)$. At an internal node choose an available
+modulus $q$. Create one child for each residue $0,\ldots,q-1$,
+remove the targets it hits, and remove $q$ from the available moduli.
+Every relaxed assignment follows one of these branches.
+
+At a leaf let $S$ be the surviving targets and $Q$ the remaining
+moduli. The certificate gives nonnegative integer weights $w_p$ on
+$S$, with absent entries assigned weight zero. Define
+\[
+ W=\sum_{p\in S}w_p,\qquad
+ c_q=\max_{0\le r<q}\sum_{\substack{p\in S\\p\equiv r\pmod q}}w_p .
+\]
+Any covering assignment must have $W\le\sum_{q\in Q}c_q$,
+because each target contributes its weight at least once to the
+sum over the chosen classes. The trees satisfy the reverse strict
+inequality at every leaf. Thus every branch fails. This weighted
+capacity argument follows the certificate method of~\cite{hughes,ununi}.
+Since $t$ is the next prime, $Z(y)\le z^*(y)\le z$, completing the proof.
+
+\section*{Checking the computation}
+Run \texttt{bash replay.sh --integer} with Python 3 to verify all
+nine rows using integer arithmetic. The checker enumerates primes
+by trial division, tests the witnesses, checks all children of every
+split and recomputes the class sums. Optimization is used only to
+find certificates.
+
+Run \texttt{bash replay.sh} for the Lean 4.35.0 formalization.
+The packed checker forms $\sum_p w_p B^p$ with $B=2^{21}$.
+Reduction modulo $B^q-1$ folds the entries into residue classes.
+With total weight below $2^{20}$ no digit can carry. Adding
+$2^{20}-1-c_q$ in each digit makes its high bit signal a violation
+of the proposed bound. \texttt{Packed.price} proves the test sound.
+\texttt{Bridge.lean} derives both equalities in Hughes's definitions
+from a strict witness and the exclusion of the next prime.
+
+\begin{thebibliography}{9}\small
+\bibitem{hughes} T. B. Hughes,
+\href{https://mathdiscoveries.org/results/goldbach-residue-coverings}{Goldbach residue coverings},
+edition 6, Question 6(1), p. 7.
+\href{https://github.com/mathdiscoveries/goldbach-residue-coverings}{Lean source}.
+\bibitem{ununi} Ununi1,
+\href{https://github.com/Ununi1/goldbach-prime-coverings}{Exact odd-prime residue covering thresholds at 23, 31 and 59},
+Lean proofs and integer certificates.
+\end{thebibliography}
+\end{document}
