@@ -1,0 +1,35 @@
+diff --git a/scipy/stats/_qmc.py b/scipy/stats/_qmc.py
+--- a/scipy/stats/_qmc.py
++++ b/scipy/stats/_qmc.py
+@@ -2168,10 +2168,11 @@
+         """Sampling pool and sample grid."""
+         self.sample_pool = []
+         # Positions of cells
+-        # n-dim value for each grid cell
++        # Check distances against the coordinates actually returned. Rounding
++        # large coordinates to float32 can move a point by more than radius.
+         self.sample_grid = np.empty(
+             np.append(self.grid_size, self.d),
+-            dtype=np.float32
++            dtype=np.float64
+         )
+         # Initialise empty cells with NaNs
+         self.sample_grid.fill(np.nan)
+diff --git a/scipy/stats/tests/test_qmc.py b/scipy/stats/tests/test_qmc.py
+--- a/scipy/stats/tests/test_qmc.py
++++ b/scipy/stats/tests/test_qmc.py
+@@ -1053,6 +1053,14 @@
+         rtol = 1e-6
+         assert l2_norm(sample) >= radius * (1 - rtol)
+
++    def test_large_offset_radius(self):
++        # A projected northing of 4,500,000 m has a float32 spacing of 0.5 m.
++        origin = np.array([500_000, 4_500_000])
++        engine = self.qmce(d=2, radius=0.25, rng=0,
++                           l_bounds=origin, u_bounds=origin + 2.5)
++        sample = engine.random(32)
++        assert l2_norm(sample) >= 0.25
++
+     def test_bounds_shift_scale(self):
+         # test a reasonable property: as long as shape of region is a hypercube,
+         # bounds just shift and scale the sample.

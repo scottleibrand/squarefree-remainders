@@ -1,0 +1,58 @@
+
+INSTALLED VERSIONS
+------------------
+commit                : c00460c6f8607524c07f0b506fb232256e1dded2
+python                : 3.12.12
+python-bits           : 64
+OS                    : Darwin
+OS-release            : 25.6.0
+Version               : Darwin Kernel Version 25.6.0: Mon Oct 12 00:41:16 PDT 2026; root:xnu-12377.161.15.701.48~2/RELEASE_ARM64_T6000
+machine               : arm64
+processor             : arm
+byteorder             : little
+LC_ALL                : C.UTF-8
+LANG                  : en_US.UTF-8
+LOCALE                : C.UTF-8
+
+pandas                : 3.1.2
+numpy                 : 2.5.5
+dateutil              : 4.0.0
+pip                   : None
+Cython                : None
+sphinx                : None
+IPython               : None
+adbc-driver-postgresql: None
+adbc-driver-sqlite    : None
+bs4                   : None
+bottleneck            : None
+fastparquet           : None
+fsspec                : None
+html5lib              : None
+gcsfs                 : None
+jinja2                : None
+lxml.etree            : None
+matplotlib            : 3.11.2
+numba                 : None
+numexpr               : 2.14.2
+odfpy                 : None
+openpyxl              : None
+psycopg2              : None
+pymysql               : None
+pyarrow               : None
+pyiceberg             : None
+pyreadstat            : None
+pytest                : 9.2.0
+python-calamine       : None
+pytz                  : 2026.6
+pyxlsb                : None
+s3fs                  : None
+scipy                 : 1.18.1
+sqlalchemy            : None
+tables                : None
+tabulate              : None
+xarray                : 2026.12.0
+xlrd                  : None
+xlsxwriter            : None
+zstandard             : None
+qtpy                  : None
+pyqt5                 : None

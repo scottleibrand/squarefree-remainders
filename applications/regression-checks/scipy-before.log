@@ -1,0 +1,10 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________________ TestPoisson.test_large_offset_radius _____________________
+suite/test_qmc.py:1062: in test_large_offset_radius
+    assert l2_norm(sample) >= 0.25
+E   assert np.float64(0.05278894622174746) >= 0.25
+E    +  where np.float64(0.05278894622174746) = l2_norm(array([[ 500002.35734388, 4500000.79084288],\n       [ 500002.1349873 , 4500000.55661599],\n       [ 500002.04368989, 45...07528595, 4500001.89202824],\n       [ 500001.90373819, 4500001.77006958],\n       [ 500001.85457226, 4500001.75085021]]))
+=========================== short test summary info ============================
+FAILED suite/test_qmc.py::TestPoisson::test_large_offset_radius - assert np.f...
+1 failed, 200 deselected in 1.30s
