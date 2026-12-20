@@ -1,0 +1,5 @@
+'Grid.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.two_set_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.marks_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.marks_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.growth' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -115,5 +115,25 @@
     ],
     "instructions": "squarefree-tuples/README.md",
     "license": "Apache-2.0"
+  },
+  {
+    "title": "Sparse rulers in integer grids",
+    "summary": "Exact minimum product of set sizes for two sets covering all signed differences in a rectangular integer grid. For a single sparse ruler in {0, …, N}ᵈ at fixed N ≥ 1, the d-th root of the minimum mark count tends to √(2N+2).",
+    "lean": "4.35.0",
+    "mathlib": "v4.35.0",
+    "sources": [
+      "sparse-rulers/Grid.lean",
+      "sparse-rulers/Limits.lean",
+      "sparse-rulers/Audit.lean"
+    ],
+    "declarations": [
+      "Grid.lower",
+      "Grid.two_set_minimum",
+      "Grid.marks_lower",
+      "Grid.marks_upper",
+      "Grid.growth"
+    ],
+    "instructions": "sparse-rulers/README.md",
+    "license": "Apache-2.0"
   }
 ]

@@ -15,6 +15,7 @@
 - [Growth thresholds for power-free translates (Property Q)](papers/power-free-translates/) · [Zenodo DOI 10.5281/zenodo.25403847](https://doi.org/10.5281/zenodo.25403847)
 - [Squarefree pairs in progressions with error exponent 36/65](papers/squarefree-pairs/) · [Zenodo DOI 10.5281/zenodo.25403888](https://doi.org/10.5281/zenodo.25403888)
 - [Squarefree tuples of growing size and joint prime-square divisibility](papers/squarefree-tuples/) · [Lean proof](papers/squarefree-tuples/Standalone.lean)
+- [Sparse rulers in integer grids — exact two-set minimum and fixed-side growth rate](papers/sparse-rulers/) · [Lean bounds](papers/sparse-rulers/Grid.lean) · [Lean limit](papers/sparse-rulers/Limits.lean)
 
 [From the Republic of Factors to Erdős problem 11](blog/republic-of-factors/README.md) follows the idea from a merchant’s packing slip to the search for a(15). It includes the four-part illustrated story and a downloadable EPUB.
 
