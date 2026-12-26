@@ -1,0 +1,545 @@
+\documentclass[12pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=25mm,headheight=15pt,headsep=14pt,footskip=24pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor,fancyhdr,booktabs,enumitem}
+\definecolor{ink}{RGB}{16,66,84}
+\definecolor{clay}{RGB}{142,64,29}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Uniform squarefree pairs}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Uniform squarefree pairs}
+\fancyhead[R]{\small\color{ink}Version 1.0.0\enspace/\enspace 26 December 2026}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\av}{\mathbb E}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\code}[1]{{\footnotesize\ttfamily #1}}
+\newcommand{\con}{8/\pi^2}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\stat}{\mathsf{Law}}
+\newcommand{\tv}{d_{\mathrm{TV}}}
+\newcommand{\sq}{\mathrm{sqf}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\epp}{\varepsilon}
+\newcommand{\labelhead}[1]{\noindent\textcolor{clay}{\textbf{#1}}\quad}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\setlist{nosep,leftmargin=1.6em}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\up}{\uparrow}
+\newcommand{\low}{\downarrow}
+\newcommand{\R}{\mathbb R}
+\newcommand{\B}{\mathcal B}
+\newcommand{\form}[1]{\par\smallskip\noindent{\footnotesize\color{ink}\textbf{Lean}\enspace #1\par}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\ph}{\varphi}
+\newcommand{\qr}{\mathcal Q}
+\newcommand{\eb}{\mathbf e}
+\newcommand{\sm}{\varepsilon}
+\newcommand{\job}{\mathcal E}
+\newcommand{\now}{\noindent}
+\newcommand{\pagenote}[1]{\par\vfill\form{#1}}
+\newcommand{\breakpage}[1]{\clearpage\section{#1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ssum}{\mathfrak S}
+\newcommand{\floorp}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceill}[1]{\left\lceil #1\right\rceil}
+\newcommand{\sqf}{\mathsf Q}
+\newcommand{\amp}{\mathcal A}
+\newcommand{\Lp}{\mathcal L}
+\newcommand{\Vc}{\mathcal P}
+\newcommand{\upper}{\mathcal U}
+\setlength\abovedisplayskip{8pt plus 2pt minus 2pt}
+\setlength\belowdisplayskip{8pt plus 2pt minus 2pt}
+\begin{document}
+\newcommand{\FB}{\mathcal F}
+\newcommand{\V}{\mathcal V}
+\newcommand{\al}{\alpha}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\card}[1]{\left|#1\right|}
+\newcommand{\Kc}{K_{\mathrm{abs}}}
+
+
+\thispagestyle{plain}
+{\small\color{clay}\textbf{PREPRINT 1.0.0}\hfill 26 December 2026\par}
+\vspace{5mm}
+{\huge\bfseries\color{ink}A uniform \(5/8\) error exponent for\\[3pt]
+sums and differences of squarefree\\[3pt]numbers\par}
+\vspace{4mm}
+\noindent A positive integer is squarefree if no prime square divides it. How often can two such integers add to a specified integer, or occur a specified distance apart? We give an error bound that holds simultaneously for all the target integers up to the search height. Its main ingredient counts pairs of large prime squares before any cancellation in the sieve.
+
+\begin{theorem}\label{th:count}
+Let \(\sqf(n)\) be the indicator of squarefreeness for \(n\ge1\), and write
+\[
+ \ssum(m)=\prod_p\left(1-\frac{2-\ind_{p^2\mid m}}{p^2}\right).
+\]
+For every \(\eps>0\), uniformly for integers \(1\le m\le X\),
+\begin{align*}
+ \sum_{1\le n<m}\sqf(n)\sqf(m-n)
+   &=(m-1)\ssum(m)+O_\eps(X^{5/8+\eps}),\\
+ \sum_{1\le n\le X-m}\sqf(n)\sqf(n+m)
+   &=(X-m)\ssum(m)+O_\eps(X^{5/8+\eps}).
+\end{align*}
+The first sum counts ordered representations. One can take \(X=m\) there. For integer cutoffs \(0\le L<m\) for sums or \(0\le L\le X-m\) for differences, stopping at \(n=L\) gives main term \(L\ssum(m)\) with the same uniform error.
+\end{theorem}
+
+\noindent The local factor has a direct interpretation. In the first sum the forbidden residues modulo \(p^2\) are \(0,m\). They coincide precisely when \(p^2\mid m\). The second sum has the same factors after translating the running variable by \(m\). The prime 2 is included.
+
+\medskip
+\labelhead{Scope.}The exponent \(5/8\) is \(1/88\) below Brandes's uniform \(7/11\) for this case of the power sieve. Fixed shifts and one-sided errors admit stronger results in some cases. Appendix~\ref{sec:refs} distinguishes the comparisons.
+
+\medskip
+\labelhead{Proof in brief.}Expand the sieve in decreasing prime order, stopping a term once its product of primes crosses \(X^{3/8}\). If the last prime carries the product past \(X^{5/8}\), any contributing term uses exactly two primes. We count these pairs uniformly in the separation of the two integers.
+
+\medskip
+{\small\noindent OpenAI Codex generated the argument, exposition and Lean proofs. The accompanying archive includes the finite-field estimate.\par}
+\pagenote{\code{PairSeries.uniform} for full counts and \code{PairSeries.prefixes} for truncations.}
+\breakpage{The two-prime problem}\label{sec:pairs}
+
+For a prime \(p\) we call \(p^2\mid n-a\) a hit at center \(a\). Fix integers \(0\le a,b\le X\) with \(a\ne b\). We use the cutoffs
+\[
+                    T=X^{3/8},\qquad Y=X^{5/8}.
+\]
+\begin{prop}\label{pr:pair}
+The number of \(n\in[0,X]\setminus\{a,b\}\) admitting primes
+\[
+       v<u\le T,\qquad uv>Y,\qquad
+       u^2\mid n-a,\quad v^2\mid n-b
+\]
+is \(O_\eps(X^{5/8+\eps})\) uniformly in the centers.
+\end{prop}
+\now The condition on \(n\) is existential. For a given \(u,v\), the two congruences determine at most one such \(n\), since \((uv)^2>X\). Conversely, \(uv>Y\) and \(u\le T\) give \(u,v>X^{1/4}\). Each nonzero remainder has at most one such prime whose square divides it. We may therefore count prime pairs instead. Write
+\[
+          |n-a|=hu^2,\qquad |n-b|=jv^2.
+\]
+In each of the four orientations of the differences there is a fixed signed integer \(t\), \(0<|t|=|a-b|\le X\), such that
+\begin{equation}\label{eq:box}
+     hu^2=t+\sigma jv^2,\qquad \sigma\in\{1,-1\}.
+\end{equation}
+Here \(\sigma=1\) for equal orientations. If \(uv\) has a prime factor dividing \(t\), there are \(O(T\log(2X))\) pairs to consider. We henceforth assume \((uv,t)=1\).
+
+Split into \(O(\log^2(2X))\) boxes
+\[
+ U<u\le2U,\quad V<v\le2V,\quad V\le U\le T,\quad 4UV>Y,
+ \qquad H=\floor{X/U^2},\; J=\floor{X/V^2}.
+\]
+In a box count distinct pairs solving \eqref{eq:box} for some \(1\le h\le H\), \(1\le j\le J\). Keep just one solution per pair. We will use three estimates.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Size of \(V\)& Bound up to constants & Reason\\
+\midrule
+\(V\le X^{7/24}\)&\(VH\)&Unique short root\\
+\(X^{7/24}<V\le X^{13/40}\)&\(V X^{3/10}\)&Fourth moment on solutions\\
+\(V>X^{13/40}\)&\(X^{5/8+\eps}\)&Square sieve\\
+\bottomrule
+\end{tabular}
+\end{center}
+\now The first two exponents meet the target without slack. Logarithms from the boxes are absorbed by taking a smaller \(\eps\) inside each box.
+\pagenote{\code{PairDyad}, \code{PairMirror}, \code{PairFullGeometry}. Reversal of sign leaves the short-root and fourth-moment congruence unchanged.}
+\breakpage{Why two primes suffice}\label{sec:transfer}
+We first deduce Theorem~\ref{th:count} from Proposition~\ref{pr:pair}. The argument proves a stronger comparison. It keeps track of \emph{which} prime square hits \emph{which} centers.
+
+Let \(I\) consist of \(N\le X\) consecutive integers in \([0,X]\). Let \(\mathcal H\) be a set of \(s\) integer centers in \([0,X]\), disjoint from \(I\). For any finite set of primes \(\mathcal P\), record \((p,n\bmod p^2)\) whenever \(p\in\mathcal P\) and the residue belongs to
+\[
+                 M_p=\{a\bmod p^2:a\in\mathcal H\}.
+\]
+Write \(R(n)\) for this record. In the model \(R_*\), each prime uses one independent uniform residue, shared by all the centers.
+
+\begin{theorem}\label{th:label}
+For every \(\eps>0\) there is a \(\gamma>1\) such that if \(s\le D(\log X)^\gamma\), then for every real score \(|F|\le1\),
+\[
+ \left|\sum_{n\in I}F(R(n))-N\av F(R_*)\right|
+                         \ll_{\eps,D} X^{5/8+\eps}.
+\]
+The estimate is uniform in the interval, centers, prime set and score.
+\end{theorem}
+
+\labelhead{Expansion.}Process the primes in decreasing order. For a partial record \(R\) without \(p\), replace the score by its value without \(p\) plus one correction for each \(z\in M_p\),
+\[
+  \ind_{n\equiv z\bmod p^2}\big(F(R\cup\{(p,z)\})-F(R)\big).
+\]
+Use probability \(1/p^2\) in the model. Each correction at most doubles the score bound. Along a branch let \(d\) be the product of selected primes. Stop on exhaustion or when \(d>T\). For a fixed selected set and choices of its residues, the sample lies in one class modulo \(d^2\) and the model mass is \(N/d^2\).
+
+On exhaustion with \(d\le T\) the discrepancy before the score factor is at most one by rounding. On stopping with \(T<d\le Y\), charge both masses, at most \(1+2N/d^2\). With \(d>Y\), charge \(N/d^2\) now and leave the sample count for the next page.
+\pagenote{\code{PairFull.general}, \code{LawTree}, \code{LawStop}. All score changes are exact identities.}
+\clearpage
+\labelhead{Total cost of rounding and model mass.}Choose \(1<\gamma<\alpha<2\) with \(5\alpha/8<5/8+\eps/2\). Up to a factor of three the charges just listed are bounded by \(Y^\alpha/d^\alpha\). Indeed \(X/T^{2-\alpha}\le Y^\alpha\). Each selected set is reached in at most one order, so the sum with all score factors is at most
+\[
+          3Y^\alpha\prod_{p\in\mathcal P}\left(1+\frac{2s}{p^\alpha}\right).
+\]
+Choose \(1/\alpha<\lambda<1/\gamma\). The logarithm of this product without the prefactor is
+\(\ll_\lambda s^\lambda\sum_{n\ge2}n^{-\alpha\lambda}=o(\log X)\).
+This bounds the total by the required order, independently of \(\mathcal P\).
+
+\medskip
+\labelhead{Sample counts above \(Y\).}Deleting the last, smallest, prime brings \(d\) back to at most \(T\). If \(d>Y\), every prime on this branch exceeds \(Y/T=X^{1/4}\). Three are impossible because the first two would already exceed \(T\). A singleton cannot hit since its square exceeds \(X\), and the remainders are nonzero. Two such prime squares cannot both divide a single remainder either.
+
+We are left with precisely the pairs in Proposition~\ref{pr:pair}. For each \(n\) and each center, at most one prime above \(X^{1/4}\) can hit. Thus an ordered pair of centers accounts for at most one actual prime pair at that \(n\), with a score factor at most four. Apply the proposition to each of at most \(s^2\) ordered pairs with slack \(\eps/2\). This proves Theorem~\ref{th:label}.
+
+\medskip
+\labelhead{Returning to squarefree pairs.}Use centers \(0,m\) and the indicator of an empty record. The intervals are respectively \([1,m-1]\) and \([m+1,X]\). Use their first \(L\) terms for the truncated versions. The sample is exact once the cutoff reaches \(X\). The model probabilities tend to \(\ssum(m)\). In fact omitting primes above any integer \(B\ge1\) changes the product by at most \(2\sum_{n>B}n^{-2}\le2/B\). This proves Theorem~\ref{th:count} subject only to Proposition~\ref{pr:pair}.
+
+\medskip
+\now In the formal proof, folding a center \(a\) to \(X-|n-a|\) sends the input to \(X\) and preserves every hit. This reduces the bound for a single input to a calculation with centers on one side. The score itself always uses the original labels.
+\pagenote{\code{PairFullTally}, \code{PairFullCompare}, \code{PairSeries}, \code{PairSeriesTail}.}
+\breakpage{Count only the actual solutions}\label{sec:energy}
+
+Return to \eqref{eq:box}. In the small range, \(4U<V^2\) for sufficiently large \(X\), since \(4UV>Y\) and \(U\le T\). For each \(v,h\), the congruence \(hu^2\equiv t\bmod v^2\) has at most one solution \(u\) in our box. Indeed both \(h,u\) are units. Two roots are equal up to sign modulo the odd prime square, and their sum is below \(v^2\). This gives
+\[
+        VH\le XV/U^2 < 16 X^{-1/4}V^3\le16X^{5/8}
+            \quad\text{if }V\le X^{7/24}.
+\]
+
+For the middle range put
+\[
+ Z=\ceil{X^{1/5}},\quad Q=\floor{U/Z},\quad W=4Z.
+\]
+Then \(Q\ge1\), \(2U\le QW\), \(2W\le V\), \(HQ^2\le Z^3\), and
+\begin{equation}\label{eq:gap}
+ 8Q^2 W\le32U^2/Z\le32X^{11/20}< X^{7/12}<V^2 .
+\end{equation}
+In particular \(2Q\le V\). Fix a prime \(v\in(V,2V]\), put \(q=v^2\), and let \(A_v\) be the set of admissible larger primes. For each \(u\in A_v\) fix the chosen \(h(u)\in[1,H]\). Thus
+\[
+                    h(u)u^2\equiv t\pmod q .
+\]
+
+\labelhead{A restricted fourth moment.}For \emph{any} subset of \(r\) of these solutions, let \(G\) count its ordered quadruples with at least three distinct entries and
+\(h(u_1)+h(u_2)=h(u_3)+h(u_4)\).
+Pair sums take at most \(2H\) values. At most \(16r^2\) quadruples use at most two entries. Cauchy--Schwarz gives
+\[
+       r^4\le2H(16r^2+G),\qquad r^4\le1024H^2+4HG .
+\]
+The second inequality absorbs the repeated entries \emph{inside the subset}. This matters. Enlarging to a whole interval first would replace \(r^2\) by the square of its length, losing the saving from sparsity.
+\pagenote{\code{PairTranslateLow}, \code{PairTranslateParameters}, \code{PairEnergyParts}.}
+\clearpage
+\labelhead{Translate the subsets into a common short interval.}For each integer \(Q<\ell\le2Q\), partition \(A_v\) according to
+\[
+           u\equiv fq\pmod\ell,\qquad 1\le f<\ell.
+\]
+Every occupied fraction \(f/\ell\) is reduced since \(u\) and \(v\) are primes exceeding \(\ell\). This allows all \(Q\) integers, including composites. For each part and \(0\le d<W\), put
+\[
+             a=\ceil{fq/\ell}+d,\qquad
+             n(u)=\frac{u-fq}{\ell}+a.
+\]
+We have \(0\le a<q\) and \(1\le n(u)\le2W\). Indeed \(u/\ell\le W\), and the ceiling contributes less than one beyond \(fq/\ell\). Different reduced fractions differ by at least \(1/(4Q^2)\), so \eqref{eq:gap} makes their windows of starts disjoint and keeps the last window below \(q\). Thus \(a\) recovers \(\ell,f,d\).
+
+Given a quadruple counted by \(G_{\ell f}\), reduce the equality of pair sums modulo \(q\). Since \(n(u)-a\equiv u/\ell\bmod q\), cancellation of a common unit yields
+\begin{equation}\label{eq:moment}
+ \frac1{(n_1-a)^2}+\frac1{(n_2-a)^2}
+ =\frac1{(n_3-a)^2}+\frac1{(n_4-a)^2}\quad\bmod q .
+\end{equation}
+Let \(M_q(W)\) count such ordered quadruples in \([1,2W]^4\) with at least three distinct entries, together with a start \(0\le a<q\) making all denominators units. The map just described is injective. Hence
+\[
+                 W\sum_{\ell,f}G_{\ell f}\le M_q(W).
+\]
+Writing \(r_v=|A_v|\), use \(r_v^4\le(2Q)^3\sum_f r_{\ell f}^4\) for each \(\ell\). Applying the restricted estimate and summing over \(\ell\) gives
+\begin{equation}\label{eq:rv}
+ QW r_v^4\le 16384\, QW H^2Q^4 +32H Q^3 M_q(W).
+\end{equation}
+This uses the interval averaging idea of Pierce. Here the modulus is a prime square, and only collisions on the actual solution set are translated.
+\pagenote{\code{PairEnergyStarts}, \code{PairEnergyPack}, \code{PairEnergy.result}.}
+\clearpage
+\labelhead{Average over the smaller prime.}Fix the four coordinates. In a variable \(z\), subtract the right side of \eqref{eq:moment} from the left. Combine equal poles, cancel zero coefficients and clear the remaining squared denominators. The numerator is
+\[
+ F(z)=\sum_{i} c_i\prod_{j\ne i}(z-t_j)^2,\qquad
+         c_i\in\{-2,-1,1,2\}
+\]
+for distinct retained coordinates \(t_i\). It has degree at most six. Evaluating at a singleton pole shows it stays nonzero modulo every prime \(v>2W\).
+
+\begin{lemma}\label{lem:simple}
+For any four rational coordinates with at least three distinct entries and signs \(+,+,-,-\), the reduced numerator has only simple finite roots in characteristic zero.
+\end{lemma}
+We prove the lemma in the next section. Consequently the resultant of \(F,F'\) is a nonzero integer of size \(O(V^{O(1)})\). The constant and exponent are absolute by the fixed determinant size and \(t_i\le2W\le V\). Thus only \(O(1)\) primes between \(V\) and \(2V\) can divide it. At all other primes at most six roots lift, each uniquely, by the first-order Taylor formula modulo \(v^2\). Even at an exceptional prime there are at most \(6v\) lifts. Summing over \(v\) first costs \(O(V)\) per quadruple. In particular
+\[
+       \sum_{V<v\le2V\atop v\ \mathrm{prime}} M_{v^2}(W)\ll V W^4 .
+\]
+
+\labelhead{Finish the middle range.}Sum \eqref{eq:rv}, divide by \(QW\) and apply H\"older. With all sums over these primes,
+\[
+ \left(\sum_v r_v\right)^4
+ \le V^3\sum_v r_v^4
+ \ll V^4\left((HQ^2)^2+HQ^2 W^3\right)\ll V^4Z^6 .
+\]
+Taking fourth roots gives \(\sum_v r_v\ll V X^{3/10}\), enough through \(V=X^{13/40}\). The checked constants give \(73056 VW^4\) for the translation sum and \(128 V Z^{3/2}\) for the box. The exceptional primes need only be few for each tuple. The set of exceptions can change completely from tuple to tuple.
+\pagenote{\code{PairCertificateWitness}, \code{PairLifts}, \code{PairTranslateLaws}, \code{PairEnergy.central}.}
+\breakpage{Why the numerator has simple roots}\label{sec:simple}
+We prove Lemma~\ref{lem:simple}. If two opposite signs coincide, the remaining two distinct poles give a nonconstant linear numerator. Otherwise no positive pole equals a negative one. At a pole the reduced numerator is nonzero, so we may work away from the poles.
+
+\labelhead{A repeated root would be rational.}For coincident pair centers, translate the common center to zero and write the poles as \(\pm a,\pm b\) with \(a^2\ne b^2\). Away from the poles the equation reduces to
+\(3z^4-(a^2+b^2)z^2-a^2 b^2=0\).
+The discriminant in \(z^2\) is positive. A repeated root could only be zero with \(ab=0\), a pole.
+
+Otherwise translate and scale so the positive poles are \(-1\pm2a\), the negative ones \(1\pm2b\). Put \(x=a^2+b^2\), \(y=a^2-b^2\), \(m=y^2\), \(s=2x-m-1\). Here \(x>0\) and \(s\ne0\) by cross-disjointness. Clearing all four denominators, allowing repetitions, gives up to a constant
+\begin{align*}
+ P(z)={}&-z^5+3yz^4+(2-4x)z^3+(2-4x)yz^2\\
+       &+(12x^2-4x-4y^2-1)z-4x^2y-4xy+4y^3+3y.
+\end{align*}
+For a common root of \(P,P'\) we obtain
+\[
+             A z+yB=0,
+\]
+\begin{align*}
+ A={}&-(81x+126)m^2+(108x^3+558x^2-118x-54)m\\
+    &-x(2x-1)(6x+1)(42x-1),\\
+ B={}&189m^2-(504x^2+72x-118)m\\
+    &+288x^4+144x^3-180x^2+16x+1.
+\end{align*}
+Form the coefficient matrix of \(P,zP,z^2P,P',zP',z^2P',z^3P'\) in descending powers from 7 to 0. Keep the first six columns. Appending the column of power 1 or 0 gives determinants \(512s^2 A\) and \(512s^2 yB\), respectively. Appending their linear combination with weights \(z,1\) therefore gives zero at a common root, by dependence on the first six columns.
+\pagenote{\code{PairSingularConcentric}, \code{PairSingularCertificate}. Lean checks an explicit polynomial combination giving the same linear equation.}
+\clearpage
+\labelhead{The linear equation cannot vanish identically.}If \(y=0\), vanishing of \(A\) requires \(x=1/42\), since \(x>0\) and \(s\ne0\). Then \(a^2=1/84\), impossible for rational \(a\). If \(y\ne0\) and \(A=B=0\), elimination of \(m\) gives
+\begin{multline*}
+ (x-1)^3(2x-1)^2(18x-13)\\
+ {}\cdot(18x^2-3x-7)(27x^2-18x-1)=0.
+\end{multline*}
+Indeed for quadratics with rows \((a_1,b_1,c_1),(a_2,b_2,c_2)\), expand
+\((a_1c_2-c_1a_2)^2-(a_1b_2-b_1a_2)(b_1c_2-c_1b_2)\)
+and divide by \(-2592\). The quadratics in \(x\) have irrational roots. At \(x=1,1/2,13/18\) the original equations force \(m=1,0,128/243\), respectively. These contradict \(s\ne0\), \(y\ne0\), and \(m\le x^2\), respectively. Thus \(A\ne0\) at a common root. Its rationality follows.
+
+\medskip
+\labelhead{A rational root forces a point on one fixed cubic.}Let \(x,y,u,v\) now denote the four reciprocals of the root minus the poles, with signs in order. The equation and its derivative give
+\[
+             x^2+y^2=u^2+v^2,\qquad x^3+y^3=u^3+v^3.
+\]
+Put \(d=(x-u)/(y-v)\). We have \(d\ne0\) and \(d(x+u)=-(y+v)\). If \(d=-1\), then \(x=v\), contradicting cross-disjointness. Substitute in the cubic identity and cancel \(d+1\) to get
+\[
+      3(y+v)^2+d(d^2-d+1)(y-v)^2=0.
+\]
+Thus \(d<0\). The coordinates \(P=-3d\), \(Q=9(y+v)/(y-v)\) satisfy
+\begin{equation}\label{eq:curve}
+        Q^2=P(P^2+3P+9),\qquad P>0,\quad P\ne3.
+\end{equation}
+It remains to rule out this rational point. We give the descent because this is where a rational exceptional shape could invalidate the translation bound.
+\pagenote{\code{PairSingularCoefficients}, \code{PairSingularIrrational}, \code{PairSingularRational}.}
+\clearpage
+\labelhead{Descent on \eqref{eq:curve}.}Write \(H(A/B)=\max(A,B)\) in lowest terms for positive rationals. Assume \(P=A/B\) is a least-height counterexample. Put \(M=AB\), \(F=A^2+3AB+9B^2\). The integer \(MF=(B^2Q)^2\) is a square and \(g=\gcd(M,F)\mid9\). Thus \(M=gt^2,F=gu^2\) for integers \(t,u>0\).
+
+First obtain a positive \emph{square} abscissa \(x\) on the same curve, with \(H(x)\le3H(P)\). For \(g=1,9\) use \(P\). For \(g=3\) we have \(3\mid A\), so \(3\mid u\) and \(F=27s^2\). Here \(0<t<s\le H(P)\) since \((A-3B)^2=27(s^2-t^2)>0\). Use
+\[
+ x=\frac{3(s-t)}{s+t}=\left(\frac{A-3B}{3(s+t)}\right)^2,\qquad
+ x^2+3x+9=\left(\frac{A+3B}{s+t}\right)^2.
+\]
+
+Put \(w=3+2x+2\sqrt{x^2+3x+9}>9\). It is rational and
+\[
+            (w+3)(w-9)=4xw .
+\]
+Then \(w(w+3)(w-9)\) is a square. Writing \(w\) in lowest terms shows that only the prime 3 can occur to odd order, since the factors with numerator \(A'\), \(A'+3B'\), \(A'-9B'\) are units at primes dividing \(B'\), and the last two are units at primes other than 3 dividing \(A'\). If \(w=3(a/b)^2\) with \((a,b)=1\), then \(3(a^2+b^2)(a^2-3b^2)\) is an integer square. For \(3\nmid a\) its valuation at 3 is one. For \(3\mid a\), division by 9 gives a square congruent to \(-b^4\bmod 3\), also impossible. Thus \(w\) is square.
+
+The roots \(z\) of \(z^2-(w-3)z+9=0\) are positive rational since the discriminant equals \(4xw\). Then \(z^2+3z+9=wz\), so \(z\) is an abscissa on the original curve. Moreover
+\[
+                x=\frac{(z^2-9)^2}{4z(z^2+3z+9)} ,
+\]
+which excludes \(z=3\) because \(x>0\).
+\pagenote{\code{PairCurveClass}, \code{PairCurveShift}, \code{PairCurveDual}, \code{PairCurveLift}.}
+\clearpage
+\labelhead{The finite endpoint.}Write \(z=A/B\) afresh in lowest terms. Before cancellation the numerator and denominator of \(x\) are
+\[
+         N=(A^2-9B^2)^2,\qquad D=4AB(A^2+3AB+9B^2).
+\]
+Their gcd divides \(2916\). Two integer identities suffice to see this.
+{\small
+\begin{align*}
+ (36B^2A+8BA^2+4A^3)N&\\[-3pt]
+ {}+(-81B^3+9B^2A+15BA^2-2A^3)D&=4A^7,\\
+ (4A^2B+8AB^2+36B^3)N&\\[-3pt]
+ {}+(-A^3+A^2B+15AB^2-18B^3)D&=2916 B^7.
+\end{align*}}
+Also \(N+D\ge A^4+B^4\), since the difference equals
+\(4AB(A-B)^2+2A^2B^2+32AB^3+80B^4\).
+Minimality therefore gives
+\[
+          H(P)^4\le H(z)^4\le 5832 H(x)\le17496 H(P).
+\]
+Hence \(H(P)\le25\). The final check can ignore coprimality. The following tests all 625 possible fractions, using integer square roots.
+\begin{verbatim}
+from math import isqrt
+for a in range(1, 26):
+    for b in range(1, 26):
+        t = a*b*(a*a + 3*a*b + 9*b*b)
+        assert isqrt(t)**2 != t or a == 3*b
+\end{verbatim}
+This contradicts \(P\ne3\), proving Lemma~\ref{lem:simple}.
+
+\medskip
+\labelhead{What the descent bought.}The quadratic and cubic identities alone say which configurations could defeat the simple-root count. Excluding the nontrivial rational point shows that every quadruple involving at least three distinct coordinates is safe in characteristic zero. We still pay for singular reductions modulo individual primes. The averaging on page~\pageref{lem:simple} is what keeps their total cost small.
+\pagenote{\code{PairCurveBezout}, \code{PairCurveSmall}, \code{PairSingular.cusp\_free}, \code{PairSingular.no\_root}. The finite check is reduced inside Lean's kernel.}
+\breakpage{Large primes and the square sieve}\label{sec:large}
+It remains to prove Proposition~\ref{pr:pair} for \(V>X^{13/40}\). We use the square sieve of Heath-Brown in the spirit of Brandes. The prime roots simplify the lower estimate. Symmetric weights handle either sign of the multiplier.
+
+Write \(R=X^{1/40}\), so \(V>R^{13}\), \(V\le R^{15}\), \(H\le J\le R^{14}\), and \(VJ\le R^{27}\). Fix \(h\le H\). Let \(\mathcal P\) consist of the primes in \([R^2,16R^2]\) coprime to \(2ht\), and put \(B=|\mathcal P|\). Chebyshev bounds give \(B\gg R^2/\log X\) for large \(X\), uniformly, since only \(O(\log X)\) primes divide \(2ht\). All these primes are smaller than \(V\).
+
+Set \(L=4V\), \(K=2J\), and \(A(v,j)=jv^2+t\). Write \(\chi_p\) for the Legendre symbol. For integers \(v,j\) define
+\[
+ D(v,j)=\ind_{(v,h)=1,\ h\mid A(v,j)},\qquad
+ S(v,j)=D(v,j)\left(\sum_{p\in\mathcal P}\chi_p(h)\chi_p(A(v,j))\right)^2.
+\]
+Sum \(S(v,j)\) with weights \(w_L(v)w_K(j)\), where \(w_L(v)=(L-|v|)_+\) counts ordered pairs of elements of \([0,L)\) with difference \(v\).
+
+\labelhead{Lower bound.}A solution of \eqref{eq:box} contributes at \((v,\sigma j)\), where \(v\nmid t\) implies \(v\nmid h\), so \(D=1\), \(A=hu^2\), and every summand inside the square is one since \(p<u\). The weight is at least \(LK/4\). For fixed \(h\), the two coordinates determine the positive \(u\), so the contributions from different pairs are distinct.
+
+\labelhead{Upper bound.}For \(p\ne q\) write
+\[
+ T_{pq}=\sum_{v,j} w_L(v)w_K(j) D(v,j)\chi_p(A(v,j))\chi_q(A(v,j)).
+\]
+Each diagonal sum is at most \(LK\, L(K/h+1)\). Indeed, after fixing the two indices of the first difference and one of the second, the last index must belong to one class modulo \(h\), since \(v\) is a unit. Dividing by \(B^2 LK/4\), the number of pairs in the slice is at most
+\begin{equation}\label{eq:slice}
+       4\left(\frac{L(K/h+1)}{B}+\max_{p\ne q}\frac{|T_{pq}|}{LK}\right).
+\end{equation}
+\pagenote{\code{PairSieveInject}, \code{PairMirrorTent}, \code{PairSieveDiagonal}, \code{PairSieveSlice}.}
+\clearpage
+\labelhead{Complete sums.}Put \(N=hpq\). The summand without the two weights is a function \(g\) of \(v,j\bmod N\). Let \(w\) be the product of primes \(\ell\) dividing \(h\) exactly once and missing \(6t\). For frequencies \(c,d\) put \(e=(c,d,w)\), and let \(\omega(w)\) count the distinct prime factors. With \(\eb_N(x)=\exp(2\pi i x/N)\),
+\begin{equation}\label{eq:crt}
+ \left|\sum_{v,j\bmod N}g(v,j)\eb_N(cv+dj)\right|
+         \le 9\cdot 3^{\omega(w)} N\sqrt{e/w}.
+\end{equation}
+To see this, factor into coprime moduli. Each local additive character remains primitive. Write \(\psi\) for that character. Our only nontrivial local input is
+\begin{equation}\label{eq:weil}
+ \left|\sum_{x\in\FF_\ell^\times}\psi(cx+b/x^2)\right|\le3\sqrt{\ell}
+        \qquad(\ell\text{ odd prime},\ (c,b)\ne(0,0)).
+\end{equation}
+This is a classical Weil bound. The appendix gives the proof used in the archive. The zero-coefficient cases follow by inversion and quadratic Gauss sums or additive orthogonality.
+
+\medskip
+\labelhead{Factors of \(h\).}At each \(\ell\mid w\) we have \(j=-t/v^2\) for units \(v\). Thus \eqref{eq:weil} applies unless both frequencies vanish there, in which case use \(\ell\). On the entire remaining factor \(h/w\), use the trivial bound \(h/w\), since again each unit \(v\) specifies \(j\). This is why the restriction \((v,h)=1\) was kept.
+
+\medskip
+\labelhead{Auxiliary primes.}At \(p\) the local sum is
+\[
+             \sum_{v,j\bmod p}\chi_p(jv^2+t)\psi(cv+dj).
+\]
+If \(d=0\), only \(v=0\) contributes, at cost \(p\). Otherwise the row \(v=0\) vanishes. For \(v\ne0\), put \(y=j+t/v^2\), so that \(\chi_p(jv^2+t)=\chi_p(y)\). The result factors as
+\[
+ \left(\sum_{y\bmod p}\chi_p(y)\psi(dy)\right)
+ \left(\sum_{v\ne0}\psi(cv-dt/v^2)\right).
+\]
+Its size is at most \(3p\). The same applies to \(q\), proving \eqref{eq:crt}.
+\pagenote{\code{PairLocalAux}, \code{PairLocalPhase}, \code{PairCRTCore}, \code{PairCRT.result}.}
+\clearpage
+\labelhead{Recover the weighted sums.}The transform of \(w_L\) is the nonnegative function \(A_L(c)=|\sum_{0\le a<L}\eb_N(ca)|^2\). For each \(e\mid N\), orthogonality gives
+\[
+ \sum_{\substack{c\bmod N\\e\mid c}} A_L(c)
+ =\frac Ne\,\#\{0\le a,b<L:a\equiv b\bmod N/e\}
+ \le L(L+N/e).
+\]
+This works even for \(L>N\). Invert both transforms, divide by \(N^2\), and bound \(\sqrt{(c,d,w)}\) by \(\sum_{e\mid(c,d,w)}\sqrt e\). For each \(e\mid w\),
+\[
+ \sqrt e(L+N/e)(K+N/e)
+              \le\sqrt w LK+N(N+L+K).
+\]
+Combining with \eqref{eq:crt} and writing \(\tau\) for the divisor count gives
+\[
+ \frac{|T_{pq}|}{LK}\le9\cdot3^{\omega(w)}\tau(w)
+         \left(\frac{LK}{N}+\frac{N+L+K}{\sqrt w}\right).
+\]
+As \(hR^4\le N\le256hR^4\), the cost in \eqref{eq:slice}, including its diagonal, is
+\[
+                 \ll_\eps X^\eps\left(\frac{R^{25}}h+
+                                \frac{R^{18}}{\sqrt{w(h)}}\right).
+\]
+Indeed \(LK\ll R^{27}\), \(h\le J\), \(B^{-1}\ll R^{-2}\log X\), and \(N+L+K\ll R^{18}\). Use \(3^{\omega(w)}\le\tau(h)^2\) and the usual divisor bound.
+
+\labelhead{Average in \(h\).}Write \(h=w f a^2 b^3\), with \(f\mid6|t|\). Assign the prime powers of exponent at least two using \(k=2i+3j\), \(j\in\{0,1\}\), and put the remaining bad primes in \(f\). Since \(w a^2 b^2\le H\),
+\[
+ \sum_{h\le H}\frac1{\sqrt{w(h)}}\le
+ \sqrt H\,\tau(6|t|)\left(\sum_{n\le H}\frac1n\right)^3.
+\]
+Indeed \(1/\sqrt w\le \sqrt H/(wab)\), and the four factors recover \(h\). Since \(\sqrt H\le R^7\), the box costs \(O_\eps(X^\eps R^{25})\) after reserving slack for divisors and logarithms. This finishes Proposition~\ref{pr:pair} and both theorems.
+\pagenote{\code{PairFourier}, \code{PairSieveAverage}, \code{PairSieve.large}, \code{PairMirror.large}.}
+\appendix
+\breakpage{A proof of the complete sum bound}\label{sec:sum}
+We include our specialization of the Stepanov method to explain how \eqref{eq:weil} is checked. See Cochrane--Pinner for the general method. Let \(p\) be odd, \(c,b\in\FF_p^\times\), \(\psi\) a nontrivial additive character, and \(f(x)=cx+b/x^2\). Write
+\[
+ S_n=\sum_{x\in\FF_{p^n}^{\times}}\psi\big(\mathrm{Tr}_{\FF_{p^n}/\FF_p} f(x)\big).
+\]
+We first allow a constant depending on \(p\). Only even \(n\) are needed to remove it. The cases with one zero coefficient use the elementary bounds noted in Section~\ref{sec:large}.
+
+\labelhead{One trace polynomial.}Let \(q=p^n\), \(I=q/p\), and \(T(y)=\sum_{i=0}^{n-1} y^{p^i}\). Fix \(a\in\FF_p\). Denote by \(N_a\) the number of nonzero \(x\in\FF_q\) with \(T(f(x))=a\). We claim that for positive integers \(S,m\) with
+\begin{equation}\label{eq:room}
+         m\le q,\qquad m(I+S+3m)<qS ,
+\end{equation}
+one has \(mN_a\le qS+2q\). To see this, consider the \(qS\) polynomials
+\[
+ Z^{i+qs+2q}\big(T(f(Z))-a\big)^j,
+ \qquad 0\le i<I,\quad 0\le s<S,\quad 0\le j<p.
+\]
+The prefactor clears every denominator. Their leading degrees \(2q+i+qs+Ij\) are distinct since \(c\ne0\). We seek a nonzero linear combination with multiplicity at least \(m\) at each of the \(N_a\) points.
+
+At such a point put \(Z=x+x^3Y\) and work modulo \(Y^m\). Then \(Z^q=x\) and \((1+x^2Y)^q=1\). Consequently
+\[
+ f(Z)-f(x)=cx^3Y-b(2Y+x^2Y^2)(1+x^2Y)^{q-2}=:J(x,Y).
+\]
+This substitution removes negative powers of \(x\) from every increment. It is the reason that elementary polynomial degree bounds suffice.
+\pagenote{\code{PairStepData}, \code{PairStepJump}, \code{PairStepTop}.}
+\clearpage
+\labelhead{Conditions at the trace fibers.}Up to the common unit \(Z^{2q}\), the trial polynomials reduce at these points to
+\[
+                (x+x^3Y)^i x^s\,T(J(x,Y))^j.
+\]
+The coefficient of \(Y^k\) in \(J\) has \(x\)-degree at most \(3k\). This property is preserved by sums and products, hence by \(T\) and taking powers. Including the two prefactors gives degree at most \(i+s+3k\). Force each coefficient for \(k<m\) of the linear combination to vanish identically as a polynomial in \(x\). This costs at most \(m(I+S+3m)\) homogeneous linear conditions. By \eqref{eq:room} a nonzero choice exists. The leading degrees make the resulting polynomial nonzero, of degree below \(qS+2q\). Since \(x^3\ne0\), divisibility by \(Y^m\) is precisely the desired multiplicity. Counting roots proves the claim.
+
+\medskip
+\labelhead{An upper estimate alone suffices.}Set \(n=2r\), \(D=p^r\), \(S=D/p\), \(m=D-6p\) and take \(D\ge12p\). We have \(DI=qS\), \(6pI=6q\), \(m(S+3m)\le4q\), so \eqref{eq:room} holds. As \(m\ge D/2\),
+\[
+        N_a\le \frac{qS+2q}{m}=\frac qp+\frac{8q}{m}
+                         \le\frac qp+16D =:B.
+\]
+Subtracting \(B\) from every count leaves the character sum unchanged. Since \(\sum_a N_a=q-1\),
+\[
+       |S_{2r}|\le\sum_{a\in\FF_p}(B-N_a)=16pD+1 .
+\]
+The constant may grow with \(p\). In the next step we fix the prime and allow the extension degree to grow. That will remove the constant completely.
+
+\medskip
+\labelhead{What remains.}We need to express these extension sums as the power sums of at most three complex numbers. A finite counting argument gives the required recurrence directly from monic polynomials over \(\FF_p\).
+\pagenote{\code{PairStepCount}, \code{PairTraceStep}, \code{PairStep.result}, \code{PairTraceStepSum}.}
+\clearpage
+\labelhead{Marking monic polynomials.}For a monic polynomial \(P\) of degree \(n\) with constant term \(P_0\ne0\), use its coefficients \(P_i\) to define
+\[
+ \rho(P)=-cP_{n-1}+b\left((P_1/P_0)^2-2P_2/P_0\right).
+\]
+Coefficients outside the degree range are zero, including \(P_{-1}\) for \(n=0\). This is the sum of \(f\) over the roots counted with multiplicity. Thus \(\rho(PQ)=\rho(P)+\rho(Q)\). Write \(A_n\) for the sum of \(\psi(\rho(P))\) over these monics. We have \(A_0=1\) and \(A_n=0\) for \(n\ge4\), by summation over the free coefficient \(P_{n-1}\).
+
+For \(x\ne0\) in \(\FF_{p^d}\), let its mark be the characteristic polynomial of multiplication by \(x\), namely its minimal polynomial of degree \(k\) raised to \(d/k\). Its score is \(\mathrm{Tr}(f(x))\). Count pairs \((d,x)\) whose mark divides \(P\). Each irreducible factor of degree \(k\) and multiplicity \(v\) contributes its \(k\) roots for precisely \(d=k,2k,\ldots,vk\). Hence \(P\) admits exactly \(n\) marks. Summing first over marks and then over their monic quotients proves
+\[
+                 nA_n=\sum_{d=1}^n S_d A_{n-d}.
+\]
+
+\labelhead{Remove the constant.}Factor \(\sum_{n=0}^3 A_n z^n=\prod_{i=1}^3(1-\lambda_i z)\), allowing zeros. Comparing the logarithmic derivative with the recurrence gives \(S_n=-\sum_i\lambda_i^n\). The even sums bound \(\sum_i(\lambda_i^2)^r\) by \(O_p(p^r)\). For each distinct value \(u=\lambda_i^2\), apply \(\prod_{v\ne u}(E-v)\) over the other distinct values to this sequence, with \(E\) the forward shift. What remains is \(u^r\) times its positive multiplicity and \(\prod_{v\ne u}(u-v)\ne0\). Thus \(|u|\le p\). Taking \(n=1\) gives \(3\sqrt p\), proving \eqref{eq:weil}.
+
+\medskip
+\now The method uses the even extensions only in the growth bound. The recurrence itself uses every positive degree. Repeated reciprocal roots cause no difficulty.
+\pagenote{\code{PairLfunMarker}, \code{PairLfunCut}, \code{PairLfunRecurrence}, \code{PairCubicPower}, \code{PairPhase}.}
+\breakpage{Comparison and sources}\label{sec:refs}
+\small
+\labelhead{What to compare.}Theorem~\ref{th:count} takes one implied constant for all \(m\le X\) and either sign. Brandes's Theorem 1 makes its constant independent of both parameters. Specializing to \(k=l=2\) gives \(28/44=7/11\). For real cutoff \(x\) and target \(n=m\), put \(r=\floor{x}\). For sums take \(X=\max(r,n)\), \(L=\min(r,n-1)\). For differences with \(n<x\) take \(X=r\), \(L=r-n\). For \(n\ge x\) the difference count vanishes. In each case rounding and endpoint conventions change the main term by at most one. The gain in exponent is \(7/11-5/8=1/88\).
+
+For fixed differences, Reuss obtains the stronger exponent \((26+\sqrt{433})/81\) with constants allowed to depend on the shift. For a positive difference \(m\) bounded by a constant times the length of the shorter-variable interval, Tsang's one-sided lower bound has exponent \(3/5\), as recorded in Tolev (1). The two-sided improvement concerns the upper error in that overlap. Lin's Lemma 2.9 illustrates a use of Brandes's uniform additive estimate. The replacement sharpens the deterministic centering term, with no claim about stochastic error.
+
+\medskip
+\labelhead{Methods.}The large range uses a positive square sieve, a method already present in the literature. The middle range uses interval averaging with a fourth moment restricted to the solutions. The averaging over the prime underlying the square modulus and the rational-pole calculation address the lifting issue for that range. None of these arguments assert the same estimate for all composite roots.
+
+\medskip
+\noindent\textcolor{ink}{\textbf{Selected sources}}\par\smallskip
+\begin{enumerate}[itemsep=3pt,leftmargin=1.75em]
+\item D. R. Heath-Brown, \href{https://doi.org/10.1007/BF01475576}{The square sieve and consecutive square-free numbers}, Math. Ann. 266 (1984), 251--259.
+\item J. Brandes, \href{https://doi.org/10.4064/aa169-2-4}{Sums and differences of power-free numbers}, Acta Arith. 169 (2015), Theorem 1, Sections 3--4. See also \href{https://arxiv.org/abs/1505.07031}{arXiv:1505.07031}.
+\item L. B. Pierce, \href{https://doi.org/10.1112/S002461070500637X}{The 3-part of class numbers of quadratic fields}, Theorem 4 and Sections 4--5, for the interval method with squarefree modulus.
+\item R. M. Nunes, \href{https://arxiv.org/abs/1602.00311}{Squarefree numbers in large arithmetic progressions}, equations (8)--(9), for the exact complete sum used here.
+\item T. Cochrane and C. Pinner, \href{https://www.math.ksu.edu/~cochrane/research/stepmix.pdf}{Using Stepanov's method for exponential sums involving rational functions}, Sections 2--3, for the polynomial and trace method.
+\item T. Reuss, \href{https://arxiv.org/abs/1212.3150}{Pairs of \(k\)-free numbers, consecutive square-full numbers}, Theorems 1--2.
+\item K.-M. Tsang, \href{https://doi.org/10.1112/S0025579300011049}{The distribution of \(r\)-tuples of square-free numbers} (1985). The cited uniformity and one-sided bounds are taken from \href{https://arxiv.org/abs/math/0505326}{D. I. Tolev, equation (1)}.
+\item T. C. Lin, \href{https://arxiv.org/abs/2611.29521}{A Goldbach-type problem for random multiplicative functions}, Lemma 2.9, equation (2.13).
+\end{enumerate}
+\end{document}

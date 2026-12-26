@@ -1,0 +1,4 @@
+Poles, two signed minors, resultant and three rational specializations agree.
+Both Bézout identities, height inequality and all 625 endpoint fractions agree.
+Both signs agree for 900 local products and 25760 admissible prefixes.
+All 59 code references occur in the module list or audit.

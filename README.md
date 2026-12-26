@@ -10,6 +10,7 @@
 
 **Related Lean 4 papers and theorems** · [Theorem index](papers/index.json)
 
+- [A uniform 5/8 error exponent for sums and differences of squarefree numbers](papers/uniform-pairs/) · [PDF](papers/uniform-pairs/pairs.pdf) · [Zenodo DOI 10.5281/zenodo.25646957](https://doi.org/10.5281/zenodo.25646957)
 - [Two bounds for waiting for a squarefree remainder](papers/towell/) · Comparison with Towell · [Lean proof](papers/towell/lean/TowellSignedConclusion.lean)
 - [Long runs of nonsquarefree remainders in shorter intervals](papers/run-spacing/) · [PDF](papers/run-spacing/runs.pdf)
 - [How often does a power of two leave a squarefree remainder?](papers/one-power-law/)

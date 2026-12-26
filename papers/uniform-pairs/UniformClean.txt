@@ -1,0 +1,574 @@
+38953e261a8b8fef31fec83b095df815074b5d08d52d013cd2444890b4614312 UniformCounts.zip
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+TowellStatement
+PairInputStatement
+PairBoxStatement
+PairSieveStatement
+PairMirrorStatement
+PairTau
+IntKernel
+PairForms
+TwinRows
+TwinSmall
+TwinBound
+TwinIntegral
+TwinZero
+FormBinary
+FormDivide
+FormMod
+FormBuckets
+FormSmall
+FormArch
+FormRoots
+FormThue
+FormContent
+FormAll
+TwinGraph
+TwinSylvester
+TwinExtract
+PairCubic
+PairLines
+PairMap
+PairLevels
+TwinLevels
+TwinFixed
+TwinDirections
+TwinRegular
+TwinWeight
+TwinPure
+TwinCubic
+TwinQuartic
+TwinLine
+TwinCubicSize
+TwinQuarticSize
+ModIdentity
+ModDirection
+TwinCost
+TwinSum
+TwinPrune
+TwinDivide
+TwinBins
+TwinMiddle
+PairRational
+PairSlope
+PairParabola
+PairCross
+PairScale
+PairBox
+PairBins
+PairTotal
+PairConfig
+PairPowers
+PairUniform
+TwinPowers
+TwinCosts
+TwinSetup
+TwinVolume
+TwinRepeat
+TwinOuter
+TwinTotal
+GapBase
+TwinSupport
+Ramanujan
+ExponentialGap
+OrderGap
+Counting
+Reciprocal
+Adaptive
+ExceptionBound
+Rate
+GapSieve
+GapDigits
+GapCost
+GapEscape
+GapProject
+BranchWeights
+Rotate
+BranchPattern
+RamanujanAP
+RamanujanSieve
+SieveMass
+EulerCert
+CertLucas
+CertBound
+CertPrimes0
+CertPrimes1
+CertPrimes2
+CertPrimes3
+CertPrimes4
+CertPrimes5
+CertPrimes6
+CertPrimes7
+CertPrimes8
+CertPrimes9
+CertRows
+Fresh
+EulerMass
+EulerBound
+WindowTree
+PrimeWindow
+PrimeDensity
+PowerSieve
+TranslateBase
+LawBase
+LawScore
+LawSpill
+LawBill
+LawStop
+LawTree
+TwinCRT
+TwinExpand
+TwinEuler
+TwinHead
+TwinTail
+TwinDecay
+LawReserve
+LawGrowth
+TripleRows
+TripleDiv
+TripleBound
+TriplePoly
+TripleFlat
+TripleSyl
+TripleGraph
+TripleExtract
+TripleCount
+TripleMod
+PairWitness
+TripleWitness
+TripleBin
+TriplePowers
+ModPrime
+ModExceptional
+ModSpecial
+ModTangent
+ModArea
+ModResidue
+ModLevel
+ModBins
+ModPowers
+ModCost
+PairBlock
+PairLow
+TripleOuter
+MixedDiv
+MixedReal
+MixedZero
+MixedClip
+MixedLink
+MixedSize
+MixedCubic
+MixedTrap
+MixedQuartic
+MixedPrune
+MixedDivide
+MixedBins
+MixedMiddle
+MixedPowers
+MixedOuter
+MixedTotal
+ShiftTriple
+PairCluster
+PairBurst
+TripleCluster
+ShiftCluster
+ShiftBurst
+TripleBurst
+Rankin
+ReserveBudget
+StopTree
+StopBound
+ManyTree
+StopRate
+ManyBound
+PairTree
+PairWindows
+PairSum
+OrderCert
+MassRule
+OrderLift
+OrderTail
+OrderMass
+ManyRate
+AllLegal
+AllRate
+ManyPowers
+CoverFraction
+CoverGreedy
+CoverTail
+PairMargin
+PairRate
+TripleTree
+TripleQuota
+TripleRate
+ShiftLoss
+ShiftQuota
+ShiftRate
+SurviveLift
+SurvivePick
+SurviveCount
+SurviveWeight
+SurviveFloor
+SurvivePowers
+SurviveProduct
+SurviveOrdinary
+SurviveSpecial
+SurviveCut
+SurviveBudget
+SurviveUniform
+PairErdos
+EnvelopeRate
+PeriodicSample
+SurviveRate
+TripleErdos
+TripleResidual
+ShiftErdos
+LawScales
+LawRows
+LawCases
+LawPair
+LawLevel
+LawBin
+LawBands
+LawLarge
+LawCodes
+LawExcess
+LawFinite
+LawUniform
+TwinFinite
+TwinLimit
+LawEuler
+LawTuples
+EarlyLimit
+EarlyUpper
+EarlyCRT
+EarlySupply
+EarlyCost
+EarlyLog
+EarlyRate
+LawRuns
+LawRunSum
+LawForecast
+LawRunRate
+FarRows
+FarChart
+FarBin
+FarBand
+FarCount
+FarExcess
+FarFinite
+FarDyadic
+FarUniform
+PairInputScale
+'PairInput.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairInput.scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairInputFinite
+'PairInput.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairFullGeometry
+'PairFull.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairFullScale
+'PairFull.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairFull.gather' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairFullTally
+'PairFull.overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairFullRounding
+'PairFull.uniform_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairDyadAssign
+PairDyadBad
+PairDyadBuckets
+PairDyadCost
+PairDyad
+'PairDyad.transfer_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairDyad.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairMirrorGeometry
+PairEnergyStartsBase
+'PairEnergy.tag_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairEnergy.tag_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairEnergy.start_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairEnergyStartsEmbed
+'PairEnergy.embed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairEnergy.embed_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairEnergy.embed_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairEnergy.embed_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairEnergy.embed_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairEnergyStarts
+'PairEnergy.start_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairEnergy.start_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairEnergyStatement
+PairEnergyCauchy
+'PairEnergy.pair_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairEnergy.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairEnergyParts
+'PairEnergy.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairEnergyTransfer
+'PairEnergy.embed_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairEnergy.image_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairEnergyEmbed
+'PairEnergy.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairEnergyPack
+'PairEnergy.pack_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairEnergyConclusion
+'PairEnergy.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLiftsStatement
+PairLiftsBad
+PairTranslateSlice
+'PairEnergy.slice_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairTranslateShort
+'PairEnergy.low_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairTranslateLow
+'PairEnergy.low_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairPoleStatement
+PairCertificateHeight
+'PairCertificate.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairCertificateWitness
+'PairCertificate.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairCertificate.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairCertificateBound
+'PairCertificate.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLiftsPoint
+PairLiftsCount
+'PairLifts.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLifts.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLifts
+'PairLifts.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairTranslateCount
+'PairEnergy.average_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairCurveStatement
+PairCurveParts
+PairCurveClass
+PairCurveShift
+PairCurveDual
+PairCurveLift
+PairCurveBezout
+PairCurveSmall
+'PairSingular.Curve.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairCurve
+'PairSingular.cusp_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairPoleShape
+'PairEnergy.degree_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairPolePrime
+'PairEnergy.P_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairPoleMod
+'PairEnergy.poly_of_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSingularFractions
+PairPoleMatching
+'PairEnergy.match_of_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSingularCertificate
+'PairSingular.Cert.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSingularCoefficients
+'PairSingular.Cert.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSingularIrrational
+'PairSingular.Cert.rational_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSingularConcentric
+PairSingularNormalize
+'PairSingular.Cert.rational_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSingularRational
+'PairSingular.no_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairSingular.no_rational_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSingular
+'PairSingular.no_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairPoleSimple
+'PairEnergy.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairTranslateLaws
+'PairEnergy.laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairEnergy.translated' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairTranslateFourth
+'PairEnergy.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairTranslateBox
+'PairEnergy.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairTranslateParameters
+'PairEnergy.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairTranslateSmall
+'PairEnergy.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairEnergy.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairMirrorEnergy
+'PairMirror.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairMirror.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairMirrorSmall
+'PairMirror.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSieveFactors
+PairSieveAverage
+PairSieveLoss
+PairSieveMoment
+PairSieveDiagonal
+PairSieveInject
+PairSieveSlice
+'PairSieve.slice_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSieveDimensions
+PairSieveSize
+PairSieveWrap
+'PairSieve.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSievePartition
+PairSieveCombine
+PairSieveSupplyBase
+'PairSieve.raw_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairSieve.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSieveSupply
+'PairSieve.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSieve
+'PairSieve.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairMirrorTent
+'PairMirror.inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairMirrorCharge
+'PairMirror.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairMirrorLarge
+'PairMirror.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairMirrorBoxes
+'PairMirror.clean_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairMirror
+'PairMirror.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairMirror.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSeriesStatement
+PairStepData
+PairStepSlope
+'PairStep.nearby_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairStepChoice
+'PairStep.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairStepTop
+'PairStep.combine_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairStepJump
+'PairStep.eval_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairStepEvaluate
+'PairStep.local_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairStepMultiplicity
+'PairStep.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairStep.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairStepCount
+'PairStep.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairStepStatement
+PairTraceStep
+'PairStep.trace_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairStep.scale_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairStep
+'PairStep.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLocalStatement
+PairLfunStatement
+PairTraceStepSum
+'PairStep.eventual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLfunScore
+'PairLfun.score_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLfun.score_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLfunConjugates
+'PairLfun.score_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLfunMarker
+'PairLfun.score_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLfun.mark_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLfunRoots
+'PairLfun.minpoly_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLfunGap
+'PairLfun.mark_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLfunCounts
+'PairLfun.marks_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLfunLevels
+'PairLfun.marker_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLfunMonics
+'PairLfun.divisible_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLfunWeight
+'PairLfun.mark_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLfun.divisible_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLfunRecurrence
+'PairLfun.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLfunCut
+'PairLfun.coeffL_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairCubicPowerFactor
+PairCubicPowerRecurrence
+'PairLfun.power_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairCubicPowerIsolate
+'PairLfun.power_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairCubicPower
+'PairLfun.bound_of_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLfun
+'PairLfun.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairPhase
+'PairLocal.two_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairCRTStatement
+PairFourierWindow
+'PairFourier.orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairCRTPeriodic
+'PairCRT.term_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairFourierInvert
+'PairFourier.pair_invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairFourierMass
+'PairFourier.amp_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairFourierCost
+'PairFourier.one_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairFourierSum
+'PairFourier.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairCRTProduct
+'PairCRT.split_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairCRTGraph
+'PairCRT.graph_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairCRTCore
+'PairCRT.graph_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairCRTAuxiliary
+'PairCRT.blended' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairCRT
+'PairCRT.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLocalGauss
+'PairLocal.twist_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLocalPhase
+'PairLocal.quadratic_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLocal.phase_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLocalUnit
+'PairLocal.unit_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLocalAux
+'PairLocal.aux_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLocal.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairFourier
+'PairFourier.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairFourier.from_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairInputRounding
+'PairInput.uniform_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairInputCompare
+'PairInput.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+FarRuns
+FarDraw
+TowellLabels
+TowellModel
+TowellInterval
+PairInput
+'PairInput.labelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairInput.at_32_51' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairInput.at_7_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairInput.baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairInputTargets
+'PairInput.at_5_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairInput.at_16_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairFive
+'PairInput.positive_of_weil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairInput.labelled_of_weil' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairFiveConclusion
+'PairInput.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairInput.five_eighths' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairFullCompare
+'PairFull.general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairFull.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSeriesProduct
+'PairSeries.series_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSeriesTail
+'PairSeries.tail_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairSeries.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSeriesCount
+'PairSeries.count_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairSeries.count_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSeries
+'PairSeries.from_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSeriesConclusion
+'PairSeries.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSeriesInitial
+'PairSeries.prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Validated 389 reports
+435674459 bytes, sha256 e5f4212579593eec626692c9e1692d0310618cc9e1ff87f81eddee848aaad1d7
+Start leanchecker
+leanchecker exit 0 212.8 seconds
+Start lean4lean
+lean4lean exit 0 184.4 seconds
+Start nanoda_bin
+nanoda_bin exit 0 84.3 seconds
+Start leanchecker-paranoid
+leanchecker-paranoid exit 0 206.4 seconds
+Start con-leche
+con-leche exit 0 90.0 seconds
+Start con-ron
+con-ron exit 0 47.0 seconds
+wall seconds 3030.13 peak RSS KiB 3979860
