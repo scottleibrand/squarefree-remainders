@@ -1,0 +1,8 @@
+'FuturePair.ProjectedRows.commonCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuturePair.ProjectedRows.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuturePair.ProjectedRows.lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuturePair.ProjectedRows.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuturePair.ProjectedRows.lowerGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuturePair.ProjectedRows.groupedPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuturePair.ProjectedRows.no113' depends on axioms: [propext, Quot.sound]
+'FuturePair.ProjectedRows.ordinary113' depends on axioms: [propext, Classical.choice, Quot.sound]

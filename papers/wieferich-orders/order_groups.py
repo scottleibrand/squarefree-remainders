@@ -91,7 +91,7 @@ if __name__=='__main__':
     skip={d for d,_ in read_parts(sys.argv[1],1650,True)}
     assert set(range(2,1229))<=skip and len(skip)==1532
     skip.add(1666)
-    print('b k z_ppm y_ppm h_trillionths min_N_if_none then min_M at N <= boundary(1385_or_1439) 1500 1800')
+    print('b k z_ppm y_ppm h_trillionths min_N_if_none then min_M at N <= boundary(1525_or_1606) 1650 1800')
     for b in (52,64):
         groups=list(menu(b,skip,known_periods))
         for k,x,u in [(0,200,3000 if b==52 else 2500),(1,325,2000 if b==52 else 1600),
@@ -100,4 +100,4 @@ if __name__=='__main__':
             h,h2=[min(envelope(A,groups,z,k,y,S) for A in w) for S in (10**12,10**18)]
             assert 0<h<=h2<h+F(1,10**7)
             print(b,k,x,u,int(h*10**12),ceil(h/z),
-                  *(max(0,ceil((h-z*N)/y)) for N in ((1385 if b==52 else 1439),1500,1800)))
+                  *(max(0,ceil((h-z*N)/y)) for N in ((1525 if b==52 else 1606),1650,1800)))

@@ -1,0 +1,6 @@
+FLINT 3.6.0 APRCL above 64 bits
+73 rows 9 new factors 57 max bits 742
+73 passed 57 new factors, 31 APRCL
+orders 1752 1898 2044 2190 2336 2628 3212 3796 4380
+all rows 875 new factors 5399 max bits 1426
+all passed 5399 new factors, 3113 APRCL

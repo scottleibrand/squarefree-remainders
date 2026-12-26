@@ -15,7 +15,7 @@ if [[ "${1:-}" == --lean ]]; then
     echo "$m"
     lean -j1 -DwarningAsError=true -o "$m.olean" "$m.lean" | tee "$m.log"
   done < modules
-  for m in OrderGroups ReverseSchedule JointSupply HolePairs HoleAverage HoleTheorem HoleLimit Order73;do diff -u "$root/$m.txt" "$m.log";done
+  for m in OrderGroups ReverseSchedule JointSupply HolePairs HoleAverage HoleTheorem HoleLimit Order73 ProjectedRows Forced1387;do diff -u "$root/$m.txt" "$m.log";done
   echo 'Lean replay passed'
   exit
 fi
@@ -43,4 +43,13 @@ python3 hole_check.py cun.txt |diff -u "$root/hole_check.txt" -
 python3 hole_layers.py cun.txt --tight | ./layers |diff -u "$root/tight_layers.txt" -
 python3 hole_check.py cun.txt --tight |diff -u "$root/tight_check.txt" -
 python3 independent.py cun.txt |diff -u "$root/exact.txt" -
+python3 supply_audit.py cun.txt | diff -u "$root/supply_audit.txt" -
+python3 forced73.py cun.txt | diff -u "$root/forced73.txt" -
+python3 supply_menu.py cun.txt extended | ./layers extended 2>new | diff -u "$root/supply_layers.txt" -
+cmp "$root/supply_new.txt" new
+python3 supply_check.py cun.txt . | diff -u "$root/supply_check.txt" -
+python3 grouped.py cun.txt . groups.cert | diff -u "$root/grouped.txt" -
+cmp "$root/groups.cert" groups.cert
+"${CXX:-c++}" -std=c++17 -O3 "$root/verify_groups.cpp" -o verifier
+python3 supply_menu.py cun.txt labels | ./verifier groups.cert | diff -u "$root/verify_groups.txt" -
 echo 'Full numerical replay passed'

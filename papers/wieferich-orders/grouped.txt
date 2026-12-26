@@ -1,0 +1,35 @@
+52 326 all 1524 0 excluded, next []
+52 326 73 1531 0 excluded, next []
+52 317 all 1524 0 excluded, next []
+52 317 73 1531 0 excluded, next []
+52 320 all 1524 0 excluded, next []
+52 320 73 1531 0 excluded, next []
+52 310 all 1524 66 excluded, next [(79, 212), (79, 213), (79, 214), (83, 217), (83, 218), (83, 219), (83, 220)]
+52 310 73 1531 32 excluded, next [(73, 191), (73, 192), (73, 193), (73, 194), (73, 195), (73, 196)]
+top 73 52 order 1387 requires 11
+top 73 52 order 1533 requires 5
+top 73 52 order 1679 requires 10
+top 73 52 order 1825 requires 8
+top 73 52 order 1971 requires 9
+top 73 52 order 2117 requires 13
+top 73 52 order 2263 requires 15
+top 73 52 order 2409 requires 8
+top 73 52 order 2555 requires 11
+64 326 all 1605 0 excluded, next []
+64 326 73 1614 0 excluded, next []
+64 317 all 1605 0 excluded, next []
+64 317 73 1614 0 excluded, next []
+64 320 all 1605 0 excluded, next []
+64 320 73 1614 0 excluded, next []
+64 310 all 1605 94 excluded, next [(83, 238), (83, 239), (113, 113), (113, 114)]
+64 310 73 1614 42 excluded, next [(73, 209), (73, 210), (73, 211)]
+top 73 64 order 1387 requires 9
+top 73 64 order 1533 requires 5
+top 73 64 order 1679 requires 9
+top 73 64 order 1825 requires 9
+top 73 64 order 1971 requires 8
+top 73 64 order 2117 requires 11
+top 73 64 order 2263 requires 12
+top 73 64 order 2409 requires 9
+top 73 64 order 2555 requires 9
+top 73 64 order 2701 requires 5

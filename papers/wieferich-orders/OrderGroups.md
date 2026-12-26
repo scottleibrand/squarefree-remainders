@@ -2,12 +2,12 @@
 
 A row is one active odd prime square. It blocks a congruence class of exponents, with period the order of two modulo that square. Count only **additional** base-two Wieferich primes, excluding 1093 and 3511. Write N for their number and Mₖ for the number of different exact orders used by more than k of them. Thus M₀ counts distinct orders and M₁ counts orders shared by at least two different primes. These are necessary conditions for a fixed finite cover of all exponents. They apply without any restriction on the largest order.
 
-| Prime search input | M₀ with no bound on N | M₀ if N ≤ 1500 | M₁ if N ≤ 1500 | M₂ at the lower endpoint |
+| Prime search input | M₀ with no bound on N | M₀ if N ≤ 1650 | M₁ if N ≤ 1650 | M₀ and M₁ at the lower endpoint |
 |---|---:|---:|---:|---:|
-| [Dorais–Klyve](https://cs.uwaterloo.ca/journals/JIS/VOL14/Klyve/klyve3.html) | 96 | 107 | 34 | 13 |
-| [PrimeGrid report](https://www.primegrid.com/forum_thread.php?id=10037) | 118 | 135 | 44 | 0 |
+| [Dorais–Klyve](https://cs.uwaterloo.ca/journals/JIS/VOL14/Klyve/klyve3.html) | 96 | 97 | 15 | 105 and 30 |
+| [PrimeGrid report](https://www.primegrid.com/forum_thread.php?id=10037) | 118 | 123 | 15 | 127 and 22 |
 
-The last column uses the [lower endpoints](HoleWindows.md) of 1,385 and 1,439 respectively. M₂ counts orders occurring at least three times. A zero in this column means that this inequality supplies no positive bound. At these endpoints the same calculation requires at least 114 and 140 distinct orders, of which at least 53 and 56 respectively occur at least twice. These are separate constraints on the same hypothetical cover.
+The [lower endpoints](Supply73.md) are 1,525 and 1,606 respectively. Each entry gives a necessary lower bound. We take the strongest applicable fee inequality for each multiplicity. The calculation gives no positive lower bound on M₂ at either endpoint.
 
 The unrestricted column needs no Cunningham or Cassidy inputs. Our [local scan](Verification.md) alone gives 43 there. The remaining columns also assume the [capacity and Cunningham checks](Verification.md) and [1666 exclusion](Backwards.md). Even with N ≤ 1800, at least two orders must repeat under either set of inputs. With no repeats N must reach 1824. We did not repeat either external prime search. No claim that any of these arrangements exists.
 
@@ -23,7 +23,7 @@ Even an order with arbitrarily many suppliers buys at most 1/(2b) of the initial
 
 ## Paying for a second or third prime on the same order
 
-For fixed z,y ≥ 0 charge z per prime and y per order used more than k times. The checker proves inequalities of the form zN + yMₖ ≥ h. For example the PrimeGrid row with z=325/10⁶ and y=1600/10⁶ gives h=0.557000323504. At N=1500 this requires M₁ ≥ 44. Every such order d requires at least two distinct squared prime factors of the same primitive part Φ_d(2).
+For fixed z,y ≥ 0 charge z per prime and y per order used more than k times. The checker proves inequalities of the form zN + yMₖ ≥ h. For example the PrimeGrid row with z=250/10⁶ and y=3000/10⁶ gives h=0.455994256255. At N=1650 this requires M₁ ≥ 15. Every such order d requires at least two distinct squared prime factors of the same primitive part Φ_d(2).
 
 Start h at R/420. Maintain that the actual gap G plus fees F already paid is at least h. Process orders through 5000 by increasing largest prime factor r, putting factors ≤7 together in a preliminary group with r=1. Include the ordinary primes 11 through 4096 at their own prime, and both known Wieferich primes at 13. All earlier periods are coprime to the current r when r>1. No row in this group can remove more than G/r or its individual bound w=A(g)/(420d).
 

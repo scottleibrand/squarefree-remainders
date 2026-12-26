@@ -1,0 +1,8 @@
+b 52 initial 326 excluded through 1517 next []
+b 52 initial 317 excluded through 1517 next []
+b 52 initial 320 excluded through 1517 next []
+b 52 initial 310 excluded through 1517 next [(79, 220, 79325268219), (79, 221, 79715180282), (79, 222, 80105092345), (79, 223, 80495004408), (83, 228, 76790586883)]
+b 64 initial 326 excluded through 1595 next []
+b 64 initial 317 excluded through 1595 next []
+b 64 initial 320 excluded through 1595 next []
+b 64 initial 310 excluded through 1595 next [(83, 247, 76818844174)]

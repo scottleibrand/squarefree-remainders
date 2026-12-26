@@ -64,7 +64,7 @@ A power saving in the Erdős one-power problem is equivalent to linear growth of
 
 ### [Wieferich orders in finite covers for Erdős problem 11](wieferich-orders/README.md)
 
-Under the Dorais–Klyve or PrimeGrid search assumptions and audited factor tables, a finite cover requires at least 1,385 or 1,439 additional Wieferich primes respectively. Two constraints on orders divisible by 73 eliminate the preceding endpoints. For a fixed finite cover of all exponents. Counts exclude 1093 and 3511. A local prime scan alone yields 43 distinct orders. Isolated exceptions remain possible.
+A finite cover requires at least 1,525 additional Wieferich primes under the Dorais–Klyve search or 1,606 under PrimeGrid, using audited factor tables and capacity bounds. With at most 1,650 such primes, at least 15 distinct orders must repeat. For a fixed finite cover of all exponents. Counts exclude 1093 and 3511. A local prime scan alone yields 43 distinct orders. Isolated exceptions remain possible.
 
 ## Squarefree patterns and coverings
 

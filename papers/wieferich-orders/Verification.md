@@ -4,7 +4,7 @@
 
 1. Run `python3 independent.py` with SymPy to scan primes through 2²³ and check all relative phases for 9, 25 and 49. This also computes the two distinct-order bounds conditional on larger external prime searches. The elementary order argument is in [OrderGroups.md](OrderGroups.md). The small-class test is exhaustive over 420 phase pairs after translation.
 2. To reproduce the budgeted bounds and three individual schedule exclusions, use the [Cunningham tables](https://homes.cerias.purdue.edu/~ssw/cun/). Only the table with SHA-256 `5a917968983744c9eaba595a553b4867952e06ee1ad78eb5dc30c8cb3d278670` is accepted. Use Bash, C++17 with 128-bit integers, Python 3.12 with assertions, NumPy, SymPy and the 64-bit Linux or macOS python-flint 0.9.0 binary wheel with its bundled FLINT library. Run in an isolated environment.
-3. For the formal implications, use elan, Lean and Mathlib 4.35.0. The [archive](OrdersLean.zip) contains the ordered sources for 338 modules including dependencies. The files under statements are copies for browsing.
+3. For the formal implications, use elan, Lean and Mathlib 4.35.0. The [archive](OrdersLean.zip) contains the ordered sources for 340 modules including dependencies. The files under statements are copies for browsing.
 
 ~~~sh
 python3 -m pip install numpy sympy python-flint==0.9.0
@@ -14,7 +14,7 @@ lake exe cache get
 bash replay.sh --lean
 ~~~
 
-The numerical script creates a temporary working copy and compares outputs with the checked logs. [independent.py](independent.py) computes cyclotomic sizes by Möbius inversion and enumerates every multiplicity with exact fractions. It checks the same rounded conclusions as [order_groups.py](order_groups.py), which uses a recurrence with directed rounding and only the extremal choices. Both share the same capacity inputs. In [exact.txt](exact.txt) the bracketed numbers are the minimum N without orders of multiplicity above k, then the lower bounds on the number of such orders at the corresponding lower endpoint (1,385 or 1,439), 1,500 and 1,800. Columns before the brackets are bit cutoff, k and two fees in millionths.
+The numerical script creates a temporary working copy and compares outputs with the checked logs. [independent.py](independent.py) computes cyclotomic sizes by Möbius inversion and enumerates every multiplicity with exact fractions. It checks the same rounded conclusions as [order_groups.py](order_groups.py), which uses a recurrence with directed rounding and only the extremal choices. Both share the same capacity inputs. In [exact.txt](exact.txt) the bracketed numbers are the minimum N without orders of multiplicity above k, then the lower bounds on the number of such orders at the corresponding lower endpoint (1,525 or 1,606), 1,650 and 1,800. Columns before the brackets are bit cutoff, k and two fees in millionths.
 
 ## Arithmetic behind the bounds
 
@@ -39,6 +39,10 @@ $$\max\left(0,\ g-\frac1r\sum_i\min(g,rw_i)\right).$$
 The C++ and Python threshold tests share the capacity inputs. The second tests 1,383 and 1,384 or 1,437 and 1,438 directly, and reports the remaining possibilities in the relaxation. Both include short-distance checks. [HoleTheorem](statements/HoleTheorem.lean) proves the general implications. The search for 73 as the only surviving largest factor and the exact endpoint counts remain numerical checks outside Lean.
 
 The second pass adds `--tight` to [the C++ input generator](hole_layers.py) and [the Python test](hole_check.py). The two [formal caps](statements/Order73.lean) apply to both search scenarios, since each excludes additional primes below 2⁵². The first program scans the full budgets through 1,384 and 1,438. The second tests those endpoints with padding. The archive includes the five distance modules and Order73 with their axiom logs. Neither program proves that a covering exists at any budget.
+
+## Joint bounds
+
+The [joint calculation](Supply73.md) uses a further 875 complete rows through 6,000. The same FLINT library checks these factors, with APRCL above 64 bits. The Python search and C++ verifier share input data and mathematical assumptions. The verifier reconstructs the gaps and checks 392 branches and 9,326 disjoint groups. The group bounds compare several periods acting on the same set of open positions. The earlier [distance calculation](HoleWindows.md) is retained to explain the intermediate bounds.
 
 ## Scope and credit
 

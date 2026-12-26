@@ -1,0 +1,9 @@
+52 326 excluded through 1524 top 73 through 1531
+52 317 excluded through 1524 top 73 through 1531
+52 320 excluded through 1524 top 73 through 1531
+52 310 excluded through 1524 top 73 through 1531
+64 326 excluded through 1605 top 73 through 1614
+64 317 excluded through 1605 top 73 through 1614
+64 320 excluded through 1605 top 73 through 1614
+64 310 excluded through 1605 top 73 through 1614
+Verified 392 branches, 9326 disjoint groups

@@ -841,7 +841,7 @@
   {
     "id": "orders",
     "title": "Wieferich orders in finite covers for Erdős problem 11",
-    "summary": "Under the Dorais–Klyve or PrimeGrid search assumptions and audited factor tables, a finite cover requires at least 1,385 or 1,439 additional Wieferich primes respectively. Two constraints on orders divisible by 73 eliminate the preceding endpoints.",
+    "summary": "A finite cover requires at least 1,525 additional Wieferich primes under the Dorais–Klyve search or 1,606 under PrimeGrid, using audited factor tables and capacity bounds. With at most 1,650 such primes, at least 15 distinct orders must repeat.",
     "scope": "For a fixed finite cover of all exponents. Counts exclude 1093 and 3511. A local prime scan alone yields 43 distinct orders. Isolated exceptions remain possible.",
     "keywords": [
       "Wieferich primes",
@@ -856,6 +856,12 @@
       "cost"
     ],
     "sources": [
+      "wieferich-orders/Supply73.md",
+      "wieferich-orders/verify_groups.cpp",
+      "wieferich-orders/groups.cert",
+      "wieferich-orders/verify_groups.txt",
+      "wieferich-orders/statements/ProjectedRows.lean",
+      "wieferich-orders/statements/Forced1387.lean",
       "wieferich-orders/HoleWindows.md",
       "wieferich-orders/statements/Order73.lean",
       "wieferich-orders/tight_layers.txt",
@@ -871,6 +877,10 @@
       "wieferich-orders/replay.sh"
     ],
     "declarations": [
+      "FuturePair.ProjectedRows.together",
+      "FuturePair.ProjectedRows.groupedPrice",
+      "FuturePair.Order73.pairA",
+      "FuturePair.Order73.pairB",
       "FuturePair.Order73.at2044",
       "FuturePair.Order73.at2190",
       "FuturePair.Cooperate.allHoles",
@@ -883,7 +893,7 @@
     "instructions": "wieferich-orders/README.md",
     "url": "https://scottleibrand.github.io/squarefree-remainders/wieferich-orders/",
     "date": "2026-12-26",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "license": "Apache-2.0",
     "lean": "4.35.0",
     "mathlib": "v4.35.0"

@@ -1,5 +1,8 @@
 # How many primes can cover the same gaps?
 
+
+These intermediate bounds precede the [joint estimates of 1,525 and 1,606](Supply73.md).
+
 **Erdős problem 11.** A finite cover chooses finitely many odd prime squares and fixed phases so that every positive exponent is spoiled. This is a much stronger requirement than making all the legal subtractions fail for one odd input. We count only base-two Wieferich primes beyond 1093 and 3511.
 
 | External search assumed | Prior lower bound | With several gaps | With short distances | With two order caps |

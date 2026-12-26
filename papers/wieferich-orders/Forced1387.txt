@@ -1,0 +1,7 @@
+'FuturePair.Order73.supplies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuturePair.Order73.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuturePair.Order73.thresholdA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuturePair.Order73.thresholdB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuturePair.Order73.residualSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuturePair.Order73.pairA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuturePair.Order73.pairB' depends on axioms: [propext, Classical.choice, Quot.sound]

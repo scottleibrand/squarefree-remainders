@@ -10,19 +10,27 @@ A base-two Wieferich prime satisfies 2^(p−1) ≡ 1 modulo p². For such a prim
 
 | Requirement | [Dorais–Klyve](https://cs.uwaterloo.ca/journals/JIS/VOL14/Klyve/klyve3.html) | [PrimeGrid](https://www.primegrid.com/forum_thread.php?id=10037) |
 |---|---:|---:|
-| Additional primes N | ≥1,385 | ≥1,439 |
+| Additional primes N | ≥1,525 | ≥1,606 |
 | Distinct orders, any N | ≥96 | ≥118 |
-| Distinct orders if N ≤ 1,500 | ≥107 | ≥135 |
-| Orders used by at least two primes if N ≤ 1,500 | ≥34 | ≥44 |
+| Distinct orders if N ≤ 1,650 | ≥97 | ≥123 |
+| Orders used by at least two primes if N ≤ 1,650 | ≥15 | ≥15 |
 | Additional primes if all their orders differ | ≥1,824 | ≥1,824 |
 
-Each column assumes the corresponding reported search, through 6.7 × 10¹⁵ or 2⁶⁴. We did not repeat either search. The unrestricted distinct-order row uses no factor tables. A self-contained scan through 2²³ already gives **43 distinct orders**. The remaining rows use additional checked inputs. The 1,500 budget illustrates the tradeoff and imposes no ceiling on covers in general.
+Each column assumes the corresponding reported search, through 6.7 × 10¹⁵ or 2⁶⁴. We did not repeat either search. The unrestricted distinct-order row uses no factor tables. A self-contained scan through 2²³ already gives **43 distinct orders**. The remaining rows use additional checked inputs. The 1,650 budget illustrates the tradeoff and imposes no ceiling on covers in general.
+
+## Why counting periods together matters
+
+A single period can look efficient if it reaches many positions left uncovered by the earlier periods. Several such estimates may require incompatible arrangements of those same positions. Bounding their combined reach raises the two lower bounds from 1,518 and 1,596 to **1,525 and 1,606** after an audit of 875 additional complete factorizations.
+
+If the largest prime factor of the periods in an inclusion-minimal cover is 73, the corresponding bounds are **1,532 and 1,615**. That extra condition matters. The unrestricted calculation still leaves other largest factors possible.
+
+[Argument and assumptions](Supply73.md) · [Certificate](groups.cert) · [Independent verifier](verify_groups.cpp) · [Results](verify_groups.txt)
 
 ## How the factor 73 rules out two boundary cases
 
 First count pairs of uncovered positions. When one prime covers both positions, its square must divide a number fixed by their distance. This [distance argument](HoleWindows.md) leaves only one possible largest prime factor of the periods at the preliminary bounds of 1,384 and 1,438. That factor is 73.
 
-Two of its multiples are especially restrictive. Among additional primes at least 2⁵², at most five can have order 2,044 and at most two can have order 2,190. [Lean proves both caps](statements/Order73.lean) without assuming primality of any large cofactor. Putting those caps back into the search eliminates both boundary cases and gives the bounds in the table. The factor 73 argument applies to the eliminated cases. It does not require a cover at 1,385 or 1,439 to have that same factor.
+Two of its multiples are especially restrictive. Among additional primes at least 2⁵², at most five can have order 2,044 and at most two can have order 2,190. [Lean proves both caps](statements/Order73.lean) without assuming primality of any large cofactor. Putting those caps back into the search eliminates both boundary cases and gives the intermediate bounds 1,385 and 1,439. The factor 73 argument applies to the eliminated cases. It does not require a cover at 1,385 or 1,439 to have that same factor.
 
 [Two implementations and verification instructions](Verification.md) · [C++ output](tight_layers.txt) · [Python output](tight_check.txt)
 

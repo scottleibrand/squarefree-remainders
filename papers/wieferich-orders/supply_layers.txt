@@ -1,0 +1,8 @@
+b 52 initial 776190476190 limit 1518 none
+b 52 initial 754761904761 limit 1518 none
+b 52 initial 761904761904 limit 1518 none
+b 52 initial 738095238095 limit 1518 first 1518 peak 79 83 small 0 19 25 37
+b 64 initial 776190476190 limit 1596 none
+b 64 initial 754761904761 limit 1596 none
+b 64 initial 761904761904 limit 1596 none
+b 64 initial 738095238095 limit 1596 first 1596 peak 83 small 0 30 35 40

@@ -69,6 +69,6 @@ for bits,key in [(52,'a'),(64,'b')]:
   assert z>=F(1,5001)
   h=min(gap(A,z,y,k) for A in wheel.values())
   assert h>=F(lower,10**12)
-  result=[ceil(h/z)]+[max(0,ceil((h-n*z)/y)) for n in [(1385 if b==52 else 1439),1500,1800]]
+  result=[ceil(h/z)]+[max(0,ceil((h-n*z)/y)) for n in [(1525 if b==52 else 1606),1650,1800]]
   print(bits,k,x,u,result,flush=True)
   assert result==claimed
