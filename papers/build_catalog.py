@@ -32,7 +32,19 @@ def path(name):
 def link(url, label):
     return f'<a href="{esc(url)}">{esc(label)}</a>'
 
-def page(slug, title, subtitle, body):
+def citation_tags(entry):
+    if not entry.get('citation'):
+        return ''
+    c = entry['citation']
+    fields = [('title', c['title']), ('publication_date', c['date'].replace('-', '/')),
+              ('doi', entry['doi']), ('abstract_html_url', entry['url'])]
+    fields.extend(('author', name) for name in c['authors'])
+    for ref in entry.get('references', []):
+        fields.append(('reference', ', '.join(ref['authors']) + '. ' + ref['title']
+                       + '. https://doi.org/' + ref['doi']))
+    return ''.join(f'<meta name="citation_{k}" content="{esc(v)}">\n' for k, v in fields)
+
+def page(slug, title, subtitle, body, tags=''):
     folder = OUT/slug
     folder.mkdir(exist_ok=True)
     prefix = '../' if slug else './'
@@ -42,7 +54,7 @@ def page(slug, title, subtitle, body):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} · Research notes</title>
 <meta name="description" content="{esc(subtitle)}">
-<link rel="canonical" href="{url}">
+{tags}<link rel="canonical" href="{url}">
 <link rel="stylesheet" href="{prefix}style.css"></head>
 <body><header>{link(prefix,'Research notes')} <nav>{link(GH,'GitHub')} &nbsp; {link(prefix+'index.json','JSON')}</nav></header>
 <main><h1>{esc(title)}</h1><p class="lead">{esc(subtitle)}</p>
@@ -77,6 +89,10 @@ for topic, keys in groups.items():
             if e.get(field):
                 links.append(link(e[field], 'Zenodo DOI ' + e['doi'] if field == 'doi_url' else name))
         body = '<p class="links">'+' · '.join(links)+'</p><h2>Scope</h2><p>'+esc(e['scope'])+'</p>'
+        for ref in e.get('references', []):
+            body += '<h2>Original problem</h2><p>We study the codebook bounds in Section 4 under the coverage condition in equation (5) of '
+            body += link('https://doi.org/'+ref['doi'],ref['title'])+' by '
+            body += esc(' and '.join(ref['authors']))+' ('+link('https://doi.org/'+ref['preprint'],'arXiv')+').</p>'
         body += '<h2>Verification</h2>'
         if key in quick:
             body += '<p>'+esc(quick[key])+'</p>'
@@ -87,7 +103,7 @@ for topic, keys in groups.items():
             body += '<h2>Lean declarations</h2><p>'+' · '.join('<code>'+esc(d)+'</code>' for d in e['declarations'])+'</p>'
         if e['related']:
             body += '<h2>Related results</h2><ul>'+''.join(item(i) for i in e['related'])+'</ul>'
-        page(slug,e['title'],e['summary'],body)
+        page(slug,e.get('citation', e)['title'],e['summary'],body,citation_tags(e))
     home += '</ul>'
 page('', 'Squarefree remainders and related research',
      'Browse the results by topic. Each note links to its assumptions, source files and verification instructions.', home)

@@ -39,7 +39,14 @@
     ],
     "doi": "10.5281/zenodo.25646559",
     "doi_url": "https://doi.org/10.5281/zenodo.25646559",
-    "url": "https://scottleibrand.github.io/squarefree-remainders/two-omission/"
+    "url": "https://scottleibrand.github.io/squarefree-remainders/two-omission/",
+    "citation": {
+      "title": "Squarefree remainders after omitting two powers of two",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-26"
+    }
   },
   {
     "title": "Squarefree remainders after subtracting one power of two or several",
@@ -82,7 +89,14 @@
     ],
     "url": "https://scottleibrand.github.io/squarefree-remainders/erdos-transfer/",
     "doi": "10.5281/zenodo.25648385",
-    "doi_url": "https://doi.org/10.5281/zenodo.25648385"
+    "doi_url": "https://doi.org/10.5281/zenodo.25648385",
+    "citation": {
+      "title": "Exception counts for Erdős problem 11 and sums of distinct powers of two",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-26"
+    }
   },
   {
     "title": "A uniform 5/8 error exponent for sums and differences of squarefree numbers",
@@ -122,7 +136,14 @@
       "tuples",
       "transfer"
     ],
-    "url": "https://scottleibrand.github.io/squarefree-remainders/uniform-pairs/"
+    "url": "https://scottleibrand.github.io/squarefree-remainders/uniform-pairs/",
+    "citation": {
+      "title": "A uniform 5/8 error exponent for sums and differences of squarefree numbers",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-26"
+    }
   },
   {
     "title": "Growth thresholds for power-free translates",
@@ -157,7 +178,14 @@
     "related": [
       "tuples"
     ],
-    "url": "https://scottleibrand.github.io/squarefree-remainders/power-free-translates/"
+    "url": "https://scottleibrand.github.io/squarefree-remainders/power-free-translates/",
+    "citation": {
+      "title": "Growth thresholds for power-free translates",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-18"
+    }
   },
   {
     "title": "Squarefree pairs in progressions with error exponent 36/65",
@@ -197,7 +225,14 @@
       "uniform",
       "tuples"
     ],
-    "url": "https://scottleibrand.github.io/squarefree-remainders/squarefree-pairs/"
+    "url": "https://scottleibrand.github.io/squarefree-remainders/squarefree-pairs/",
+    "citation": {
+      "title": "Squarefree pairs in progressions with error exponent 36/65",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-18"
+    }
   },
   {
     "title": "How often does a power of two leave a squarefree remainder?",
@@ -232,7 +267,14 @@
     ],
     "doi": "10.5281/zenodo.25434083",
     "doi_url": "https://doi.org/10.5281/zenodo.25434083",
-    "url": "https://scottleibrand.github.io/squarefree-remainders/one-power-law/"
+    "url": "https://scottleibrand.github.io/squarefree-remainders/one-power-law/",
+    "citation": {
+      "title": "How often does a power of two leave a squarefree remainder?",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-19"
+    }
   },
   {
     "title": "Exact odd-prime residue covering endpoints from 61 to 89",
@@ -271,7 +313,14 @@
     ],
     "doi": "10.5281/zenodo.25434240",
     "doi_url": "https://doi.org/10.5281/zenodo.25434240",
-    "url": "https://scottleibrand.github.io/squarefree-remainders/prime-coverings/"
+    "url": "https://scottleibrand.github.io/squarefree-remainders/prime-coverings/",
+    "citation": {
+      "title": "Exact odd-prime residue covering endpoints from 61 to 89",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-19"
+    }
   },
   {
     "title": "Squarefree tuples of growing size with error exponent 423/709",
@@ -305,7 +354,14 @@
     ],
     "url": "https://scottleibrand.github.io/squarefree-remainders/squarefree-tuples/",
     "doi": "10.5281/zenodo.25648746",
-    "doi_url": "https://doi.org/10.5281/zenodo.25648746"
+    "doi_url": "https://doi.org/10.5281/zenodo.25648746",
+    "citation": {
+      "title": "Squarefree tuples of growing size with error exponent 423/709",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-26"
+    }
   },
   {
     "title": "Sparse rulers in integer grids",
@@ -338,7 +394,14 @@
     ],
     "url": "https://scottleibrand.github.io/squarefree-remainders/sparse-rulers/",
     "doi": "10.5281/zenodo.25648769",
-    "doi_url": "https://doi.org/10.5281/zenodo.25648769"
+    "doi_url": "https://doi.org/10.5281/zenodo.25648769",
+    "citation": {
+      "title": "Sparse rulers in integer grids and optimal two-set difference covers",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-26"
+    }
   },
   {
     "title": "One squarefree residue class per block suffices",
@@ -447,7 +510,14 @@
     ],
     "doi": "10.5281/zenodo.25460655",
     "doi_url": "https://doi.org/10.5281/zenodo.25460655",
-    "url": "https://scottleibrand.github.io/squarefree-remainders/run-spacing/"
+    "url": "https://scottleibrand.github.io/squarefree-remainders/run-spacing/",
+    "citation": {
+      "title": "Long runs of nonsquarefree remainders in shorter intervals",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-20"
+    }
   },
   {
     "title": "Two bounds for waiting for a squarefree remainder",
@@ -514,12 +584,19 @@
     "doi": "10.5281/zenodo.25386889",
     "doi_url": "https://doi.org/10.5281/zenodo.25386889",
     "pdf": "../paper/main.pdf",
-    "url": "https://scottleibrand.github.io/squarefree-remainders/a377587/"
+    "url": "https://scottleibrand.github.io/squarefree-remainders/a377587/",
+    "citation": {
+      "title": "Squarefree remainders after subtracting powers of two",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-18"
+    }
   },
   {
     "id": "radar",
     "title": "ISAC radar codebooks and transmitter selection",
-    "summary": "Exact maximum with four active transmitters when 3r < M ≤ 4r. With 25 transmitters, 531 receivers and 1594 virtual positions, a gapped layout encodes 15 bits with seven active.",
+    "summary": "Which sets of active transmitters preserve every virtual position while encoding data? We give the exact maximum number of selections with four active transmitters when 3r < M ≤ 4r, where r counts receivers and M counts virtual positions. In a separate example with 25 transmitters, 531 receivers and 1,594 virtual positions, seven active transmitters encode 15 bits with a gapped receiver layout. Equally spaced receivers require eight.",
     "scope": "Full contiguous sum co-array. Physical spans differ. Three finite checks trust the Lean compiler.",
     "keywords": [
       "MIMO radar",
@@ -541,7 +618,25 @@
     "license": "Apache-2.0",
     "url": "https://scottleibrand.github.io/squarefree-remainders/radar/",
     "doi": "10.5281/zenodo.25648282",
-    "doi_url": "https://doi.org/10.5281/zenodo.25648282"
+    "doi_url": "https://doi.org/10.5281/zenodo.25648282",
+    "citation": {
+      "title": "Transmitter selection in ISAC radar arrays with a contiguous sum co-array",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-26"
+    },
+    "references": [
+      {
+        "title": "Sparse Array Sensor Selection in ISAC with Identifiability Guarantees",
+        "authors": [
+          "Robin Rajamäki",
+          "Piya Pal"
+        ],
+        "doi": "10.1109/IEEECONF60004.2024.10942827",
+        "preprint": "10.48550/arXiv.2412.21002"
+      }
+    ]
   },
   {
     "id": "aachen",
@@ -564,6 +659,13 @@
     "license": "Apache-2.0",
     "url": "https://scottleibrand.github.io/squarefree-remainders/aachen/",
     "doi": "10.5281/zenodo.25648455",
-    "doi_url": "https://doi.org/10.5281/zenodo.25648455"
+    "doi_url": "https://doi.org/10.5281/zenodo.25648455",
+    "citation": {
+      "title": "Exact fleet sizes and timetable changes for the Aachen electric bus benchmark",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-26"
+    }
   }
 ]
