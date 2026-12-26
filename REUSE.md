@@ -28,3 +28,7 @@ For example, [PairSeries.prefixes](papers/modules/PairSeriesInitial.lean) allows
 ## Conventions that matter
 
 [OEIS A377587](https://oeis.org/A377587) starts at 2. The [exception count](papers/erdos-transfer/) allows subtraction of 1. That note compares the latter with simultaneous tests on sums of distinct powers starting at 2. A density or power saving can still allow individual exceptions.
+
+## Maintaining the catalog
+
+Each entry in [papers/index.json](papers/index.json) has a permanent page URL. Keep published paths stable. Run `python3 papers/build_catalog.py` from the repository root after editing the index. The script validates local paths and renders the GitHub Pages directory in `docs/`. Update the root SHA256SUMS after staging generated files. Keep version-specific links in published notes pinned to the corresponding snapshot.

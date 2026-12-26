@@ -38,7 +38,8 @@
       "transfer"
     ],
     "doi": "10.5281/zenodo.25646559",
-    "doi_url": "https://doi.org/10.5281/zenodo.25646559"
+    "doi_url": "https://doi.org/10.5281/zenodo.25646559",
+    "url": "https://scottleibrand.github.io/squarefree-remainders/two-omission/"
   },
   {
     "title": "Squarefree remainders after subtracting one power of two or several",
@@ -78,7 +79,8 @@
       "omissions",
       "classes",
       "cost"
-    ]
+    ],
+    "url": "https://scottleibrand.github.io/squarefree-remainders/erdos-transfer/"
   },
   {
     "title": "A uniform 5/8 error exponent for sums and differences of squarefree numbers",
@@ -117,7 +119,8 @@
       "progressions",
       "tuples",
       "transfer"
-    ]
+    ],
+    "url": "https://scottleibrand.github.io/squarefree-remainders/uniform-pairs/"
   },
   {
     "title": "Growth thresholds for power-free translates",
@@ -151,7 +154,8 @@
     "scope": "Increasing positive integers missing a residue modulo each prime kth power. The threshold is up to constants.",
     "related": [
       "tuples"
-    ]
+    ],
+    "url": "https://scottleibrand.github.io/squarefree-remainders/power-free-translates/"
   },
   {
     "title": "Squarefree pairs in progressions with error exponent 36/65",
@@ -190,7 +194,8 @@
     "related": [
       "uniform",
       "tuples"
-    ]
+    ],
+    "url": "https://scottleibrand.github.io/squarefree-remainders/squarefree-pairs/"
   },
   {
     "title": "How often does a power of two leave a squarefree remainder?",
@@ -224,7 +229,8 @@
       "search"
     ],
     "doi": "10.5281/zenodo.25434083",
-    "doi_url": "https://doi.org/10.5281/zenodo.25434083"
+    "doi_url": "https://doi.org/10.5281/zenodo.25434083",
+    "url": "https://scottleibrand.github.io/squarefree-remainders/one-power-law/"
   },
   {
     "title": "Exact odd-prime residue covering endpoints from 61 to 89",
@@ -262,7 +268,8 @@
       "cost"
     ],
     "doi": "10.5281/zenodo.25434240",
-    "doi_url": "https://doi.org/10.5281/zenodo.25434240"
+    "doi_url": "https://doi.org/10.5281/zenodo.25434240",
+    "url": "https://scottleibrand.github.io/squarefree-remainders/prime-coverings/"
   },
   {
     "title": "Squarefree tuples of growing size with error exponent 423/709",
@@ -293,7 +300,8 @@
       "uniform",
       "progressions",
       "property-q"
-    ]
+    ],
+    "url": "https://scottleibrand.github.io/squarefree-remainders/squarefree-tuples/"
   },
   {
     "title": "Sparse rulers in integer grids",
@@ -323,7 +331,8 @@
     "scope": "Full signed difference set. The growth limit fixes the side length as dimension increases.",
     "related": [
       "radar"
-    ]
+    ],
+    "url": "https://scottleibrand.github.io/squarefree-remainders/sparse-rulers/"
   },
   {
     "title": "One squarefree residue class per block suffices",
@@ -355,7 +364,8 @@
     "related": [
       "cost",
       "transfer"
-    ]
+    ],
+    "url": "https://scottleibrand.github.io/squarefree-remainders/single-class/"
   },
   {
     "title": "A power saving from the cost of partial prime-square covers",
@@ -385,7 +395,8 @@
     "related": [
       "classes",
       "transfer"
-    ]
+    ],
+    "url": "https://scottleibrand.github.io/squarefree-remainders/cover-cost/"
   },
   {
     "title": "Long runs of nonsquarefree remainders in shorter intervals",
@@ -429,7 +440,8 @@
       "search"
     ],
     "doi": "10.5281/zenodo.25460655",
-    "doi_url": "https://doi.org/10.5281/zenodo.25460655"
+    "doi_url": "https://doi.org/10.5281/zenodo.25460655",
+    "url": "https://scottleibrand.github.io/squarefree-remainders/run-spacing/"
   },
   {
     "title": "Two bounds for waiting for a squarefree remainder",
@@ -467,7 +479,8 @@
     "related": [
       "spacing",
       "transfer"
-    ]
+    ],
+    "url": "https://scottleibrand.github.io/squarefree-remainders/towell/"
   },
   {
     "id": "search",
@@ -494,7 +507,8 @@
     "license": "Apache-2.0",
     "doi": "10.5281/zenodo.25386889",
     "doi_url": "https://doi.org/10.5281/zenodo.25386889",
-    "pdf": "../paper/main.pdf"
+    "pdf": "../paper/main.pdf",
+    "url": "https://scottleibrand.github.io/squarefree-remainders/a377587/"
   },
   {
     "id": "radar",
@@ -518,7 +532,8 @@
       "Radar.fourActive",
       "Radar.fifteenBits"
     ],
-    "license": "Apache-2.0"
+    "license": "Apache-2.0",
+    "url": "https://scottleibrand.github.io/squarefree-remainders/radar/"
   },
   {
     "id": "aachen",
@@ -538,6 +553,7 @@
       "../applications/aachen/Verification.md"
     ],
     "declarations": [],
-    "license": "Apache-2.0"
+    "license": "Apache-2.0",
+    "url": "https://scottleibrand.github.io/squarefree-remainders/aachen/"
   }
 ]

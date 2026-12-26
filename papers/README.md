@@ -1,6 +1,6 @@
 # Research catalog
 
-[Machine-readable results](index.json) · [Proof reuse guide](../REUSE.md) · [Searchable Lean modules](modules/)
+[Browse by topic](https://scottleibrand.github.io/squarefree-remainders/) · [Machine-readable results](index.json) · [Proof reuse guide](../REUSE.md) · [Searchable Lean modules](modules/)
 
 Start with the question you are studying. Each entry links to its hypotheses, formal statements or executable checks and related results.
 
