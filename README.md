@@ -18,7 +18,7 @@ Can every odd integer greater than one be written as a positive squarefree integ
 - [Pairs in progressions](papers/squarefree-pairs/) · [Uniform estimates for sums and differences](papers/uniform-pairs/) · [Tuples of growing size](papers/squarefree-tuples/) · [DOI](https://doi.org/10.5281/zenodo.25648746)
 - [Power-free translates and Property Q](papers/power-free-translates/) · [Exact prime covering endpoints](papers/prime-coverings/)
 
-- [How many prime-square hits must a sieve remember?](papers/prime-square-retention/) · [PDF](papers/prime-square-retention/retention.pdf)
+- [How many prime-square hits must a sieve remember?](papers/prime-square-retention/) · [PDF](papers/prime-square-retention/retention.pdf) · [Zenodo DOI 10.5281/zenodo.25665990](https://doi.org/10.5281/zenodo.25665990)
 
 ## Erdős problem 273
 

@@ -1,6 +1,6 @@
 # How many prime-square hits must a sieve remember?
 
-[Read the paper](retention.pdf) · [LaTeX](retention.tex) · [Formal statements](statements/) · [Verification](Replay.md) · [License](LICENSE)
+[Read the paper](retention.pdf) · [Zenodo DOI 10.5281/zenodo.25665990](https://doi.org/10.5281/zenodo.25665990) · [LaTeX](retention.tex) · [Formal statements](statements/) · [Verification](Replay.md) · [License](LICENSE)
 
 Suppose a squarefree sieve records which odd prime squares divide each of many shifted integers. For each input, keep a subset of primes whose product is at most M. Count the total weight of the shifts that lose even one label. How many inputs force a loss above a prescribed tolerance, even with the best choice of primes?
 

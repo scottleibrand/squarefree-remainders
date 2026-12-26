@@ -789,7 +789,16 @@
     "mathlib": "v4.35.0",
     "pdf": "prime-square-retention/retention.pdf",
     "tex": "prime-square-retention/retention.tex",
-    "release": "https://github.com/scottleibrand/squarefree-remainders/releases/tag/prime-square-retention-v1.0.0"
+    "release": "https://github.com/scottleibrand/squarefree-remainders/releases/tag/prime-square-retention-v1.0.0",
+    "doi": "10.5281/zenodo.25665990",
+    "doi_url": "https://doi.org/10.5281/zenodo.25665990",
+    "citation": {
+      "title": "How many prime-square hits must a sieve remember?",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-26"
+    }
   },
   {
     "id": "grid273",
