@@ -1,0 +1,60 @@
+code printed rules radius 10 candidates 5254
+  lines                 2 to    2   tariffs/plans/code-7h-paper2-line-minutes.csv
+  max_minutes           5 to    5   tariffs/plans/code-7h-radius5-four.csv
+  line_minutes         15 to   15   tariffs/plans/code-7h-paper2-line-minutes.csv
+  departures           64 to   64   tariffs/plans/code-7h-paper2-fewest.csv
+  departure_minutes   640 to  640   tariffs/plans/code-7h-paper2-fewest.csv
+  frontier 64 640 tariffs/plans/code-7h-paper2-fewest.csv
+code both radius 10 candidates 520
+  lines                 4 to    4   tariffs/plans/code-7h-radius5-four.csv
+  max_minutes           5 to    5   tariffs/plans/code-7h-radius5-four.csv
+  line_minutes         20 to   20   tariffs/plans/code-7h-radius5-four.csv
+  departures           93 to   93   tariffs/plans/code-7h-strict4-frontier.csv
+  departure_minutes   710 to  710   tariffs/plans/code-7h-strict4-minutes.csv
+  frontier 93 780 tariffs/plans/code-7h-strict4-frontier.csv
+  frontier 127 710 tariffs/plans/code-7h-strict4-minutes.csv
+code both radius 5 candidates 59
+  lines                 4 to    4   tariffs/plans/code-7h-radius5-four.csv
+  max_minutes           5 to    5   tariffs/plans/code-7h-radius5-four.csv
+  line_minutes         20 to   20   tariffs/plans/code-7h-radius5-four.csv
+  departures          142 to  162   tariffs/plans/code-7h-radius5-four.csv
+  departure_minutes   710 to  810   tariffs/plans/code-7h-radius5-four.csv
+  frontier 142 710 unresolved
+code Java radius 10 candidates 629
+  lines                 4 to    4   tariffs/plans/code-7h-radius5-four.csv
+  max_minutes           5 to    5   tariffs/plans/code-7h-radius5-four.csv
+  line_minutes         20 to   20   tariffs/plans/code-7h-radius5-four.csv
+  departures           93 to   93   tariffs/plans/code-7h-strict4-frontier.csv
+  departure_minutes   710 to  710   tariffs/plans/code-7h-strict4-minutes.csv
+  frontier 93 780 tariffs/plans/code-7h-strict4-frontier.csv
+  frontier 127 710 tariffs/plans/code-7h-strict4-minutes.csv
+code Java radius 5 candidates 59
+  lines                 4 to    4   tariffs/plans/code-7h-radius5-four.csv
+  max_minutes           5 to    5   tariffs/plans/code-7h-radius5-four.csv
+  line_minutes         20 to   20   tariffs/plans/code-7h-radius5-four.csv
+  departures          142 to  162   tariffs/plans/code-7h-radius5-four.csv
+  departure_minutes   710 to  810   tariffs/plans/code-7h-radius5-four.csv
+  frontier 142 710 unresolved
+table printed rules radius 10 candidates 816
+  lines                 5 to    5   tariffs/plans/table-7h-paper5-fewest.csv
+  max_minutes          10 to   10   tariffs/plans/table-7h-paper5-fewest.csv
+  line_minutes         40 to   45   tariffs/plans/table-7h-paper5-fewest.csv
+  departures          142 to  142   tariffs/plans/table-7h-paper5-fewest.csv
+  departure_minutes  1345 to 1345   tariffs/plans/table-7h-paper5-fewest.csv
+  frontier 142 1345 tariffs/plans/table-7h-paper5-fewest.csv
+table both radius 10 candidates 5
+  lines                 6 to    6   tariffs/plans/table-7h-strict6.csv
+  max_minutes          10 to   10   tariffs/plans/table-7h-strict6.csv
+  line_minutes         50 to   50   tariffs/plans/table-7h-strict6.csv
+  departures          193 to  193   tariffs/plans/table-7h-strict6.csv
+  departure_minutes  1430 to 1430   tariffs/plans/table-7h-strict6.csv
+  frontier 193 1430 tariffs/plans/table-7h-strict6.csv
+table both radius 5 candidates 0
+table Java radius 10 candidates 5
+  lines                 6 to    6   tariffs/plans/table-7h-strict6.csv
+  max_minutes          10 to   10   tariffs/plans/table-7h-strict6.csv
+  line_minutes         50 to   50   tariffs/plans/table-7h-strict6.csv
+  departures          193 to  193   tariffs/plans/table-7h-strict6.csv
+  departure_minutes  1430 to 1430   tariffs/plans/table-7h-strict6.csv
+  frontier 193 1430 tariffs/plans/table-7h-strict6.csv
+table Java radius 5 candidates 0

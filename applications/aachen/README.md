@@ -4,7 +4,7 @@ The [five-line Aachen example](https://github.com/JennySegschneider/Timetabling_
 
 [Check the short proof](Five-lines.md) or run `python3 -I five.py` from this directory. The check uses only the Python standard library. [Independent replay](Verification.md) also covers the authors’ Java implementation.
 
-**On the Aachen benchmark, better assignment alone accounts for most of the opportunity.** In five of six settings the original 347 trips already attain the minimum possible fleet with retiming. The exception is a seven-hour battery with daytime charging. It takes exactly 22 buses at fixed times. A [21-bus schedule](retiming/plans/code-7h-six.csv) keeps the first departure at 05:00 and the last arrival at 01:17 the next day.
+**On the Aachen benchmark, better assignment alone accounts for most of the opportunity.** In five of six settings the original 347 trips already attain the minimum possible fleet with retiming. The exception is a seven-hour battery with daytime charging. It takes exactly 22 buses at fixed times. A [21-bus schedule](tariffs/plans/code-7h-radius5-four.csv) keeps the first departure at 05:00 and the last arrival at 01:17 the next day.
 
 These are results for a mathematical model with one hub, round trips including changeovers, identical vehicles, initially full batteries and optional unrestricted linear charging while idle. The full recharge time in the charging experiments is three hours. Some plans require immediate turns or reach zero remaining charge. No claim about operating savings or the present Aachen fleet follows from these optima.
 
@@ -23,6 +23,23 @@ These are results for a mathematical model with one hub, round trips including c
 
 [Archived comparisons](comparison.txt) use all 71 matching rows in [info_all.csv](https://github.com/JennySegschneider/Timetabling_and_EVSP/blob/0630d9c7129d57a490b5b74945825e13189de5e0/info_all.csv) with eight Aachen lines, 12 steps per hour, 10-minute maximum deviation, the “-” adaptive marker and the indicated battery and charge times. In particular, run 57 reached 22 with daytime charging. [Direct controls](charging/java.txt) are fresh calls to all six first-fit variants. The ordering of ties and archived settings can affect the heuristic. We did not repeat the paper's Gurobi timing comparison. Both the five-minute shifts up to ten minutes in the article and the additional half-headway limits in Java permit the 347-trip optima.
 
+## How much does the timetable have to change?
+
+For seven hours of range with daytime charging, the first step from 22 to 21 buses is the only improvement due to retiming on the 347-trip input. [Proofs, prices and schedules](retiming/) give the **fewest whole lines** to move. In each cell the exhibited plan preserves both ends of the service day and satisfies all checked transfers.
+
+| Input | Article limits | Additional Java limits |
+|---|---:|---:|
+| 347 trips | [2](tariffs/plans/code-7h-paper2.csv) | [4](tariffs/plans/code-7h-radius5-four.csv) |
+| 349 trips | [5](retiming/FIVE.md) | [6](tariffs/plans/table-7h-strict6.csv) |
+
+Alternatively, the least possible **maximum shift** under either set of rules is five minutes on the [347 trips](tariffs/plans/code-7h-radius5-four.csv) and ten minutes on the [349](retiming/FIVE.md). The published shift grid is in five-minute steps. In particular, [four five-minute changes](tariffs/plans/code-7h-radius5-four.csv) preserve both service endpoints. Delay 14 and 24, and advance 13A and 13B.
+
+For planners counting trips instead of lines, the [complete tradeoff](tariffs/) on the 347-trip input under Java limits is **93 departures moved by a total of 780 minutes** or **127 by a total of 710 minutes**. The model counts movements equally regardless of passengers. No plan improves on one number without worsening the other.
+
+## How many charging ports?
+
+In a separate [daily repetition model](ports/), the twelve 21-bus schedules in the [disruption analysis](tariffs/) each need exactly eight ports. The model assumes uninterrupted sessions and full-rate charging at the hub even overnight. Seven ports cannot replace the energy consumed each day. The [session schedules](ports/sessions/) show how eight suffice. These assumptions are additional to the original benchmark.
+
 ## How to verify a minimum
 
 Each upper bound is a CSV listing every trip with its bus and charge on return. Each lower bound prices a limited resource. Neither requires rerunning the search.
@@ -35,7 +52,7 @@ A further [audit](audit.py) independently checks every contiguous subsequence on
 
 ## The printed timetable
 
-The article's text and the Java generator have 347 trips. Literal use of Appendix A.1 gives 349. We report both. Under the article's shift grid, the printed optima at 3, 7 and 16 hours are 98, 42 and 19 with overnight charging alone. With daytime charging they are 31, 21 and 19. At fixed times the printed timetable requires 20 at 16 hours in either model. Starting only line 3A five minutes earlier suffices for 19. The printed 21-bus, seven-hour solution shifts two 15-minute lines by ten minutes, outside the extra cap in Java. Keep the hybrid case separate.
+The article's text and the Java generator have 347 trips. Literal use of Appendix A.1 gives 349. We report both. Under the article's shift grid, the printed optima at 3, 7 and 16 hours are 98, 42 and 19 with overnight charging alone. With daytime charging they are 31, 21 and 19. At fixed times the printed timetable requires 20 at 16 hours in either model. Starting only line 3A five minutes earlier suffices for 19. [Exactly five lines](retiming/FIVE.md) must change for 21 buses at seven hours on the printed timetable. That schedule shifts two 15-minute lines by ten minutes, outside the extra cap in Java. Applying the extra Java cap to those 349 trips instead gives [exactly six line changes](tariffs/plans/table-7h-strict6.csv) for 21 buses. Both variants therefore have the same fleet optimum.
 
 ## Replay
 
@@ -44,6 +61,12 @@ From this directory, Python 3.12 with assertions enabled. Only the last command 
 ```sh
 python3 -B -S overnight/check.py | diff -u overnight/verified.txt -
 python3 -B -S charging/check.py | diff -u charging/verified.txt -
+python3 -B -S tariffs/check.py | diff -u tariffs/verified.txt -
+python3 -B -S tariffs/plans.py | diff -u tariffs/plans.txt -
+python3 -B -S ports/verify.py | diff -u ports/verified.txt -
+python3 -B -S tariffs/duties.py | diff -u tariffs/duties.txt -
+python3 -B -S retiming/screen.py | diff -u retiming/screen.txt -
+python3 -B -S retiming/impact.py | diff -u retiming/impact.txt -
 python3 -B -S audit.py | diff -u audit.txt -
 python3 -B -S compare.py "$upstream" | diff -u comparison.txt -
 ```

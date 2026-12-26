@@ -15,3 +15,11 @@ python3 -B charging/test.py | diff -u charging/tests.txt -
 ```
 
 Compiler warnings and Java logging go to standard error. The last test rejects five modified schedules and compares three battery calculations on 6,000 generated chains. These checks use executable arithmetic and explicit schedules. They are independent of the heuristic search and do not constitute a Lean formalization.
+
+## Minimum changes and charging extension
+
+The [new Java replay](tariffs/local-java.txt) covers all twelve schedules in the disruption analysis. The [retiming replay](retiming/local-java.txt) covers three additional schedules and repeats the six-line control. All sixteen runs passed the upstream feasibility routine, as did their 96 heuristic controls. These are 15 additional assignments beyond the original 17. See the commands in [tariffs](tariffs/README.md#replay) and [retiming](retiming/README.md). The Java check only evaluates the supplied times. The paper-grid exceptions reported by the adapter remain outside the stricter Java shift caps.
+
+The [grid screen](retiming/screen.txt) considers 390,625 shift vectors for each timetable. We replayed the exact price and duty checks, schedule audit, and the [comparison of disruption measures](retiming/impact.txt). Surviving the necessary conditions alone does not prove feasibility. The linked schedules establish the matching upper bounds.
+
+The limited-port extension uses its own energy calculation. In addition to the [tick verifier](ports/verify.py), run `python3 -B -S ports/sweep.py` to check the twelve sets of sessions using an independent event sweep over a repeating day. This calculation uses the actual charging times instead of the original battery column.

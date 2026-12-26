@@ -1,0 +1,22 @@
+code-7h-radius5-four.csv shifts 5,0,0,5,0,0,-5,-5
+Compiled upstream 0630d9c7129d57a490b5b74945825e13189de5e0 23 Java sources
+code-7h-custom 8 lines, 347 trips, ELECTRIC_BUS_RECHARGE, range=25200s, recharge=10800s
+Upstream transfers 31 line pairs, 798 arrivals
+FIRST_FIT 36  checker=true
+FIRST_FIT_DECREASING 36  checker=true
+ALL_COLORS_FIRST_FIT 24  checker=true
+ALL_COLORS_FIRST_FIT_DECREASING 24  checker=true
+STRICT_FIRST_FIT 24  checker=true
+STRICT_FIRST_FIT_DECREASING 24  checker=true
+Certificate accepted by BinPacking.test_feasability, 21 buses, max charge error 3.44e-12 drive-min
+code-7h-strict4-fewest.csv shifts 10,10,10,10,0,0,0,0
+Compiled upstream 0630d9c7129d57a490b5b74945825e13189de5e0 23 Java sources
+code-7h-custom 8 lines, 347 trips, ELECTRIC_BUS_RECHARGE, range=25200s, recharge=10800s
+Upstream transfers 31 line pairs, 797 arrivals
+FIRST_FIT 35  checker=true
+FIRST_FIT_DECREASING 35  checker=true
+ALL_COLORS_FIRST_FIT 24  checker=true
+ALL_COLORS_FIRST_FIT_DECREASING 23  checker=true
+STRICT_FIRST_FIT 26  checker=true
+STRICT_FIRST_FIT_DECREASING 24  checker=true
+Certificate accepted by BinPacking.test_feasability, 21 buses, max charge error 3.51e-12 drive-min

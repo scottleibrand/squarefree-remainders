@@ -1,0 +1,4 @@
+code-7h-six  347 trips, 21 buses, span [300,1517), transfers 31/794, min wait 0, min charge 0, overnight slack 1156/7
+code-7h-five  347 trips, 21 buses, span [300,1517), transfers 31/798, min wait 0, min charge 0, overnight slack 906/7
+code-7h-paper-three  347 trips, 21 buses, span [300,1517), transfers 31/794, min wait 0, min charge 0, overnight slack 1230/7
+table-7h-paper-five  349 trips, 21 buses, span [300,1522), transfers 31/798, min wait 0, min charge 0, overnight slack 541/7

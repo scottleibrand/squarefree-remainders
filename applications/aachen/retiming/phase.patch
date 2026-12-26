@@ -1,6 +1,11 @@
 --- search.cpp
 +++ snapped.cpp
-@@ -83,0 +84,14 @@
+@@ -5,0 +6,2 @@
++#include <cstdlib>
++#include <string>
+@@ -83,0 +86,16 @@
++    const char *qWeight = getenv("AACHEN_WEIGHT");
++    const Cost multiplier = qWeight ? stoi(qWeight) : 1000;
 +    // Seven-hour runs only. Scale virtual times by 7 and round after adding
 +    // each offset q. Select a binding cutoff near the end of the price window.
 +    if (range!=420 || !is_sorted(s.begin(),s.end())) throw invalid_argument("Seven-hour chronological runs only.");
@@ -15,21 +20,21 @@
 +        }
 +    }
 +    auto room=[&](int f,int q){return max(0,edge[q]-(f+q)/10);};
-@@ -88,0 +103,3 @@
+@@ -88,0 +107,3 @@
 +        array<int,10> compulsory{};
 +        for(int q=0; q<10; q++) for(int h=i+1; h<n; h++)
 +            compulsory[q]+=max(0,d[h]-max(0,(7*(s[h]+d[h]+180)+q)/10-edge[q]));
-@@ -128,0 +146,5 @@
+@@ -128,0 +150,5 @@
 +            array<int,10> capacity{};
 +            for(int q=0; q<10; q++){
 +                for(int h=0; h<k; h++) capacity[q]+=room(max(b[h].full,7*s[i+1]),q);
 +                capacity[q]-=compulsory[q];
 +            }
-@@ -137,0 +160,7 @@
+@@ -137,0 +164,7 @@
 +                int left=100000;
 +                for(int q=0; q<10; q++){
 +                    int change=room(max(f+duration,7*s[i+1]),q)-room(max(f,7*s[i+1]),q);
 +                    left=min(left,capacity[q]+change);
 +                }
 +                if(left<0) continue;
-+                nextScore-=1000LL*left;
++                nextScore-=multiplier*left;

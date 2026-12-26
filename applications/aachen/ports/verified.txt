@@ -1,0 +1,14 @@
+code day 17256 window [2560, 1495, 1728, 1552, 2160, 1998, 1161, 1417] 14071 demand 51768 seven-port ceiling 51443 shortfall 325
+table day 17320 window [2560, 1495, 1728, 1552, 2160, 1998, 1185, 1417] 14095 demand 51960 seven-port ceiling 51275 shortfall 685
+code-7h-strict4-frontier scheduled 8 immediate 16 sessions 317 shortest ticks 7
+table-7h-paper5-fewest scheduled 8 immediate 20 sessions 329 shortest ticks 7
+code-7h-paper2-fewest scheduled 8 immediate 20 sessions 295 shortest ticks 7
+code-7h-paper2-line-minutes scheduled 8 immediate 20 sessions 298 shortest ticks 7
+code-7h-strict4-minutes scheduled 8 immediate 15 sessions 306 shortest ticks 7
+code-7h-strict4-fewest scheduled 8 immediate 20 sessions 314 shortest ticks 7
+code-7h-radius5-four scheduled 8 immediate 19 sessions 303 shortest ticks 7
+code-7h-paper2 scheduled 8 immediate 18 sessions 292 shortest ticks 7
+code-7h-strict4 scheduled 8 immediate 19 sessions 301 shortest ticks 14
+code-7h-radius5 scheduled 8 immediate 18 sessions 292 shortest ticks 7
+table-7h-strict6 scheduled 8 immediate 17 sessions 329 shortest ticks 7
+table-7h-strict8 scheduled 8 immediate 19 sessions 316 shortest ticks 7

@@ -1,0 +1,24 @@
+code-7h-strict4-frontier  347 trips, 21 buses, span [300,1517), transfers 31/797, min wait 0, min charge 0, overnight slack 785/7
+shifts 10 5 5 10 0 0 0 0 changed lines 4 departures 93 absolute minutes 780
+table-7h-paper5-fewest  349 trips, 21 buses, span [300,1522), transfers 31/797, min wait 0, min charge 0, overnight slack 1264/7
+shifts 10 10 5 10 0 0 0 -10 changed lines 5 departures 142 absolute minutes 1345
+code-7h-paper2-fewest  347 trips, 21 buses, span [300,1517), transfers 31/797, min wait 0, min charge 0, overnight slack 870/7
+shifts 0 0 10 0 0 0 0 -10 changed lines 2 departures 64 absolute minutes 640
+code-7h-paper2-line-minutes  347 trips, 21 buses, span [300,1517), transfers 31/798, min wait 0, min charge 0, overnight slack 1070/7
+shifts 0 0 0 0 0 0 -5 -10 changed lines 2 departures 99 absolute minutes 740
+code-7h-strict4-minutes  347 trips, 21 buses, span [300,1517), transfers 31/797, min wait 0, min charge 0, overnight slack 355/7
+shifts 5 0 10 5 0 0 0 -5 changed lines 4 departures 127 absolute minutes 710
+code-7h-strict4-fewest  347 trips, 21 buses, span [300,1517), transfers 31/797, min wait 0, min charge 0, overnight slack 680/7
+shifts 10 10 10 10 0 0 0 0 changed lines 4 departures 93 absolute minutes 930
+code-7h-radius5-four  347 trips, 21 buses, span [300,1517), transfers 31/798, min wait 0, min charge 0, overnight slack 796/7
+shifts 5 0 0 5 0 0 -5 -5 changed lines 4 departures 162 absolute minutes 810
+code-7h-paper2  347 trips, 21 buses, span [300,1517), transfers 31/798, min wait 0, min charge 0, overnight slack 668/7
+shifts 0 0 0 0 0 0 -10 -10 changed lines 2 departures 99 absolute minutes 990
+code-7h-strict4  347 trips, 21 buses, span [300,1517), transfers 31/801, min wait 0, min charge 0, overnight slack 681/7
+shifts 10 10 0 10 0 0 0 -5 changed lines 4 departures 127 absolute minutes 1025
+code-7h-radius5  347 trips, 21 buses, span [305,1522), transfers 31/794, min wait 0, min charge 0, overnight slack 668/7
+shifts 5 5 5 5 5 5 -5 -5 changed lines 8 departures 347 absolute minutes 1735
+table-7h-strict6  349 trips, 21 buses, span [300,1522), transfers 31/794, min wait 0, min charge 0, overnight slack 851/7
+shifts 10 10 10 10 0 0 -5 -5 changed lines 6 departures 193 absolute minutes 1430
+table-7h-strict8  349 trips, 21 buses, span [295,1527), transfers 31/794, min wait 0, min charge 0, overnight slack 820/7
+shifts 10 10 10 10 5 -5 -5 -5 changed lines 8 departures 349 absolute minutes 2210

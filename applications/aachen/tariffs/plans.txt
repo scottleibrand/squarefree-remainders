@@ -1,0 +1,12 @@
+code-7h-strict4-frontier  347 trips, 21 buses, span [300,1517), transfers 31/797, min wait 0, min charge 0, overnight slack 785/7
+table-7h-paper5-fewest  349 trips, 21 buses, span [300,1522), transfers 31/797, min wait 0, min charge 0, overnight slack 1264/7
+code-7h-paper2-fewest  347 trips, 21 buses, span [300,1517), transfers 31/797, min wait 0, min charge 0, overnight slack 870/7
+code-7h-paper2-line-minutes  347 trips, 21 buses, span [300,1517), transfers 31/798, min wait 0, min charge 0, overnight slack 1070/7
+code-7h-strict4-minutes  347 trips, 21 buses, span [300,1517), transfers 31/797, min wait 0, min charge 0, overnight slack 355/7
+code-7h-strict4-fewest  347 trips, 21 buses, span [300,1517), transfers 31/797, min wait 0, min charge 0, overnight slack 680/7
+code-7h-radius5-four  347 trips, 21 buses, span [300,1517), transfers 31/798, min wait 0, min charge 0, overnight slack 796/7
+code-7h-paper2  347 trips, 21 buses, span [300,1517), transfers 31/798, min wait 0, min charge 0, overnight slack 668/7
+code-7h-strict4  347 trips, 21 buses, span [300,1517), transfers 31/801, min wait 0, min charge 0, overnight slack 681/7
+code-7h-radius5  347 trips, 21 buses, span [305,1522), transfers 31/794, min wait 0, min charge 0, overnight slack 668/7
+table-7h-strict6  349 trips, 21 buses, span [300,1522), transfers 31/794, min wait 0, min charge 0, overnight slack 851/7
+table-7h-strict8  349 trips, 21 buses, span [295,1527), transfers 31/794, min wait 0, min charge 0, overnight slack 820/7

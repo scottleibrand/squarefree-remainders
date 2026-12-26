@@ -42,7 +42,7 @@ def audit(folder, path):
         delta = min(observed[l])[0] - min(intended[l])[0]
         assert sorted(observed[l]) == [(s + delta, t + delta) for s, t in intended[l]]
         assert not delta % 5 and abs(delta) <= 10
-        if "paper" not in opts:
+        if not any(opt.startswith("paper") for opt in opts):
             assert 2 * abs(delta) <= intended[l][1][0] - intended[l][0][0]
         offsets.append(delta)
     assert bool(any(offsets)) == bool(opts)
@@ -89,7 +89,7 @@ def audit(folder, path):
 
 if __name__ == "__main__":
     assert __debug__
-    for folder in ["overnight", "charging", "retiming"]:
+    for folder in ["overnight", "charging", "retiming", "tariffs"]:
         path = (
             Path(sys.argv[1])
             if len(sys.argv) > 1 and folder == "charging"
