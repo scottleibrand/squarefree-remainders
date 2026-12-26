@@ -1,5 +1,7 @@
 # Squarefree tuples of growing size with error exponent 423/709
 
+[Zenodo DOI 10.5281/zenodo.25648746](https://doi.org/10.5281/zenodo.25648746) · [Research page](https://scottleibrand.github.io/squarefree-remainders/squarefree-tuples/)
+
 How often are several shifts of the same integer all squarefree? This includes consecutive squarefree triples, fixed r-tuples, and sets of shifts that grow with the cutoff. The error bound also applies to the joint distribution of the prime squares dividing the shifted integers.
 
 [Lean statement](TupleQuestion.lean) · [Standalone proof](Standalone.lean#L10380) · [Uniform bound](Standalone.lean#L10223) · [Verification](#verification)

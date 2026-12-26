@@ -28,7 +28,7 @@ The failure proportion converges exactly when no finite covering by odd prime-sq
 
 For each fixed β > 5/8, the original Erdős #11 exception count is O(X^β) exactly when the count of odd inputs failing at any eligible number of distinct positive powers is O(X^β). The original count permits 1. Exact-k sums start at 2 and require 1 ≤ k ≤ H−2. At 5/8 allow positive slack.
 
-[Source](erdos-transfer/statements/PairEndConclusion.lean) · [Release](https://github.com/scottleibrand/squarefree-remainders/releases/tag/erdos-transfer-v1.0.0)
+[Source](erdos-transfer/statements/PairEndConclusion.lean) · [Zenodo DOI 10.5281/zenodo.25648385](https://doi.org/10.5281/zenodo.25648385) · [Release](https://github.com/scottleibrand/squarefree-remainders/releases/tag/erdos-transfer-v1.0.0)
 
 ### [Long runs of nonsquarefree remainders in shorter intervals](run-spacing/README.md)
 
@@ -72,7 +72,7 @@ The count of squarefree pairs n and n+h has error O(x^(36/65+ε)) for fixed posi
 
 Uniform error bound for simultaneous squarefree shifts, including squarefree triples and r-tuples. The same bound controls every bounded statistic of the joint prime-square residue record. Includes an independent Lean statement and a self-contained proof. For suitable M and γ > 1 require h^M ≤ X and at most D floor(log₂ X)^γ nonnegative shifts. Error O(X^(423/709+ε)).
 
-[Source](squarefree-tuples/Standalone.lean)
+[Source](squarefree-tuples/Standalone.lean) · [Zenodo DOI 10.5281/zenodo.25648746](https://doi.org/10.5281/zenodo.25648746)
 
 ### [Growth thresholds for power-free translates](power-free-translates/README.md)
 
@@ -92,19 +92,19 @@ Strict and relaxed residue covering endpoints coincide at each of the seven prim
 
 Exact minimum product of set sizes for two sets covering all signed differences in a rectangular integer grid. For a single sparse ruler in {0, …, N}ᵈ at fixed N ≥ 1, the d-th root of the minimum mark count tends to √(2N+2). Full signed difference set. The growth limit fixes the side length as dimension increases.
 
-[Source](sparse-rulers/Grid.lean)
+[Source](sparse-rulers/Grid.lean) · [Zenodo DOI 10.5281/zenodo.25648769](https://doi.org/10.5281/zenodo.25648769)
 
 ### [ISAC radar codebooks and transmitter selection](../applications/radar/README.md)
 
 Exact maximum with four active transmitters when 3r < M ≤ 4r. With 25 transmitters, 531 receivers and 1594 virtual positions, a gapped layout encodes 15 bits with seven active. Full contiguous sum co-array. Physical spans differ. Three finite checks trust the Lean compiler.
 
-[Source](../applications/radar/Results.lean)
+[Source](../applications/radar/Results.lean) · [Zenodo DOI 10.5281/zenodo.25648282](https://doi.org/10.5281/zenodo.25648282)
 
 ### [Aachen electric bus scheduling and timetabling](../applications/aachen/README.md)
 
 The five-line instance needs exactly 21 buses with no timetable change. In the 347-trip daytime charging case at seven hours, retiming lowers the minimum from 22 to 21. Separate input variants and Java shift constraints. Uses executable certificates and Java replay.
 
-[Source](../applications/aachen/five.py)
+[Source](../applications/aachen/five.py) · [Zenodo DOI 10.5281/zenodo.25648455](https://doi.org/10.5281/zenodo.25648455)
 
 ## Related project
 

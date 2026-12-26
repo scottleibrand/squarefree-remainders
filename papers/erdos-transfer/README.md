@@ -1,5 +1,7 @@
 # Squarefree remainders after subtracting one power of two or several
 
+[Zenodo DOI 10.5281/zenodo.25648385](https://doi.org/10.5281/zenodo.25648385) · [Research page](https://scottleibrand.github.io/squarefree-remainders/erdos-transfer/)
+
 Suppose we could bound how often an odd number fails the test in [Erdős problem 11](https://www.erdosproblems.com/11). What would that tell us about subtracting **exactly** two powers of two, or three, or many more?
 
 For any fixed exponent above $5/8$, the same bound would hold even if we count every input that fails at *any* eligible number of powers. The reverse implication also holds. This comparison uses the sieve behind [the uniform squarefree pair estimate](https://doi.org/10.5281/zenodo.25646957).

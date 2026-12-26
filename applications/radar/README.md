@@ -1,5 +1,7 @@
 # How many transmitter selections preserve every virtual position?
 
+[Zenodo DOI 10.5281/zenodo.25648282](https://doi.org/10.5281/zenodo.25648282) · [Research page](https://scottleibrand.github.io/squarefree-remainders/radar/)
+
 Consider an array with fixed transmitters and receivers. A transmitter at $x$ and a receiver at $y$ provide a virtual position $x+y$. Can we convey information by choosing which transmitters to activate, while preserving **every** virtual position? Two results below concern the optimization in [Rajamäki and Pal, Asilomar 2024, equation (5) and section 4](https://arxiv.org/pdf/2412.21002#page=3). The first gives an exact maximum for a family of parameters. The second exhibits a case where receiver gaps change the number of bits available from one selection.
 
 [Lean statements](Results.lean) · [Proof checks](replay.txt) · [Replay instructions](#verification)

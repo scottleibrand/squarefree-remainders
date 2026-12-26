@@ -1,5 +1,7 @@
 # When changing the timetable saves a bus
 
+[Zenodo DOI 10.5281/zenodo.25648455](https://doi.org/10.5281/zenodo.25648455) · [Research page](https://scottleibrand.github.io/squarefree-remainders/aachen/)
+
 The [five-line Aachen example](https://github.com/JennySegschneider/Timetabling_and_EVSP/blob/0630d9c7129d57a490b5b74945825e13189de5e0/README.md#L142-L156) describes 23 buses as optimal after changing departure times. **Exactly 21 buses suffice with every departure unchanged.** The [assignment](charging/plans/five-3h.csv) covers all 170 trips. Even if each line could move independently by up to 30 minutes, 20 buses would be insufficient.
 
 [Check the short proof](Five-lines.md) or run `python3 -I five.py` from this directory. The check uses only the Python standard library. [Independent replay](Verification.md) also covers the authors’ Java implementation.

@@ -80,7 +80,9 @@
       "classes",
       "cost"
     ],
-    "url": "https://scottleibrand.github.io/squarefree-remainders/erdos-transfer/"
+    "url": "https://scottleibrand.github.io/squarefree-remainders/erdos-transfer/",
+    "doi": "10.5281/zenodo.25648385",
+    "doi_url": "https://doi.org/10.5281/zenodo.25648385"
   },
   {
     "title": "A uniform 5/8 error exponent for sums and differences of squarefree numbers",
@@ -301,7 +303,9 @@
       "progressions",
       "property-q"
     ],
-    "url": "https://scottleibrand.github.io/squarefree-remainders/squarefree-tuples/"
+    "url": "https://scottleibrand.github.io/squarefree-remainders/squarefree-tuples/",
+    "doi": "10.5281/zenodo.25648746",
+    "doi_url": "https://doi.org/10.5281/zenodo.25648746"
   },
   {
     "title": "Sparse rulers in integer grids",
@@ -332,7 +336,9 @@
     "related": [
       "radar"
     ],
-    "url": "https://scottleibrand.github.io/squarefree-remainders/sparse-rulers/"
+    "url": "https://scottleibrand.github.io/squarefree-remainders/sparse-rulers/",
+    "doi": "10.5281/zenodo.25648769",
+    "doi_url": "https://doi.org/10.5281/zenodo.25648769"
   },
   {
     "title": "One squarefree residue class per block suffices",
@@ -533,7 +539,9 @@
       "Radar.fifteenBits"
     ],
     "license": "Apache-2.0",
-    "url": "https://scottleibrand.github.io/squarefree-remainders/radar/"
+    "url": "https://scottleibrand.github.io/squarefree-remainders/radar/",
+    "doi": "10.5281/zenodo.25648282",
+    "doi_url": "https://doi.org/10.5281/zenodo.25648282"
   },
   {
     "id": "aachen",
@@ -554,6 +562,8 @@
     ],
     "declarations": [],
     "license": "Apache-2.0",
-    "url": "https://scottleibrand.github.io/squarefree-remainders/aachen/"
+    "url": "https://scottleibrand.github.io/squarefree-remainders/aachen/",
+    "doi": "10.5281/zenodo.25648455",
+    "doi_url": "https://doi.org/10.5281/zenodo.25648455"
   }
 ]

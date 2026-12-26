@@ -61,7 +61,10 @@ for topic, keys in groups.items():
         e = entries[key]
         slug = e['url'][len(SITE):].rstrip('/')
         assert slug and '/' not in slug and e['url']==SITE+slug+'/'
-        home += item(key)
+        row = item(key)
+        if e.get('doi_url'):
+            row = row.removesuffix('</li>') + ' · ' + link(e['doi_url'], 'DOI') + '</li>'
+        home += row
         guide = path(e['instructions'])
         directory = guide.rpartition('/')[0]
         files = list(dict.fromkeys([path(s) for s in e['sources']] +
@@ -72,7 +75,7 @@ for topic, keys in groups.items():
             links.append(link(GH+'/blob/main/'+path(e['pdf']),'Paper (PDF)'))
         for field, name in [('doi_url','Zenodo'),('release','Release')]:
             if e.get(field):
-                links.append(link(e[field],name))
+                links.append(link(e[field], 'Zenodo DOI ' + e['doi'] if field == 'doi_url' else name))
         body = '<p class="links">'+' · '.join(links)+'</p><h2>Scope</h2><p>'+esc(e['scope'])+'</p>'
         body += '<h2>Verification</h2>'
         if key in quick:

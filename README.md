@@ -8,20 +8,20 @@ Can every odd integer greater than one be written as a positive squarefree integ
 
 - **How long can the first attempts fail?** We computed [a(14) and a(15) of OEIS A377587](A377587.md). Lean checks the examples. Minimality also relies on the [exhaustive search](REPRODUCE.md).
 - **How frequently do attempts succeed?** See the [limiting distribution](papers/one-power-law/), [long runs](papers/run-spacing/) and [comparison with Towell](papers/towell/).
-- **What changes when we subtract several powers?** See the [exception-count equivalence](papers/erdos-transfer/), [two omissions](papers/two-omission/) and two criteria using [one residue class](papers/exception-tests/Single-class.md) or [partial coverings](papers/exception-tests/Cover-cost.md).
+- **What changes when we subtract several powers?** See the [exception-count equivalence](papers/erdos-transfer/) · [DOI](https://doi.org/10.5281/zenodo.25648385), [two omissions](papers/two-omission/) and two criteria using [one residue class](papers/exception-tests/Single-class.md) or [partial coverings](papers/exception-tests/Cover-cost.md).
 
 ## Squarefree correlations and sieve methods
 
-- [Pairs in progressions](papers/squarefree-pairs/) · [Uniform estimates for sums and differences](papers/uniform-pairs/) · [Tuples of growing size](papers/squarefree-tuples/)
+- [Pairs in progressions](papers/squarefree-pairs/) · [Uniform estimates for sums and differences](papers/uniform-pairs/) · [Tuples of growing size](papers/squarefree-tuples/) · [DOI](https://doi.org/10.5281/zenodo.25648746)
 - [Power-free translates and Property Q](papers/power-free-translates/) · [Exact prime covering endpoints](papers/prime-coverings/)
 
 ## Applications
 
 | Question | Evidence |
 | --- | --- |
-| [How many active transmitters preserve a contiguous radar sum co-array?](applications/radar/) | Lean proofs and finite checks for ISAC codebooks |
-| [When does a timetable change save a bus in Aachen?](applications/aachen/) | Schedules, lower bounds and Java replay |
-| [How many marks does a sparse ruler need in high dimensions?](papers/sparse-rulers/) | Lean proofs of the finite bounds and limiting growth rate |
+| [How many active transmitters preserve a contiguous radar sum co-array?](applications/radar/) · [DOI](https://doi.org/10.5281/zenodo.25648282) | Lean proofs and finite checks for ISAC codebooks |
+| [When does a timetable change save a bus in Aachen?](applications/aachen/) · [DOI](https://doi.org/10.5281/zenodo.25648455) | Schedules, lower bounds and Java replay |
+| [How many marks does a sparse ruler need in high dimensions?](papers/sparse-rulers/) · [DOI](https://doi.org/10.5281/zenodo.25648769) | Lean proofs of the finite bounds and limiting growth rate |
 
 ## Further reading
 

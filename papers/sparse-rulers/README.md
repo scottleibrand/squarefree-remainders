@@ -1,5 +1,7 @@
 # Sparse rulers in integer grids
 
+[Zenodo DOI 10.5281/zenodo.25648769](https://doi.org/10.5281/zenodo.25648769) · [Research page](https://scottleibrand.github.io/squarefree-remainders/sparse-rulers/)
+
 How many marks on a grid do you need to measure every possible displacement? A displacement records the signed change along each axis. For example, moving two units right and one unit down measures (2, −1).
 
 First allow separate sets of starting marks B and ending marks A. On a **3 × 3 grid**, the nine points give 25 possible displacements, so counting alone requires at least 25 ordered pairs. The exact minimum is **36 pairs**. Take the six points on the top and bottom rows for A and the six on the left and right columns for B. Each horizontal displacement is available because the starting column is an endpoint and the ending column is unrestricted. The vertical choices work in reverse, independently.
