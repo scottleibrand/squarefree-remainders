@@ -1,12 +1,13 @@
 # Squarefree remainders and related research
 
-[Browse all 16 results](https://scottleibrand.github.io/squarefree-remainders/) · [Research catalog](papers/) · [Machine-readable index](papers/index.json) · [Proof reuse guide](REUSE.md)
+[Browse all results](https://scottleibrand.github.io/squarefree-remainders/) · [Research catalog](papers/) · [Machine-readable index](papers/index.json) · [Proof reuse guide](REUSE.md)
 
 ## Erdős problem 11
 
 Can every odd integer greater than one be written as a positive squarefree integer plus a positive power of two? The question remains open.
 
 - **How long can the first attempts fail?** We computed [a(14) and a(15) of OEIS A377587](A377587.md). Lean checks the examples. Minimality also relies on the [exhaustive search](REPRODUCE.md).
+- **Longer failure runs.** See the [upper bounds for a(18) and a(19)](papers/squarefree-windows/) and [exact prime counts for 60–66 failures](papers/squarefree-windows/Covers.md).
 - **How frequently do attempts succeed?** See the [limiting distribution](papers/one-power-law/), [long runs](papers/run-spacing/) and [comparison with Towell](papers/towell/).
 - **What changes when we subtract several powers?** See the [exception-count equivalence](papers/erdos-transfer/) · [DOI](https://doi.org/10.5281/zenodo.25648385), [two omissions](papers/two-omission/) and two criteria using [one residue class](papers/exception-tests/Single-class.md) or [partial coverings](papers/exception-tests/Cover-cost.md).
 

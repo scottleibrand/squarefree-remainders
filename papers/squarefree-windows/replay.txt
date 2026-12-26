@@ -1,0 +1,38 @@
+18 223017588458225161538135083 [13, 17, 5, 3, 47, 31, 137, 109, 11, 3, 29, 23, 19, 61, 37, 3, 7, 107]
+19 458131698095400953288132771 [3, 37, 359, 7, 31, 29, 3, 17, 11, 23, 43, 5, 3, 13, 89, 53, 19, 103, 3]
+60 47
+61 47
+62 47
+63 48
+64 49
+65 49
+66 50
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Checking Model
+Checking CertLucas
+Checking CertBound
+Checking Gaps
+Checking Records
+'CloseRecords.result18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CloseRecords.result19' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Capacity
+'SquareCost.need49' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareCost.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Rigidity
+'Rigid.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Witnesses
+Checking Results
+'CloseRecords.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareCost.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareCost.phases' depends on axioms: [propext, Classical.choice, Quot.sound]
+Eight axiom checks passed
+replaying Results
+replaying Witnesses
+replaying Rigidity
+replaying Capacity
+replaying Records
+replaying Gaps
+replaying CertBound
+replaying CertLucas
+replaying Model
+Kernel replay passed

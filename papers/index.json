@@ -570,7 +570,9 @@
     ],
     "related": [
       "law",
-      "spacing"
+      "spacing",
+      "upper-bounds",
+      "window-costs"
     ],
     "instructions": "../REPRODUCE.md",
     "sources": [
@@ -667,5 +669,81 @@
       ],
       "date": "2026-12-26"
     }
+  },
+  {
+    "id": "upper-bounds",
+    "title": "Smaller upper bounds for OEIS A377587 at 18 and 19",
+    "summary": "a(18) ≤ 223017588458225161538135083 and a(19) ≤ 458131698095400953288132771. The first successful exponents for these inputs are 19 and 20.",
+    "scope": "Both bounds improve on the common bound 515708506729544668942859993 in Towell’s evidence for positive exponents. Minimality remains open here.",
+    "version": "1.0.0",
+    "date": "2026-12-26",
+    "license": "Apache-2.0",
+    "lean": "4.35.0",
+    "mathlib": "v4.35.0",
+    "instructions": "squarefree-windows/README.md",
+    "sources": [
+      "squarefree-windows/lean/Records.lean",
+      "squarefree-windows/lean/Results.lean",
+      "squarefree-windows/check.py",
+      "squarefree-windows/replay.sh",
+      "squarefree-windows/replay.txt"
+    ],
+    "declarations": [
+      "CloseRecords.result18",
+      "CloseRecords.result19",
+      "CloseRecords.bounds"
+    ],
+    "keywords": [
+      "OEIS A377587",
+      "Erdős problem 11",
+      "Towell",
+      "squarefree remainders"
+    ],
+    "related": [
+      "search",
+      "window-costs"
+    ],
+    "url": "https://scottleibrand.github.io/squarefree-remainders/a377587-bounds/",
+    "release": "https://github.com/scottleibrand/squarefree-remainders/releases/tag/squarefree-windows-v1.0.0"
+  },
+  {
+    "id": "window-costs",
+    "title": "Minimum numbers of distinct prime squares for 60–66 consecutive failures",
+    "summary": "For lengths 60 through 66 the exact counts are 47, 47, 47, 48, 49, 49 and 50. A 47-prime cover of length 62 requires n ≡ 29 or 202 modulo 225.",
+    "scope": "Choose odd n > 2ᵏ and minimize the number of distinct odd primes whose squares account for every failure at exponents 1 through k.",
+    "version": "1.0.0",
+    "date": "2026-12-26",
+    "license": "Apache-2.0",
+    "lean": "4.35.0",
+    "mathlib": "v4.35.0",
+    "instructions": "squarefree-windows/Covers.md",
+    "sources": [
+      "squarefree-windows/lean/Results.lean",
+      "squarefree-windows/lean/Capacity.lean",
+      "squarefree-windows/lean/Rigidity.lean",
+      "squarefree-windows/lean/Witnesses.lean",
+      "squarefree-windows/lean/Gaps.lean",
+      "squarefree-windows/check.py",
+      "squarefree-windows/replay.sh",
+      "squarefree-windows/replay.txt"
+    ],
+    "declarations": [
+      "SquareCost.table",
+      "SquareCost.phases",
+      "SquareCost.capacity",
+      "SquareCost.need49"
+    ],
+    "keywords": [
+      "prime-square covers",
+      "OEIS A377587",
+      "multiplicative order",
+      "Chinese remainder theorem"
+    ],
+    "related": [
+      "search",
+      "upper-bounds"
+    ],
+    "url": "https://scottleibrand.github.io/squarefree-remainders/square-covers/",
+    "release": "https://github.com/scottleibrand/squarefree-remainders/releases/tag/squarefree-windows-v1.0.0"
   }
 ]

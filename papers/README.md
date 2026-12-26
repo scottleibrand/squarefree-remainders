@@ -12,6 +12,14 @@ a(14) = 218243035014578023 and a(15) = 2196376850869726373. Lean checks the exam
 
 [Source](../A15/lean/Minimum15.lean) · [DOI 10.5281/zenodo.25386889](https://doi.org/10.5281/zenodo.25386889) · [PDF](../paper/main.pdf)
 
+### [Smaller upper bounds for OEIS A377587 at 18 and 19](squarefree-windows/README.md)
+
+a(18) ≤ 223017588458225161538135083 and a(19) ≤ 458131698095400953288132771. The first successful exponents for these inputs are 19 and 20. Both bounds improve on the common bound 515708506729544668942859993 in Towell’s evidence for positive exponents. Minimality remains open here.
+
+### [Minimum numbers of distinct prime squares for 60–66 consecutive failures](squarefree-windows/Covers.md)
+
+For lengths 60 through 66 the exact counts are 47, 47, 47, 48, 49, 49 and 50. A 47-prime cover of length 62 requires n ≡ 29 or 202 modulo 225. Choose odd n > 2ᵏ and minimize the number of distinct odd primes whose squares account for every failure at exponents 1 through k.
+
 ### [How often does a power of two leave a squarefree remainder?](one-power-law/README.md)
 
 The fraction of positive powers of two leaving a squarefree remainder has a limiting distribution on odd inputs. Its mean is 8/π². A point mass can occur only at zero. Uniform odd inputs and positive exponents. A zero density of failures would still permit individual exceptions.

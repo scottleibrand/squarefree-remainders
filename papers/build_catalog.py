@@ -9,7 +9,7 @@ SITE = 'https://scottleibrand.github.io/squarefree-remainders/'
 GH = 'https://github.com/scottleibrand/squarefree-remainders'
 SNAP = '94caf5269f15fbc85d3edae981dc1185a9cc13fd'
 groups = {
-    'Erdős problem 11 and powers of two': 'search law spacing towell transfer omissions classes cost',
+    'Erdős problem 11 and powers of two': 'search upper-bounds window-costs law spacing towell transfer omissions classes cost',
     'Squarefree correlations and sieve methods': 'uniform progressions tuples property-q coverings',
     'Discrete geometry and scheduling': 'rulers radar aachen',
 }
