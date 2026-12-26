@@ -2,6 +2,8 @@
 
 26 December 2026 · Computational research draft for independent review
 
+**[Weighted follow-up and replay](weighted.md)** · Seven of the 19 starts have stronger necessary gap bounds under the Pérez–Afwallah comparisons. The largest gain is 72 gaps in 371. The original local minima below are unchanged.
+
 ## Main result
 
 Let L = 55,440 = 720 × 7 × 11. Among the divisors m of L with m+1 prime and m ≥ 4, choose any subset and one residue per chosen modulus. Let G count the residues modulo L that survive these classes.
