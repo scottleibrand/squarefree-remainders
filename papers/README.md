@@ -2,6 +2,10 @@
 
 Each preprint includes a standalone proof project. The [machine-readable index](index.json) lists files, theorem names and pinned versions.
 
+## [Two bounds for waiting for a squarefree remainder](towell/README.md)
+
+A comparison with Towell’s Theorems 3 and 5. The [Lean proof](towell/lean/TowellSignedConclusion.lean) covers labelled prime-square observations. The first-occurrence bound follows from the spacing paper below.
+
 ## [Long runs of nonsquarefree remainders in shorter intervals](run-spacing/README.md)
 
 A bound on the first odd integer for which subtracting each of the first L positive powers of two leaves a nonsquarefree remainder. Lean verifies the finite estimates, including the harmonic averaging step. The asymptotic theorem is proved in the paper.

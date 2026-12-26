@@ -205,5 +205,32 @@
     ],
     "instructions": "run-spacing/README.md",
     "pdf": "run-spacing/runs.pdf"
+  },
+  {
+    "title": "Two bounds for waiting for a squarefree remainder",
+    "summary": "The labelled error exponent improves from 2/3 to 28/43 with arbitrarily small positive slack. The first-occurrence bound improves strictly for positive covering density parameter ρ.",
+    "license": "Apache-2.0",
+    "lean": "4.35.0",
+    "mathlib": "v4.35.0",
+    "sources": [
+      "towell/lean/TowellAllConclusion.lean",
+      "towell/lean/TowellAllStatement.lean",
+      "towell/lean/TowellConclusion.lean",
+      "towell/lean/TowellInterval.lean",
+      "towell/lean/TowellLabels.lean",
+      "towell/lean/TowellLimit.lean",
+      "towell/lean/TowellModel.lean",
+      "towell/lean/TowellRotate.lean",
+      "towell/lean/TowellSignedConclusion.lean",
+      "towell/lean/TowellSignedLabels.lean",
+      "towell/lean/TowellSignedStatement.lean",
+      "towell/lean/TowellStatement.lean",
+      "towell/lean/TowellTail.lean",
+      "towell/lean/TowellTranslate.lean"
+    ],
+    "declarations": [
+      "TowellSignedStatement.result"
+    ],
+    "instructions": "towell/README.md"
   }
 ]

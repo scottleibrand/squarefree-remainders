@@ -10,6 +10,7 @@
 
 **Related Lean 4 papers and theorems** · [Theorem index](papers/index.json)
 
+- [Two bounds for waiting for a squarefree remainder](papers/towell/) · Comparison with Towell · [Lean proof](papers/towell/lean/TowellSignedConclusion.lean)
 - [Long runs of nonsquarefree remainders in shorter intervals](papers/run-spacing/) · [PDF](papers/run-spacing/runs.pdf)
 - [How often does a power of two leave a squarefree remainder?](papers/one-power-law/)
 - [Exact odd-prime residue covering endpoints from 61 to 89](papers/prime-coverings/)
