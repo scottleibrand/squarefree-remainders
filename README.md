@@ -23,6 +23,11 @@
 
 [From the Republic of Factors to Erdős problem 11](blog/republic-of-factors/README.md) follows the idea from a merchant’s packing slip to the search for a(15). It includes the four-part illustrated story and a downloadable EPUB.
 
+## Applications
+
+- [When changing the timetable saves a bus](applications/aachen/) — exact fleet sizes for the Aachen electric-bus benchmark, with schedules, lower bounds and Java replay instructions.
+- [Zarr v3 shard alignment in xarray](applications/regression-checks/xarray/) — reproducible example, candidate patch and tests.
+
 ## From fourteen to fifteen
 
 The first 15 positive exponents fail at **2196376850869726373**. Subtracting 2^16 succeeds. [Lean checks the example](A15/lean/Minimum15.lean) unconditionally. The minimum theorem uses two coverage assumptions, `Census14` for the earlier result and `MoreCoverage` for the extension.

@@ -1,0 +1,7 @@
+Five corruptions rejected.
+Physical, virtual and reversed tests agree, 4484 feasible, 1516 infeasible.
+code 180min simultaneous lower bound 19, physical energy window 29
+code 420min simultaneous lower bound 19, physical energy window 21
+table 180min simultaneous lower bound 20, physical energy window 29
+table 420min simultaneous lower bound 20, physical energy window 21
+five 180min simultaneous lower bound 14, physical energy window 20

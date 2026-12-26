@@ -1,0 +1,17 @@
+overnight code-16h 19 buses 347 trips min gap 0 min reserve 11 shifts 0 0 0 0 0 0 0 0
+overnight code-3h 97 buses 347 trips min gap 2 min reserve 0 shifts 0 0 0 0 0 0 0 0
+overnight code-7h 42 buses 347 trips min gap 0 min reserve 2 shifts 0 0 0 0 0 0 0 0
+overnight table-16h-early 19 buses 349 trips min gap 0 min reserve 7 shifts 0 0 0 0 -5 0 0 0
+overnight table-16h 20 buses 349 trips min gap 0 min reserve 52 shifts 0 0 0 0 0 0 0 0
+overnight table-3h 98 buses 349 trips min gap 1 min reserve 0 shifts 0 0 0 0 0 0 0 0
+overnight table-7h 42 buses 349 trips min gap 0 min reserve 2 shifts 0 0 0 0 0 0 0 0
+charging code-16h 19 buses 347 trips min gap 0 min reserve 1 shifts 0 0 0 0 0 0 0 0
+charging code-3h 31 buses 347 trips min gap 1 min reserve 1 shifts 0 0 0 0 0 0 0 0
+charging code-7h-shift 21 buses 347 trips min gap 0 min reserve 0 shifts 10 10 10 10 -5 0 -5 -5
+charging code-7h 22 buses 347 trips min gap 0 min reserve 43 shifts 0 0 0 0 0 0 0 0
+charging five-3h 21 buses 170 trips min gap 0 min reserve 0 shifts 0 0 0 0 0
+charging table-16h 20 buses 349 trips min gap 0 min reserve 53/3 shifts 0 0 0 0 0 0 0 0
+charging table-3h 31 buses 349 trips min gap 0 min reserve 0 shifts 0 0 0 0 0 0 0 0
+charging table-7h-paper 21 buses 349 trips min gap 0 min reserve 0 shifts 10 10 10 10 0 0 -10 -10
+charging table-7h 22 buses 349 trips min gap 0 min reserve 52/3 shifts 0 0 0 0 0 0 0 0
+retiming code-7h-six 21 buses 347 trips min gap 0 min reserve 0 shifts 10 10 10 10 0 0 -5 -5

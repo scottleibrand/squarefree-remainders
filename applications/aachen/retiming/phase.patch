@@ -1,0 +1,35 @@
+--- search.cpp
++++ snapped.cpp
+@@ -83,0 +84,14 @@
++    // Seven-hour runs only. Scale virtual times by 7 and round after adding
++    // each offset q. Select a binding cutoff near the end of the price window.
++    if (range!=420 || !is_sorted(s.begin(),s.end())) throw invalid_argument("Seven-hour chronological runs only.");
++    array<int,10> edge{};
++    for(int q=0; q<10; q++){
++        int bestSlack=10000000;
++        for(int t=stop*7/10-40; t<=stop*7/10+40; t++){
++            int slack=k*t;
++            for(int j=0; j<n; j++)
++                slack-=max(0,d[j]-max(0,(7*(s[j]+d[j]+180)+q)/10-t));
++            if(slack<bestSlack){edge[q]=t; bestSlack=slack;}
++        }
++    }
++    auto room=[&](int f,int q){return max(0,edge[q]-(f+q)/10);};
+@@ -88,0 +103,3 @@
++        array<int,10> compulsory{};
++        for(int q=0; q<10; q++) for(int h=i+1; h<n; h++)
++            compulsory[q]+=max(0,d[h]-max(0,(7*(s[h]+d[h]+180)+q)/10-edge[q]));
+@@ -128,0 +146,5 @@
++            array<int,10> capacity{};
++            for(int q=0; q<10; q++){
++                for(int h=0; h<k; h++) capacity[q]+=room(max(b[h].full,7*s[i+1]),q);
++                capacity[q]-=compulsory[q];
++            }
+@@ -137,0 +160,7 @@
++                int left=100000;
++                for(int q=0; q<10; q++){
++                    int change=room(max(f+duration,7*s[i+1]),q)-room(max(f,7*s[i+1]),q);
++                    left=min(left,capacity[q]+change);
++                }
++                if(left<0) continue;
++                nextScore-=1000LL*left;

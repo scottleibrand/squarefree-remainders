@@ -1,0 +1,10 @@
+five-3h  170 trips, 21 buses, span [337,1517), transfers 7/114, min wait 0, min charge 0, overnight slack 141
+code-3h  347 trips, 31 buses, span [300,1517), transfers 31/801, min wait 1, min charge 1, overnight slack 202
+table-3h  349 trips, 31 buses, span [300,1522), transfers 31/801, min wait 0, min charge 0, overnight slack 134
+code-7h  347 trips, 22 buses, span [300,1517), transfers 31/801, min wait 0, min charge 43, overnight slack 1195/7
+table-7h  349 trips, 22 buses, span [300,1522), transfers 31/801, min wait 0, min charge 52/3, overnight slack 1111/7
+code-7h-shift  347 trips, 21 buses, span [300,1512), transfers 31/797, min wait 0, min charge 0, overnight slack 1097/7
+table-7h-paper  349 trips, 21 buses, span [300,1522), transfers 31/794, min wait 0, min charge 0, overnight slack 160
+code-16h  347 trips, 19 buses, span [300,1517), transfers 31/801, min wait 0, min charge 1, overnight slack 715/16
+table-16h  349 trips, 20 buses, span [300,1522), transfers 31/801, min wait 0, min charge 53/3, overnight slack 1361/16
+All regenerated charging CSVs match byte for byte.

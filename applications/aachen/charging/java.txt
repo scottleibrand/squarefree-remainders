@@ -1,0 +1,147 @@
+Compiled upstream 0630d9c7129d57a490b5b74945825e13189de5e0 23 Java sources
+five-3h 5 lines, 170 trips, ELECTRIC_BUS_RECHARGE, range=10800s, recharge=10800s
+Upstream transfers 7 line pairs, 114 arrivals
+FIRST_FIT 28  checker=true
+FIRST_FIT_DECREASING 29  checker=true
+ALL_COLORS_FIRST_FIT 24  checker=true
+ALL_COLORS_FIRST_FIT_DECREASING 24  checker=true
+STRICT_FIRST_FIT 24  checker=true
+STRICT_FIRST_FIT_DECREASING 24  checker=true
+Certificate accepted by BinPacking.test_feasability, 21 buses, max charge error 1.13e-13 drive-min
+code-3h 8 lines, 347 trips, ELECTRIC_BUS_RECHARGE, range=10800s, recharge=10800s
+Upstream transfers 31 line pairs, 801 arrivals
+FIRST_FIT 38  checker=true
+FIRST_FIT_DECREASING 42  checker=true
+ALL_COLORS_FIRST_FIT 34  checker=true
+ALL_COLORS_FIRST_FIT_DECREASING 33  checker=true
+STRICT_FIRST_FIT 37  checker=true
+STRICT_FIRST_FIT_DECREASING 35  checker=true
+Certificate accepted by BinPacking.test_feasability, 31 buses, max charge error 1.78e-13 drive-min
+table-3h 8 lines, 349 trips, ELECTRIC_BUS_RECHARGE, range=10800s, recharge=10800s
+Upstream transfers 31 line pairs, 801 arrivals
+FIRST_FIT 39  checker=true
+FIRST_FIT_DECREASING 47  checker=true
+ALL_COLORS_FIRST_FIT 34  checker=true
+ALL_COLORS_FIRST_FIT_DECREASING 34  checker=true
+STRICT_FIRST_FIT 36  checker=true
+STRICT_FIRST_FIT_DECREASING 35  checker=true
+Certificate accepted by BinPacking.test_feasability, 31 buses, max charge error 7.11e-14 drive-min
+code-7h 8 lines, 347 trips, ELECTRIC_BUS_RECHARGE, range=25200s, recharge=10800s
+Upstream transfers 31 line pairs, 801 arrivals
+FIRST_FIT 36  checker=true
+FIRST_FIT_DECREASING 36  checker=true
+ALL_COLORS_FIRST_FIT 23  checker=true
+ALL_COLORS_FIRST_FIT_DECREASING 23  checker=true
+STRICT_FIRST_FIT 25  checker=true
+STRICT_FIRST_FIT_DECREASING 24  checker=true
+Certificate accepted by BinPacking.test_feasability, 22 buses, max charge error 3.35e-11 drive-min
+table-7h 8 lines, 349 trips, ELECTRIC_BUS_RECHARGE, range=25200s, recharge=10800s
+Upstream transfers 31 line pairs, 801 arrivals
+FIRST_FIT 37  checker=true
+FIRST_FIT_DECREASING 37  checker=true
+ALL_COLORS_FIRST_FIT 24  checker=true
+ALL_COLORS_FIRST_FIT_DECREASING 24  checker=true
+STRICT_FIRST_FIT 25  checker=true
+STRICT_FIRST_FIT_DECREASING 24  checker=true
+Certificate accepted by BinPacking.test_feasability, 22 buses, max charge error 3.34e-11 drive-min
+code-7h-shift 8 lines, 347 trips, ELECTRIC_BUS_RECHARGE, range=25200s, recharge=10800s
+Upstream transfers 31 line pairs, 797 arrivals
+FIRST_FIT 35  checker=true
+FIRST_FIT_DECREASING 35  checker=true
+ALL_COLORS_FIRST_FIT 24  checker=true
+ALL_COLORS_FIRST_FIT_DECREASING 24  checker=true
+STRICT_FIRST_FIT 25  checker=true
+STRICT_FIRST_FIT_DECREASING 24  checker=true
+Certificate accepted by BinPacking.test_feasability, 21 buses, max charge error 3.35e-11 drive-min
+Paper-grid only, exceeding Java shift cap for 13A_
+Paper-grid only, exceeding Java shift cap for 13B_
+table-7h-paper 8 lines, 349 trips, ELECTRIC_BUS_RECHARGE, range=25200s, recharge=10800s
+Upstream transfers 31 line pairs, 794 arrivals
+FIRST_FIT 34  checker=true
+FIRST_FIT_DECREASING 34  checker=true
+ALL_COLORS_FIRST_FIT 24  checker=true
+ALL_COLORS_FIRST_FIT_DECREASING 24  checker=true
+STRICT_FIRST_FIT 25  checker=true
+STRICT_FIRST_FIT_DECREASING 24  checker=true
+Certificate accepted by BinPacking.test_feasability, 21 buses, max charge error 3.35e-11 drive-min
+code-16h 8 lines, 347 trips, ELECTRIC_BUS_RECHARGE, range=57600s, recharge=10800s
+Upstream transfers 31 line pairs, 801 arrivals
+FIRST_FIT 21  checker=true
+FIRST_FIT_DECREASING 21  checker=true
+ALL_COLORS_FIRST_FIT 20  checker=true
+ALL_COLORS_FIRST_FIT_DECREASING 20  checker=true
+STRICT_FIRST_FIT 19  checker=true
+STRICT_FIRST_FIT_DECREASING 21  checker=true
+Certificate accepted by BinPacking.test_feasability, 19 buses, max charge error 3.38e-11 drive-min
+table-16h 8 lines, 349 trips, ELECTRIC_BUS_RECHARGE, range=57600s, recharge=10800s
+Upstream transfers 31 line pairs, 801 arrivals
+FIRST_FIT 20  checker=true
+FIRST_FIT_DECREASING 20  checker=true
+ALL_COLORS_FIRST_FIT 20  checker=true
+ALL_COLORS_FIRST_FIT_DECREASING 20  checker=true
+STRICT_FIRST_FIT 20  checker=true
+STRICT_FIRST_FIT_DECREASING 21  checker=true
+Certificate accepted by BinPacking.test_feasability, 20 buses, max charge error 3.39e-11 drive-min
+code-3h 8 lines, 347 trips, ELECTRIC_BUS, range=10800s, recharge=10800s
+Upstream transfers 31 line pairs, 801 arrivals
+FIRST_FIT 118  checker=true
+FIRST_FIT_DECREASING 127  checker=true
+ALL_COLORS_FIRST_FIT 102  checker=true
+ALL_COLORS_FIRST_FIT_DECREASING 101  checker=true
+STRICT_FIRST_FIT 106  checker=true
+STRICT_FIRST_FIT_DECREASING 129  checker=true
+Certificate accepted by BinPacking.test_feasability, 97 buses, max charge error 3.73e-14 drive-min
+code-7h 8 lines, 347 trips, ELECTRIC_BUS, range=25200s, recharge=10800s
+Upstream transfers 31 line pairs, 801 arrivals
+FIRST_FIT 50  checker=true
+FIRST_FIT_DECREASING 51  checker=true
+ALL_COLORS_FIRST_FIT 42  checker=true
+ALL_COLORS_FIRST_FIT_DECREASING 43  checker=true
+STRICT_FIRST_FIT 47  checker=true
+STRICT_FIRST_FIT_DECREASING 45  checker=true
+Certificate accepted by BinPacking.test_feasability, 42 buses, max charge error 1.08e-13 drive-min
+code-16h 8 lines, 347 trips, ELECTRIC_BUS, range=57600s, recharge=10800s
+Upstream transfers 31 line pairs, 801 arrivals
+FIRST_FIT 27  checker=true
+FIRST_FIT_DECREASING 27  checker=true
+ALL_COLORS_FIRST_FIT 21  checker=true
+ALL_COLORS_FIRST_FIT_DECREASING 21  checker=true
+STRICT_FIRST_FIT 22  checker=true
+STRICT_FIRST_FIT_DECREASING 21  checker=true
+Certificate accepted by BinPacking.test_feasability, 19 buses, max charge error 3.77e-13 drive-min
+table-3h 8 lines, 349 trips, ELECTRIC_BUS, range=10800s, recharge=10800s
+Upstream transfers 31 line pairs, 801 arrivals
+FIRST_FIT 121  checker=true
+FIRST_FIT_DECREASING 133  checker=true
+ALL_COLORS_FIRST_FIT 101  checker=true
+ALL_COLORS_FIRST_FIT_DECREASING 101  checker=true
+STRICT_FIRST_FIT 106  checker=true
+STRICT_FIRST_FIT_DECREASING 129  checker=true
+Certificate accepted by BinPacking.test_feasability, 98 buses, max charge error 3.64e-14 drive-min
+table-7h 8 lines, 349 trips, ELECTRIC_BUS, range=25200s, recharge=10800s
+Upstream transfers 31 line pairs, 801 arrivals
+FIRST_FIT 52  checker=true
+FIRST_FIT_DECREASING 51  checker=true
+ALL_COLORS_FIRST_FIT 43  checker=true
+ALL_COLORS_FIRST_FIT_DECREASING 43  checker=true
+STRICT_FIRST_FIT 46  checker=true
+STRICT_FIRST_FIT_DECREASING 45  checker=true
+Certificate accepted by BinPacking.test_feasability, 42 buses, max charge error 1.47e-13 drive-min
+table-16h 8 lines, 349 trips, ELECTRIC_BUS, range=57600s, recharge=10800s
+Upstream transfers 31 line pairs, 801 arrivals
+FIRST_FIT 28  checker=true
+FIRST_FIT_DECREASING 28  checker=true
+ALL_COLORS_FIRST_FIT 21  checker=true
+ALL_COLORS_FIRST_FIT_DECREASING 22  checker=true
+STRICT_FIRST_FIT 20  checker=true
+STRICT_FIRST_FIT_DECREASING 21  checker=true
+Certificate accepted by BinPacking.test_feasability, 20 buses, max charge error 2.70e-13 drive-min
+table-16h-early 8 lines, 349 trips, ELECTRIC_BUS, range=57600s, recharge=10800s
+Upstream transfers 31 line pairs, 801 arrivals
+FIRST_FIT 27  checker=true
+FIRST_FIT_DECREASING 27  checker=true
+ALL_COLORS_FIRST_FIT 21  checker=true
+ALL_COLORS_FIRST_FIT_DECREASING 21  checker=true
+STRICT_FIRST_FIT 22  checker=true
+STRICT_FIRST_FIT_DECREASING 21  checker=true
+Certificate accepted by BinPacking.test_feasability, 19 buses, max charge error 2.49e-13 drive-min

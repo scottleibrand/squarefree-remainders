@@ -1,0 +1,19 @@
+five 180min ±0 [540,1373] [4738, 2796, 3309, 2852, 3695]  17390/833 -> 21
+five 180min ±30 [540,1373] [4717, 2738, 3288, 2822, 3695]  17260/833 -> 21
+code 180min ±0 [511,1337] [4676, 2775, 3262, 2795, 3660, 3370, 2135, 2644]  25317/826 -> 31
+code 180min ±30 [511,1337] [4626, 2768, 3202, 2736, 3656, 3369, 2070, 2534]  24961/826 -> 31
+table 180min ±0 [511,1337] [4676, 2775, 3262, 2795, 3656, 3370, 2145, 2644]  25323/826 -> 31
+table 180min ±30 [511,1337] [4626, 2768, 3202, 2736, 3656, 3369, 2110, 2534]  25001/826 -> 31
+code 420min ±0 [465,1366] [24078, 14221, 16462, 14571, 19688, 18182, 11459, 14022]  132683/6307 -> 22
+code 420min ±30 [465,1366] [23786, 14011, 16093, 14076, 19668, 18169, 10979, 13422]  130204/6307 -> 21
+table 420min ±0 [465,1366] [24078, 14221, 16462, 14571, 19688, 18182, 11636, 14022]  132860/6307 -> 22
+table 420min ±30 [465,1366] [23786, 14011, 16093, 14076, 19668, 18169, 11219, 13422]  130444/6307 -> 21
+five-3h  170 trips, 21 buses, span [337,1517), transfers 7/114, min wait 0, min charge 0, overnight slack 141
+code-3h  347 trips, 31 buses, span [300,1517), transfers 31/801, min wait 1, min charge 1, overnight slack 202
+table-3h  349 trips, 31 buses, span [300,1522), transfers 31/801, min wait 0, min charge 0, overnight slack 134
+code-7h  347 trips, 22 buses, span [300,1517), transfers 31/801, min wait 0, min charge 43, overnight slack 1195/7
+table-7h  349 trips, 22 buses, span [300,1522), transfers 31/801, min wait 0, min charge 52/3, overnight slack 1111/7
+code-7h-shift  347 trips, 21 buses, span [300,1512), transfers 31/797, min wait 0, min charge 0, overnight slack 1097/7
+table-7h-paper  349 trips, 21 buses, span [300,1522), transfers 31/794, min wait 0, min charge 0, overnight slack 160
+code-16h  347 trips, 19 buses, span [300,1517), transfers 31/801, min wait 0, min charge 1, overnight slack 715/16
+table-16h  349 trips, 20 buses, span [300,1522), transfers 31/801, min wait 0, min charge 53/3, overnight slack 1361/16

@@ -43,3 +43,7 @@ print(df.to_dict("records"))
 Column 2 changes from 30 to 20 and column 1 gets 30. [insert.patch](insert.patch) restricts the midpoint shortcut to a true interior insertion and computes the exclusive stop for exactly three labels. In this example converting the compact labels to an explicit index before assignment avoids the shortcut.
 
 Both pandas diffs target [4df45fc](https://github.com/pandas-dev/pandas/tree/4df45fc08a4dc25364f0c97fdf080666e8060836). Apply each independently to a clean tree with `git apply`. Local replay with temporary copies of pandas 3.1.2 reproduced 12 failing regression cases, then eight passed with insertion fixed and all 12 passed with both fixes. [Replay log](pandas.log) · [Version output](pandas-version.txt) · [pandas license](PANDAS-LICENSE)
+
+## Related checks
+
+[Zarr v3 shard alignment in xarray](xarray/) · [Candidate patch and tests](xarray/resolve.patch)

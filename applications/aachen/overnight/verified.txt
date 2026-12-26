@@ -1,0 +1,10 @@
+code 347 trips 17256 minutes 6977 points
+code-3h.csv 97 buses, bound 97 min gap 2 min remaining 0
+code-7h.csv 42 buses, bound 42 min gap 0 min remaining 2
+code-16h.csv 19 buses, bound 19 min gap 0 min remaining 11
+table 349 trips 17320 minutes 7001 points
+table-3h.csv 98 buses, bound 98 min gap 1 min remaining 0
+table-7h.csv 42 buses, bound 42 min gap 0 min remaining 2
+table-16h.csv 20 buses, bound 20 min gap 0 min remaining 52
+table-16h-early.csv 19 buses, bound 19 min gap 0 min remaining 7
+21 malformed schedules rejected

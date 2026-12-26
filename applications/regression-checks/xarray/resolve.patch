@@ -1,0 +1,145 @@
+diff --git a/xarray/backends/zarr.py b/xarray/backends/zarr.py
+index 5c320c6..e477cf2 100644
+--- a/xarray/backends/zarr.py
++++ b/xarray/backends/zarr.py
+@@ -1267,6 +1267,29 @@ class ZarrStore(AbstractWritableDataStore):
+         zarr_array = _put_attrs(zarr_array, attrs)
+         return zarr_array
+
++    def _prepare_write_chunks(
++        self,
++        v: Variable,
++        name: str,
++        chunks: tuple[int, ...],
++        region: tuple[slice, ...],
++        shape: tuple[int, ...],
++    ) -> Variable:
++        # Parallel writers must own disjoint physical chunks (shards for
++        # sharded arrays), even when the logical chunks are much smaller.
++        if self._align_chunks:
++            return grid_rechunk(v=v, enc_chunks=chunks, region=region)
++        if self._safe_chunks:
++            validate_grid_chunks_alignment(
++                nd_v_chunks=v.chunks,
++                enc_chunks=chunks,
++                region=region,
++                allow_partial_chunks=self._mode != "r+",
++                name=name,
++                backend_shape=shape,
++            )
++        return v
++
+     @override
+     def set_variables(
+         self,
+@@ -1365,37 +1388,16 @@ class ZarrStore(AbstractWritableDataStore):
+                 zarr_shape = zarr_array.shape
+             region = tuple(write_region[dim] for dim in dims)
+
+-            # When shards are specified, dask chunks must align with shard boundaries
+-            # (not just zarr chunk boundaries) to avoid data corruption during
+-            # parallel writes. See https://github.com/pydata/xarray/issues/10831
+-            effective_write_chunks = encoding.get("shards") or encoding["chunks"]
+-
+-            if self._align_chunks and isinstance(effective_write_chunks, tuple):
+-                v = grid_rechunk(
+-                    v=v,
+-                    enc_chunks=effective_write_chunks,
+-                    region=region,
+-                )
+-
+-            if self._safe_chunks and isinstance(effective_write_chunks, tuple):
+-                # the hard case
+-                # DESIGN CHOICE: do not allow multiple dask chunks on a single zarr chunk
+-                # (or shard, when sharding is enabled)
+-                # this avoids the need to get involved in zarr synchronization / locking
+-                # From zarr docs:
+-                #  "If each worker in a parallel computation is writing to a
+-                #   separate region of the array, and if region boundaries are perfectly aligned
+-                #   with chunk boundaries, then no synchronization is required."
+-                # TODO: incorporate synchronizer to allow writes from multiple dask
+-                # threads
+-                shape = zarr_shape or v.shape
+-                validate_grid_chunks_alignment(
+-                    nd_v_chunks=v.chunks,
+-                    enc_chunks=effective_write_chunks,
+-                    region=region,
+-                    allow_partial_chunks=self._mode != "r+",
+-                    name=name,
+-                    backend_shape=shape,
++            # Validate explicit shapes before creation. Leave the original
++            # encoding intact, including any sharding codec options.
++            write_chunks = encoding.get("shards") or encoding["chunks"]
++            if isinstance(write_chunks, Mapping):
++                write_chunks = write_chunks.get("shape")
++            if isinstance(write_chunks, list):
++                write_chunks = tuple(write_chunks)
++            if isinstance(write_chunks, tuple):
++                v = self._prepare_write_chunks(
++                    v, name, write_chunks, region, zarr_shape or v.shape
+                 )
+
+             if self._mode == "w" or name not in existing_keys:
+@@ -1418,6 +1420,17 @@ class ZarrStore(AbstractWritableDataStore):
+                     attrs=encoded_attrs,
+                 )
+
++            if not isinstance(write_chunks, tuple) and v.chunks:
++                # With automatic sharding only Zarr knows the final grid.
++                # Check it before scheduling any data writes.
++                v = self._prepare_write_chunks(
++                    v,
++                    name,
++                    zarr_array.shards or zarr_array.chunks,
++                    region,
++                    zarr_array.shape,
++                )
++
+             writer.add(v.data, zarr_array, region)
+
+     @override
+diff --git a/xarray/tests/backends/test_zarr.py b/xarray/tests/backends/test_zarr.py
+index d86445a..b0fb141 100644
+--- a/xarray/tests/backends/test_zarr.py
++++ b/xarray/tests/backends/test_zarr.py
+@@ -2157,6 +2157,40 @@ class TestDataArrayToZarr:
+             assert_identical(arr, loaded_da)
+
+
++@requires_zarr
++@requires_dask
++@pytest.mark.parametrize(
++    "shards",
++    [
++        [32],
++        {"shape": (32,), "index_location": "start"},
++        pytest.param(
++            "auto",
++            marks=pytest.mark.filterwarnings(
++                "ignore:Automatic shard shape inference is experimental"
++            ),
++        ),
++    ],
++)
++def test_sharded_write_uses_physical_grid(tmp_path: Path, shards: Any) -> None:
++    values = DataArray(np.arange(1, 257, dtype=np.int32), dims="x", name="foo")
++    source = values.chunk(x=8)
++    encoding = {"foo": {"chunks": (8,), "shards": shards}}
++    with zarr.config.set({"array.target_shard_size_bytes": values.nbytes}):
++        # Validation must fail deterministically, before computing any tasks.
++        with pytest.raises(ValueError, match="would overlap"):
++            source.to_zarr(
++                tmp_path / "unsafe.zarr",
++                encoding=encoding,
++                zarr_format=3,
++                compute=False,
++            )
++        path = tmp_path / "aligned.zarr"
++        source.to_zarr(path, encoding=encoding, zarr_format=3, align_chunks=True)
++    with open_dataarray(path, engine="zarr") as actual:
++        assert_identical(values, actual)
++
++
+ @requires_zarr
+ def test_encode_zarr_attr_value() -> None:
+     # array -> list

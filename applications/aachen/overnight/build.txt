@@ -1,0 +1,7 @@
+code-3h.csv trips 347 minutes 17256 buses 97 max 180 conflict rounds 16
+code-7h.csv trips 347 minutes 17256 buses 42 max 418 conflict rounds 55
+code-16h.csv trips 347 minutes 17256 buses 19 max 949 conflict rounds 0
+table-3h.csv trips 349 minutes 17320 buses 98 max 180 conflict rounds 24
+table-7h.csv trips 349 minutes 17320 buses 42 max 418 conflict rounds 55
+table-16h.csv trips 349 minutes 17320 buses 20 max 908 conflict rounds 0
+table-16h-early.csv trips 349 minutes 17320 buses 19 max 953 conflict rounds 0
