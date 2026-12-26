@@ -1,0 +1,4 @@
+nonzero 1656 allowed row count 28
+symmetric 18186 tight 398 least slack 0
+diagonal 0 316368 tight 3277 least slack 0
+diagonal 1 864000 tight 164966 least slack 0

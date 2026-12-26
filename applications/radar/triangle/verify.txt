@@ -1,0 +1,4 @@
+scale 384 records 177 nonzero labelled charges 1656
+forward 18186 of 32768 tight 398
+reverse diagonal 0 cases 316368 tight 3277
+reverse diagonal 1 cases 864000 tight 164966

@@ -1,0 +1,6 @@
+M 1594 transmitters 25 receivers 531
+Unit-spaced receivers
+q 7 tested 33649 valid 32395 fixed bits 14
+q 8 tested 100947 valid 99561 fixed bits 16
+Gapped receivers
+q 7 tested 33649 valid 32896 fixed bits 15

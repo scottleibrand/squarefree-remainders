@@ -25,6 +25,7 @@
 
 ## Applications
 
+- [Radar arrays and transmitter selection](applications/radar/) — exact codebook sizes for four active transmitters and a 15-bit example with seven active transmitters, with Lean proofs.
 - [When changing the timetable saves a bus](applications/aachen/) — exact fleet sizes for the Aachen electric-bus benchmark, with schedules, lower bounds and Java replay instructions.
 - [Zarr v3 shard alignment in xarray](applications/regression-checks/xarray/) — reproducible example, candidate patch and tests.
 
