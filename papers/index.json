@@ -1,5 +1,31 @@
 [
   {
+    "title": "Squarefree remainders after subtracting one power of two or several",
+    "summary": "For each fixed β > 5/8, the original Erdős #11 exception count is O(X^β) exactly when the count of odd inputs failing at any eligible number of distinct positive powers is O(X^β).",
+    "release": "https://github.com/scottleibrand/squarefree-remainders/releases/tag/erdos-transfer-v1.0.0",
+    "version": "1.0.0",
+    "date": "2026-12-26",
+    "license": "Apache-2.0",
+    "lean": "4.35.0",
+    "mathlib": "v4.35.0",
+    "sources": [
+      "erdos-transfer/statements/PairEndConclusion.lean",
+      "erdos-transfer/statements/PairEndExceptions.lean",
+      "erdos-transfer/statements/PairEndWeights.lean",
+      "erdos-transfer/statements/PairWaitingInterval.lean",
+      "erdos-transfer/statements/PairWaitingSigned.lean",
+      "erdos-transfer/statements/ProbeStatement.lean"
+    ],
+    "declarations": [
+      "PairEnd.Probes.result",
+      "PairWaiting.intervals",
+      "PairWaiting.signed_result",
+      "PairEnd.simultaneous",
+      "PairEnd.result"
+    ],
+    "instructions": "erdos-transfer/README.md"
+  },
+  {
     "title": "A uniform 5/8 error exponent for sums and differences of squarefree numbers",
     "summary": "Uniform two-sided error O(X^(5/8+ε)) for ordered squarefree sums and positive differences, including variable cutoffs.",
     "release": "https://github.com/scottleibrand/squarefree-remainders/releases/tag/uniform-pairs-v1.0.0",

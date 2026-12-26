@@ -1,0 +1,1412 @@
+f708402a497c00910d5488a032f156f1941f9f4cbafe97822186a35b83d653c0 EndCounts.zip
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+ExponentialGap
+OrderGap
+Counting
+Reciprocal
+Adaptive
+ExceptionBound
+Rate
+GapBase
+GapSieve
+GapDigits
+GapCost
+GapEscape
+GapProject
+BranchWeights
+Rotate
+BranchPattern
+Rankin
+ReserveBudget
+StopTree
+StopBound
+ManyTree
+StopRate
+ManyBound
+EulerCert
+OrderCert
+MassRule
+OrderLift
+OrderTail
+OrderMass
+ManyRate
+AllLegal
+AllRate
+ManyPowers
+CoverFraction
+PowerStatement
+LayerStatement
+RepresentationQuestion
+JointStatement
+FibreQuestion
+ProbeSumBase
+SlopeStatement
+SlopeLinesBase
+ScreenStatement
+WeightStatement
+RangeStatement
+TerminalStatement
+MultipleQuestion
+AllMultipleQuestion
+AllMultipleLift
+PowerReduction
+'PowerCounts.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerCounts.twice_add_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+SpreadBase
+SpreadCover
+SpreadSlope
+SpreadRing
+SpreadPivot
+SpreadReach
+SpreadCount
+SpreadPairs
+SpreadEnergy
+SpreadGraph
+SpreadGood
+SpreadPath
+SpreadOverlap
+SpreadRatio
+SpreadCombine
+SpreadLaw
+SpreadInvariant
+SpreadPlateau
+SpreadPeak
+SpreadFlat
+SpreadMixing
+PairTau
+IntKernel
+PairForms
+TwinRows
+TwinSmall
+TwinBound
+TwinIntegral
+TwinZero
+FormBinary
+FormDivide
+FormMod
+FormBuckets
+FormSmall
+FormArch
+FormRoots
+FormThue
+FormContent
+FormAll
+TwinGraph
+TwinSylvester
+TripleRows
+TripleDiv
+TripleBound
+TriplePoly
+TripleFlat
+TripleSyl
+TripleGraph
+TripleExtract
+PairCubic
+PairLines
+PairMap
+PairLevels
+TripleCount
+TripleMod
+PairRational
+PairSlope
+PairParabola
+PairCross
+PairScale
+PairBox
+PairBins
+PairTotal
+PairConfig
+PairPowers
+PairUniform
+PairWitness
+TripleWitness
+TripleBin
+TriplePowers
+TwinExtract
+TwinLevels
+TwinFixed
+TwinDirections
+TwinRegular
+TwinWeight
+TwinPure
+TwinCubic
+TwinQuartic
+TwinLine
+TwinCubicSize
+TwinQuarticSize
+ModIdentity
+ModDirection
+TwinCost
+TwinSum
+TwinPrune
+TwinDivide
+TwinBins
+TwinMiddle
+TwinPowers
+TwinCosts
+TwinSetup
+TwinVolume
+TwinRepeat
+TwinOuter
+TwinTotal
+ModPrime
+ModExceptional
+ModSpecial
+ModTangent
+ModArea
+ModResidue
+ModLevel
+ModBins
+ModPowers
+ModCost
+PairBlock
+PairLow
+TripleOuter
+MixedDiv
+MixedReal
+MixedZero
+MixedClip
+MixedLink
+MixedSize
+MixedCubic
+MixedTrap
+MixedQuartic
+MixedPrune
+MixedDivide
+MixedBins
+MixedMiddle
+MixedPowers
+MixedOuter
+MixedTotal
+ShiftTriple
+PairCluster
+PairBurst
+TripleCluster
+ShiftCluster
+ShiftBurst
+TripleBurst
+PairTree
+PairWindows
+PairSum
+CoverGreedy
+CoverTail
+PairMargin
+PairRate
+TripleTree
+TripleQuota
+TripleRate
+ShiftLoss
+ShiftQuota
+ShiftRate
+SurviveLift
+SurvivePick
+SurviveCount
+SurviveWeight
+SurviveFloor
+SurvivePowers
+SurviveProduct
+SurviveOrdinary
+SurviveSpecial
+SurviveCut
+SurviveBudget
+SurviveUniform
+PairErdos
+EnvelopeRate
+PeriodicSample
+SurviveRate
+TripleErdos
+TripleResidual
+ShiftErdos
+SpreadOrder
+SpreadBinary
+SpreadSum
+SpreadPlan
+SpreadBox
+SpreadGrid
+SpreadActive
+SpreadSpike
+SpreadFinal
+SpreadSparse
+SpreadRate
+RepresentationTuples
+PowerCount
+'PowerCounts.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerCounts.ordered_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+RepresentationWalk
+RepresentationTail
+RepresentationLoad
+RepresentationRows
+RepresentationCost
+RepresentationRepeat
+RepresentationCompare
+RepresentationPeriod
+RepresentationScale
+PowerScale
+'PowerCounts.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerSample
+'PowerCounts.draw_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerVolume
+'PowerCounts.extensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerHeads
+'PowerCounts.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerAverage
+'PowerCounts.prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerTranslate
+'PowerCounts.frequent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerRare
+'PowerCounts.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerTransfer
+'PowerCounts.lift_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+RepresentationWindow
+RepresentationAccuracy
+RepresentationTransfer
+RepresentationAnswer
+RepresentationLimitQuestion
+RepresentationProgression
+RepresentationLimit
+RepresentationRefined
+RepresentationCRT
+RepresentationVolume
+RepresentationMix
+RepresentationResidues
+RepresentationMean
+RepresentationEuler
+RepresentationConstant
+RepresentationProjection
+RepresentationFiber
+RepresentationStep
+RepresentationBiasQuestion
+RepresentationThree
+RepresentationCeiling
+RepresentationClass
+RepresentationBias
+PowerLaw
+'PowerCounts.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerCounts.distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerCounts.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerDensity
+'PowerCounts.exact_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerGrowing
+'PowerCounts.growing' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerChance
+'PowerCounts.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerSimultaneous
+'PowerCounts.uniform_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerConclusion
+'PowerStatement.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+SwapEdges
+'SwapCounts.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+SwapVariance
+'SwapCounts.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapCounts.mean_dev' depends on axioms: [propext, Classical.choice, Quot.sound]
+SwapCost
+'SwapCounts.imbalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+SwapBound
+'SwapCounts.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+SwapCycle
+'SwapCounts.cycle_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+SwapBinary
+'BinaryLayer.modular' depends on axioms: [propext, Classical.choice, Quot.sound]
+LayerLocal
+'DigitLocal.expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitLocal.expected_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+LayerSieve
+'BinaryLayer.finite_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLayer.missed' depends on axioms: [propext, Classical.choice, Quot.sound]
+LayerParity
+'BinaryLayer.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+LayerDigits
+'BinaryLayer.choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLayer.unique_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+LayerBlocks
+'BinaryLayer.payoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLayer.example_block' depends on axioms: [propext]
+LayerCells
+'BinaryLayer.typical' depends on axioms: [propext, Classical.choice, Quot.sound]
+LayerSpread
+'BinaryLayer.rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+LayerTail
+'BinaryLayer.tail_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+LayerAbsolute
+'BinaryLayer.all_translates' depends on axioms: [propext, Classical.choice, Quot.sound]
+LayerRelative
+'BinaryLayer.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLayer.eighths' depends on axioms: [propext, Classical.choice, Quot.sound]
+LayerCore
+'BinaryLayer.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLayer.ninth_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+LayerConclusion
+'LayerStatement.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+JointFixed
+'JointCounts.fixed_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+JointTuples
+'JointCounts.many_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+JointPrefix
+'JointCounts.sum_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+JointCost
+'JointCounts.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+JointRelative
+'JointCounts.all_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+JointMatch
+'JointCounts.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointCounts.size_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+JointScale
+'JointCounts.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointCounts.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+JointConclusion
+'JointStatement.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeightCount
+WeightBits
+'WeightCounts.read_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeightOdd
+'WeightCounts.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCounts.odd_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeightLaw
+'WeightCounts.prediction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightCounts.exact_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeightConclusion
+'WeightStatement.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+RangeEdge
+'RangeStatement.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlusRow
+'PlusRow.major_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlusCover
+'PlusRow.crowded_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlusRow.plentiful' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlusRate
+'PlusRow.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlusLoad
+PlusReflect
+'PlusRow.tally_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlusSum
+'PlusRow.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlusTotal
+'PlusRow.losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlusRow.periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlusLimit
+'PlusRow.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlusTranslate
+'PlusRow.all_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlusRare
+'PlusRow.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlusSparse
+'PlusRow.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlusOrders
+'PlusRow.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlusDistinct
+'PlusRow.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoundaryCharge
+'Boundary.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoundaryBinary
+'Boundary.binary_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoundaryDensity
+'Boundary.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlusIncidence
+'PlusRow.wins_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlusInfluence
+'PlusRow.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlusRow.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlusAverage
+'PlusRow.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlusOdd
+'PlusRow.two_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlusAll
+'PlusRow.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlusRow.profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoundarySharp
+'Boundary.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+RangeConclusion
+'RangeStatement.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeStatement.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+BufferMirror
+'Buffer.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+BufferStatement
+BufferScreen
+'Buffer.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buffer.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+BufferLow
+'Buffer.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+BufferBlocks
+'Buffer.both_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+BufferExceptions
+'Buffer.lower_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buffer.profile_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+BufferConclusion
+'BufferStatement.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+TerminalGroups
+'Terminal.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminal.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+TerminalCut
+'Terminal.one_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+TerminalParts
+'Terminal.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+TerminalCount
+'Terminal.successes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminal.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminal.weight_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+TerminalCapacity
+'Terminal.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminal.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+TerminalTargets
+'Terminal.common_opp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminal.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+TerminalPeriod
+'Terminal.local_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminal.restrict_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+TerminalRows
+'Terminal.uniform_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+TerminalBill
+'Terminal.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+TerminalFixed
+'Terminal.fixed_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+TerminalMix
+'Terminal.compatibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminal.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+TerminalTop
+'Terminal.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+TerminalAll
+'Terminal.extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+TerminalConclusion
+'TerminalStatement.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScreenBasics
+'Screen.comparison_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Screen.applies' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScreenDown
+'Screen.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Screen.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScreenOrders
+'Screen.subtract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Screen.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScreenPrefix
+'Screen.poor_few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Screen.all_prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScreenLow
+'Screen.low_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScreenUp
+'Screen.plus_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScreenParents
+'Screen.parents' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScreenBridge
+'Screen.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScreenHigh
+'Screen.high_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Screen.two_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScreenAll
+'Screen.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScreenConclusion
+'ScreenStatement.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+EdgeMasks
+'EdgeLaw.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLaw.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+EdgeSlice
+'EdgeLaw.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLaw.slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+EdgeGroups
+'EdgeLaw.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLaw.group_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLaw.group_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+EdgeBill
+'EdgeLaw.costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLaw.total_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+SlopeTest
+SlopeLocal
+SlopeUnionList
+'Slope.few_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.catalogue_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.detected' depends on axioms: [propext, Classical.choice, Quot.sound]
+TowellStatement
+ProbeModel
+SlopeModelBase
+ProbeEdges
+'Probe.low_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Probe.high_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Probe.low_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Probe.high_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Probe.high_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Probe.low_info' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Probe.high_info' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Probe.low_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Probe.high_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+ProbeTransport
+'Probe.model_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Probe.risk_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+ProbeSymmetry
+'Probe.translated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Probe.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Probe.low_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Probe.high_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+SlopeLinesTransport
+'Slope.prob_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.line_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.line_info' depends on axioms: [propext, Classical.choice, Quot.sound]
+ProbeBlocked
+TwinSupport
+Ramanujan
+RamanujanAP
+RamanujanSieve
+SieveMass
+CertLucas
+CertBound
+CertPrimes0
+CertPrimes1
+CertPrimes2
+CertPrimes3
+CertPrimes4
+CertPrimes5
+CertPrimes6
+CertPrimes7
+CertPrimes8
+CertPrimes9
+CertRows
+Fresh
+EulerMass
+EulerBound
+WindowTree
+PrimeWindow
+PrimeDensity
+PowerSieve
+TranslateBase
+LawBase
+LawScore
+LawSpill
+LawBill
+LawStop
+LawTree
+TwinCRT
+TwinExpand
+TwinEuler
+TwinHead
+TwinTail
+TwinDecay
+LawReserve
+LawGrowth
+LawScales
+LawRows
+LawCases
+LawPair
+LawLevel
+LawBin
+LawBands
+LawLarge
+LawCodes
+LawExcess
+LawFinite
+LawUniform
+TwinFinite
+TwinLimit
+LawEuler
+LawTuples
+EarlyLimit
+EarlyUpper
+EarlyCRT
+EarlySupply
+EarlyCost
+EarlyLog
+EarlyRate
+LawRuns
+LawRunSum
+LawForecast
+LawRunRate
+FarRows
+FarChart
+FarBin
+FarBand
+FarCount
+FarExcess
+FarFinite
+FarDyadic
+FarUniform
+FarRuns
+FarDraw
+TowellLabels
+TowellModel
+TowellInterval
+TowellConclusion
+'TowellStatement.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+TowellAllStatement
+TowellTail
+TowellLimit
+TowellAllConclusion
+'TowellAllStatement.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+ProbeHits
+'Probe.labelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Probe.sample_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+SlopeLinesSample
+'Slope.clear_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.suffix_for' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+SlopeModelAverage
+SlopeModelMoment
+SlopeModelBound
+SlopeModelCover
+'Slope.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SlopeModelTail
+'Slope.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+SlopeLines
+'Slope.line_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.line_tail_for' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.line_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.lines_for' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+SlopeUnion
+'Slope.combine_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.union_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+ProbeRate
+'Probe.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Probe.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+ProbeSum
+'Probe.after_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Probe.aggregate_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Probe.aggregate_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Probe.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ProbeStatement
+EdgeStatement
+DyadicStatement
+DyadicLawStatement
+DigitDPStatement
+PrimeLawStatement
+ZeroStatement
+PrefixStatement
+CutoffStatement
+ProbeSides
+'Probe.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Probe.union_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ProbeBind
+'Probe.collect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Probe.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+SlopeRate
+'Slope.global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.trivial_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairStepData
+PairStepSlope
+'PairStep.nearby_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairStepChoice
+'PairStep.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairStepTop
+'PairStep.combine_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairStepJump
+'PairStep.eval_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairStepEvaluate
+'PairStep.local_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairStepMultiplicity
+'PairStep.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairStep.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairStepCount
+'PairStep.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairStepStatement
+PairTraceStep
+'PairStep.trace_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairStep.scale_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairStep
+'PairStep.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLocalStatement
+PairLfunStatement
+PairTraceStepSum
+'PairStep.eventual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLfunScore
+'PairLfun.score_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLfun.score_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLfunConjugates
+'PairLfun.score_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLfunMarker
+'PairLfun.score_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLfun.mark_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLfunRoots
+'PairLfun.minpoly_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLfunGap
+'PairLfun.mark_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLfunCounts
+'PairLfun.marks_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLfunLevels
+'PairLfun.marker_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLfunMonics
+'PairLfun.divisible_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLfunWeight
+'PairLfun.mark_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLfun.divisible_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLfunRecurrence
+'PairLfun.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLfunCut
+'PairLfun.coeffL_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairCubicPowerFactor
+PairCubicPowerRecurrence
+'PairLfun.power_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairCubicPowerIsolate
+'PairLfun.power_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairCubicPower
+'PairLfun.bound_of_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLfun
+'PairLfun.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairPhase
+'PairLocal.two_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairInputStatement
+PairBoxStatement
+PairSieveStatement
+PairCRTStatement
+PairFourierWindow
+'PairFourier.orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairCRTPeriodic
+'PairCRT.term_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairFourierInvert
+'PairFourier.pair_invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairFourierMass
+'PairFourier.amp_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairFourierCost
+'PairFourier.one_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairFourierSum
+'PairFourier.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairCRTProduct
+'PairCRT.split_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairCRTGraph
+'PairCRT.graph_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairCRTCore
+'PairCRT.graph_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairCRTAuxiliary
+'PairCRT.blended' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairCRT
+'PairCRT.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLocalGauss
+'PairLocal.twist_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLocalPhase
+'PairLocal.quadratic_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLocal.phase_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLocalUnit
+'PairLocal.unit_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLocalAux
+'PairLocal.aux_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLocal.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairFourier
+'PairFourier.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairFourier.from_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSieveFactors
+PairSieveAverage
+PairSieveLoss
+PairSieveMoment
+PairSieveDiagonal
+PairSieveInject
+PairSieveSlice
+'PairSieve.slice_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSieveDimensions
+PairSieveSize
+PairSieveWrap
+'PairSieve.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSievePartition
+PairSieveCombine
+PairSieveSupplyBase
+'PairSieve.raw_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairSieve.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSieveSupply
+'PairSieve.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSieve
+'PairSieve.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairEnergyStartsBase
+'PairEnergy.tag_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairEnergy.tag_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairEnergy.start_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairEnergyStartsEmbed
+'PairEnergy.embed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairEnergy.embed_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairEnergy.embed_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairEnergy.embed_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairEnergy.embed_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairEnergyStarts
+'PairEnergy.start_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairEnergy.start_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairEnergyStatement
+PairEnergyCauchy
+'PairEnergy.pair_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairEnergy.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairEnergyParts
+'PairEnergy.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairEnergyTransfer
+'PairEnergy.embed_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairEnergy.image_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairEnergyEmbed
+'PairEnergy.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairEnergyPack
+'PairEnergy.pack_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairEnergyConclusion
+'PairEnergy.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLiftsStatement
+PairLiftsBad
+PairTranslateSlice
+'PairEnergy.slice_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairTranslateShort
+'PairEnergy.low_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairTranslateLow
+'PairEnergy.low_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairPoleStatement
+PairCertificateHeight
+'PairCertificate.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairCertificateWitness
+'PairCertificate.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairCertificate.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairCertificateBound
+'PairCertificate.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLiftsPoint
+PairLiftsCount
+'PairLifts.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLifts.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLifts
+'PairLifts.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairTranslateCount
+'PairEnergy.average_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairCurveStatement
+PairCurveParts
+PairCurveClass
+PairCurveShift
+PairCurveDual
+PairCurveLift
+PairCurveBezout
+PairCurveSmall
+'PairSingular.Curve.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairCurve
+'PairSingular.cusp_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairPoleShape
+'PairEnergy.degree_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairPolePrime
+'PairEnergy.P_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairPoleMod
+'PairEnergy.poly_of_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSingularFractions
+PairPoleMatching
+'PairEnergy.match_of_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSingularCertificate
+'PairSingular.Cert.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSingularCoefficients
+'PairSingular.Cert.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSingularIrrational
+'PairSingular.Cert.rational_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSingularConcentric
+PairSingularNormalize
+'PairSingular.Cert.rational_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSingularRational
+'PairSingular.no_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairSingular.no_rational_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSingular
+'PairSingular.no_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairPoleSimple
+'PairEnergy.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairTranslateLaws
+'PairEnergy.laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairEnergy.translated' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairTranslateFourth
+'PairEnergy.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairTranslateBox
+'PairEnergy.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairTranslateParameters
+'PairEnergy.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairTranslateSmall
+'PairEnergy.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairEnergy.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairDyadAssign
+PairDyadBad
+PairDyadBuckets
+PairDyadCost
+PairDyad
+'PairDyad.transfer_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairDyad.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairInputScale
+'PairInput.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairInput.scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairInputFinite
+'PairInput.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairInputRounding
+'PairInput.uniform_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairInputCompare
+'PairInput.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairInput
+'PairInput.labelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairInput.at_32_51' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairInput.at_7_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairInput.baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairInputTargets
+'PairInput.at_5_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairInput.at_16_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairFive
+'PairInput.positive_of_weil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairInput.labelled_of_weil' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairFiveConclusion
+'PairInput.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairInput.five_eighths' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairEndRows
+'PairEnd.row_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairEnd.join_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairEnd.unite' depends on axioms: [propext, Classical.choice, Quot.sound]
+SlopeSharpBound
+'Slope.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+SlopeSharp
+'Slope.single_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+SlopeProgression
+'Slope.unsaved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.exceeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+SlopeBand
+'Slope.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+SlopeErase
+'Slope.erase_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+SlopeBill
+'Slope.bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.charge_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+SlopeLarge
+'Slope.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+SlopeSmallLines
+SlopeSmall
+'Slope.small_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+CorrectionStatement
+DigitDPCount
+'DigitDP.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+DigitDPQuery
+'DigitDP.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+DigitDPLocal
+'DigitDP.per_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+DigitDPTrace
+'DigitDP.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitDP.total_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+DigitDPSize
+'DigitDP.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+DigitDPConclusion
+'DigitDPStatement.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeLawBasic
+PrimeLawCompute
+'PrimeLaw.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLaw.local_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeLawCRT
+'PrimeLaw.tally_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeLawStep
+'PrimeLaw.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeLawTail
+'PrimeLaw.finite_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeLawLimit
+'PrimeLaw.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeLawTypical
+'PrimeLaw.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeLawConclusion
+'PrimeLawStatement.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+CorrectionSplit
+'Correction.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CorrectionPartition
+'Correction.calibrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CorrectionSurvive
+'Correction.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+CorrectionConclusion
+'CorrectionStatement.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+EdgeLocal
+'EdgeLaw.literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLaw.local_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+EdgeMean
+'EdgeLaw.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLaw.expected_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLaw.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+EdgeFinite
+'EdgeLaw.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLaw.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+EdgeStable
+'EdgeLaw.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLaw.odds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLaw.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+EdgeContraction
+'EdgeLaw.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLaw.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLaw.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLaw.inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+EdgeLift
+'EdgeLaw.lift_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLaw.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLaw.from_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+EdgeMirror
+'EdgeLaw.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLaw.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+EdgeWitness
+'EdgeLaw.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLaw.at_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLaw.at_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+EdgeSharp
+'EdgeLaw.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLaw.equivalences' depends on axioms: [propext, Classical.choice, Quot.sound]
+EdgeConclusion
+'EdgeStatement.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicSlack
+'DyadicEdge.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+SlopeTogether
+'Slope.edge_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+SlopeConclusion
+'SlopeStatement.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairEndWeights
+'PairEnd.all_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairEnd.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairEndLog
+'PairEnd.towell' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullStatement
+FullLinesBound
+'FullScreen.active_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullScreen.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullScreen.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullLines
+'FullScreen.visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullScreen.lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullEdge
+'FullScreen.split_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullScreen.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullTail
+'FullScreen.tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullScreen.mass_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullForward
+'FullScreen.reliable' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullFailCover
+'FullScreen.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullFailLocal
+'FullScreen.subprogression' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullFail
+'FullScreen.locally_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullScreen.subfamilies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullScreen.disaster' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullConclusion
+'FullScreen.once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullScreen.denies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullScreen.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullStatement.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairEndCutoff
+'PairEnd.uniform_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairEnd.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FarCoin
+FarHalf
+FarTurn
+FarLast
+FarBlock
+FarErdos
+ProbeBaseline
+'Probe.baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairWaiting
+'PairWaiting.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairWaiting.from_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairWaiting.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairEndProbe
+'PairEnd.Probes.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairEnd.Probes.governs_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicTail
+'DyadicEdge.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicLedger
+'DyadicEdge.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicBill
+'DyadicEdge.missing_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicParents
+'DyadicEdge.full_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicEdge.predict_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicGuess
+'DyadicEdge.guess_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicCompare
+'DyadicEdge.uniform_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicRotate
+'DyadicEdge.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicCycle
+'DyadicEdge.partial_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicSlices
+'DyadicEdge.mark_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicPeriods
+'DyadicEdge.lower_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicEdge.upper_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicBlocks
+'DyadicEdge.upper_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicTransfer
+'DyadicEdge.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicApprox
+'DyadicEdge.approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicLimit
+'DyadicEdge.exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicEdge.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicJensen
+'DyadicEdge.jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicOrder
+'DyadicEdge.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicLift
+'DyadicEdge.avg_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicFiber
+'DyadicEdge.finite_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicEdge.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicEnergy
+'DyadicEdge.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicGap
+'DyadicEdge.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicEdge.means' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicMoments
+'DyadicEdge.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicConclusion
+'DyadicStatement.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+ZeroPolicy
+'NoHit.inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoHit.swept' depends on axioms: [propext, Classical.choice, Quot.sound]
+ZeroCycle
+'NoHit.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoHit.charge_alarm' depends on axioms: [propext, Classical.choice, Quot.sound]
+ZeroSelect
+'NoHit.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+ZeroCheapest
+'NoHit.small_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoHit.account_blank' depends on axioms: [propext, Classical.choice, Quot.sound]
+ZeroUniform
+'NoHit.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoHit.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+ZeroSwap
+'NoHit.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ZeroCompress
+'NoHit.compressed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoHit.maximize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoHit.early_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+ZeroOmit
+'NoHit.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoHit.raised' depends on axioms: [propext, Classical.choice, Quot.sound]
+ZeroTop
+'NoHit.top_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoHit.upper_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+ZeroSlice
+'NoHit.early_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoHit.slice_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ZeroCost
+'NoHit.both_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ZeroLimit
+'NoHit.exists_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+ZeroCrown
+'NoHit.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoHit.using_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+ZeroCompare
+'NoHit.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+ZeroPositive
+'NoHit.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+ZeroCover
+'NoHit.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoHit.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ZeroConclusion
+'ZeroStatement.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrefixStop
+'Stopping.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stopping.midway' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrefixCesaro
+'Stopping.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stopping.incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrefixCell
+'Stopping.dyadic_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrefixGrid
+'Stopping.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrefixLocal
+'Stopping.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrefixSample
+'Stopping.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stopping.falling' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrefixEmpty
+'Stopping.choose_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stopping.late_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrefixSection
+'Stopping.front_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrefixWalk
+'Stopping.walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrefixSecond
+'Stopping.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrefixStrict
+'Stopping.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrefixFailures
+'Stopping.failures' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrefixEstimate
+'Stopping.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrefixBands
+'Stopping.upper_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stopping.lower_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrefixOrdinary
+'Stopping.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stopping.upper_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrefixMoments
+'Stopping.fractions' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrefixConclusion
+'PrefixStatement.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutoffRare
+'Cutoff.rare_of_few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Interlace
+'NoHit.finite_interlace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoHit.interlace' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutoffOrder
+'Cutoff.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.later' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutoffBoundary
+'Cutoff.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.need' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutoffInterior
+'Cutoff.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ProbeSlab
+'Probe.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Probe.broad' depends on axioms: [propext, Classical.choice, Quot.sound]
+ProbeLower
+'Probe.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairEndExceptions
+'PairEnd.Probes.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairEnd.Probes.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+TowellSignedStatement
+TowellTranslate
+TowellRotate
+TowellSignedLabels
+PairWaitingSigned
+'PairWaiting.signed_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstCurveStatement
+FirstOneStatement
+FirstWeightsStatement
+PairWaitingDensity
+'PairWaiting.odd_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairWaiting.identical' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairWaitingInterval
+'PairWaiting.intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstCurveSelect
+'FirstCurve.select_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstCurve.transfer_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstCurveBins
+'FirstCurve.grid_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstCurve.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstCurvePiece
+'FirstCurve.rest_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstCurveGrid
+'FirstCurve.grid_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstCurve.bridge_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstCurveApprox
+'FirstCurve.model_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstCurve.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstCurveControl
+'FirstCurve.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstCurve.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstCurveInterval
+'FirstCurve.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstCurveEnvelope
+'FirstCurve.harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstCurveExtreme
+'FirstCurve.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstCurve.above_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstCurve.below_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstCurveFinish
+'FirstCurve.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstCurveConclusion
+'FirstCurveStatement.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+SingleExact
+'SingleOmission.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleOmission.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+SingleEstimate
+'SingleOmission.all_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+SingleLaw
+'SingleOmission.all_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+SingleNine
+'SingleOmission.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleOmission.strict_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstOneShift
+'FirstOne.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstOne.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstOneNine
+'FirstOne.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstOne.second_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstOnePeak
+'FirstOne.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstOne.peak_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstOneLimit
+'FirstOne.limit_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstOne.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstOneConclusion
+'FirstOneStatement.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstWeightsModel
+'FirstWeights.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstWeights.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstWeightsBand
+'FirstWeights.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstWeights.batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstWeightsSum
+'FirstWeights.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstWeights.finite_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstWeightsSelect
+'FirstWeights.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstWeights.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstWeightsLift
+'FirstWeights.controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstWeightsWait
+'FirstWeights.exists_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstWeights.decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstWeightsInfinite
+'FirstWeights.goes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstWeights.finite_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstWeightsLimit
+'FirstWeights.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstWeights.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstWeights.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstWeightsConclusion
+'FirstWeightsStatement.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairMirrorStatement
+PairFullGeometry
+'PairFull.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairFullScale
+'PairFull.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairFull.gather' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairFullTally
+'PairFull.overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairFullRounding
+'PairFull.uniform_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairMirrorGeometry
+PairMirrorEnergy
+'PairMirror.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairMirror.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairMirrorSmall
+'PairMirror.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairMirrorTent
+'PairMirror.inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairMirrorCharge
+'PairMirror.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairMirrorLarge
+'PairMirror.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairMirrorBoxes
+'PairMirror.clean_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairMirror
+'PairMirror.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairMirror.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSeriesStatement
+PairFullCompare
+'PairFull.general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairFull.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSeriesProduct
+'PairSeries.series_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSeriesTail
+'PairSeries.tail_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairSeries.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSeriesCount
+'PairSeries.count_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairSeries.count_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSeries
+'PairSeries.from_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSeriesConclusion
+'PairSeries.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSeriesInitial
+'PairSeries.prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairEndConclusion
+'PairEnd.waiting_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairEnd.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Validated 426 reports
+540103329 bytes, sha256 ba0201847244348cdca669cf2fab27ae4069952ac2f6a134f0701dced7898a2a
+Start leanchecker
+leanchecker exit 0 180.3 seconds
+Start lean4lean
+lean4lean exit 0 211.7 seconds
+Start nanoda_bin
+nanoda_bin exit 0 70.6 seconds
+Start leanchecker-paranoid
+leanchecker-paranoid exit 0 254.9 seconds
+Start con-leche
+con-leche exit 0 67.1 seconds
+Start con-ron
+con-ron exit 0 33.1 seconds
+wall seconds 4526.56 peak RSS KiB 4248816
