@@ -1,5 +1,7 @@
 # Long runs of nonsquarefree remainders in shorter intervals
 
+[DOI 10.5281/zenodo.25460655](https://doi.org/10.5281/zenodo.25460655) · [Research catalog](../README.md)
+
 [Read the six-page paper](runs.pdf) · [LaTeX source](runs.tex) · [Lean averaging proof](SpaceWeights.lean) · [Axiom reports](expected.txt)
 
 How early can an odd integer n have a nonsquarefree remainder after subtracting **each** of the powers $2,4,\ldots,2^L$? For example, 29 gives 27 and 25 before the squarefree remainder 21. Let $N(L)$ be the first such n greater than $2^L$ for a run of length at least L. This question concerns the positions of runs. A limiting density by itself cannot say where the first one occurs.

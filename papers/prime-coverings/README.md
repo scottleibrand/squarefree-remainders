@@ -1,5 +1,7 @@
 # Exact odd-prime residue covering endpoints from 61 to 89
 
+[DOI 10.5281/zenodo.25434240](https://doi.org/10.5281/zenodo.25434240) · [Research catalog](../README.md)
+
 [Paper](coverings.pdf) · [LaTeX](coverings.tex) · [Formal definitions](Check.lean) · [Hughes equalities](Bridge.lean) · [Certificates](certificates/)
 
 ## Seven further cases of Hughes’s Question 6(1)

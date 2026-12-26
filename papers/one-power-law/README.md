@@ -1,5 +1,7 @@
 # How often does a power of two leave a squarefree remainder?
 
+[DOI 10.5281/zenodo.25434083](https://doi.org/10.5281/zenodo.25434083) · [Research catalog](../README.md)
+
 For an odd input n consider the positive powers of two below n. What fraction leave a positive squarefree remainder? The distribution across odd inputs has a limit. The limit has no point masses at positive fractions. A possible mass at zero is exactly the failure density, which is positive precisely when there is a finite covering by the relevant order classes. An individual large counterexample is a different question. This does not settle [Erdős #11](https://www.erdosproblems.com/11).
 
 [Paper](one-power.pdf) · [LaTeX](one-power.tex) · [Formal statement](lean/AtomLawQuestion.lean) · [Combined proof](lean/AtomRound.lean) · [Verification record](CHECKS.md)

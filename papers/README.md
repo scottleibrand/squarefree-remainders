@@ -1,37 +1,111 @@
-# Number theory · Lean 4 papers
+# Research catalog
 
-Each preprint includes a standalone proof project. The [machine-readable index](index.json) lists files, theorem names and pinned versions.
+[Machine-readable results](index.json) · [Proof reuse guide](../REUSE.md) · [Searchable Lean modules](modules/)
 
-## [Two bounds for waiting for a squarefree remainder](towell/README.md)
+Start with the question you are studying. Each entry links to its hypotheses, formal statements or executable checks and related results.
 
-A comparison with Towell’s Theorems 3 and 5. The [Lean proof](towell/lean/TowellSignedConclusion.lean) covers labelled prime-square observations. The first-occurrence bound follows from the spacing paper below.
+## Squarefree remainders and powers of two
 
-## [Long runs of nonsquarefree remainders in shorter intervals](run-spacing/README.md)
+### [OEIS A377587 and Erdős problem 11](../REPRODUCE.md)
 
-A bound on the first odd integer for which subtracting each of the first L positive powers of two leaves a nonsquarefree remainder. Lean verifies the finite estimates, including the harmonic averaging step. The asymptotic theorem is proved in the paper.
+a(14) = 218243035014578023 and a(15) = 2196376850869726373. Lean checks the examples. Minimality additionally requires exhaustive C++ search coverage.
 
-[PDF](run-spacing/runs.pdf) · [Release](https://github.com/scottleibrand/squarefree-remainders/releases/tag/run-spacing-v1.0.0)
+[Source](../A15/lean/Minimum15.lean) · [DOI 10.5281/zenodo.25386889](https://doi.org/10.5281/zenodo.25386889) · [PDF](../paper/main.pdf)
 
-## [Growth thresholds for power-free translates](power-free-translates/README.md)
+### [How often does a power of two leave a squarefree remainder?](one-power-law/README.md)
 
-For admissible sequences the growth threshold for property Q_k is log a_j of order j^(1/k), up to constants. For squarefree translates this gives √j.
+The fraction of positive powers of two leaving a squarefree remainder has a limiting distribution on odd inputs. Its mean is 8/π². A point mass can occur only at zero. Uniform odd inputs and positive exponents. A zero density of failures would still permit individual exceptions.
 
-[PDF](power-free-translates/translates.pdf) · [Release](https://github.com/scottleibrand/squarefree-remainders/releases/tag/property-q-v1.0.0) · [Zenodo DOI 10.5281/zenodo.25403847](https://doi.org/10.5281/zenodo.25403847)
+[Source](one-power-law/lean/AtomRound.lean) · [DOI 10.5281/zenodo.25434083](https://doi.org/10.5281/zenodo.25434083) · [PDF](one-power-law/one-power.pdf) · [Release](https://github.com/scottleibrand/squarefree-remainders/releases/tag/one-power-law-v1.0.0)
 
-## [Squarefree pairs in progressions with error exponent 36/65](squarefree-pairs/README.md)
+### [Squarefree remainders after omitting two powers of two](two-omission/README.md)
 
-The count of squarefree pairs n and n+h has error O(x^(36/65+ε)) for fixed positive h. The paper also treats arithmetic progressions and families of shifts including powers of two.
+The failure proportion converges exactly when no finite covering by odd prime-square order classes exists. Its only possible limit is zero. Positive exponents only. A limiting failure frequency for two omissions must be zero. This leaves isolated exceptions open.
 
-[PDF](squarefree-pairs/degree.pdf) · [Release](https://github.com/scottleibrand/squarefree-remainders/releases/tag/degree-pairs-v1.0.0) · [Zenodo DOI 10.5281/zenodo.25403888](https://doi.org/10.5281/zenodo.25403888)
+[Source](two-omission/statements/BudgetPeakStatement.lean) · [DOI 10.5281/zenodo.25646559](https://doi.org/10.5281/zenodo.25646559) · [PDF](two-omission/paper.pdf) · [Release](https://github.com/scottleibrand/squarefree-remainders/releases/tag/two-omission-v1.0.0)
 
-## [How often does a power of two leave a squarefree remainder?](one-power-law/README.md)
+### [Squarefree remainders after subtracting one power of two or several](erdos-transfer/README.md)
 
-The fraction of positive powers of two leaving a squarefree remainder has a limiting distribution on odd inputs. Its mean is 8/π². A point mass can occur only at zero.
+For each fixed β > 5/8, the original Erdős #11 exception count is O(X^β) exactly when the count of odd inputs failing at any eligible number of distinct positive powers is O(X^β). The original count permits 1. Exact-k sums start at 2 and require 1 ≤ k ≤ H−2. At 5/8 allow positive slack.
 
-[PDF](one-power-law/one-power.pdf) · [Release](https://github.com/scottleibrand/squarefree-remainders/releases/tag/one-power-law-v1.0.0)
+[Source](erdos-transfer/statements/PairEndConclusion.lean) · [Release](https://github.com/scottleibrand/squarefree-remainders/releases/tag/erdos-transfer-v1.0.0)
 
-## [Exact odd-prime residue covering endpoints from 61 to 89](prime-coverings/README.md)
+### [Long runs of nonsquarefree remainders in shorter intervals](run-spacing/README.md)
 
-Strict and relaxed residue covering endpoints coincide at each of the seven primes from 61 through 89. At 89 both endpoints are 1373.
+A bound on the first odd integer for which subtracting each of the first L positive powers of two leaves a nonsquarefree remainder. Lean verifies the finite estimates, including the harmonic averaging step. The asymptotic theorem is proved in the paper. Starts at 2. The finite averaging estimates are formalized and the asymptotic argument is in the paper.
 
-[PDF](prime-coverings/coverings.pdf) · [Release](https://github.com/scottleibrand/squarefree-remainders/releases/tag/prime-coverings-v1.0.0)
+[Source](run-spacing/SpaceAnswer.lean) · [DOI 10.5281/zenodo.25460655](https://doi.org/10.5281/zenodo.25460655) · [PDF](run-spacing/runs.pdf) · [Release](https://github.com/scottleibrand/squarefree-remainders/releases/tag/run-spacing-v1.0.0)
+
+### [Two bounds for waiting for a squarefree remainder](towell/README.md)
+
+The labelled error exponent improves from 2/3 to 28/43 with arbitrarily small positive slack. The first-occurrence bound improves strictly for positive covering density parameter ρ. For the later 5/8 bound see the separate transfer note. The first occurrence result uses the spacing paper.
+
+[Source](towell/lean/TowellAllConclusion.lean)
+
+### [One squarefree residue class per block suffices](exception-tests/Single-class.md)
+
+Erdős #11 exception bounds transfer from the least populated reduced squarefree class modulo 36 in each dyadic block for every exponent above 28/43. Allows exponent zero. The selected class may change from block to block.
+
+[Source](exception-tests/lean/FibreQuestion.lean)
+
+### [A power saving from the cost of partial prime-square covers](exception-tests/Cover-cost.md)
+
+A power saving in the Erdős one-power problem is equivalent to linear growth of a partial cover cost using small primes and selected base-2 Wieferich primes. Equivalence criterion. A proof of the required cost growth is still needed.
+
+[Source](exception-tests/lean/CoreAnswer.lean)
+
+## Squarefree patterns and coverings
+
+### [A uniform 5/8 error exponent for sums and differences of squarefree numbers](uniform-pairs/README.md)
+
+Uniform two-sided error O(X^(5/8+ε)) for ordered squarefree sums and positive differences, including variable cutoffs. Both inputs are bounded by X. Absolute error with arbitrary positive slack, including variable cutoffs.
+
+[Source](uniform-pairs/statements/PairFullCompare.lean) · [DOI 10.5281/zenodo.25646957](https://doi.org/10.5281/zenodo.25646957) · [PDF](uniform-pairs/pairs.pdf) · [Release](https://github.com/scottleibrand/squarefree-remainders/releases/tag/uniform-pairs-v1.0.0)
+
+### [Squarefree pairs in progressions with error exponent 36/65](squarefree-pairs/README.md)
+
+The count of squarefree pairs n and n+h has error O(x^(36/65+ε)) for fixed positive h. The paper also treats arithmetic progressions and families of shifts including powers of two. Keep the shift fixed for the stated 36/65 bound. See the paper for dependence on the progression.
+
+[Source](squarefree-pairs/DegreePairs.lean) · [DOI 10.5281/zenodo.25403888](https://doi.org/10.5281/zenodo.25403888) · [PDF](squarefree-pairs/degree.pdf) · [Release](https://github.com/scottleibrand/squarefree-remainders/releases/tag/degree-pairs-v1.0.0)
+
+### [Squarefree tuples of growing size with error exponent 423/709](squarefree-tuples/README.md)
+
+Uniform error bound for simultaneous squarefree shifts, including squarefree triples and r-tuples. The same bound controls every bounded statistic of the joint prime-square residue record. Includes an independent Lean statement and a self-contained proof. For suitable M and γ > 1 require h^M ≤ X and at most D floor(log₂ X)^γ nonnegative shifts. Error O(X^(423/709+ε)).
+
+[Source](squarefree-tuples/Standalone.lean)
+
+### [Growth thresholds for power-free translates](power-free-translates/README.md)
+
+For admissible sequences the growth threshold for property Q_k is log a_j of order j^(1/k), up to constants. For squarefree translates this gives √j. Increasing positive integers missing a residue modulo each prime kth power. The threshold is up to constants.
+
+[Source](power-free-translates/PropertyQ.lean) · [DOI 10.5281/zenodo.25403847](https://doi.org/10.5281/zenodo.25403847) · [PDF](power-free-translates/translates.pdf) · [Release](https://github.com/scottleibrand/squarefree-remainders/releases/tag/property-q-v1.0.0)
+
+### [Exact odd-prime residue covering endpoints from 61 to 89](prime-coverings/README.md)
+
+Strict and relaxed residue covering endpoints coincide at each of the seven primes from 61 through 89. At 89 both endpoints are 1373. Finite certificates for the specified seven primes.
+
+[Source](prime-coverings/Bridge.lean) · [DOI 10.5281/zenodo.25434240](https://doi.org/10.5281/zenodo.25434240) · [PDF](prime-coverings/coverings.pdf) · [Release](https://github.com/scottleibrand/squarefree-remainders/releases/tag/prime-coverings-v1.0.0)
+
+## Discrete geometry and applications
+
+### [Sparse rulers in integer grids](sparse-rulers/README.md)
+
+Exact minimum product of set sizes for two sets covering all signed differences in a rectangular integer grid. For a single sparse ruler in {0, …, N}ᵈ at fixed N ≥ 1, the d-th root of the minimum mark count tends to √(2N+2). Full signed difference set. The growth limit fixes the side length as dimension increases.
+
+[Source](sparse-rulers/Grid.lean)
+
+### [ISAC radar codebooks and transmitter selection](../applications/radar/README.md)
+
+Exact maximum with four active transmitters when 3r < M ≤ 4r. With 25 transmitters, 531 receivers and 1594 virtual positions, a gapped layout encodes 15 bits with seven active. Full contiguous sum co-array. Physical spans differ. Three finite checks trust the Lean compiler.
+
+[Source](../applications/radar/Results.lean)
+
+### [Aachen electric bus scheduling and timetabling](../applications/aachen/README.md)
+
+The five-line instance needs exactly 21 buses with no timetable change. In the 347-trip daytime charging case at seven hours, retiming lowers the minimum from 22 to 21. Separate input variants and Java shift constraints. Uses executable certificates and Java replay.
+
+[Source](../applications/aachen/five.py)
+
+## Related project
+
+[Minimum test sets for CLDR plural rules](https://github.com/scottleibrand/cldr-plural-probes) · [DOI 10.5281/zenodo.25434348](https://doi.org/10.5281/zenodo.25434348)

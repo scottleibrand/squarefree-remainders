@@ -1,0 +1,206 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[colorlinks,urlcolor=blue]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\repo}{https://github.com/scottleibrand/squarefree-remainders/tree/main/papers}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Squarefree remainders after omitting\\[4pt] two powers of two}\\[9pt]
+Generated with OpenAI Codex. Lean 4 proofs accompany the paper.
+\end{center}
+Take an odd number and list the powers of two below it, starting at 2.
+Cross out two entries and subtract the sum of everything left. How often
+does \emph{every} choice fail to leave a positive squarefree number?
+Even the existence of a limiting frequency turns out to be equivalent
+to a covering question from the problem of subtracting just one power.
+
+\section*{1. The two ways to count failures}
+For odd $n\ge1$ put $H=H(n)=\lfloor\log_2 n\rfloor$. A choice of $k$
+distinct entries from $2,4,\ldots,2^H$ is legal if their sum is less
+than $n$. It succeeds if the remainder is squarefree. Let $\delta_d(N)$
+be the proportion of the first $N$ positive odd integers with no success
+at $k=\max(H-d,0)$. We call this omitting $d$ powers.
+
+For $n=87$ the entries sum to 126, so the two omitted powers must sum to
+more than 39. Omitting 64 and any smaller entry gives the remainders
+$27,29,33,41,57$. The other legal pairs give $1,9$. Five of the seven
+choices succeed, so 87 contributes zero to the failure count.
+
+\textbf{Theorem 1.} The following statements are equivalent.
+\begin{enumerate}
+\item $\delta_2(N)$ converges as $N\to\infty$.
+\item $\delta_2(N)\to0$.
+\item The proportion of odd inputs with no success at $k=1$ tends to zero.
+\item No finite set of distinct odd primes $p$ admits one residue class
+per prime, modulo $\operatorname{ord}_{p^2}(2)$, covering all positive exponents.
+\end{enumerate}
+The link between (3) and (4) appears in the earlier
+\href{\repo/one-power-law}{one-power distribution result}.
+Here the effect of a cover is different for the two counts. If the
+one-power failure density is $a>0$, there is a $b$ with $a/4\le b<a$ and
+\[
+ \delta_2(2^h)\longrightarrow b,\qquad
+ \delta_2(2^h+2^{h-2})\longrightarrow (4b+a)/5.
+\]
+At the start of each binary block a successful pair must omit the
+largest power. Later a second family of pairs becomes available. The
+strict inequality measures the gain from that extra choice.
+
+This leaves open both the existence of a cover and the possibility of
+isolated failures in \href{https://www.erdosproblems.com/11}{Erd\H os problem 11}.
+\newpage
+\section*{2. A finite test within a binary block}
+We prove the result for $d=r+1$ with any fixed $r\ge0$. Compare omitting
+$d$ powers with taking just $r$. An \emph{obstruction} consists of a finite
+set of odd primes and an integer $x$ such that every sum of $r$ distinct
+positive powers of two agrees with $x$ modulo at least one of their squares.
+For $r=0$ the only sum is zero.
+
+\textbf{Theorem 2.} Taking $r$ powers has a failure density $a$, positive
+exactly when there is an obstruction. For some $2^{-d}a\le b\le a$,
+\[
+ \delta_d(2^h)\to b,\qquad
+ \delta_d(2^h+2^{h-d})\to\frac{2^db+a}{2^d+1}.
+\]
+If $a>0$ then $b<a$. If $a=0$ then $\delta_d(N)\to0$.
+In particular $\delta_1$ fails to converge, since $x=0$ and $p=3$
+obstruct the empty sum.
+
+\textbf{Proof.} First test divisibility only by $p^2$ for odd primes
+$p\le B$, with $B\ge3$. Write $Q=\prod_{2<p\le B,\ p\ {\rm prime}}p^2$,
+and let $T$ be the order of 2 modulo $Q$. Let $A_B\subseteq\Z/Q\Z$
+be the set of obstructed targets for these primes, and put $a_B=|A_B|/Q$.
+To decide membership it suffices to try the first $rT$ positive exponents.
+Each residue class modulo $T$ has $r$ representatives there, so repetitions
+of residues cause no problem. For large inputs all these fixed sums are
+legal. Thus the truncated failure density for taking $r$ powers is $a_B$.
+
+For omissions fix $H(n)=m$ and write
+\[
+ S=2^{m+1}-2,\quad z=(S-n)/2^m,\quad
+ x=(S-n)2^{-m}\pmod Q.
+\]
+In modular expressions negative powers use the inverse of 2.
+Omitting entries at distinct distances $j$ below the top, $0\le j<m$,
+gives a normalized sum $w=\sum_j2^{-j}$. Success in the truncated test
+means $w>z$ and $w\not\equiv x\bmod p^2$ for each retained prime.
+Move each distance to the earliest available nonnegative representative
+of its class modulo $T$. This preserves residues and can only increase
+$w$. Hence for $m\ge dT$ we need only the first $dT$ distances.
+
+For each $x$ choose a maximum such $w$ satisfying the congruence
+restrictions, recording failure if none exists. In the limit $z$ is uniform
+on $[0,1]$ independently of $x$, which is uniform modulo $Q$. Indeed
+consecutive odd inputs cycle through all residues every $Q$ steps while
+$z$ decreases by $2^{1-m}$. The same argument works on any fixed
+positive fraction of the block. Thus the full block has a limiting
+truncated failure proportion $b_B$.
+
+Omitting the top entry guarantees legality. The other $r$ distances
+realize all exponent patterns modulo $T$ for large $m$, so this family
+fails exactly when $x-1\in A_B$. Without the top entry the largest
+possible $w$ is $1-2^{-d}$. Hence the first $2^{-d}$ of the block has
+limiting failure proportion $a_B$, and $2^{-d}a_B\le b_B\le a_B$.
+\newpage
+\section*{3. Why the difference survives the limit}
+As $B$ increases the failure events grow, so $a_B\to a$ and
+$b_B\to b$. Also $1-a\ge\prod_{p>2}(1-p^{-2})=8/\pi^2$, by testing
+a single fixed sum and using the Chinese remainder theorem.
+
+Suppose $a>0$. Fix $B_0$ with $A_{B_0}$ nonempty and write $q=Q(B_0)$.
+For $B\ge B_0$ the set $A_B$ contains every lift of $A_{B_0}$. Its
+translates by $j/2$, $0\le j<q$, therefore cover all residues modulo
+$Q(B)$, since $1/2$ generates the additive group modulo $q$. With
+uniform probability on the larger group put
+$e_B=\Prob(A_B\setminus(A_B+1/2))$. Each successive translate adds
+at most $e_B$ in measure, by comparison with its immediate predecessor.
+Thus $1-a_B\le(q-1)e_B$.
+
+When $z<1/2$, we can also omit the second entry from the top and
+$r$ entries strictly below it. This family fails exactly when
+$x-1/2\in A_B$. The fraction rescued from the first family's failures
+in this half is $e_B$ by translation invariance. Consequently
+\[
+ b_B\le a_B-\tfrac12e_B\le a_B-\frac{1-a}{2(q-1)}.
+\]
+This proves strict separation uniformly in the cutoff.
+
+\textbf{Removing the cutoff.} For each residue choose the maximizing
+witness above, or a fixed avoiding sum for taking $r$ powers. In a
+given block this fixes at most $Q$ subtractions. Count only positive
+remainders. For fixed $C>B$, within each residue the inputs have step
+$2Q$, coprime to each $p^2$ for $B<p\le C$. The proportion lost to
+these primes is at most $\sum_{p>B}p^{-2}+o(1)$ as $m\to\infty$.
+For $p>C$, each fixed subtraction gives distinct positive remainders
+below $2^{m+1}$. At most $2^{m+1}\sum_{j>C}j^{-2}$ of them can be
+multiples of such squares. The resulting proportion is $O(Q/C)$ on
+the block or any fixed positive fraction of it. Send $C$ to infinity
+first, then $B$. The same count up to any input bound works directly
+for the fixed early witnesses. This proves the asserted limits for
+actual squarefree remainders.
+
+The first $2^h$ odd inputs end just before the block $m=h+1$, which
+itself contains $2^h$ inputs. Averaging completed blocks gives limit $b$.
+Adding the initial $2^{-d}$ of the next block gives the second limit.
+If $a=0$, the entire next block contributes $o(2^h)$ failures, bounding
+every intermediate count. Finally $a>0$ exactly when some $A_B$ is
+nonempty, by monotonicity. This proves Theorem 2. \hfill$\square$
+
+For $r=1$, each congruence $2^j\equiv x\bmod p^2$ either has no
+solutions or specifies one class modulo the order. Conversely a cover
+specifies $x$ by the Chinese remainder theorem, taking $x\equiv2^{j_p}$
+for the chosen representatives $j_p$. This proves Theorem 1.
+\newpage
+\section*{4. How many choices succeed?}
+The previous proof needs just one successful choice. The accompanying
+formal proofs also treat a different statistic. Let $F_k(n)$ be the
+fraction of legal $k$-element choices that succeed, set to zero when
+there are no legal choices. Give every odd input equal weight. Write
+$\mu=8/\pi^2$ and $k_d(n)=\max(H(n)-d,0)$.
+
+\textbf{Mean and variance.} For $d=r+1$, $r\ge0$, the averages of
+$F_r$ and $F_{k_d(n)}$ over the first $N$ odd inputs both tend to
+$\mu$. The empirical variance for omissions oscillates even if the
+failure density is zero. Indeed the second moment has limits $v$ and
+$v'$ at $N=2^h$ and $N=2^h+2^{h-1}$ respectively, with
+\[
+ v'-v\ \ge\ \frac{\mu^2}{512\cdot4^r}
+ \begin{cases}3 & r=0,\\1 & r>0.\end{cases}
+\]
+Subtracting the squared mean preserves the gap. This half-block
+comparison uses a different stopping point from the quarter-block
+comparison in Theorem 1.
+
+\textbf{Uniform guarantees.} Fix $r\ge1$. Define $\beta_r$ as the
+supremum of the numbers $b$ with the following property. For some
+$\gamma>0$, for all sufficiently large $h$, for every finite set $P$
+of odd primes with $\prod_{p\in P}p\le2^{\gamma h}$ and every integer
+target $t$, at least a fraction $b$ of all $r$-subsets of
+$\{1,\ldots,h\}$ have power sum avoiding $t$ modulo every $p^2$ in $P$.
+
+For a fixed $c<\beta_r$, all but $O(X^\alpha)$ odd inputs $n\le X$,
+for some $\alpha<1$, satisfy
+\[
+ F_k(n)\ge c\quad\text{simultaneously for }r\le k\le H(n)-r-1.
+\]
+For $c>\beta_r$ no such power saving holds even for either endpoint
+alone. The equality case remains separate. The thresholds increase
+weakly to $\mu$ and each is strictly below $\mu$.
+
+For $r=1$ the threshold is the infimum of the fraction of exponents
+left uncovered over a full common period, using finite systems of the
+classes in Theorem 1. Proving this infimum is zero would not by itself produce a finite cover. Below this threshold the simultaneous exception bound is
+$O_\varepsilon(X^{28/43+\varepsilon})$ for every $\varepsilon>0$.
+For background on the exponent see the
+\href{\repo/towell}{comparison with Towell} and
+\href{https://doi.org/10.5281/zenodo.25440462}{Towell's waiting-time paper}.
+
+\textbf{Proof guide.} The accompanying Lean proofs of Theorems 1--2
+are in \texttt{PrefixStatement.result}. The moment formulas use \texttt{SingleStatement.result}. For the bounds see\\
+ \texttt{BudgetPeakStatement}, \texttt{BudgetStatement} and
+\texttt{SlopeStatement} in the separate Frontier archive.
+\end{document}

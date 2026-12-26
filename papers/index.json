@@ -1,5 +1,46 @@
 [
   {
+    "title": "Squarefree remainders after omitting two powers of two",
+    "summary": "The failure proportion converges exactly when no finite covering by odd prime-square order classes exists. Its only possible limit is zero.",
+    "release": "https://github.com/scottleibrand/squarefree-remainders/releases/tag/two-omission-v1.0.0",
+    "version": "1.0.0",
+    "date": "2026-12-26",
+    "license": "Apache-2.0",
+    "pdf": "two-omission/paper.pdf",
+    "tex": "two-omission/paper.tex",
+    "lean": "4.35.0",
+    "mathlib": "v4.35.0",
+    "sources": [
+      "two-omission/statements/BudgetPeakStatement.lean",
+      "two-omission/statements/BudgetStatement.lean",
+      "two-omission/statements/PrefixStatement.lean",
+      "two-omission/statements/SingleStatement.lean",
+      "two-omission/statements/SlopeStatement.lean",
+      "two-omission/statements/ZeroStatement.lean"
+    ],
+    "declarations": [
+      "PrefixStatement.result",
+      "SingleStatement.result",
+      "BudgetPeakStatement.result",
+      "BudgetStatement.result",
+      "SlopeStatement.result"
+    ],
+    "instructions": "two-omission/README.md",
+    "id": "omissions",
+    "keywords": [
+      "two omissions",
+      "prime-square order cover",
+      "dyadic oscillation"
+    ],
+    "scope": "Positive exponents only. A limiting failure frequency for two omissions must be zero. This leaves isolated exceptions open.",
+    "related": [
+      "law",
+      "transfer"
+    ],
+    "doi": "10.5281/zenodo.25646559",
+    "doi_url": "https://doi.org/10.5281/zenodo.25646559"
+  },
+  {
     "title": "Squarefree remainders after subtracting one power of two or several",
     "summary": "For each fixed β > 5/8, the original Erdős #11 exception count is O(X^β) exactly when the count of odd inputs failing at any eligible number of distinct positive powers is O(X^β).",
     "release": "https://github.com/scottleibrand/squarefree-remainders/releases/tag/erdos-transfer-v1.0.0",
@@ -23,7 +64,21 @@
       "PairEnd.simultaneous",
       "PairEnd.result"
     ],
-    "instructions": "erdos-transfer/README.md"
+    "instructions": "erdos-transfer/README.md",
+    "id": "transfer",
+    "keywords": [
+      "Erdős problem 11",
+      "exceptional set",
+      "power saving"
+    ],
+    "scope": "The original count permits 1. Exact-k sums start at 2 and require 1 ≤ k ≤ H−2. At 5/8 allow positive slack.",
+    "related": [
+      "uniform",
+      "towell",
+      "omissions",
+      "classes",
+      "cost"
+    ]
   },
   {
     "title": "A uniform 5/8 error exponent for sums and differences of squarefree numbers",
@@ -49,7 +104,20 @@
     ],
     "instructions": "uniform-pairs/README.md",
     "doi": "10.5281/zenodo.25646957",
-    "doi_url": "https://doi.org/10.5281/zenodo.25646957"
+    "doi_url": "https://doi.org/10.5281/zenodo.25646957",
+    "id": "uniform",
+    "keywords": [
+      "Brandes",
+      "square sieve",
+      "additive convolution",
+      "squarefree correlations"
+    ],
+    "scope": "Both inputs are bounded by X. Absolute error with arbitrary positive slack, including variable cutoffs.",
+    "related": [
+      "progressions",
+      "tuples",
+      "transfer"
+    ]
   },
   {
     "title": "Growth thresholds for power-free translates",
@@ -73,7 +141,17 @@
     ],
     "instructions": "power-free-translates/README.md",
     "doi": "10.5281/zenodo.25403847",
-    "doi_url": "https://doi.org/10.5281/zenodo.25403847"
+    "doi_url": "https://doi.org/10.5281/zenodo.25403847",
+    "id": "property-q",
+    "keywords": [
+      "property Q",
+      "k-free translates",
+      "admissible sequences"
+    ],
+    "scope": "Increasing positive integers missing a residue modulo each prime kth power. The threshold is up to constants.",
+    "related": [
+      "tuples"
+    ]
   },
   {
     "title": "Squarefree pairs in progressions with error exponent 36/65",
@@ -101,7 +179,18 @@
     ],
     "instructions": "squarefree-pairs/README.md",
     "doi": "10.5281/zenodo.25403888",
-    "doi_url": "https://doi.org/10.5281/zenodo.25403888"
+    "doi_url": "https://doi.org/10.5281/zenodo.25403888",
+    "id": "progressions",
+    "keywords": [
+      "fixed shifts",
+      "squarefree correlations",
+      "arithmetic progressions"
+    ],
+    "scope": "Keep the shift fixed for the stated 36/65 bound. See the paper for dependence on the progression.",
+    "related": [
+      "uniform",
+      "tuples"
+    ]
   },
   {
     "title": "How often does a power of two leave a squarefree remainder?",
@@ -121,7 +210,21 @@
     "declarations": [
       "LocalLaw.checked_distribution"
     ],
-    "instructions": "one-power-law/README.md"
+    "instructions": "one-power-law/README.md",
+    "id": "law",
+    "keywords": [
+      "Erdős 11",
+      "distribution law",
+      "zero atom"
+    ],
+    "scope": "Uniform odd inputs and positive exponents. A zero density of failures would still permit individual exceptions.",
+    "related": [
+      "omissions",
+      "spacing",
+      "search"
+    ],
+    "doi": "10.5281/zenodo.25434083",
+    "doi_url": "https://doi.org/10.5281/zenodo.25434083"
   },
   {
     "title": "Exact odd-prime residue covering endpoints from 61 to 89",
@@ -148,7 +251,18 @@
       "GoldbachResidueCoverings.both83",
       "GoldbachResidueCoverings.both89"
     ],
-    "instructions": "prime-coverings/README.md"
+    "instructions": "prime-coverings/README.md",
+    "id": "coverings",
+    "keywords": [
+      "Hughes Question 6",
+      "Goldbach residue coverings"
+    ],
+    "scope": "Finite certificates for the specified seven primes.",
+    "related": [
+      "cost"
+    ],
+    "doi": "10.5281/zenodo.25434240",
+    "doi_url": "https://doi.org/10.5281/zenodo.25434240"
   },
   {
     "title": "Squarefree tuples of growing size with error exponent 423/709",
@@ -166,7 +280,20 @@
       "PairBound.Triple.inverse_square"
     ],
     "instructions": "squarefree-tuples/README.md",
-    "license": "Apache-2.0"
+    "license": "Apache-2.0",
+    "id": "tuples",
+    "keywords": [
+      "squarefree triples",
+      "r-tuples",
+      "Mirsky sieve",
+      "prime-square hits"
+    ],
+    "scope": "For suitable M and γ > 1 require h^M ≤ X and at most D floor(log₂ X)^γ nonnegative shifts. Error O(X^(423/709+ε)).",
+    "related": [
+      "uniform",
+      "progressions",
+      "property-q"
+    ]
   },
   {
     "title": "Sparse rulers in integer grids",
@@ -186,7 +313,17 @@
       "Grid.growth"
     ],
     "instructions": "sparse-rulers/README.md",
-    "license": "Apache-2.0"
+    "license": "Apache-2.0",
+    "id": "rulers",
+    "keywords": [
+      "difference bases",
+      "complete sparse rulers",
+      "rectangular grids"
+    ],
+    "scope": "Full signed difference set. The growth limit fixes the side length as dimension increases.",
+    "related": [
+      "radar"
+    ]
   },
   {
     "title": "One squarefree residue class per block suffices",
@@ -205,9 +342,20 @@
       "ExceptionQuestion.comparison",
       "PairBound.Law.Link.fixed"
     ],
-    "instructions": "exception-tests/README.md",
+    "instructions": "exception-tests/Single-class.md",
     "license": "Apache-2.0",
-    "note": "exception-tests/Single-class.md"
+    "note": "exception-tests/Single-class.md",
+    "id": "classes",
+    "keywords": [
+      "Erdős 11",
+      "residue classes",
+      "dyadic blocks"
+    ],
+    "scope": "Allows exponent zero. The selected class may change from block to block.",
+    "related": [
+      "cost",
+      "transfer"
+    ]
   },
   {
     "title": "A power saving from the cost of partial prime-square covers",
@@ -224,9 +372,20 @@
       "ShiftGap.Price.Shortlist.sandwich",
       "ShiftGap.Price.Shortlist.candidate"
     ],
-    "instructions": "exception-tests/README.md",
+    "instructions": "exception-tests/Cover-cost.md",
     "license": "Apache-2.0",
-    "note": "exception-tests/Cover-cost.md"
+    "note": "exception-tests/Cover-cost.md",
+    "id": "cost",
+    "keywords": [
+      "partial covering systems",
+      "Wieferich primes",
+      "Erdős 11"
+    ],
+    "scope": "Equivalence criterion. A proof of the required cost growth is still needed.",
+    "related": [
+      "classes",
+      "transfer"
+    ]
   },
   {
     "title": "Long runs of nonsquarefree remainders in shorter intervals",
@@ -256,7 +415,21 @@
       "RunSpacing.averaged"
     ],
     "instructions": "run-spacing/README.md",
-    "pdf": "run-spacing/runs.pdf"
+    "pdf": "run-spacing/runs.pdf",
+    "id": "spacing",
+    "keywords": [
+      "waiting times",
+      "nonsquarefree runs",
+      "A377587"
+    ],
+    "scope": "Starts at 2. The finite averaging estimates are formalized and the asymptotic argument is in the paper.",
+    "related": [
+      "law",
+      "towell",
+      "search"
+    ],
+    "doi": "10.5281/zenodo.25460655",
+    "doi_url": "https://doi.org/10.5281/zenodo.25460655"
   },
   {
     "title": "Two bounds for waiting for a squarefree remainder",
@@ -283,6 +456,88 @@
     "declarations": [
       "TowellSignedStatement.result"
     ],
-    "instructions": "towell/README.md"
+    "instructions": "towell/README.md",
+    "id": "towell",
+    "keywords": [
+      "Towell Theorem 3",
+      "waiting times",
+      "labelled sieve"
+    ],
+    "scope": "For the later 5/8 bound see the separate transfer note. The first occurrence result uses the spacing paper.",
+    "related": [
+      "spacing",
+      "transfer"
+    ]
+  },
+  {
+    "id": "search",
+    "title": "OEIS A377587 and Erdős problem 11",
+    "summary": "a(14) = 218243035014578023 and a(15) = 2196376850869726373.",
+    "scope": "Lean checks the examples. Minimality additionally requires exhaustive C++ search coverage.",
+    "keywords": [
+      "squarefree remainders",
+      "exhaustive sieve",
+      "A377587"
+    ],
+    "related": [
+      "law",
+      "spacing"
+    ],
+    "instructions": "../REPRODUCE.md",
+    "sources": [
+      "../A15/lean/Minimum15.lean"
+    ],
+    "declarations": [
+      "Sieve.Finish.end15",
+      "Sieve.Finish.minimum15"
+    ],
+    "license": "Apache-2.0",
+    "doi": "10.5281/zenodo.25386889",
+    "doi_url": "https://doi.org/10.5281/zenodo.25386889",
+    "pdf": "../paper/main.pdf"
+  },
+  {
+    "id": "radar",
+    "title": "ISAC radar codebooks and transmitter selection",
+    "summary": "Exact maximum with four active transmitters when 3r < M ≤ 4r. With 25 transmitters, 531 receivers and 1594 virtual positions, a gapped layout encodes 15 bits with seven active.",
+    "scope": "Full contiguous sum co-array. Physical spans differ. Three finite checks trust the Lean compiler.",
+    "keywords": [
+      "MIMO radar",
+      "index modulation",
+      "Rajamäki and Pal",
+      "sparse arrays"
+    ],
+    "related": [
+      "rulers"
+    ],
+    "instructions": "../applications/radar/README.md",
+    "sources": [
+      "../applications/radar/Results.lean"
+    ],
+    "declarations": [
+      "Radar.fourActive",
+      "Radar.fifteenBits"
+    ],
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "aachen",
+    "title": "Aachen electric bus scheduling and timetabling",
+    "summary": "The five-line instance needs exactly 21 buses with no timetable change. In the 347-trip daytime charging case at seven hours, retiming lowers the minimum from 22 to 21.",
+    "scope": "Separate input variants and Java shift constraints. Uses executable certificates and Java replay.",
+    "keywords": [
+      "EVSP",
+      "fleet minimization",
+      "battery electric vehicles",
+      "charging"
+    ],
+    "related": [],
+    "instructions": "../applications/aachen/README.md",
+    "sources": [
+      "../applications/aachen/five.py",
+      "../applications/aachen/Verification.md"
+    ],
+    "declarations": [],
+    "license": "Apache-2.0"
   }
 ]

@@ -1,21 +1,26 @@
-# a(15) of OEIS A377587 is 2196376850869726373
+# Squarefree remainders and related research
+
+[Research catalog](papers/) · [Theorem index](papers/index.json) · [Reuse the proofs](REUSE.md) · [Radar and bus scheduling](#applications)
+
+## a(15) of OEIS A377587 is 2196376850869726373
 
 [OEIS A377587](https://oeis.org/A377587) asks for the least odd integer `m > 1` for which none of the first `n` positive powers of two leaves a positive squarefree remainder. We extended [James Kerr’s computation of a(13) = 9579717479644589](https://github.com/QuantQJ/palomar-oeis-a377587) by two terms.
 
 **Lean 4 proves that this example works. Establishing that it is the least such integer also requires the exhaustive C++ search.**
 
-[Paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Evidence archive](https://github.com/scottleibrand/squarefree-remainders/releases/download/v1.2.0/Erdos-evidence-v1.2.zip)
+[Paper](paper/main.pdf) · [DOI 10.5281/zenodo.25386889](https://doi.org/10.5281/zenodo.25386889) · [LaTeX source](paper/main.tex) · [Evidence archive](https://github.com/scottleibrand/squarefree-remainders/releases/download/v1.2.0/Erdos-evidence-v1.2.zip)
 
 [Plain-language overview](START.md) · [Exact numbers](results.csv) · [Reproduction](REPRODUCE.md) · [Lean statements for a(15)](A15/lean/Minimum15.lean) · [Earlier assumptions](lean/Finish.lean)
 
 **Related Lean 4 papers and theorems** · [Theorem index](papers/index.json)
 
+- [Squarefree remainders after omitting two powers of two](papers/two-omission/) · [DOI 10.5281/zenodo.25646559](https://doi.org/10.5281/zenodo.25646559)
 - [Squarefree remainders after subtracting one power of two or several](papers/erdos-transfer/) · Erdős #11 · [Lean proof bundle](https://github.com/scottleibrand/squarefree-remainders/releases/tag/erdos-transfer-v1.0.0)
 - [A uniform 5/8 error exponent for sums and differences of squarefree numbers](papers/uniform-pairs/) · [PDF](papers/uniform-pairs/pairs.pdf) · [Zenodo DOI 10.5281/zenodo.25646957](https://doi.org/10.5281/zenodo.25646957)
 - [Two bounds for waiting for a squarefree remainder](papers/towell/) · Comparison with Towell · [Lean proof](papers/towell/lean/TowellSignedConclusion.lean)
-- [Long runs of nonsquarefree remainders in shorter intervals](papers/run-spacing/) · [PDF](papers/run-spacing/runs.pdf)
-- [How often does a power of two leave a squarefree remainder?](papers/one-power-law/)
-- [Exact odd-prime residue covering endpoints from 61 to 89](papers/prime-coverings/)
+- [Long runs of nonsquarefree remainders in shorter intervals](papers/run-spacing/) · [DOI 10.5281/zenodo.25460655](https://doi.org/10.5281/zenodo.25460655) · [PDF](papers/run-spacing/runs.pdf)
+- [How often does a power of two leave a squarefree remainder?](papers/one-power-law/) · [DOI 10.5281/zenodo.25434083](https://doi.org/10.5281/zenodo.25434083)
+- [Exact odd-prime residue covering endpoints from 61 to 89](papers/prime-coverings/) · [DOI 10.5281/zenodo.25434240](https://doi.org/10.5281/zenodo.25434240)
 - [Growth thresholds for power-free translates (Property Q)](papers/power-free-translates/) · [Zenodo DOI 10.5281/zenodo.25403847](https://doi.org/10.5281/zenodo.25403847)
 - [Squarefree pairs in progressions with error exponent 36/65](papers/squarefree-pairs/) · [Zenodo DOI 10.5281/zenodo.25403888](https://doi.org/10.5281/zenodo.25403888)
 - [Squarefree tuples of growing size and joint prime-square divisibility](papers/squarefree-tuples/) · [Lean proof](papers/squarefree-tuples/Standalone.lean)
