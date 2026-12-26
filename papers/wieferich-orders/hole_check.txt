@@ -1,0 +1,18 @@
+b 52 initial 326 tested 1383 first sufficient m {}
+b 52 initial 326 tested 1384 first sufficient m {}
+b 52 initial 317 tested 1383 first sufficient m {2: 1227, 3: 91}
+b 52 initial 317 tested 1384 first sufficient m {2: 1272, 3: 111}
+b 52 initial 320 tested 1383 first sufficient m {2: 73}
+b 52 initial 320 tested 1384 first sufficient m {2: 82}
+b 52 initial 310 tested 1383 first sufficient m {2: 1767, 3: 570, 4: 73}
+b 52 initial 310 tested 1384 first sufficient m {2: 1787, 3: 594, 4: 87}
+surviving tests 3 r=73, h range 208 210 cutoffs (53, 60, 68, 104) required (0, 16, 25, 34)
+b 64 initial 326 tested 1437 first sufficient m {2: 83}
+b 64 initial 326 tested 1438 first sufficient m {2: 92}
+b 64 initial 317 tested 1437 first sufficient m {2: 1703, 3: 345}
+b 64 initial 317 tested 1438 first sufficient m {2: 1728, 3: 374}
+b 64 initial 320 tested 1437 first sufficient m {2: 666}
+b 64 initial 320 tested 1438 first sufficient m {2: 714}
+b 64 initial 310 tested 1437 first sufficient m {2: 2145, 3: 819, 4: 192, 5: 14}
+b 64 initial 310 tested 1438 first sufficient m {2: 2172, 3: 836, 4: 210, 5: 19}
+surviving tests 2 r=73, h range 233 234 cutoffs (65, 72, 80, 128) required (0, 23, 28, 34)

@@ -263,7 +263,8 @@
     "related": [
       "omissions",
       "spacing",
-      "search"
+      "search",
+      "orders"
     ],
     "doi": "10.5281/zenodo.25434083",
     "doi_url": "https://doi.org/10.5281/zenodo.25434083",
@@ -309,7 +310,8 @@
     ],
     "scope": "Finite certificates for the specified seven primes.",
     "related": [
-      "cost"
+      "cost",
+      "grid273"
     ],
     "doi": "10.5281/zenodo.25434240",
     "doi_url": "https://doi.org/10.5281/zenodo.25434240",
@@ -350,7 +352,8 @@
     "related": [
       "uniform",
       "progressions",
-      "property-q"
+      "property-q",
+      "retention"
     ],
     "url": "https://scottleibrand.github.io/squarefree-remainders/squarefree-tuples/",
     "doi": "10.5281/zenodo.25648746",
@@ -463,7 +466,8 @@
     "scope": "Equivalence criterion. A proof of the required cost growth is still needed.",
     "related": [
       "classes",
-      "transfer"
+      "transfer",
+      "orders"
     ],
     "url": "https://scottleibrand.github.io/squarefree-remainders/cover-cost/"
   },
@@ -554,7 +558,8 @@
     "scope": "For the later 5/8 bound see the separate transfer note. The first occurrence result uses the spacing paper.",
     "related": [
       "spacing",
-      "transfer"
+      "transfer",
+      "retention"
     ],
     "url": "https://scottleibrand.github.io/squarefree-remainders/towell/"
   },
@@ -745,5 +750,133 @@
     ],
     "url": "https://scottleibrand.github.io/squarefree-remainders/square-covers/",
     "release": "https://github.com/scottleibrand/squarefree-remainders/releases/tag/squarefree-windows-v1.0.0"
+  },
+  {
+    "id": "retention",
+    "title": "How many prime-square hits must a sieve remember?",
+    "summary": "At half-loss tolerance and X = M³, one shift is asymptotically extremal for equal weights on distinct shifts. Arbitrary weights increase the worst exception count by a factor of order log log M.",
+    "scope": "The retained primes have product at most M and may depend on the input. The list is prescribed in advance.",
+    "keywords": [
+      "squarefree sieve",
+      "weighted shifts",
+      "prime-square labels",
+      "product budget",
+      "extremal lists"
+    ],
+    "related": [
+      "towell",
+      "tuples"
+    ],
+    "sources": [
+      "prime-square-retention/Replay.md",
+      "prime-square-retention/statements/RosterOptimalStatement.lean",
+      "prime-square-retention/statements/RosterHeightStatement.lean",
+      "prime-square-retention/statements/RosterWorstStatement.lean",
+      "prime-square-retention/RostersCounts.zip",
+      "prime-square-retention/HeightCounts.zip"
+    ],
+    "declarations": [
+      "RosterOptimalStatement.result",
+      "RosterHeightStatement.result",
+      "RosterWorstStatement.result"
+    ],
+    "instructions": "prime-square-retention/README.md",
+    "url": "https://scottleibrand.github.io/squarefree-remainders/prime-square-retention/",
+    "date": "2026-12-26",
+    "version": "1.0.0",
+    "license": "Apache-2.0",
+    "lean": "4.35.0",
+    "mathlib": "v4.35.0",
+    "pdf": "prime-square-retention/retention.pdf",
+    "tex": "prime-square-retention/retention.tex",
+    "release": "https://github.com/scottleibrand/squarefree-remainders/releases/tag/prime-square-retention-v1.0.0"
+  },
+  {
+    "id": "grid273",
+    "title": "Sharp gap bounds for shifted-prime coverings in Erdős problem 273",
+    "summary": "The 43 admissible divisors of 55,440 leave at least 7,804 gaps. For configuration 427 the optimal tradeoff between total gaps and gaps in the distinguished residue class has slope 9.",
+    "scope": "Exhaustive finite calculations with Lean-checked implications. The stronger 9,429 bound for 371 requires the Pérez–Afwallah estimates. No complete exclusion follows.",
+    "keywords": [
+      "Erdős 273",
+      "shifted primes",
+      "covering systems",
+      "period 55440",
+      "configuration 427",
+      "11-smooth moduli"
+    ],
+    "related": [
+      "coverings"
+    ],
+    "sources": [
+      "erdos-273/Verification.md",
+      "erdos-273/frontier/Frontier.md",
+      "erdos-273/frontier/Grid.lean",
+      "erdos-273/frontier/fibers.cpp",
+      "erdos-273/frontier/smooth.txt",
+      "erdos-273/weighted.md",
+      "erdos-273/replay.sh"
+    ],
+    "declarations": [
+      "Grid273.segment",
+      "Grid273.ray",
+      "Grid273.sharp"
+    ],
+    "instructions": "erdos-273/README.md",
+    "url": "https://scottleibrand.github.io/squarefree-remainders/erdos-273/",
+    "date": "2026-12-26",
+    "version": "1.0.0",
+    "license": "Apache-2.0",
+    "lean": "4.35.0",
+    "mathlib": "v4.35.0"
+  },
+  {
+    "id": "orders",
+    "title": "Wieferich orders in finite covers for Erdős problem 11",
+    "summary": "Under the Dorais–Klyve or PrimeGrid search assumptions and audited factor tables, a finite cover requires at least 1,385 or 1,439 additional Wieferich primes respectively. Two constraints on orders divisible by 73 eliminate the preceding endpoints.",
+    "scope": "For a fixed finite cover of all exponents. Counts exclude 1093 and 3511. A local prime scan alone yields 43 distinct orders. Isolated exceptions remain possible.",
+    "keywords": [
+      "Wieferich primes",
+      "Erdős 11",
+      "finite covers",
+      "multiplicative orders",
+      "squarefree remainders",
+      "factor 73"
+    ],
+    "related": [
+      "law",
+      "cost"
+    ],
+    "sources": [
+      "wieferich-orders/HoleWindows.md",
+      "wieferich-orders/statements/Order73.lean",
+      "wieferich-orders/tight_layers.txt",
+      "wieferich-orders/OrderGroups.md",
+      "wieferich-orders/Backwards.md",
+      "wieferich-orders/statements/HoleTheorem.lean",
+      "wieferich-orders/hole_check.txt",
+      "wieferich-orders/Verification.md",
+      "wieferich-orders/statements/OrderGroups.lean",
+      "wieferich-orders/OrdersLean.zip",
+      "wieferich-orders/independent.py",
+      "wieferich-orders/exact.txt",
+      "wieferich-orders/replay.sh"
+    ],
+    "declarations": [
+      "FuturePair.Order73.at2044",
+      "FuturePair.Order73.at2190",
+      "FuturePair.Cooperate.allHoles",
+      "FuturePair.Cooperate.supplier73",
+      "FuturePair.OrderGroups.quotient",
+      "FuturePair.OrderGroups.wheel",
+      "FuturePair.OrderGroups.fee",
+      "FuturePair.OrderGroups.transfer"
+    ],
+    "instructions": "wieferich-orders/README.md",
+    "url": "https://scottleibrand.github.io/squarefree-remainders/wieferich-orders/",
+    "date": "2026-12-26",
+    "version": "1.0.0",
+    "license": "Apache-2.0",
+    "lean": "4.35.0",
+    "mathlib": "v4.35.0"
   }
 ]

@@ -1,0 +1,5 @@
+'FuturePair.Reverse.crowded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuturePair.Reverse.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuturePair.Reverse.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuturePair.Reverse.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuturePair.Reverse.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]

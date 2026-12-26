@@ -1,0 +1,35 @@
+family 23 divisors 379 cutoff bits 52
+ordinary and known [6, 20, 21, 110, 156, 136, 253, 155] eligible orders 114 max coverage millionths 821913
+family 23 divisors 379 cutoff bits 64
+ordinary and known [6, 20, 21, 110, 156, 136, 253, 155] eligible orders 114 max coverage millionths 720040
+family 64 divisors 809 cutoff bits 52
+ordinary and known [6, 20, 21, 110, 136, 253, 155, 602] eligible orders 347 max coverage millionths 1957013
+min primes 2625 min distinct orders 96
+at least 1 simultaneous squares each on at least 96 orders
+at least 4 simultaneous squares each on at least 69 orders
+at least 8 simultaneous squares each on at least 33 orders
+at least 12 simultaneous squares each on at least 4 orders
+forced peak 12
+family 64 divisors 809 cutoff bits 64
+ordinary and known [6, 20, 21, 110, 136, 253, 155, 602] eligible orders 347 max coverage millionths 1642475
+min primes 3033 min distinct orders 125
+at least 1 simultaneous squares each on at least 125 orders
+at least 4 simultaneous squares each on at least 92 orders
+at least 8 simultaneous squares each on at least 45 orders
+at least 12 simultaneous squares each on at least 11 orders
+forced peak 13
+family _long divisors 1006 cutoff bits 52
+ordinary and known [6, 20, 21, 110, 136, 342, 253, 812, 155, 1332, 820, 602, 1081] eligible orders 441 max coverage millionths 2511781
+min primes 2516 min distinct orders 87
+at least 1 simultaneous squares each on at least 87 orders
+at least 4 simultaneous squares each on at least 61 orders
+at least 8 simultaneous squares each on at least 26 orders
+forced peak 11
+family _long divisors 1006 cutoff bits 64
+ordinary and known [6, 20, 21, 110, 136, 342, 253, 812, 155, 1332, 820, 602, 1081] eligible orders 441 max coverage millionths 2091932
+min primes 2940 min distinct orders 110
+at least 1 simultaneous squares each on at least 110 orders
+at least 4 simultaneous squares each on at least 78 orders
+at least 8 simultaneous squares each on at least 34 orders
+at least 12 simultaneous squares each on at least 1 orders
+forced peak 12

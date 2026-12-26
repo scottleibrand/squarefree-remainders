@@ -62,7 +62,31 @@ A power saving in the Erdős one-power problem is equivalent to linear growth of
 
 [Source](exception-tests/lean/CoreAnswer.lean)
 
+### [Wieferich orders in finite covers for Erdős problem 11](wieferich-orders/README.md)
+
+Under the Dorais–Klyve or PrimeGrid search assumptions and audited factor tables, a finite cover requires at least 1,384 or 1,438 additional Wieferich primes respectively. At equality a minimal cover forces 73 as the largest prime factor of any period. For a fixed finite cover of all exponents. Counts exclude 1093 and 3511. A local prime scan alone yields 43 distinct orders. Isolated exceptions remain possible.
+
+### [Wieferich orders in finite covers for Erdős problem 11](wieferich-orders/README.md)
+
+Under the Dorais–Klyve or PrimeGrid search assumptions and audited factor tables, a finite cover requires at least 1,385 or 1,439 additional Wieferich primes respectively. Two constraints on orders divisible by 73 eliminate the preceding endpoints. For a fixed finite cover of all exponents. Counts exclude 1093 and 3511. A local prime scan alone yields 43 distinct orders. Isolated exceptions remain possible.
+
 ## Squarefree patterns and coverings
+
+### [How many prime-square hits must a sieve remember?](prime-square-retention/README.md)
+
+At half-loss tolerance and X = M³, one shift is asymptotically extremal for equal weights on distinct shifts. Arbitrary weights increase the worst exception count by a factor of order log log M. The retained primes have product at most M and may depend on the input. The list is prescribed in advance.
+
+### [Sharp gap bounds for shifted-prime coverings in Erdős problem 273](erdos-273/README.md)
+
+The 43 admissible divisors of 55,440 leave at least 7,804 gaps. For configuration 427 the optimal tradeoff between total gaps and gaps in the distinguished residue class has slope 9. Exhaustive finite calculations with Lean-checked implications. The stronger 9,429 bound for 371 requires the Pérez–Afwallah estimates. No complete exclusion follows.
+
+### [How many prime-square hits must a sieve remember?](prime-square-retention/README.md)
+
+At half-loss tolerance and X = M³, one shift is asymptotically extremal for equal weights on distinct shifts. Arbitrary weights increase the worst exception count by a factor of order log log M. The retained primes have product at most M and may depend on the input. The list is prescribed in advance.
+
+### [Sharp gap bounds for shifted-prime coverings in Erdős problem 273](erdos-273/README.md)
+
+The 43 admissible divisors of 55,440 leave at least 7,804 gaps. For configuration 427 the optimal tradeoff between total gaps and gaps in the distinguished residue class has slope 9. Exhaustive finite calculations with Lean-checked implications. The stronger 9,429 bound for 371 requires the Pérez–Afwallah estimates. No complete exclusion follows.
 
 ### [A uniform 5/8 error exponent for sums and differences of squarefree numbers](uniform-pairs/README.md)
 

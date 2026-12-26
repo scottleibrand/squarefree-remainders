@@ -1,0 +1,3 @@
+'FuturePair.Cooperate.sharedCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuturePair.Cooperate.load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuturePair.Cooperate.window' depends on axioms: [propext, Classical.choice, Quot.sound]

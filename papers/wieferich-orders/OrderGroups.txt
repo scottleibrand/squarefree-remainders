@@ -1,0 +1,4 @@
+'FuturePair.OrderGroups.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuturePair.OrderGroups.wheel' depends on axioms: [propext]
+'FuturePair.OrderGroups.fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuturePair.OrderGroups.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,23 @@
+Rows 1227 distinct prime candidates 4381 repeated within rows [(364, 1093, 2)]
+200 checked through 4 digits
+400 checked through 4 digits
+600 checked through 5 digits
+800 checked through 6 digits
+1000 checked through 6 digits
+1200 checked through 8 digits
+1400 checked through 9 digits
+1600 checked through 10 digits
+1800 checked through 11 digits
+2000 checked through 13 digits
+2200 checked through 15 digits
+2400 checked through 18 digits
+2600 checked through 21 digits
+2800 checked through 25 digits
+3000 checked through 29 digits
+3200 checked through 35 digits
+3400 checked through 43 digits
+3600 checked through 52 digits
+3800 checked through 67 digits
+4000 checked through 92 digits
+4200 checked through 131 digits
+Completed 4381 FLINT is_prime

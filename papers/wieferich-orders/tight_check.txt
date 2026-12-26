@@ -1,0 +1,8 @@
+b 52 initial 326 tested 1384 first sufficient m {}
+b 52 initial 317 tested 1384 first sufficient m {2: 1272, 3: 105}
+b 52 initial 320 tested 1384 first sufficient m {2: 82}
+b 52 initial 310 tested 1384 first sufficient m {2: 1787, 3: 594, 4: 87}
+b 64 initial 326 tested 1438 first sufficient m {2: 92}
+b 64 initial 317 tested 1438 first sufficient m {2: 1728, 3: 372}
+b 64 initial 320 tested 1438 first sufficient m {2: 714}
+b 64 initial 310 tested 1438 first sufficient m {2: 2172, 3: 836, 4: 210, 5: 19}

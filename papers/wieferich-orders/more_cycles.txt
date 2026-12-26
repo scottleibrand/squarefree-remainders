@@ -1,0 +1,7 @@
+305 extra rows, 1391 extra primes
+250 checked
+500 checked
+750 checked
+1000 checked
+1250 checked
+Completed extra rows via FLINT is_prime

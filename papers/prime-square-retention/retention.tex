@@ -1,0 +1,294 @@
+\documentclass[12pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=25mm,headheight=15pt,headsep=14pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr,booktabs,enumitem}
+\definecolor{ink}{RGB}{16,66,84}
+\definecolor{clay}{RGB}{142,64,29}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Retaining prime-square hits}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Retaining prime-square hits}
+\fancyhead[R]{\small\color{ink}Version 1.0.0\enspace/\enspace 26 December 2026}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\av}{\mathbb E}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\code}[1]{{\footnotesize\ttfamily #1}}
+\newcommand{\con}{8/\pi^2}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\stat}{\mathsf{Law}}
+\newcommand{\tv}{d_{\mathrm{TV}}}
+\newcommand{\sq}{\mathrm{sqf}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\epp}{\varepsilon}
+\newcommand{\labelhead}[1]{\noindent\textcolor{clay}{\textbf{#1}}\quad}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\setlist{nosep,leftmargin=1.6em}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\up}{\uparrow}
+\newcommand{\low}{\downarrow}
+\newcommand{\R}{\mathbb R}
+\newcommand{\B}{\mathcal B}
+\newcommand{\form}[1]{\par\smallskip\noindent{\footnotesize\color{ink}\textbf{Lean}\enspace #1\par}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\ph}{\varphi}
+\newcommand{\qr}{\mathcal Q}
+\newcommand{\eb}{\mathbf e}
+\newcommand{\sm}{\varepsilon}
+\newcommand{\job}{\mathcal E}
+\newcommand{\now}{\noindent}
+\newcommand{\pagenote}[1]{\par\vfill\form{#1}}
+\newcommand{\breakpage}[1]{\clearpage\section{#1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ssum}{\mathfrak S}
+\newcommand{\floorp}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceill}[1]{\left\lceil #1\right\rceil}
+\newcommand{\sqf}{\mathsf Q}
+\newcommand{\amp}{\mathcal A}
+\newcommand{\Lp}{\mathcal L}
+\newcommand{\Vc}{\mathcal P}
+\newcommand{\upper}{\mathcal U}
+\setlength\abovedisplayskip{8pt plus 2pt minus 2pt}
+\setlength\belowdisplayskip{8pt plus 2pt minus 2pt}
+\linespread{1.05}
+\begin{document}
+\newcommand{\Ex}{\mathcal E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\sect}[1]{\clearpage\section{#1}}
+\thispagestyle{plain}
+{\small\color{clay}\textbf{PREPRINT 1.0.0}\hfill 26 December 2026\par}
+\vspace{5mm}
+{\huge\bfseries\color{ink}How many prime-square hits\\[2pt]must a sieve remember?\par}
+\vspace{3mm}
+\noindent Scott Leibrand\par
+\medskip
+\noindent Suppose a sieve reports every odd prime whose square divides each of several integers. We want to keep the complete reports on at least half the tests. We can choose the primes to keep after seeing the input, provided their product is at most $M$. Which lists of tests most often defeat this budget?
+
+\medskip
+\noindent For $X=M^3$ and large integer $M$ the answer depends on how the tests count. Among equally weighted sets of distinct shifts, the single shift zero is asymptotically extremal. Allowing arbitrary probability weights increases the worst exception count by a factor of order $\log\log M$. We determine the dependence on $X$ at every reciprocal tolerance and give a uniform bound for all tolerances.
+
+\section{What is lost?}
+Fix a finite set $P$ of odd primes. A list consists of nonnegative integer shifts $s_i$ with positive weights $w_i$ summing to one. Merge repeated shifts by adding weights and discard zero weights. For odd $n\le X$ above every shift, record
+\[
+ L_i(n)=\{p\in P:p^2\mid n-s_i\}.
+\]
+A single subset $A\subseteq P$ is used throughout that input. Define
+\[
+ B(A)=\prod_{p\in A}p,\qquad
+ \ell_n(A)=\sum_{i:L_i(n)\not\subseteq A}w_i .
+\]
+An input is exceptional if every $A$ with $B(A)\le M$ has $\ell_n(A)>\eta$. Equality is allowed in the loss budget. Write $E$ for the count of such odd inputs. The list and pool are fixed before varying $n$.
+
+For example, take $n=101$, shifts $2,1,3$ and $P=\{3,5,7\}$. The differences $99,100,98$ give the three singleton reports in order. At $M=15$ we may keep $3,5$ together. With equal weights that loses a third. With weights $(1/4,1/4,1/2)$, keeping $7$ alone meets the half-loss target exactly.
+
+\smallskip
+{\small\noindent OpenAI Codex generated the arguments, exposition and Lean proofs. The two accompanying proof archives give formal derivations of the theorems.\par}
+
+\sect{Extremal counts}
+Put $L=1+\log M$, $J=1+\log(1+\log X)$. Write $W$ for the supremum of $E$ over all weighted lists and pools, and $U$ for the same supremum over equal weights on distinct shifts. These counts are bounded integers. Heights are integral. Budgets are real in uniform upper bounds and integral in asymptotic examples.
+
+\begin{theorem}[Arbitrary tolerance]
+Fix $0<\eta<1$ and $r=\lfloor1/\eta\rfloor$. Uniformly for $1\le M\le X$ and any $\varepsilon>0$,
+\[
+ W\ll_{\eta,\varepsilon} XL^{r-1}/M+X^{28/43+\varepsilon}.
+\]
+For every sufficiently large integer $M$, for all sufficiently large $X$ depending on $M$, even $U\gg_\eta XL^{r-1}/M$.
+\end{theorem}
+
+\begin{theorem}[Weighted boundary]
+Fix an integer $r\ge2$ and $\eta=1/r$. For large integers $M$ and all $X\ge M^3$,
+\[
+ W\asymp_r (X/M)L^{r-2}\min(L,J).
+\]
+For $1\le M\le X$ the upper estimate holds with an additional $O_{r,\varepsilon}(X^{28/43+\varepsilon})$.
+\end{theorem}
+
+\begin{theorem}[Equal weights]
+Fix an integer $k\ge1$ and $D\ge3$. Uniformly for $M^3\le X\le M^D$ and $1/(k+1)\le\eta<1/k$, let $E_k$ use shifts $0,\ldots,k-1$ and all odd primes through $X$. As $M\to\infty$,
+\[
+ U=(1+o(1))E_k,\qquad E_k\asymp_k (X/M)L^{k-1}.
+\]
+Every set of at least $k+2$ distinct shifts has $E=o(X/M)$ uniformly in this range.
+\end{theorem}
+
+At $\eta=1/r$ use $k=r-1$. Then $W/U\asymp_{r,D} J$ in the polynomial range. The lower bound in Theorem 1 allows $X$ to grow much faster. For $X\ge M^3$, $X/M\ge X^{2/3}$ absorbs the comparison error for $\varepsilon<2/3-28/43$.
+
+\form{RosterOptimalStatement.result, RosterHeightStatement.result and RosterWorstStatement.result.}
+
+\sect{From prescribed tests to independent residues}
+The loss has a statistical interpretation. For each score $F(i,L)\in[0,1]$, compare its weighted means on the complete and truncated labels. Their difference in absolute value is at most $\ell_n(A)$, since unchanged labels cancel. For fixed $n,A$, the score testing equality with the complete label at each index attains the bound. This controls expectations for one sampled index. It says nothing about the cost of computing $A$.
+
+\labelhead{Sampling.}
+Fix $1/(r+1)<\tau<\eta'<\eta$. Draw $m$ independent indices using the weights. There are at most $\lfloor M\rfloor$ admissible prime sets, by unique factorization. At each exceptional $n$, the chance that any such set loses at most $\eta'$ of the sample is at most
+\[
+ M\exp(-2m(\eta-\eta')^2)
+\]
+by Hoeffding's inequality and the union bound. Take $m=\lceil C_\eta\log(2M)\rceil$ large enough to make this at most $1/4$. One sample then preserves at least half the exceptions, even allowing a second bad event of probability at most $1/4$.
+
+\labelhead{Transfer.}
+For $O_\eta(\log(2X))$ distinct shifts on the eligible odd interval, the labelled comparison of \cite{comparison} replaces $n\bmod p^2$ by independent uniform residues for $p\in P$. For an event determined by the labels, the count equals the model probability times the number of eligible odd inputs, up to $O_{\eta,\varepsilon}(X^{28/43+\varepsilon})$. Repeated sample indices read the same label. The interval can still be restricted by the original maximum shift. The comparison is applied to a fixed sample, never summed over all lists.
+
+\labelhead{Large classes.}
+Keep all primes through a sufficiently large constant $B$, at bounded cost $K$. At $p>B$ call a residue heavy if its empirical mass exceeds $\tau$. There are $a_p\le r$ such classes. Draw a heavy indicator of probability $a_p/p^2$. Independently draw a uniform nonheavy class with mass $Q_p$, even if that draw will go unused. On a heavy hit choose uniformly among heavy classes and retain $p$. The product $H$ of these retained primes is independent of all $Q_p$, with
+\[
+ 0\le Q_p\le\tau,\qquad \Exp Q_p\le 1/(p^2-r).
+\]
+\form{WeightedRoster.exact\_loss, RosterThinStatement.result and RosterSharp.separate.}
+
+\sect{Bounding the retained product}
+Put $d=\eta'-\tau$. Retain a fraction $x_p\in[0,1]$ of each light draw with log cost $x_p\log p$, allowing $\sum(1-x_p)Q_p\le d$. Sorting by cost per unit mass gives an optimum with at most one fractional entry. Rounding it down loses at most $\tau$ more. A union bound over omitted primes now gives loss at most $\eta'$, including overlap. The fractional optimum is
+\[
+ C=\sup_{\lambda\ge0}\left(\sum_{p>B}\min(\log p,\lambda Q_p)-\lambda d\right).
+\]
+Indeed, every multiplier gives a lower bound, and the marginal cost per unit mass at the fractional entry gives equality. Use zero if all mass can be omitted, or a separating price if the cut is exact.
+
+By convexity on $[0,\log p]$ and truncation above it,
+\[
+ \Exp e^{\min(\log p,\lambda Q_p)}
+ \le 1+\frac{(p-1)\lambda}{(p^2-r)\log p}.
+\]
+The sum of the coefficients of $\lambda$ is below $d/2$ for $B$ sufficiently large, by convergence of $\sum_p1/(p\log p)$. Round $\lambda$ up to an integer, costing at most $d$ in the exponent. Independence gives
+\[
+ \Exp e^C\le e^d\sum_{m\ge0}e^{-md/2}\ll_\eta1.
+\]
+For the heavy primes, $\Prob(H=b)\le \tau_r(b)/b^2$, where $\tau_r$ counts ordered factorizations into $r$ positive factors. Indeed $H$ is squarefree and each of its prime factors has at most $r$ choices. Summing over the first $r-1$ factors gives $\sum_{b\le y}\tau_r(b)\le y(1+\log y)^{r-1}$. Dyadic summation yields
+\[
+ \Prob(H>t)\ll_r(1+\log t)^{r-1}/t\quad(t\ge1).
+\]
+An exception requires $KHe^C>M$. Condition on $C$, using the trivial bound one if $Ke^C>M$. The bounded exponential moment proves Theorem 1's upper estimate after sampling and transfer.
+
+\form{RosterSharp.light\_mean, Roster.heavy and RosterSharpStatement.result.}
+
+\sect{How the height enters}
+Take $\eta=1/r$ and choose $1/(r+1)<\tau_0<\tau_1<\tau<\eta'<\eta$. The key arithmetic constraint is that two distinct shifts cannot agree modulo too many prime squares. For any probability measure $\nu$ on distinct eligible shifts,
+\[
+ \sum_p\log p\sum_{\substack{s\ne t\\p^2\mid s-t}}\nu(s)\nu(t)
+ \le \tfrac12\log X .
+\]
+This follows by reversing the sums and bounding the product of the squares by $|s-t|$. A residue of mass $q>\tau$ with no atom bigger than $\tau_1$ contributes at least $q(q-\tau_1)$ to the inner sum. The primes admitting such a class form a set $\Ex$ with
+\[
+ \sum_{p\in\Ex}\log p\ll_r\log X,\quad
+ |\Ex|\ll_r\log(2X)/J,\quad
+ \prod_{p\in\Ex}(1+1/p)\ll_r J .
+\]
+The middle bound follows from the factorial lower bound on a product of distinct primes. For the last use Mertens' product estimate up to $\log(2X)$ and sum reciprocals above it using the first bound.
+
+Suppose at most $r-1$ original atoms exceed $\tau_0$. In sampling we can insist that no smaller atom exceeds $\tau_1$ empirically. To see the uniformity, choose a sampled occurrence of an offending atom. Conditional on its value the other $m-1$ draws have match probability at most $\tau_0$. A union bound over the $m$ choices costs $O(me^{-cm})$, below $1/4$ for large enough $C_\eta$.
+
+Now $a_p\le r-1+1_{p\in\Ex}$ for the sample. In the heavy-product estimate, expand according to the divisor $u$ made up of primes using the extra choice. Apply the previous divisor tail with $r-1$ factors at $t/u$, using a constant if $u>t$. The resulting sum costs at most
+\[
+ \Prob(H>t)\ll_r\frac{(1+\log t)^{r-2}}{t}
+ \sum_{u\mid\prod_{p\in\Ex}p}\frac1u
+ \ll_r J(1+\log t)^{r-2}/t .
+\]
+Combining with the light estimate and Theorem 1 gives the minimum of $J$ and $L$ in this case.
+
+\sect{Two ways to spend the same budget}
+Exactly $r$ atoms can exceed $\tau_0$ in the remaining case. Write $b$ for their complement's mass and $s_*$ for a lightest large atom, of mass at most $(1-b)/r$. We have $b<1/r$. Either retain every hit on the $r$ atoms, or retain hits on the other $r-1$ and lose at most $1/r$ of the normalized complement. The latter loses at most $(1-b)/r+b/r$. If $b=0$ it suffices by itself.
+
+For $b>0$ sample the normalized complement as before. On an exceptional input, retaining all $r$ is too expensive, and every affordable set keeping the other $r-1$ fails the normalized test. Preserve these two requirements in the transfer by including the $r$ fixed shifts alongside the sample.
+
+Let $\Ex$ contain the primes where the class of $s_*$ carries sample mass exceeding $\tau$. The difference bound with one shift fixed gives $\tau\sum_{p\in\Ex}\log p\le\tfrac12\log X$. Preselect the classes of the other $r-1$ atoms and that of $s_*$ on $\Ex$. Their hit product satisfies the improved tail on the preceding page. Draw residual classes independently of this product, including unused draws.
+
+At each residual draw let $I_p$ mark the class of $s_*$ and $U_p$ mark a heavy sample class. They are disjoint. Put $Q_p$ equal to the sample mass if light and zero otherwise. The two additional product costs are bounded by
+\[
+ A=\prod p^{I_p},\qquad D e^C=e^C\prod p^{U_p},
+\]
+with $C$ defined as in Section 4. Use $\min(A,De^C)\le(AD e^C)^{1/2}$. By convexity, for each integer $m\ge0$,
+\[
+ \Exp\!\left[p^{(I_p+U_p)/2} e^{\min(\log p,mQ_p)/2}\right]
+ \le 1+\frac{(r+1)\sqrt p}{p^2-r}+\frac{mp}{(p^2-r)\log p}.
+\]
+Indeed at most $r+1$ labels carry the first surcharge, and the second uses $\Exp Q_p\le1/(p^2-r)$. The constant terms beyond one are summable. Choose $B$ so the summed coefficient of $m$ is below $d/4$. Paying $e^{-md/2}$ and summing proves bounded mean for the cheaper cost. This proves the remaining upper estimate without assuming the strategies independent.
+
+\sect{Forcing extra losses with weights}
+Here is the construction behind Theorem 2. Set $k=r-1$ and
+\[
+ Y=\min(c\log X,M^{1/4}),\qquad
+ D_0=\prod_{r<p\le Y}p^2,\qquad V=2^{r+1}M.
+\]
+Take $c$ sufficiently small that $D_0\le X^{1/10}$ by Chebyshev's estimate. Choose a prime $V<t<2V$. Use $t$ and the primes $r<p\le V$. Give each of $0,\ldots,r-2$ weight $\eta-e/k$ where $e=\eta/(2t^2)$. Distribute $\eta+e$ equally among $t^2$ shifts indexed by $0\le a<t^2$, chosen by the Chinese remainder theorem.
+\[
+ 0\le s_a<D_0t^2,\quad s_a\equiv r-1\bmod D_0,\quad s_a\equiv a\bmod t^2 .
+\]
+They are distinct and below $o(X)$ since $M\le X^{1/3}$. Every input loses at least one such shift at $t>M$. Its weight exceeds $e/k$, so every singleton hit is compulsory. For $p\le Y$ in the pool the class $r-1$ is compulsory too, since it hits the entire group. The forcing event therefore uses only $r$ representative shifts, with $a_p=k+1_{p\le Y}$ compulsory classes at each $r<p\le V$.
+
+In the independent model an exact squarefree active product $M<h\le V$ supported on these primes has probability at least
+\[
+ h^{-2}\prod_{p\mid h}a_p\prod_{p>r}(1-r/p^2).
+\]
+Count allocations to factors $u,v_1,\ldots,v_k$, with $u\le Y$. Use dyadic boxes $(2^j,2^{j+1}]$ for $u$ and $(2^{b_i},2^{b_i+1}]$ for $v_i$, all exponents above a fixed large constant, $j+1\le\log_2Y$ and $j+\sum b_i=\lceil\log_2 M\rceil$. There are $\gg_r (\log Y)L^{k-1}$ boxes. Each supplies $\gg_r M$ tuples with squarefree product coprime to every prime through $r$, as explained next. Summing gives $\gg_r L^{r-2}\min(J,L)/M$. Transfer on the eligible odd interval finishes the lower bound.
+
+\form{RosterMarkerStatement.result and RosterHeightStatement.result.}
+
+\sect{Why consecutive shifts suffice for equal weights}
+\labelhead{The box count.}
+For a fixed cutoff $B_0>r$, use the Chinese remainder theorem on every factor in a box. Exclude divisibility by primes up to $r$, and for each $r<p\le B_0$ forbid $p^2$ in the product. The density is bounded below independently of $B_0$, since the local losses above $r$ are $O_r(p^{-2})$. Take all side lengths large after fixing $B_0$. For $p>B_0$, a factor divisible by $p^2$ or two factors divisible by $p$ cost $O_r(p^{-2})$ of the box by direct counting on dyadic intervals. Their total can be made smaller than half the retained proportion.
+
+\labelhead{Short lists.}
+For Theorem 3 with at most $k+1$ shifts, keep all hits on at most $k$ of them, dropping one if necessary. In the independent model each prime hits these with probability at most $\min(k,p^2)/p^2$. The first $k$ shifts attain all maxima simultaneously and cannot lose one shift since $\eta<1/k$. Primes above $X$ never hit eligible inputs and can be removed before comparison. Coupling prime by prime and allowing $O_k(1)$ endpoints proves the upper comparison up to $O_{k,\varepsilon}(X^{28/43+\varepsilon})$. The divisor estimate gives the stated order from above. For the lower estimate use the boxes of Section 7 with $k$ factors and no $u$, excluding primes through $k$ and also 2. They give $\gg_k L^{k-1}$ boxes with active products of order $M$ above budget. The comparison error is negligible.
+
+\labelhead{Long lists.}
+For $k+2$ or more shifts use $1/(k+2)<\tau_0<\tau_1<\tau<\eta'<1/(k+1)$. Every heavy class in the good sample now requires a collision. Thus $H$ uses only primes in $\Ex$ and, for polynomial heights,
+\[
+ \Exp H\ll_k J^{k+1},\qquad
+ \Exp H^2\le(k+2)^{|\Ex|}=M^{o(1)}.
+\]
+Split the integer multipliers in Section 4 at $T=\lfloor c\log\log M\rfloor$ for $0<c<1/(2\tau)$. Above $T$ the expected product cost is $O(J^{k+1}e^{-dT/2})=o(1)$ by the same geometric sum.
+
+\sect{The unrestricted lower example}
+For $m\le T$ the light factor is at most $e^{T\sum Q_p}$ up to a fixed rounding factor. Convexity on $[0,\tau]$ gives
+\[
+ \Exp e^{2T\sum Q_p}\le
+ \exp\left(\frac{e^{2T\tau}-1}{\tau}\sum_{p>B}\frac{1}{p^2-(k+1)}\right)
+ =M^{o(1)} .
+\]
+By independence, the second moment of the product for small multipliers is $M^{o(1)}$. Markov's inequality on the two ranges gives $M^{-2+o(1)}+o(1/M)$. Sampling and transfer finish Theorem 3.
+
+It remains to justify the height qualification in Theorem 1. Away from $\eta=1/r$, the $r$ consecutive shifts already force all hits. The short-list lower estimate applies for all sufficiently large $X\ge M^3$, since it uses a fixed number of shifts.
+
+At $\eta=1/r$ choose a prime $t>2M$ and let $Q=t^2\prod_{r<p\le 2M}p^2$. For $0\le j<r$ make one group of $t^2$ shifts in $[0,Q)$ congruent to $j$ at every $p^2$ in this product and running through all residues modulo $t^2$. Use equal weights and the indicated prime pool. Each input inevitably loses one shift per group at $t$. Losing a full group at any other prime therefore exceeds tolerance.
+
+Every complete block of $Q$ consecutive odd inputs above the shifts samples all residues once. Products in $(M,2M]$ have model probability $\gg_r L^{r-1}/M$. To see this with the narrower product interval, choose $r-1$ dyadic factors as before with exponents between a large constant and $\lfloor(\log_2 M)/(2r)\rfloor$. Given their product $v$, choose the last factor in $(M/v,2M/v]$. Equivalently partition the first factors into a fixed number of shorter intervals with endpoint ratios below $2^{1/(2r)}$ and use a common last interval inside those bounds. The same box argument applies. For sufficiently large $X$ the complete blocks contain a fixed fraction of all inputs. This proves the last lower estimate.
+
+\form{RosterShortStatement.result, RosterWorstStatement.result and RosterBoundaryStatement.result.}
+
+\sect{Relation to squarefree sieves}
+Products of primes marking square divisors occur in the tuple sieves of Tolev \cite{tolev} and Nunes \cite{nunes}. In the squarefree case the building block is $\prod_{p^2\mid m}p$. Multiplying these quantities over shifts records repeated primes with multiplicity. Our budget pays once per distinct retained prime, even when several shifts share the same divisor. The object being optimized is the mass of shifts whose complete prime labels change.
+
+Towell \cite{towell} compares labelled observations with independent prime residues. The quantitative input here is the uniform comparison in \cite{comparison}. Sampling reduces the original list to the length allowed by that comparison. The exponent $28/43$ enters through this step. The estimates count difficult inputs for an optimal choice and provide no time bound for finding that choice.
+
+\labelhead{Verification guide.}
+The text gives the argument in conventional notation. The accompanying Lean 4.35.0 projects include the underlying comparison. The declarations below state the formal results and can be located by name in the indicated project. Each project has its own audit and builds independently.
+
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+Statement & Archive & Declaration namespace\\
+\midrule
+Theorem 1 & RostersCounts & \texttt{RosterOptimalStatement}\\
+Theorem 2 & HeightCounts & \texttt{RosterHeightStatement}\\
+Theorem 3 & HeightCounts & \texttt{RosterWorstStatement}\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each namespace read \texttt{conclusion} and the theorem \texttt{result}. Variables denoting weights have finite support in the specified index set. The estimates are asymptotic and the thresholds are existential.
+
+\begin{thebibliography}{9}\small
+\bibitem{tolev} D. I. Tolev, \href{https://arxiv.org/abs/math/0505326}{On the distribution of $r$-tuples of squarefree numbers in short intervals}, 2005, Section 2.
+\bibitem{nunes} R. M. Nunes, \href{https://arxiv.org/abs/2010.03696}{Moments of the distribution of $k$-free numbers in short intervals and arithmetic progressions}, 2020, equation (2.5).
+\bibitem{towell} A. R. Towell, \href{https://doi.org/10.5281/zenodo.25440462}{Waiting for a squarefree remainder in Erd\H os problem 11}, Theorem 3.
+\bibitem{comparison} S. Leibrand, \href{https://github.com/scottleibrand/squarefree-remainders/tree/d1cec41/papers/towell}{Two bounds for waiting for a squarefree remainder}, Section 1, with Lean formalization.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,8 @@
+'Grid273.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid273.exactAtMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid273.tradeoff' depends on axioms: [propext, Quot.sound]
+'Grid273.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid273.ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid273.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid273.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid273.price' depends on axioms: [propext, Classical.choice, Quot.sound]

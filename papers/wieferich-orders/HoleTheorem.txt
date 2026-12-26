@@ -1,0 +1,3 @@
+'FuturePair.Cooperate.allHoles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuturePair.Cooperate.supplier73' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuturePair.Cooperate.singleLimit' depends on axioms: [propext, Classical.choice, Quot.sound]

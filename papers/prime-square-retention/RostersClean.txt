@@ -1,0 +1,452 @@
+1eba184e473bde4158eef2eb276b0d990b5ca6e59c9ff5fd90542d1b88ff7bdb RostersCounts.zip
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Reciprocal
+RosterLowerCount
+'Roster.Lower.clean_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+TowellStatement
+RosterStatement
+TowellAllStatement
+RosterLowerPairs
+'Roster.Lower.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roster.Lower.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterLower
+'Roster.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterLossBlocks
+'Roster.Loss.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterLossBuckets
+'Roster.Loss.raw_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roster.Loss.raw_info' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterLossPairs
+'Roster.Loss.partners_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roster.Loss.partners_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+GapBase
+RosterLossAP
+'Roster.Loss.keep_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterLossScale
+'Roster.Loss.large_keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterLossFiber
+'Roster.Loss.fiber_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterLossDecode
+'Roster.Loss.unpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roster.Loss.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterLossTotal
+'Roster.Loss.logarithmic' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterLoss
+'Roster.two_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roster.unavoidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeightedRosterStatement
+WeightedRosterAverage
+'WeightedRoster.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExponentialGap
+OrderGap
+Counting
+Adaptive
+ExceptionBound
+Rate
+GapSieve
+GapDigits
+GapCost
+GapEscape
+GapProject
+BranchWeights
+Rotate
+BranchPattern
+Rankin
+ReserveBudget
+StopTree
+StopBound
+ManyTree
+StopRate
+ManyBound
+EulerCert
+OrderCert
+MassRule
+OrderLift
+OrderTail
+OrderMass
+ManyRate
+AllLegal
+AllRate
+ManyPowers
+CoverFraction
+CoverGreedy
+CoverTail
+EnvelopeRate
+PeriodicSample
+EarlyLimit
+EarlyUpper
+EarlyCRT
+Ramanujan
+RamanujanAP
+RamanujanSieve
+SieveMass
+CertLucas
+CertBound
+CertPrimes0
+CertPrimes1
+CertPrimes2
+CertPrimes3
+CertPrimes4
+CertPrimes5
+CertPrimes6
+CertPrimes7
+CertPrimes8
+CertPrimes9
+CertRows
+Fresh
+EulerMass
+EulerBound
+WindowTree
+PrimeWindow
+PrimeDensity
+EarlySupply
+EarlyCost
+EarlyLog
+EarlyRate
+EarlyModulus
+WeightedRosterPick
+'WeightedRoster.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeightedRosterCoupling
+'WeightedRoster.exact_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedRoster.retained_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ProbeModel
+SlopeModelBase
+SlopeModelAverage
+SlopeModelMoment
+RosterMoment
+'Roster.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterWidth
+'Roster.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairTau
+IntKernel
+PairForms
+TwinRows
+TwinSmall
+TwinBound
+TwinIntegral
+TwinZero
+FormBinary
+FormDivide
+FormMod
+FormBuckets
+FormSmall
+FormArch
+FormRoots
+FormThue
+FormContent
+FormAll
+TwinGraph
+TwinSylvester
+TwinExtract
+PairCubic
+PairLines
+PairMap
+PairLevels
+TwinLevels
+TwinFixed
+TwinDirections
+TwinRegular
+TwinWeight
+TwinPure
+TwinCubic
+TwinQuartic
+TwinLine
+TwinCubicSize
+TwinQuarticSize
+ModIdentity
+ModDirection
+TwinCost
+TwinSum
+TwinPrune
+TwinDivide
+TwinBins
+TwinMiddle
+PairRational
+PairSlope
+PairParabola
+PairCross
+PairScale
+PairBox
+PairBins
+PairTotal
+PairConfig
+PairPowers
+PairUniform
+TwinPowers
+TwinCosts
+TwinSetup
+TwinVolume
+TwinRepeat
+TwinOuter
+TwinTotal
+TwinSupport
+PowerSieve
+TranslateBase
+LawBase
+LawScore
+LawSpill
+LawBill
+LawStop
+LawTree
+TwinCRT
+TwinExpand
+TwinEuler
+TwinHead
+TwinTail
+TwinDecay
+LawReserve
+LawGrowth
+TripleRows
+TripleDiv
+TripleBound
+TriplePoly
+TripleFlat
+TripleSyl
+TripleGraph
+TripleExtract
+TripleCount
+TripleMod
+PairWitness
+TripleWitness
+TripleBin
+TriplePowers
+ModPrime
+ModExceptional
+ModSpecial
+ModTangent
+ModArea
+ModResidue
+ModLevel
+ModBins
+ModPowers
+ModCost
+PairBlock
+PairLow
+TripleOuter
+MixedDiv
+MixedReal
+MixedZero
+MixedClip
+MixedLink
+MixedSize
+MixedCubic
+MixedTrap
+MixedQuartic
+MixedPrune
+MixedDivide
+MixedBins
+MixedMiddle
+MixedPowers
+MixedOuter
+MixedTotal
+ShiftTriple
+PairCluster
+PairBurst
+TripleCluster
+ShiftCluster
+ShiftBurst
+TripleBurst
+PairTree
+PairWindows
+PairSum
+PairMargin
+PairRate
+TripleTree
+TripleQuota
+TripleRate
+ShiftLoss
+ShiftQuota
+ShiftRate
+SurviveLift
+SurvivePick
+SurviveCount
+SurviveWeight
+SurviveFloor
+SurvivePowers
+SurviveProduct
+SurviveOrdinary
+SurviveSpecial
+SurviveCut
+SurviveBudget
+SurviveUniform
+PairErdos
+SurviveRate
+TripleErdos
+TripleResidual
+ShiftErdos
+LawScales
+LawRows
+LawCases
+LawPair
+LawLevel
+LawBin
+LawBands
+LawLarge
+LawCodes
+LawExcess
+LawFinite
+LawUniform
+TwinFinite
+TwinLimit
+LawEuler
+LawTuples
+LawRuns
+LawRunSum
+LawForecast
+LawRunRate
+FarRows
+FarChart
+FarBin
+FarBand
+FarCount
+FarExcess
+FarFinite
+FarDyadic
+FarUniform
+FarRuns
+FarDraw
+TowellLabels
+TowellModel
+TowellInterval
+TowellConclusion
+'TowellStatement.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterSample
+'Roster.model_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roster.sample_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roster.sample_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roster.sample_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterPick
+'Roster.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterCompress
+'Roster.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterConclusion
+'Roster.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roster.all_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosterStatement.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeightedRosterConclusion
+'WeightedRoster.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedRosterStatement.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterSharpStatement
+RosterOptimalStatement
+RosterSharpTransferSample
+'RosterSharpTransfer.trial_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosterSharpTransfer.sample_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterThinStatement
+RosterThinLists
+'RosterThin.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosterThin.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterThinRate
+'RosterThin.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosterThin.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterThinLoss
+'RosterThin.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosterThin.update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosterThin.detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterThinGreedy
+'RosterThin.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosterThin.survivors' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterThinConclusion
+'RosterThin.explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosterThinStatement.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterSharpTransfer
+'RosterSharpTransfer.empirical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosterSharpStatement.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterSharpPack
+'RosterSharp.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterSharpPurse
+'RosterSharp.spend' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterSharpCover
+'RosterSharp.over' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterSharpExpectation
+'RosterSharp.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosterSharp.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosterSharp.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosterSharp.add_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterSharpFactor
+'RosterSharp.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosterSharp.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterSharpLight
+'RosterSharp.light_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterSharpEvent
+'RosterSharp.active_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosterSharp.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterSharpSeparate
+'RosterSharp.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterHeavyBasic
+RosterHeavyColors
+'Roster.Heavy.convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterHeavySizes
+'Roster.Heavy.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roster.Heavy.harmonic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterHeavy
+'Roster.heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterSharpMix
+'RosterSharp.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosterSharp.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterSharpRows
+'RosterSharp.mass_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosterSharp.mass_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosterSharp.missed' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterSharpFinite
+'RosterSharp.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterSharpMangoldt
+'RosterSharp.log_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterSharpTail
+'RosterSharp.choose_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterSharpConclusion
+'RosterSharp.model_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosterSharpStatement.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterOptimalUniform
+'RosterOptimal.as_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosterOptimal.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterBoundaryStatement
+RosterBoundaryGrid
+'Roster.Boundary.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterBoundaryLift
+'Roster.Boundary.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterBoundaryModel
+'Roster.Boundary.atom_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roster.Boundary.count_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterBoundaryRate
+'Roster.Boundary.model_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterBoundarySample
+'Roster.Boundary.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterBoundaryReduction
+'Roster.Boundary.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterHeavyRough
+'Roster.Heavy.allowed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterHeavyStrip
+'Roster.Heavy.block_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterHeavyWindows
+'Roster.Heavy.block_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterHeavyReserve
+'Roster.Heavy.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterHeavyInduction
+'Roster.Heavy.one_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterHeavyLevel
+'Roster.Heavy.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterHeavyRound
+'Roster.Heavy.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterHeavyLower
+'Roster.Heavy.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roster.Heavy.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterBoundary
+'RosterBoundaryStatement.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+RosterOptimalConclusion
+'RosterOptimal.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosterOptimalStatement.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Validated 238 reports
+287567616 bytes, sha256 71796972ba7952189ed6efd99c3c4f5784037ac53dd736e3383704a075ce3f22
+Start leanchecker
+leanchecker exit 0 105.0 seconds
+Start lean4lean
+lean4lean exit 0 116.5 seconds
+Start nanoda_bin
+nanoda_bin exit 0 45.2 seconds
+Start leanchecker-paranoid
+leanchecker-paranoid exit 0 159.0 seconds
+Start con-leche
+con-leche exit 0 55.6 seconds
+Start con-ron
+con-ron exit 0 38.2 seconds
+wall seconds 1932.33 peak RSS KiB 3477048

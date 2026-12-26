@@ -1,0 +1,2 @@
+'FuturePair.Cooperate.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuturePair.Cooperate.jointHoles' depends on axioms: [propext, Classical.choice, Quot.sound]

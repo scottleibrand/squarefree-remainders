@@ -1,0 +1,2 @@
+'FuturePair.Order73.at2044' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuturePair.Order73.at2190' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -11,10 +11,18 @@ Can every odd integer greater than one be written as a positive squarefree integ
 - **How frequently do attempts succeed?** See the [limiting distribution](papers/one-power-law/), [long runs](papers/run-spacing/) and [comparison with Towell](papers/towell/).
 - **What changes when we subtract several powers?** See the [exception-count equivalence](papers/erdos-transfer/) · [DOI](https://doi.org/10.5281/zenodo.25648385), [two omissions](papers/two-omission/) and two criteria using [one residue class](papers/exception-tests/Single-class.md) or [partial coverings](papers/exception-tests/Cover-cost.md).
 
+- **Could finitely many prime squares block every exponent?** See the [necessary Wieferich orders and repetitions](papers/wieferich-orders/).
+
 ## Squarefree correlations and sieve methods
 
 - [Pairs in progressions](papers/squarefree-pairs/) · [Uniform estimates for sums and differences](papers/uniform-pairs/) · [Tuples of growing size](papers/squarefree-tuples/) · [DOI](https://doi.org/10.5281/zenodo.25648746)
 - [Power-free translates and Property Q](papers/power-free-translates/) · [Exact prime covering endpoints](papers/prime-coverings/)
+
+- [How many prime-square hits must a sieve remember?](papers/prime-square-retention/) · [PDF](papers/prime-square-retention/retention.pdf)
+
+## Erdős problem 273
+
+[Sharp bounds for shifted-prime coverings](papers/erdos-273/) · [Configuration 427 and residual densities](papers/erdos-273/frontier/Frontier.md)
 
 ## Applications
 

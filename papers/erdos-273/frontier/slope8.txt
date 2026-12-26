@@ -1,0 +1,1 @@
+bound 427 64981 orientation 7 nodes 43150 700116 ties 0 vectors 0

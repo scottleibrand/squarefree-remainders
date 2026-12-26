@@ -1,0 +1,1 @@
+quotients 184052927 tests 49 possible square products 0

@@ -1,0 +1,5 @@
+bound 0 9168 orientation 11 nodes 187366 367314 ties 64 vectors 12492
+bound 6 9236 orientation 11 nodes 156802 461481 ties 1152 vectors 16740
+bound 35 8885 orientation 11 nodes 47613 213423 ties 5184 vectors 15689
+bound 427 7804 orientation 11 nodes 21147 99091 ties 6144 vectors 58237
+bound 427 7804 orientation 7 nodes 21147 389302 ties 86016 vectors 58237
