@@ -144,6 +144,18 @@ Strict and relaxed residue covering endpoints coincide at each of the seven prim
 
 ## Discrete geometry and applications
 
+### [How much can grocery association rules change with fixed counts?](../applications/groceries/)
+
+Among 9,835 baskets, changing only whole-milk membership can move rule confidence from 50% to 100% in steps of 1/34. Changing 38 baskets flips the 80% decision. Every category total, all 14,196 pair counts and the 4,960 triples among the top 32 categories stay fixed. The alternatives are mathematical examples built from the Groceries dataset.
+
+### [When must the second sender know the first bit?](../applications/feedback/binary/)
+
+One bit per failure guarantees a successful third probe across all 8,589,934,591 tested odd inputs. Exactly ten of 11,025 public phases require the second sender to see the first bit. Each sender knows the phase and its own diagnostic. The first two ranks and the permitted alphabet are fixed. Packed policies and exhaustive computational checks cover odd inputs from 3 through 2³⁴−1.
+
+### [Two bits after a failed squarefree test with 64 available powers](../applications/feedback/menu/)
+
+Four possible replies recover between 98.8911% and 98.8912% of the improvement from full prime information over a fixed pair of probes. Two probes in the independent prime-square model. Lean verifies the finite menu arithmetic. The prime reduction and infinite-product enclosure are separate inputs. The percentage measures recovered benefit, not success probability.
+
 ### [Integer bounds on complete outages from partial joint counts](../applications/reliability/)
 
 Two endpoint checks can certify every integer from zero to the smallest reported count. The construction gives explicit binary tables, including when only selected overlapping groups were measured. A sufficient certificate for exact counts on the same population. Failure of the test is inconclusive. It says nothing about future outage rates. Lean checks the abstract construction and exact range. Python checks the numerical examples.

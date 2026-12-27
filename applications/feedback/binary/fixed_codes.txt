@@ -1,0 +1,5 @@
+side 0 eligible 397 minimum 4
+side 1 eligible 373 minimum 4
+no four by four, enumerated 1967 first partitions
+verified 4 by 5
+verified 5 by 4

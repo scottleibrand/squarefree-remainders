@@ -1,0 +1,5 @@
+'TwoBitMenu.representatives' depends on axioms: [propext]
+'TwoBitMenu.subtotals' depends on axioms: [propext]
+'TwoBitMenu.replies' depends on axioms: [propext]
+'TwoBitMenu.extremal' depends on axioms: [propext]
+'TwoBitMenu.shareBounds' depends on axioms: [propext]

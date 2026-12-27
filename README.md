@@ -48,6 +48,9 @@ Can every odd integer greater than one be written as a positive squarefree integ
 
 | Question | Evidence |
 | --- | --- |
+| [Two bits after a failed squarefree test with 64 available powers](applications/feedback/menu/) | Finite Lean checks and probability calculation |
+| [When must the second sender know the first bit?](applications/feedback/binary/) | Two packed policies and exhaustive checks |
+| [How much can grocery association rules change with fixed counts?](applications/groceries/) | 18 witnesses and a full recount |
 | [Minimum diagnostic alphabets for three squarefree probes](applications/feedback/) | 350 lower-bound witnesses and an exhaustive forward scan |
 | [Integer bounds on complete outages from partial joint counts](applications/reliability/) | Lean proof and integer witness generator |
 | [How many active transmitters preserve a contiguous radar sum co-array?](applications/radar/) · [DOI](https://doi.org/10.5281/zenodo.25648282) | Lean proofs and finite checks for ISAC codebooks |

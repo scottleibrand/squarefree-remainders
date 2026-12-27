@@ -1,0 +1,20 @@
+after one and two 260486244 6828263
+shared 8627, separate including shared 11015, adaptive 11025
+need first bit at second call for phases 941 1064 2024 2321 4148 4242 6704 7421 8901 9464
+maximum rank when minimizing feedback 28, when capped 20
+cap 19 first fails 6662, ten labels cap 20 first fails 2321
+named labels 1, adaptive phases 11, first failure 0
+named labels 2, adaptive phases 187, first failure 1
+named labels 3, adaptive phases 1384, first failure 2
+named labels 4, adaptive phases 5053, first failure 5
+named labels 5, adaptive phases 8796, first failure 6
+named labels 6, adaptive phases 10399, first failure 6
+named labels 7, adaptive phases 10924, first failure 6
+named labels 8, adaptive phases 11009, first failure 368
+named labels 9, adaptive phases 11023, first failure 1673
+named labels 10, adaptive phases 11025, first failure -1
+named labels 11, adaptive phases 11025, first failure -1
+few_returns.bin 77175 ebbbb7dd3d3391bc8f4551e072d0d2adadf49354a3a352498b603bf4d6863d9d 28
+first losses 260486244 second losses 6828263 first three losses 155354 policy misses 0
+short_ranks.bin 77175 80fd1fe11fd5a4238be80dd75c0abbaa0637d282ed9a87d22080e4c17ce4b446 20
+first losses 260486244 second losses 6828263 first three losses 155354 policy misses 0

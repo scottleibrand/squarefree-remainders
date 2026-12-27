@@ -1,0 +1,1 @@
+{"population":9835,"covered":34,"together":28,"lower":17,"upper":34,"witnesses":18}

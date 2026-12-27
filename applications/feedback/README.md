@@ -1,5 +1,7 @@
 # How many failure codes does a guaranteed retry need?
 
+[One bit per failure](binary/) lets the two senders use the public phase. [Two bits after one failure](menu/) studies two attempts in a probabilistic model.
+
 For each odd integer from 3 through 2³⁴−1, can we find a squarefree remainder in three probes? We can if the first two failed probes report enough information. We determine how many messages suffice under two precise restrictions on the interface. A caller with unrestricted access to the input is outside this game. This finite experiment concerns [Erdős problem 11](../../README.md) and gives no guarantee for larger integers.
 
 ## What changed

@@ -1,0 +1,5 @@
+941 separate partitions before joint test 1128 576
+phase 941 double failures 621 named 11 rank cap 33 rejected
+phase 1673 double failures 636 named 9 rank cap 33 rejected
+phase 2321 double failures 632 named 10 rank cap 20 rejected
+phase 6662 double failures 608 named 11 rank cap 19 rejected

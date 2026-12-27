@@ -1,5 +1,7 @@
 # How many complete outages can identical joint counts hide?
 
+[The grocery experiment](../groceries/) shows how a specific association rule can cross an 80% threshold even when all non-milk purchases and thousands of joint counts stay fixed.
+
 Suppose an archive contains a million observation rows for 32 components. Each component failed 10,000 times. Each pair failed together exactly 100 times, precisely what pairwise independence predicts. How often did **all 32** fail together?
 
 **Every integer from 0 through 100 is possible.** Here are the two extremes. A pair-only row has precisely two failures.

@@ -1,0 +1,7 @@
+9835 169 (324, [('curd', 'domestic eggs', 'other vegetables')])
+17 520 (324, [])
+27 68 (324, [])
+28 0 (324, [('curd', 'domestic eggs', 'other vegetables')])
+34 420 (324, [('curd', 'domestic eggs', 'other vegetables'), ('brown bread', 'other vegetables', 'root vegetables')])
+All 18 complete recounts matched
+Separate 38-toggle example matched. No eligible rule passes.

@@ -1441,7 +1441,9 @@
       "pairwise independence",
       "Lean 4"
     ],
-    "related": [],
+    "related": [
+      "groceries"
+    ],
     "sources": [
       "../applications/reliability/Axioms.txt",
       "../applications/reliability/Endpoint.lean",
@@ -1475,7 +1477,9 @@
     ],
     "related": [
       "search",
-      "horizon"
+      "horizon",
+      "binary",
+      "menu"
     ],
     "sources": [
       "../applications/feedback/Replay.txt",
@@ -1494,5 +1498,108 @@
     "url": "https://scottleibrand.github.io/squarefree-remainders/feedback/",
     "date": "2026-12-27",
     "license": "Apache-2.0"
+  },
+  {
+    "id": "groceries",
+    "title": "How much can grocery association rules change with fixed counts?",
+    "summary": "Among 9,835 baskets, changing only whole-milk membership can move rule confidence from 50% to 100% in steps of 1/34. Changing 38 baskets flips the 80% decision.",
+    "scope": "Every category total, all 14,196 pair counts and the 4,960 triples among the top 32 categories stay fixed. The alternatives are mathematical examples built from the Groceries dataset.",
+    "keywords": [
+      "association rule mining",
+      "fixed margins",
+      "arulesCBA",
+      "Groceries dataset",
+      "contingency tables"
+    ],
+    "related": [
+      "reliability"
+    ],
+    "sources": [
+      "../applications/groceries/basket-table.mjs",
+      "../applications/groceries/crosscheck.py",
+      "../applications/groceries/dataset.sha256",
+      "../applications/groceries/generate-milk.mjs",
+      "../applications/groceries/groceries32.json",
+      "../applications/groceries/milk-more.txt",
+      "../applications/groceries/milk-witnesses.jsonl",
+      "../applications/groceries/milk.mjs",
+      "../applications/groceries/recount.txt",
+      "../applications/groceries/verification.txt",
+      "../applications/groceries/verify-milk.mjs"
+    ],
+    "declarations": [],
+    "instructions": "../applications/groceries/README.md",
+    "url": "https://scottleibrand.github.io/squarefree-remainders/groceries/",
+    "date": "2026-12-27",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "binary",
+    "title": "When must the second sender know the first bit?",
+    "summary": "One bit per failure guarantees a successful third probe across all 8,589,934,591 tested odd inputs. Exactly ten of 11,025 public phases require the second sender to see the first bit.",
+    "scope": "Each sender knows the phase and its own diagnostic. The first two ranks and the permitted alphabet are fixed. Packed policies and exhaustive computational checks cover odd inputs from 3 through 2³⁴−1.",
+    "keywords": [
+      "one-way communication",
+      "adaptive feedback",
+      "squarefree numbers",
+      "zero-error coding"
+    ],
+    "related": [
+      "feedback",
+      "menu"
+    ],
+    "sources": [
+      "../applications/feedback/binary/bit_obstruction.js",
+      "../applications/feedback/binary/bit_obstruction.txt",
+      "../applications/feedback/binary/fixed_codes.cpp",
+      "../applications/feedback/binary/fixed_codes.txt",
+      "../applications/feedback/binary/policies.zip",
+      "../applications/feedback/binary/two_bits.cpp",
+      "../applications/feedback/binary/two_bits.py",
+      "../applications/feedback/binary/two_bits.txt"
+    ],
+    "declarations": [],
+    "instructions": "../applications/feedback/binary/README.md",
+    "url": "https://scottleibrand.github.io/squarefree-remainders/binary/",
+    "date": "2026-12-27",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "menu",
+    "title": "Two bits after a failed squarefree test with 64 available powers",
+    "summary": "Four possible replies recover between 98.8911% and 98.8912% of the improvement from full prime information over a fixed pair of probes.",
+    "scope": "Two probes in the independent prime-square model. Lean verifies the finite menu arithmetic. The prime reduction and infinite-product enclosure are separate inputs. The percentage measures recovered benefit, not success probability.",
+    "keywords": [
+      "squarefree numbers",
+      "optimal feedback",
+      "prime-square model",
+      "Lean 4"
+    ],
+    "related": [
+      "feedback",
+      "binary"
+    ],
+    "sources": [
+      "../applications/feedback/menu/Feedback.js",
+      "../applications/feedback/menu/One-bit.js",
+      "../applications/feedback/menu/One-bit.md",
+      "../applications/feedback/menu/TwoBitMenu.lean",
+      "../applications/feedback/menu/TwoBitMenu.txt",
+      "../applications/feedback/menu/feedback.txt",
+      "../applications/feedback/menu/lean-toolchain",
+      "../applications/feedback/menu/one.txt"
+    ],
+    "declarations": [
+      "TwoBitMenu.representatives",
+      "TwoBitMenu.subtotals",
+      "TwoBitMenu.replies",
+      "TwoBitMenu.extremal",
+      "TwoBitMenu.shareBounds"
+    ],
+    "instructions": "../applications/feedback/menu/README.md",
+    "url": "https://scottleibrand.github.io/squarefree-remainders/menu/",
+    "date": "2026-12-27",
+    "license": "Apache-2.0",
+    "lean": "4.35.0"
   }
 ]

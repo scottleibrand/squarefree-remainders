@@ -13,7 +13,7 @@ groups = {
     'Squarefree correlations and sieve methods': 'uniform progressions tuples property-q coverings retention squarefree-digits',
     'Distinct and shifted-prime coverings': 'sharp grid273 smooth chen odd-gaps',
     'Discrete geometry and scheduling': 'rulers radar aachen',
-    'Incomplete observations and diagnostic information': 'reliability feedback',
+    'Incomplete observations and diagnostic information': 'reliability groceries feedback binary menu',
 }
 quick = {
     'radar': 'Run bash replay.sh in applications/radar with Lean and Mathlib 4.35.0 and Python 3.10 or later. The script rebuilds eleven modules and compares the finite checks.',
