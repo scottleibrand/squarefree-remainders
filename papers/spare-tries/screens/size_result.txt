@@ -1,0 +1,7 @@
+64 66 jobs 518 max active 12 design cap 12 placements 35596688949248 in band 6379724
+66 69 jobs 169 max active 14 design cap 14 placements 13968517552704 in band 24015960
+69 72 jobs 53 max active 16 design cap 16 placements 5719662643293 in band 81655998
+72 75 jobs 17 max active 19 design cap 19 placements 170520421072896 in band 711348
+75 78 jobs 6 max active 21 design cap 21 placements 80090332031250 in band 4110819
+78 80 jobs 1 max active 24 design cap 24 placements 17565568854912 in band 79948
+total jobs 764 placements 323461191104303 in band 116953797 passing 0

@@ -1,0 +1,7 @@
+64 66 tests 8011 width 6 largest mask avoiding tests 8 plus small bound 38 leaves 18
+66 69 tests 2640 width 6 largest mask avoiding tests 10 plus small bound 38 leaves 18
+69 72 tests 518 width 6 largest mask avoiding tests 12 plus small bound 39 leaves 18
+72 75 tests 96 width 6 largest mask avoiding tests 15 plus small bound 39 leaves 18
+75 78 tests 30 width 6 largest mask avoiding tests 17 plus small bound 40 leaves 18
+78 83 tests 33 width 7 largest mask avoiding tests 18 plus small bound 42 leaves 18
+83 89 tests 6 width 7 largest mask avoiding tests 21 plus small bound 44 leaves 18

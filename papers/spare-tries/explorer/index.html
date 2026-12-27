@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much room is left? · Erdős 11</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow"><span class="stamp">11</span> Erdős problem 11 &nbsp; / &nbsp; Squarefree remainders</div>
+  <h1>How much room is left?</h1>
+  <p>Try subtracting 2, 4, 8 and so on from an odd number. A try fails if a prime square divides the remainder. Each doubling buys one more try. How many are left when the first k all fail?</p>
+</header>
+<section id="chart" class="chart">
+  <div class="bar">
+    <div class="buttons" aria-label="View"><button id="limits" aria-pressed="false">Limits</button><button id="solid" aria-pressed="true">Solid</button><button id="volume" aria-pressed="false">Floor</button><button id="flat" aria-pressed="false">2D</button></div>
+    <label>Through<select id="end"><option>21</option><option>64</option><option>83</option><option selected>110</option><option>257</option></select></label>
+    <label>Spare tries<select id="limit"><option value="20">0–20</option><option value="80" selected>0–80</option><option value="all">Full range</option></select></label>
+    <button id="home" title="Return to the initial camera angle">Reset angle</button>
+  </div>
+  <div class="bar second">
+    <label>Y<select id="y"></select></label>
+    <button id="swap" aria-label="Exchange the Y and Z axes" title="Exchange Y and Z">⇄</button>
+    <label id="zLabel"><span id="zName">Z</span><select id="z"></select></label>
+    <label class="check" id="cutLabel"><input id="cut" type="checkbox">Cut at selection</label>
+    <label class="check"><input id="finite" type="checkbox" checked>Finite checks</label>
+  </div>
+  <div class="bar edge" hidden>
+    <label>Height<select id="edgeY"><option value="total">Powers that fit</option><option value="reserve">Spare tries</option></select></label>
+    <label>Depth<select id="edgeZ"><option value="medium">Primes 101–229</option><option value="cap">Cap above 229</option></select></label>
+    <button id="straight" aria-pressed="false">Side view</button>
+  </div>
+  <div id="edgeIntro" class="edge" hidden></div>
+  <p id="percentNote" hidden></p>
+  <div class="stage">
+    <canvas id="plot" tabindex="0" aria-label="Bounds on spare tries for each initial failure count. Select a point below for the exact numbers. Drag or use arrow keys to rotate."></canvas>
+    <div id="hint">Drag to spin · Tap to inspect</div>
+  </div>
+  <div class="key">
+    <span><i class="known"></i>Reported minima</span>
+    <span id="lowLegend"><i class="floor"></i>Lower bound</span>
+    <span id="highLegend"><i class="roof"></i>Smallest example we have</span>
+    <span><i class="mark"></i>Selected</span>
+  </div>
+  <div class="ramp"><span id="minZ">0</span><div class="gradient"></div><span id="maxZ">1</span><strong id="scaleTitle"></strong></div>
+  <div class="help" id="help"></div>
+  <div id="edgePanel" class="inspect edge" hidden>
+    <div id="edgeAnswer" class="answer" aria-live="polite"><div id="edgeResult"></div><div id="edgeWhy"></div></div>
+    <div class="touch wide">
+      <label for="edgeK">Initial failures <output id="edgeKV">64</output></label>
+      <div><button id="edgeLess" aria-label="One fewer failure">−</button><input id="edgeK" type="range" min="16" max="83" value="64"><button id="edgeMore" aria-label="One more failure">+</button></div>
+    </div>
+    <div class="touch">
+      <label for="edgeM">Active primes 101–229 <output id="edgeMV">9</output></label>
+      <div><button id="mLess" aria-label="One fewer active prime">−</button><input id="edgeM" type="range" min="-1" max="25" value="9"><button id="mMore" aria-label="One more active prime">+</button></div>
+    </div>
+    <div class="touch">
+      <label for="edgeQ">Cap on primes above 229 <output id="edgeQV">Off</output></label>
+      <div><button id="qLess" aria-label="Reduce the cap">−</button><input id="edgeQ" type="range" min="0" max="45" value="45"><button id="qMore" aria-label="Increase the cap">+</button></div>
+    </div>
+    <div class="jumps" id="scenarios"><button id="caseAll">No restriction</button><button id="case8">8 active</button><button id="case9">9 active</button><button id="case17">Cap at 17</button></div>
+    <p id="edgeMeaning" class="wide"></p>
+  </div>
+  <div class="inspect ordinary">
+    <div class="jumps"><span>Go to a step</span><button id="at2">2</button><button id="at16">16</button><button id="at64">64</button><button id="at65">65</button></div>
+    <div class="touch">
+      <label for="k">Initial failures <output id="kv"></output></label>
+      <div><button id="less" aria-label="One fewer failure">−</button><input id="k" type="range" min="1" max="110" value="64"><button id="more" aria-label="One more failure">+</button></div>
+    </div>
+    <div class="touch">
+      <label for="r">Spare tries <output id="rv"></output></label>
+      <div><button id="down" aria-label="One fewer spare try">−</button><input id="r" type="range" min="0" max="80" value="0"><button id="up" aria-label="One more spare try">+</button></div>
+    </div>
+    <div id="selection" class="touch wide">
+      <label for="count"><span id="countName">Different primes</span><output id="cv"></output></label>
+      <div id="track"><div id="ribbon"></div><input type="range" id="count" min="0" max="64" value="49"></div>
+      <div class="legend"><span id="smallC"></span><span id="holes"></span><span id="largeC"></span></div>
+    </div>
+    <div class="answer" aria-live="polite">
+      <div id="numbers"></div>
+      <div id="interval"></div>
+      <div id="reading"></div>
+    </div>
+  </div>
+</section>
+<section class="notes">
+  <h2>What the shape tells us</h2>
+  <p>For 29, the first two subtractions leave 27 and 25. Both have a square divisor. Two powers still fit, 8 and 16. So the point for two failures has two spare tries. Subtracting 8 works.</p>
+  <p>For each failure, use the smallest prime whose square divides that remainder. If the same prime explains several failures, count it once. The solid shows the counts our tests leave open. Blank spaces in the strip are impossible counts. Turn on <b>Cut at selection</b> and move the failure slider to see inside.</p>
+  <p>At 64 failures, 9 either hits 10 or 11 times, or misses altogether. When it hits, at most 55 different primes can be needed. When it misses, 25 and 49 together can save at most five repeats here. That leaves at least 59 different primes. The count jumps over 56, 57 and 58.</p>
+  <p>The shaded region joins integer bounds. Each point asks how many different primes would have to spoil the tries at that size. A high value makes the placement more demanding. It does not prove that placement impossible. No probability is assigned to the shading.</p>
+  <details><summary>What makes the lower bound move?</summary>
+  <p>In Limits, count a prime from 101 through 229 as active if its square divides the remainder on any of the first 64 tries. Count the prime once even if another square hits the same try. For the 596 inputs with 64 or 65 powers and nine or more active primes, the first success occurs at try 1 for 414, at try 2 for 126, at try 3 for 39, at try 4 for 15 and at try 5 for two. This rules out the entire group at 64 failures.</p>
+  <p>So any complete failure at 64 needs eight or fewer active primes from this group. Up to 38 positions can be covered by smaller primes. With exactly eight active, at least 64 − 38 − 8 = 18 other positions need primes above 229. A prime that large cannot help twice this early.</p>
+  <p>The cap slider tests an assumption about how many different primes above 229 can help with the initial failures. The cap can exclude an input size. We have no reason to impose it on every number. The surface gives necessary minimum sizes by group. A point on the surface need not occur. A group ruled out everywhere has no point.</p>
+  </details>
+  <details><summary>How do the two edges work?</summary>
+  <p>At 16 failures we need a number with room for at least 64 powers. The search ruled out everything smaller. We also have an example that fits 72 powers, so the very first number doing this cannot be any bigger. It must fit somewhere from 64 to 72 powers.</p>
+  <p>The same search still gives a minimum of 64 powers at 17 failures, 18 failures and so on. Once we ask for 65 failures we need 65 powers to fit. Each further failure needs another power. That is why the minimum starts rising at 64.</p>
+  </details>
+  <details><summary>What does “% already used” mean?</summary>
+  <p>Divide failures by all the powers of two that fit. The first 15-failure record has 60 powers available. It used 15 ÷ 60 = 25%. The remaining 45 represent its spare tries.</p>
+  <p>We do not yet know the next record. At 32 failures the smallest input would still have at least 64 powers available, so at most half have been used. At 64 failures the same argument would allow all of them to have been used. This rising boundary is a limit on how fast the margin could disappear.</p>
+  </details>
+  <details><summary>Which bounds can move the edge?</summary>
+  <p>Our quantity is the smallest odd number above 2ᵏ failing all k positive powers from 2 through 2ᵏ. This keeps all subtractions legal even if some earlier number never succeeds. It agrees with the original record until the first exhaustion. Zero at k means that an input between 2ᵏ and 2ᵏ⁺¹ fails all positive powers. Erdős also permits subtracting 1 and asks about sufficiently large inputs.</p>
+  <p>Through 15 we use reported minima. From 16 onward the search through 64 bits implies at least max(0, 64 − k) spare tries. The upper edge uses numbers checked by division. The particularly large jump after 23 reflects a switch to straightforward constructions. It tells us little about the actual growth rate.</p>
+  <p>As k increases, at most one spare try can be lost per step. Losing all 48 from step 16 would require at least 24 losing pairs. That slope limit applies between possible paths in the band. It does not make each shaded path achievable.</p>
+  </details>
+  <details><summary>Where do the prime requirements come from?</summary>
+  <p>For a fixed input, each prime square can spoil just one repeating pattern. Through 257 tries only 3, 5, 7, 11, 13, 17, 23 and 31 can supply repeats. We check how many different positions 9, 25 and 49 can cover together, then give the others every possible repeat. All remaining failures need different primes.</p>
+  <p>Near the bottom, finite computations constrain how many of those primes can cooperate on the same input. Under those checks, every odd number above 2⁶⁴ has at least 14 legal positions among the first 83 that no prime square through 229² can spoil. The minimum counts shown are necessary lower bounds. Extra squares may be needed.</p>
+  <p>The finite checks use computer searches. For 64 or 65 available powers, the first 64 have at most 38 positions hit by primes up to 97. When eight or fewer primes from 101 through 229 hit, that leaves at least 64 − 38 − 8 = 18 others. The 596 odd numbers with at least nine of those primes active have at most 27 positions covered in total through 229. Each therefore needs at least 37 larger primes for complete failure. These bounds assume the finite searches are complete.</p>
+  <p>The finite checks include limits on the number of smaller prime squares that fit one number. You can switch them off to see their effect. The reported minima, record search lower bound and example sizes stay in place.</p>
+  <p>The result limiting very large square divisors has no practical numerical cutoff here. It is omitted from the plotted constraints.</p>
+  </details>
+  <details><summary>Why are the counts split into groups?</summary>
+  <p>Only 9, 25 and 49 can hit twice in the first 110 tries. Their periods are 6, 20 and 21. At 64 tries, four hits by 49 must land at tries 1, 22, 43 and 64. Those cover all four starting positions that let 25 hit four times, so the two squares together cannot hit eight distinct tries. If 9 misses, at most five repeats are possible. Exactly one repeat is impossible too, since the first active square hits at least three times.</p>
+  <p>The strip uses all choices of positions for those three squares, including a complete miss. After 110 tries, we allow additional repeats up to the separate limits for 11, 13, 17, 23 and 31. Some counts left open by this calculation may be impossible. The views above 97 or 229 use broader intervals.</p>
+  <p>The horizontal axis counts initial failures. The other two axes can trade places. “Floor” shows the lower bound for the prime count at each size. “2D” shows the spare tries, with the prime requirement in color. The leftmost 15 points use the reported first examples.</p>
+  </details>
+  <details><summary>Check the selected example</summary>
+    <p id="explainExample"></p><div id="witness"></div><p id="wstatus"></p>
+  </details>
+  <p>Exploratory calculation for Erdős #11. The shaded region is an outer bound. The finite searches and the reported records are external inputs. No claim of a proof of the conjecture is made.</p>
+  <div class="sources">
+    <a href="https://scottleibrand.github.io/squarefree-remainders/" target="_blank" rel="noreferrer">Related results and code</a>
+    <a href="https://github.com/queelius/lefttosolve-ledger/tree/3e825c7da23092e751426cf472f0b86e7913100f/evidence/erdos11-a377587" target="_blank" rel="noreferrer">Towell’s search</a>
+    <a href="https://www.erdosproblems.com/11" target="_blank" rel="noreferrer">Problem statement</a>
+  </div>
+</section>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body></html>

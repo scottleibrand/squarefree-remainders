@@ -68,6 +68,10 @@ Under either of two hypotheses on base-two Wieferich orders, the exception count
 
 An unconditional lower bound in short intervals gives a necessary decay rate for the probability that the first L tries fail. Eventual representation would force decay at least as fast as 2^(−γL) for every fixed γ < 1/2. The reverse implication for counting exponents above 1/2 uses a bound on large square divisors derived from an external sharp higher abc statement. The square-root upper bound also requires positive periodic residual. Neither is used for the necessary condition.
 
+### [Spare powers of two and required prime squares through 257 failures](spare-tries/README.md) · [Interactive graph](https://scottleibrand.github.io/squarefree-remainders/spare-tries/explore.html)
+
+Explore 257 explicit examples for squarefree remainders. Subject to finite screens, a run exhausting every positive power at an odd input above 2^64 needs at least 14 distinct primes above 229 in the first 83 legal tries or fewer. The examples are upper witnesses. The lower bounds use reported search results and separate finite screens. Lean checks the arithmetic implications. Subtraction of 1 is outside this graph.
+
 ### [A power saving from the cost of partial prime-square covers](exception-tests/Cover-cost.md)
 
 A power saving in the Erdős one-power problem is equivalent to linear growth of a partial cover cost using small primes and selected base-2 Wieferich primes. Equivalence criterion. A proof of the required cost growth is still needed.

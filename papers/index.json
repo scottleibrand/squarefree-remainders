@@ -583,7 +583,8 @@
       "law",
       "spacing",
       "upper-bounds",
-      "window-costs"
+      "window-costs",
+      "horizon"
     ],
     "instructions": "../REPRODUCE.md",
     "sources": [
@@ -712,7 +713,8 @@
     ],
     "related": [
       "search",
-      "window-costs"
+      "window-costs",
+      "horizon"
     ],
     "url": "https://scottleibrand.github.io/squarefree-remainders/a377587-bounds/",
     "release": "https://github.com/scottleibrand/squarefree-remainders/releases/tag/squarefree-windows-v1.0.0"
@@ -752,7 +754,8 @@
     ],
     "related": [
       "search",
-      "upper-bounds"
+      "upper-bounds",
+      "horizon"
     ],
     "url": "https://scottleibrand.github.io/squarefree-remainders/square-covers/",
     "release": "https://github.com/scottleibrand/squarefree-remainders/releases/tag/squarefree-windows-v1.0.0"
@@ -1202,6 +1205,51 @@
     ],
     "instructions": "waiting-counts/README.md",
     "url": "https://scottleibrand.github.io/squarefree-remainders/waiting-counts/",
+    "date": "2026-12-26",
+    "version": "1.0.0",
+    "license": "Apache-2.0",
+    "lean": "4.35.0",
+    "mathlib": "v4.35.0"
+  },
+  {
+    "id": "horizon",
+    "title": "Spare powers of two and required prime squares through 257 failures",
+    "summary": "Explore 257 explicit examples for squarefree remainders. Subject to finite screens, a run exhausting every positive power at an odd input above 2^64 needs at least 14 distinct primes above 229 in the first 83 legal tries or fewer.",
+    "scope": "The examples are upper witnesses. The lower bounds use reported search results and separate finite screens. Lean checks the arithmetic implications. Subtraction of 1 is outside this graph.",
+    "keywords": [
+      "Erdős problem 11",
+      "OEIS A377587",
+      "prime squares",
+      "spare tries",
+      "interactive graph",
+      "Lean 4"
+    ],
+    "related": [
+      "search",
+      "upper-bounds",
+      "window-costs"
+    ],
+    "sources": [
+      "spare-tries/surface.csv",
+      "spare-tries/surface.py",
+      "spare-tries/counts.py",
+      "spare-tries/counts.txt",
+      "spare-tries/statements/HorizonCounts.lean",
+      "spare-tries/screens/README.md",
+      "spare-tries/statements/HorizonRows.lean",
+      "spare-tries/statements/HorizonLimit.lean",
+      "spare-tries/LeanSources.zip",
+      "spare-tries/Replay.txt",
+      "spare-tries/replay.py"
+    ],
+    "declarations": [
+      "FuturePair.Size.tail83",
+      "FuturePair.Size.everywhere",
+      "FuturePair.Size.must_supply",
+      "FuturePair.Size.holes64"
+    ],
+    "instructions": "spare-tries/README.md",
+    "url": "https://scottleibrand.github.io/squarefree-remainders/spare-tries/",
     "date": "2026-12-26",
     "version": "1.0.0",
     "license": "Apache-2.0",

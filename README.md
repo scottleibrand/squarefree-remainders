@@ -15,6 +15,8 @@ Can every odd integer greater than one be written as a positive squarefree integ
 
 - [Waiting probabilities and actual exceptions to Erdős problem 11](papers/waiting-counts/)
 
+- [Spare powers of two and required prime squares through 257 failures](papers/spare-tries/) · [Interactive graph](https://scottleibrand.github.io/squarefree-remainders/spare-tries/explore.html)
+
 - **Could finitely many prime squares block every exponent?** See the [necessary Wieferich orders and repetitions](papers/wieferich-orders/).
 
 ## Squarefree correlations and sieve methods

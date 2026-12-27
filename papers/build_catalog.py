@@ -9,7 +9,7 @@ SITE = 'https://scottleibrand.github.io/squarefree-remainders/'
 GH = 'https://github.com/scottleibrand/squarefree-remainders'
 SNAP = '94caf5269f15fbc85d3edae981dc1185a9cc13fd'
 groups = {
-    'Erdős problem 11 and powers of two': 'search upper-bounds window-costs law spacing towell windows transfer omissions classes cost orders issue11 model',
+    'Erdős problem 11 and powers of two': 'search upper-bounds window-costs horizon law spacing towell windows transfer omissions classes cost orders issue11 model',
     'Squarefree correlations and sieve methods': 'uniform progressions tuples property-q coverings retention',
     'Distinct and shifted-prime coverings': 'sharp grid273 smooth chen',
     'Discrete geometry and scheduling': 'rulers radar aachen',
@@ -87,6 +87,10 @@ for topic, keys in groups.items():
         if key == 'chen':
             links.append(link('https://arxiv.org/pdf/2610.35139v1#page=18', 'Chen’s Problem 6.3'))
             links.append(link('https://doi.org/10.48550/arXiv.2610.35139', 'Chen’s paper'))
+        if key == 'horizon':
+            (OUT/slug).mkdir(exist_ok=True)
+            (OUT/slug/'explore.html').write_bytes((ROOT/directory/'spare-tries.html').read_bytes())
+            links.insert(0, link(e['url']+'explore.html', 'Explore the interactive graph'))
         if e.get('pdf'):
             links.append(link(GH+'/blob/main/'+path(e['pdf']),'Paper (PDF)'))
         for field, name in [('doi_url','Zenodo'),('release','Release')]:

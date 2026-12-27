@@ -1,0 +1,8 @@
+L H tests representatives occurrences distinct max_active max_covered
+64 66 8011 119638523 2178 596 10 27
+66 69 2640 390458475 0 0 0 0
+69 72 518 748447830 0 0 0 0
+72 75 96 1400646072 0 0 0 0
+Maxima apply only to the active branch. Zeroes mark an empty branch.
+Total representatives with multiplicity 2659190900
+Distinct active inputs 596

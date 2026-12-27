@@ -1,0 +1,17 @@
+distinct inputs 596 verified by try 16 residual tests 927345751
+chosen try 1 inputs 28
+chosen try 2 inputs 33
+chosen try 3 inputs 41
+chosen try 4 inputs 32
+chosen try 5 inputs 40
+chosen try 6 inputs 39
+chosen try 7 inputs 49
+chosen try 8 inputs 39
+chosen try 9 inputs 27
+chosen try 10 inputs 37
+chosen try 11 inputs 39
+chosen try 12 inputs 41
+chosen try 13 inputs 40
+chosen try 14 inputs 35
+chosen try 15 inputs 46
+chosen try 16 inputs 30

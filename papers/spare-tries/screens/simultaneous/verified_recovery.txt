@@ -1,0 +1,6 @@
+Independent squarefree checks 596
+first success 1 414
+first success 2 126
+first success 3 39
+first success 4 15
+first success 5 2
