@@ -1,6 +1,6 @@
 # Sharp growth of the j-th smallest modulus in a distinct covering system
 
-[Paper](coverings.pdf) · [LaTeX](coverings.tex) · [Lean proofs](lean/) · [Axiom reports](Replay.txt) · [Apache 2.0](LICENSE)
+[Paper](coverings.pdf) · [Zenodo DOI 10.5281/zenodo.25673177](https://doi.org/10.5281/zenodo.25673177) · [LaTeX](coverings.tex) · [Lean proofs](lean/) · [Axiom reports](Replay.txt) · [Apache 2.0](LICENSE)
 
 How large can the j-th smallest modulus be in a covering of the integers in which every class is necessary and the moduli are distinct? Let Mⱼ be the largest possible value over all such covers with at least j classes. **Mⱼ / 2ʲ increases weakly to a finite positive limit.** The limit's value remains open here.
 

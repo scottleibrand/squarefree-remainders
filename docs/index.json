@@ -955,7 +955,16 @@
     "mathlib": "v4.35.0",
     "pdf": "sharp-coverings/coverings.pdf",
     "tex": "sharp-coverings/coverings.tex",
-    "release": "https://github.com/scottleibrand/squarefree-remainders/releases/tag/sharp-coverings-v1.0.0"
+    "release": "https://github.com/scottleibrand/squarefree-remainders/releases/tag/sharp-coverings-v1.0.0",
+    "doi": "10.5281/zenodo.25673177",
+    "doi_url": "https://doi.org/10.5281/zenodo.25673177",
+    "citation": {
+      "title": "Sharp growth of the j-th smallest modulus in a distinct covering system",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-26"
+    }
   },
   {
     "id": "windows",

@@ -76,7 +76,7 @@ A finite cover requires at least 1,601 additional Wieferich primes under Dorais�
 
 At half-loss tolerance and X = M³, one shift is asymptotically extremal for equal weights on distinct shifts. Arbitrary weights increase the worst exception count by a factor of order log log M. The retained primes have product at most M and may depend on the input. The list is prescribed in advance.
 
-### [Sharp growth of the j-th smallest modulus in a distinct covering system](sharp-coverings/README.md)
+### [Sharp growth of the j-th smallest modulus in a distinct covering system](sharp-coverings/README.md) · [Zenodo DOI 10.5281/zenodo.25673177](https://doi.org/10.5281/zenodo.25673177)
 
 The maximum j-th smallest modulus of a minimal distinct covering system, divided by 2ʲ, converges to a finite positive limit. Shifted primes p−1 satisfy a uniform o(2ʲ) bound.
 
