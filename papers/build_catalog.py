@@ -11,7 +11,7 @@ SNAP = '94caf5269f15fbc85d3edae981dc1185a9cc13fd'
 groups = {
     'Erdős problem 11 and powers of two': 'search upper-bounds window-costs law spacing towell windows transfer omissions classes cost orders',
     'Squarefree correlations and sieve methods': 'uniform progressions tuples property-q coverings retention',
-    'Distinct and shifted-prime coverings': 'sharp grid273',
+    'Distinct and shifted-prime coverings': 'sharp grid273 smooth',
     'Discrete geometry and scheduling': 'rulers radar aachen',
 }
 quick = {

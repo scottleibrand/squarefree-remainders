@@ -80,6 +80,10 @@ At half-loss tolerance and X = M³, one shift is asymptotically extremal for equ
 
 The maximum j-th smallest modulus of a minimal distinct covering system, divided by 2ʲ, converges to a finite positive limit. Shifted primes p−1 satisfy a uniform o(2ʲ) bound.
 
+### [Sharp residual density after removing moduli with large prime factors](large-prime-gaps/README.md)
+
+For distinct covers the sharp leading constant in the decay of the largest uncovered fraction is 1/log 2. Allowing up to q^β copies at largest prime factor q reduces this constant to (1−β)/log 2 for 0 ≤ β < 1. The matching construction uses unrestricted moduli. A separate bound truncates by modulus size. These estimates do not assume a solution to either Erdős problem.
+
 ### [Sharp gap bounds for shifted-prime coverings in Erdős problem 273](erdos-273/README.md)
 
 The 43 admissible divisors of 55,440 leave at least 7,804 gaps. For configuration 427 the optimal tradeoff between total gaps and gaps in the distinguished residue class has slope 9. Exhaustive finite calculations with Lean-checked implications. The stronger 9,429 bound for 371 requires the Pérez–Afwallah estimates. No complete exclusion follows.

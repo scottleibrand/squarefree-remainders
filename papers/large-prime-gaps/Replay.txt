@@ -1,0 +1,135 @@
+59 project files
+BoxLaw
+'Protected.Law.bind' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmoothConvex
+'Protected.Moment.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmoothLayers
+'Protected.Moment.layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoxSlope
+'Protected.one_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Protected.rate_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoxDigit
+'Protected.prefix_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoxPlace
+'Protected.digits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoxAxisLaw
+'Protected.axis_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoxBoost
+'Protected.Law.boost_save' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Protected.Law.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoxEuler
+'Protected.exp_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoxPrimes
+'Protected.prime_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Protected.prime_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoxTerms
+'Protected.block_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoxGrowth
+'Protected.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoxMax
+'Protected.mass_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoxPair
+'Protected.odd_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Protected.new_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoxBinary
+'Protected.binary_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoxTent
+'Protected.binary_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Protected.binary_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoxLaunch
+'Protected.launch_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Protected.width_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoxPeak
+'Protected.stage_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoxTensor
+'Protected.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoxRows
+'Protected.entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoxTail
+'Protected.small_quota' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoxInvoice
+'Protected.subsidize' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoxGrid
+'Protected.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoxState
+'Protected.permit_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoxUpdate
+'Protected.demand_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoxSurvive
+'Protected.protected_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoxInteger
+'Protected.protected_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmoothCaps
+'Protected.Moment.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Protected.Moment.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmoothStep
+'Protected.Moment.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmoothLimit
+'Protected.Moment.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmoothBill
+'Protected.Moment.bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Protected.Moment.no_repeats' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmoothKeep
+'Protected.Moment.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmoothTraverse
+'Protected.Moment.cover_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmoothCount
+'Protected.Moment.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmoothGeometric
+'Protected.Moment.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmoothNear
+'Protected.Moment.local_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmoothReciprocal
+'Protected.Moment.recip' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmoothProduct
+'Protected.Moment.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Protected.Moment.suppress' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmoothCut
+'Protected.Moment.tune' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmoothSum
+'Protected.Moment.tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmoothCopies
+'Protected.Moment.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Protected.Moment.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmoothBridge
+'Protected.Moment.truncate' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmoothEuler
+'Protected.Moment.smooth_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmoothFinite
+'Protected.Moment.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmoothTune
+'Protected.Moment.small_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmoothSize
+'Protected.Moment.truncate_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Protected.Moment.truncate_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoxMark
+'Protected.protect_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoxCost
+'Protected.price_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoxAnswer
+'Protected.completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Protected.jth' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmoothPlant
+'Protected.Plant.plant' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmoothExtend
+'Protected.Plant.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Protected.Plant.minimal_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmoothBuild
+'Protected.Plant.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmoothFinish
+'Protected.Plant.wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmoothPrimeSize
+'Protected.Plant.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Protected.Plant.bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmoothChoice
+'Protected.Plant.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmoothOptimal
+'Protected.Plant.examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Protected.Plant.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmoothPack
+'Protected.Plant.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmoothRelease
+'Protected.Plant.wrap_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmoothTransition
+'Protected.Plant.transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Protected.Plant.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]

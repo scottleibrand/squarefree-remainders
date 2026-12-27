@@ -26,6 +26,8 @@ Can every odd integer greater than one be written as a positive squarefree integ
 
 [Sharp growth of the j-th smallest modulus in a distinct covering system](papers/sharp-coverings/) · [PDF](papers/sharp-coverings/coverings.pdf)
 
+[Sharp residual density for covers with large prime factors](papers/large-prime-gaps/)
+
 ## Erdős problem 273
 
 [Sharp bounds for shifted-prime coverings](papers/erdos-273/) · [Configuration 427 and residual densities](papers/erdos-273/frontier/Frontier.md)
