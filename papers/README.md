@@ -144,6 +144,14 @@ Strict and relaxed residue covering endpoints coincide at each of the seven prim
 
 ## Discrete geometry and applications
 
+### [Integer bounds on complete outages from partial joint counts](../applications/reliability/)
+
+Two endpoint checks can certify every integer from zero to the smallest reported count. The construction gives explicit binary tables, including when only selected overlapping groups were measured. A sufficient certificate for exact counts on the same population. Failure of the test is inconclusive. It says nothing about future outage rates. Lean checks the abstract construction and exact range. Python checks the numerical examples.
+
+### [Minimum diagnostic alphabets for three squarefree probes](../applications/feedback/)
+
+On all 8,589,934,591 odd inputs from 3 through 2³⁴−1, five symbols per failure suffice with a shared code. A joint encoder needs three symbols total. Both minima have small certificates. Ranks 1 and 2 are fixed after screening multiples of 9, 25 and 49. Only the specified public phase and diagnostic information are available. These bounds are finite computational results.
+
 ### [Sparse rulers in integer grids](sparse-rulers/README.md)
 
 Exact minimum product of set sizes for two sets covering all signed differences in a rectangular integer grid. For a single sparse ruler in {0, …, N}ᵈ at fixed N ≥ 1, the d-th root of the minimum mark count tends to √(2N+2). Full signed difference set. The growth limit fixes the side length as dimension increases.

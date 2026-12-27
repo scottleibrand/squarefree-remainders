@@ -48,6 +48,8 @@ Can every odd integer greater than one be written as a positive squarefree integ
 
 | Question | Evidence |
 | --- | --- |
+| [Minimum diagnostic alphabets for three squarefree probes](applications/feedback/) | 350 lower-bound witnesses and an exhaustive forward scan |
+| [Integer bounds on complete outages from partial joint counts](applications/reliability/) | Lean proof and integer witness generator |
 | [How many active transmitters preserve a contiguous radar sum co-array?](applications/radar/) · [DOI](https://doi.org/10.5281/zenodo.25648282) | Lean proofs and finite checks for ISAC codebooks |
 | [When does a timetable change save a bus in Aachen?](applications/aachen/) · [DOI](https://doi.org/10.5281/zenodo.25648455) | Schedules, lower bounds and Java replay |
 | [How many marks does a sparse ruler need in high dimensions?](papers/sparse-rulers/) · [DOI](https://doi.org/10.5281/zenodo.25648769) | Lean proofs of the finite bounds and limiting growth rate |

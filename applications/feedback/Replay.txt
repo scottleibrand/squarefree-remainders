@@ -1,0 +1,8 @@
+280 shared witnesses reject 16384 encoders
+9 joint label pairs reject 465 menus at phase 494
+after one and two 260486244 6828263
+shared
+first losses 260486244 second losses 6828263 first three losses 155354 policy misses 0
+joint
+first losses 260486244 second losses 6828263 first three losses 155354 policy misses 0
+Inputs 8589934591, first losses 260486244, double losses 6828263, both policies pass

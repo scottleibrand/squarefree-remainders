@@ -1426,5 +1426,73 @@
         "Leibrand, Scott"
       ]
     }
+  },
+  {
+    "id": "reliability",
+    "title": "Integer bounds on complete outages from partial joint counts",
+    "summary": "Two endpoint checks can certify every integer from zero to the smallest reported count. The construction gives explicit binary tables, including when only selected overlapping groups were measured.",
+    "scope": "A sufficient certificate for exact counts on the same population. Failure of the test is inconclusive. It says nothing about future outage rates. Lean checks the abstract construction and exact range. Python checks the numerical examples.",
+    "keywords": [
+      "binary contingency tables",
+      "Möbius inversion",
+      "joint failures",
+      "partial marginals",
+      "itemset support",
+      "pairwise independence",
+      "Lean 4"
+    ],
+    "related": [],
+    "sources": [
+      "../applications/reliability/Axioms.txt",
+      "../applications/reliability/Endpoint.lean",
+      "../applications/reliability/endpoints.py",
+      "../applications/reliability/examples.txt",
+      "../applications/reliability/lean-toolchain"
+    ],
+    "declarations": [
+      "Endpoint.support",
+      "Endpoint.endpoints",
+      "Endpoint.exact_range"
+    ],
+    "instructions": "../applications/reliability/README.md",
+    "url": "https://scottleibrand.github.io/squarefree-remainders/reliability/",
+    "date": "2026-12-27",
+    "license": "Apache-2.0",
+    "lean": "4.35.0"
+  },
+  {
+    "id": "feedback",
+    "title": "Minimum diagnostic alphabets for three squarefree probes",
+    "summary": "On all 8,589,934,591 odd inputs from 3 through 2³⁴−1, five symbols per failure suffice with a shared code. A joint encoder needs three symbols total. Both minima have small certificates.",
+    "scope": "Ranks 1 and 2 are fixed after screening multiples of 9, 25 and 49. Only the specified public phase and diagnostic information are available. These bounds are finite computational results.",
+    "keywords": [
+      "Erdős problem 11",
+      "squarefree numbers",
+      "adaptive search",
+      "diagnostic codes",
+      "hitting set",
+      "zero-error communication"
+    ],
+    "related": [
+      "search",
+      "horizon"
+    ],
+    "sources": [
+      "../applications/feedback/Replay.txt",
+      "../applications/feedback/direct.cpp",
+      "../applications/feedback/lower.py",
+      "../applications/feedback/policy.cpp",
+      "../applications/feedback/policy.xz",
+      "../applications/feedback/replay.py",
+      "../applications/feedback/tables.sha256",
+      "../applications/feedback/tables.zip",
+      "../applications/feedback/verify_policy.cpp",
+      "../applications/feedback/witnesses.txt"
+    ],
+    "declarations": [],
+    "instructions": "../applications/feedback/README.md",
+    "url": "https://scottleibrand.github.io/squarefree-remainders/feedback/",
+    "date": "2026-12-27",
+    "license": "Apache-2.0"
   }
 ]

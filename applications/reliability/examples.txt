@@ -1,0 +1,5 @@
+10000 100 None certified 0 to 100
+10000 100 1 certified 0 to 1
+32000 1024 None certified 0 to 1024
+Overlapping pairs without singletons verified 0 to 4
+Verified inconclusive case with feasible witnesses
