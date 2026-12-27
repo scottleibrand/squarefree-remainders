@@ -84,6 +84,10 @@ A finite cover requires at least 1,601 additional Wieferich primes under Dorais�
 
 ## Squarefree patterns and coverings
 
+### [Squarefree binary completions with any fixed positive fraction of free digits under sharp higher abc](squarefree-digits/README.md)
+
+Assuming sharp higher abc, the proportion of squarefree completions of an odd binary word tends to 8/π² whenever any fixed positive fraction of the bits remain free. The estimate is uniform in the positions and values of the prescribed bits. This gives a conditional answer to Aleksandr Tuxanidy’s Problem I on prescribing half the digits. The formal proof assumes the precise external height statement. There is no explicit threshold for finite word lengths.
+
 ### [Sharp bounds for consecutive integers covered by residue classes with odd or mixed moduli](odd-gaps/README.md)
 
 Ten residue classes with odd moduli can cover 242 consecutive integers without covering all integers. They cannot cover 243. We give the exact maximum for any number of classes and for individual upper bounds on the powers of two dividing their moduli. Repeated moduli are allowed. At least one integer must be missed. The matching examples optimize over the permitted moduli. For a fixed list of moduli the bound can be strict.

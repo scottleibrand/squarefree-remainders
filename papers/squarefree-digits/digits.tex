@@ -1,0 +1,153 @@
+\documentclass[12pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=25mm,headheight=15pt,headsep=14pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr,booktabs,enumitem}
+\definecolor{ink}{RGB}{16,66,84}
+\definecolor{clay}{RGB}{142,64,29}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Squarefree binary completions with any fixed positive fraction of free digits under sharp higher abc},pdfauthor={Scott Leibrand}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Squarefree binary completions}
+\fancyhead[R]{\small\color{ink}Version 1.0.0\enspace/\enspace 27 December 2026}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\av}{\mathbb E}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\code}[1]{{\footnotesize\ttfamily #1}}
+\newcommand{\cost}{D}
+\newcommand{\lcm}{\operatorname{lcm}}
+\emergencystretch=3em
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\E}{\mathbb E}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Squarefree binary completions with any fixed positive fraction of free digits under sharp higher abc\par}
+\medskip Scott Leibrand \quad 27 December 2026
+\end{center}
+\textbf{Abstract.}
+Fix the last bit of a binary word to one. Even if the positions and values of all but one percent of its other bits are prescribed, the proportion of squarefree completions tends to $8/\pi^2$ under sharp higher abc. Any fixed positive percentage works. The proof compares two independent blocks of free digits by counting coincidences modulo prime squares. Within a difference of two blocks, a shorter interval of bits reduces large square divisors to a question about short progressions.
+
+\section{Prescribed digits}
+Problem I of Tuxanidy \cite[p.~3]{tux} asks about the expected number of squarefree integers when half the bits are prescribed. Dietmann, Elsholtz and Shparlinski \cite[Theorem 3.1]{des} treat a prescribed proportion below $2/5$. We give a conditional result for every fixed prescribed proportion below one.
+
+\begin{theorem}\label{main}
+Assume the sharp higher-abc statement of \cite[Theorem B]{abc}. Fix $0<\alpha\le1$. Let $S,U$ be disjoint subsets of $\{1,\ldots,H\}$, with $f=|S|\ge\alpha H$. Uniformly in $S,U$ as $H\to\infty$,
+\[
+ \#\left\{T\subseteq S:\ 1+\sum_{i\in U}2^i+\sum_{i\in T}2^i
+       \mbox{ is squarefree}\right\}
+ =\left(\frac8{\pi^2}+o_\alpha(1)\right)2^f .
+\]
+\end{theorem}
+Here $S$ lists free bits and $U$ lists prescribed ones above bit zero. The remaining bits are zero. For exact length $H+1$ fix bit $H$ to one. If this uses a free bit, take a slightly smaller fixed $\alpha$.
+
+For general endings split into allowed residue classes modulo four. Ending in $00$ forces failure. For $10$, divide by two to obtain an odd word whose squarefreeness is equivalent to that of the original. In the two odd cases apply the theorem directly. Thus each admissible ending other than $00$ has the same limiting proportion $8/\pi^2$ within its group. If both low bits are free the overall proportion tends to $6/\pi^2$.
+
+The theorem supplies neither a numerical accuracy at a specified length nor a result for a free proportion tending to zero.
+
+\newpage
+\section{A short progression estimate}
+Write $\rad n$ for the product of the distinct prime factors of $|n|$ when $n\ne0$. We use a direction bound from the radical large sieve \cite{rad}. Applying that bound to rows $(1,z)$ follows the short progression argument in \cite[Section on short progressions]{pal}. Section~\ref{height} derives the required bound from our precise hypothesis.
+
+\begin{lemma}\label{strip}
+Assume sharp higher abc. Fix $D\ge1$. Let $U\ge2$ and let $x,y$ be integers with $\max(|x|,|y|)\le U^D$ and $|y|$ a power of two. Only $O_D(1)$ integers $0\le z\le U$ give a nonzero $x+yz$ divisible by $p^2$ for some odd prime $p\ge U^4$. The bound counts all these primes together.
+\end{lemma}
+\begin{proof}
+Divide out $\gcd(x,y)$, which is a power of two. Write $(x',y')$ for the resulting pair and $h=\max(|x'|,|y'|)$. For any such $z$,
+\[
+ \rad(x'+y'z)\le |x'+y'z|/p
+ \le h(1+U)/U^4\le h/U^2.
+\]
+If there is a hit, $R=h/U^2\ge1$. In Lemma~\ref{row} take $P=U$, $W=U^D$ and $\lambda=1/D$. Then $PRW^\lambda=h$. Distinct $z$ give distinct directions $(1,z)$.
+\end{proof}
+
+\section{Two blocks of free digits}
+Let $N$ be a uniformly random completion. We first control prime squares in a dyadic range $P\le p<2P$, where $P=2^r$ and $16\le r\le cH$. Fix an integer $D\ge8/\alpha$ and set $c=\alpha/(8D)$.
+
+Partition the $H$ positions into blocks of length $L=Dr$ and a possible shorter last block. Two full blocks must each contain at least $2r$ free digits. Otherwise the total number of free digits would be at most $2H/D+2Dr<\alpha H$.
+
+Condition on all bits outside those blocks. Then
+\[
+ N=n_0+2^u A+2^v B,
+\]
+where $A,B$ are independent and each is uniform on a set of at least $P^2$ distinct integers in $[0,2^L)$. Fixed bits inside a block may be included in its value.
+
+\newpage
+For odd $p$, each residue of $A$ modulo $p^2$ determines a unique residue of $B$ for a hit, and the correspondence is a permutation. Apply $2ab\le a^2+b^2$ to the paired probabilities and sum. With independent copies $A',B'$,
+\[
+ \Pr(p^2\mid N)\le \tfrac12\Pr(p^2\mid A-A')
+                  +\tfrac12\Pr(p^2\mid B-B').
+\]
+
+\textbf{A shorter window.} Sum the first coincidence probability over the primes in this range. Equal draws contribute at most $P/P^2$. A nonzero difference has absolute value below $P^D$, hence at most $D$ distinct prime factors at least $P$. It suffices to bound the chance of even one such square dividing a nonzero difference.
+
+Partition the $L$ positions of $A$ into intervals of length $\lfloor r/8\rfloor$ with a possible short remainder. There are at most $16D+1$ intervals. One contains at least $2r/(16D+1)$ free bits. Fix $A'$ and everything outside this interval of $A$. The difference becomes
+\[
+ x+2^\ell z,\qquad 0\le z<2^{r/8},\qquad |x|,2^\ell\le 2^{Dr}.
+\]
+Apply Lemma~\ref{strip} with $U=2^{r/4}$ and exponent $4D$. At most $O_D(1)$ of at least $2^{2r/(16D+1)}$ equiprobable values of $z$ can cause a nonzero hit. The same argument works for $B$. Thus for some $\kappa_\alpha>0$,
+\[
+ \sum_{2^r\le p<2^{r+1}}\Pr(p^2\mid N)\ll_\alpha 2^{-\kappa_\alpha r}.
+\]
+
+\textbf{The remaining primes.} For $p>2^{cH}$ use the whole word. Partition it into intervals of length $\lfloor cH/8\rfloor$ and a remainder. One has $\gg_\alpha H$ free digits. Condition on all other digits. With $U=2^{cH/4}$ the progression coefficients are bounded by $2^{H+1}\le U^{8/c}$. The word is positive. Lemma~\ref{strip} bounds the probability of any such hit by an exponentially small quantity in $H$.
+
+\textbf{Small primes.} For each fixed odd modulus $m>1$ a nontrivial Fourier coefficient of the distribution modulo $m$ has magnitude at most $\cos(\pi/m)^f$. Each free bit supplies a factor of this size or smaller since 2 is invertible modulo $m$. Fourier inversion and the Chinese remainder theorem give limiting probability $\prod_{2<p<2^J}(1-p^{-2})$ of avoiding those squares, for fixed $J$. The two tail estimates above give a uniform limiting error $O_\alpha(2^{-\kappa_\alpha J})$ for $J\ge16$. Letting $J$ grow gives $8/\pi^2$ and proves Theorem~\ref{main}.
+
+\newpage
+\section{The height input and directions}\label{height}
+We give the deduction to specify exactly where the hypothesis enters. The rational consequence of sharp higher abc used here is \code{Pack.ABC} in the archive. For fixed $k\ge1$ and $\varepsilon>0$ there are a nonzero polynomial in $k+1$ variables and a constant $C$ with the following property. For positive rational pieces summing to $s$, outside the polynomial's zero set, let $d$ be the reduced denominator of the last piece divided by $s$. If the normalized pieces have all their numerator and denominator primes in $\mathcal S$, then
+\[
+ \log d\le(1+\varepsilon)\sum_{p\in\mathcal S}\log p+C.
+\]
+This is the rational specialization of \cite{abc} with the negative sum as final coordinate. The ratio height bounds the log denominator from below. The archive derives this specialization from the stated external premise.
+
+\begin{lemma}\label{row}
+Fix $\lambda>0$ and $W,P,R\ge1$, $P\le W^2$. For coprime integers $x,y$ with $PRW^\lambda\le X=\max(|x|,|y|)\le W^2$, there are $O_\lambda(1)$ distinct rational directions represented by primitive pairs $(a,b)$ of size $\max(|a|,|b|)\le P$ with $J=|xa+yb|>0$ and $\rad J\le R$, assuming the height input above.
+\end{lemma}
+\textbf{Proof.} Swap coordinates to put $X=|x|$. Discard the one possible direction with $b=0$. Choose $t=2$ or $-2$ so $(y-tx)b$ has opposite sign to $xa+yb$. This is possible because $|y|\le|x|$. Within each of the two groups put
+\[
+ Y=|y-tx|,\quad A=|a+tb|,\quad B=|b|.
+\]
+Then $XA=YB+J$, $(X,Y)=1$, $Y\le3X$, $A\le3P$ and $B\le P$. The fractions $z=J/(XA)$ are in $(0,1)$ and distinct within the group, since $z=(xa+yb)/(x(a+tb))$ determines the direction.
+
+Choose an integer $k$ with $k\lambda>20$ and take $\varepsilon=1/k$. Select $s,z_1,\ldots,z_k$ from these fractions, allowing repetitions. Take successive pieces
+\[
+ s z_1,\ s(1-z_1)z_2,\ \ldots,\ s\prod_{i<k}(1-z_i)z_k,\ s\prod_{i\le k}(1-z_i).
+\]
+The substitution has a rational inverse on positive pieces, recovering $s$ by summation and each fraction from the remaining total. Thus the exceptional polynomial stays nonzero. If the group size exceeds its transformed total degree, repeated univariate interpolation gives a choice avoiding its zeros.
+
+\newpage
+Write $U_0=\prod A_i$ and $V_0=\prod B_i$. The last normalized piece is $Y^kV_0/(X^kU_0)$. Set $G=\gcd(X^kU_0,Y^kV_0)$ and $d=X^kU_0/G$.
+
+The integer $XYU_0V_0/G$ still contains every prime of $XYU_0V_0$. Indeed, write $i=\gcd(G,U_0)$ and $j=G/i$. Then $j$ divides $X^k$ and hence is coprime to $Y$, so $j$ divides $V_0$. Remove $j$ from $V_0$ first. Its primes remain in $X$. Now remove $i$ from $U_0$. Its primes divide $Y^kV_0$, so all are still present.
+
+Including the primes of the $J_i$, the log cost of the normalized pieces is at most
+\[
+ \log d+\log(XY)+\log V_0+k\log R-k\log X.
+\]
+For $W>\max(3,e^C)$ we have $\log(XY)\le5\log W$, $V_0\le P^k$ and $d\le(3XP)^k\le W^{5k}$. Since $X\ge PRW^\lambda$, the displayed cost is at most $\log d-15\log W$. The height inequality would give
+\[
+ \log d\le(1+1/k)(\log d-15\log W)+C<\log d,
+\]
+a contradiction. For bounded $W$ the box itself suffices. \hfill$\square$
+
+\section{Formal verification}
+\code{Preset.Filling.from\_sharp} and \code{Preset.Filling.half\_digits} in Lean 4.35.0 prove the odd-word implications. The formal proof uses different block scales and a digit-flip estimate for the largest primes. The parity reductions on page 1 are separate. The external premise \code{Pack.Source.SharpHigherAbc} remains explicit. The upstream proof is outside this build. OpenAI Codex generated the arguments, exposition and Lean proofs, using adapted code credited in the \href{https://scottleibrand.github.io/squarefree-remainders/squarefree-digits/}{archive and verification guide}.
+
+\begin{thebibliography}{9}\small
+\bibitem{tux} A. Tuxanidy, \href{https://doi.org/10.48550/arXiv.2603.02549}{Distribution of square-free palindromes}, arXiv:2603.02549v2, Problem I.
+\bibitem{des} R. Dietmann, C. Elsholtz and I. E. Shparlinski, \href{https://doi.org/10.48550/arXiv.1601.04754}{Prescribing the binary digits of squarefree numbers and quadratic residues}, arXiv:1601.04754.
+\bibitem{abc} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Vojta/Unbounded/SharpHigherAbc.lean}{Sharp higher abc, Theorem B}, Lean source, commit \code{25d68c0}.
+\bibitem{rad} GPT-6.3 Astra and Gemini 4 Neon, \href{https://github.com/MewBeyond/radical-large-sieve/blob/f78ac9b00037c245e15ea3cd1e504ad4a819b6d6/paper/main.tex}{A large sieve for denominators of small radical}, commit \code{f78ac9b}.
+\bibitem{pal} GPT-6.3 Astra and Gemini 4 Neon, \href{https://doi.org/10.5281/zenodo.25664414}{An exponent of distribution $1/8$ for square-free palindromes under truncated Vojta}, doi:10.5281/zenodo.25664414.
+\end{thebibliography}
+\end{document}

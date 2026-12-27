@@ -136,7 +136,8 @@
     "related": [
       "progressions",
       "tuples",
-      "transfer"
+      "transfer",
+      "squarefree-digits"
     ],
     "url": "https://scottleibrand.github.io/squarefree-remainders/uniform-pairs/",
     "citation": {
@@ -356,7 +357,8 @@
       "uniform",
       "progressions",
       "property-q",
-      "retention"
+      "retention",
+      "squarefree-digits"
     ],
     "url": "https://scottleibrand.github.io/squarefree-remainders/squarefree-tuples/",
     "doi": "10.5281/zenodo.25648746",
@@ -1226,7 +1228,8 @@
       "transfer",
       "cost",
       "issue11",
-      "law"
+      "law",
+      "squarefree-digits"
     ],
     "sources": [
       "waiting-counts/Pack.md",
@@ -1350,5 +1353,56 @@
     "pdf": "odd-gaps/odd.pdf",
     "tex": "odd-gaps/odd.tex",
     "release": "https://github.com/scottleibrand/squarefree-remainders/releases/tag/odd-gaps-v1.0.0"
+  },
+  {
+    "id": "squarefree-digits",
+    "title": "Squarefree binary completions with any fixed positive fraction of free digits under sharp higher abc",
+    "summary": "Assuming sharp higher abc, the proportion of squarefree completions of an odd binary word tends to 8/π² whenever any fixed positive fraction of the bits remain free. The estimate is uniform in the positions and values of the prescribed bits.",
+    "scope": "This gives a conditional answer to Aleksandr Tuxanidy’s Problem I on prescribing half the digits. The formal proof assumes the precise external height statement. There is no explicit threshold for finite word lengths.",
+    "keywords": [
+      "squarefree numbers",
+      "prescribed binary digits",
+      "Aleksandr Tuxanidy",
+      "sharp higher abc",
+      "digit restrictions",
+      "Lean 4"
+    ],
+    "related": [
+      "model",
+      "uniform",
+      "tuples"
+    ],
+    "sources": [
+      "squarefree-digits/digits.tex",
+      "squarefree-digits/statements/FillingAnswer.lean",
+      "squarefree-digits/statements/FillingSlack.lean",
+      "squarefree-digits/statements/FillingWindows.lean",
+      "squarefree-digits/statements/FillingHeavy.lean",
+      "squarefree-digits/statements/FillingStrip.lean",
+      "squarefree-digits/statements/PresetConclusion.lean",
+      "squarefree-digits/statements/PresetWords.lean",
+      "squarefree-digits/statements/PresetLaw.lean",
+      "squarefree-digits/statements/PackSource.lean",
+      "squarefree-digits/statements/RLSBridge.lean",
+      "squarefree-digits/OpenAI-LICENSE.txt",
+      "squarefree-digits/Radical-LICENSE.txt",
+      "squarefree-digits/LeanSources.zip",
+      "squarefree-digits/Replay.txt",
+      "squarefree-digits/replay.py"
+    ],
+    "declarations": [
+      "Preset.Filling.from_sharp",
+      "Preset.Filling.half_digits"
+    ],
+    "instructions": "squarefree-digits/README.md",
+    "url": "https://scottleibrand.github.io/squarefree-remainders/squarefree-digits/",
+    "date": "2026-12-27",
+    "version": "1.0.0",
+    "license": "Apache-2.0",
+    "lean": "4.35.0",
+    "mathlib": "v4.35.0",
+    "pdf": "squarefree-digits/digits.pdf",
+    "tex": "squarefree-digits/digits.tex",
+    "release": "https://github.com/scottleibrand/squarefree-remainders/releases/tag/squarefree-digits-v1.0.0"
   }
 ]
