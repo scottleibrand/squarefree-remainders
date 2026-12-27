@@ -930,7 +930,8 @@
     "related": [
       "grid273",
       "orders",
-      "smooth"
+      "smooth",
+      "chen"
     ],
     "sources": [
       "sharp-coverings/lean/BoxAnswer.lean",
@@ -1027,7 +1028,8 @@
       "sharp",
       "grid273",
       "orders",
-      "issue11"
+      "issue11",
+      "chen"
     ],
     "sources": [
       "large-prime-gaps/Smooth.md",
@@ -1112,5 +1114,45 @@
       ],
       "date": "2026-12-26"
     }
+  },
+  {
+    "id": "chen",
+    "title": "A fractional moment bound for covering systems over Dedekind domains",
+    "summary": "A fractional moment removes the iterated logarithm in Jihui Chen’s Problem 6.3. The prime-power weight 1 + (log q)^β/q suffices for β = 3 and even β = 2.99.",
+    "scope": "Assumes finite quotient norms and the stated Mertens upper bound. Multiplicity is bounded per ideal, so different ideals may share a norm.",
+    "keywords": [
+      "Dedekind domains",
+      "Jihui Chen",
+      "Problem 6.3",
+      "arXiv:2610.35139",
+      "covering systems",
+      "fractional moments",
+      "distortion method",
+      "Lean 4"
+    ],
+    "related": [
+      "smooth",
+      "sharp"
+    ],
+    "sources": [
+      "ideal-coverings/statements/FracChen.lean",
+      "ideal-coverings/statements/FracDomain.lean",
+      "ideal-coverings/statements/FracResult.lean",
+      "ideal-coverings/LeanSources.zip",
+      "ideal-coverings/Replay.txt",
+      "ideal-coverings/replay.py"
+    ],
+    "declarations": [
+      "Protected.IdealBound.criterion",
+      "Protected.IdealBound.cube",
+      "Protected.IdealBound.improved"
+    ],
+    "instructions": "ideal-coverings/README.md",
+    "url": "https://scottleibrand.github.io/squarefree-remainders/ideal-coverings/",
+    "date": "2026-12-26",
+    "version": "1.0.0",
+    "license": "Apache-2.0",
+    "lean": "4.35.0",
+    "mathlib": "v4.35.0"
   }
 ]

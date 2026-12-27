@@ -30,6 +30,8 @@ Can every odd integer greater than one be written as a positive squarefree integ
 
 [Sharp residual density for covers with large prime factors](papers/large-prime-gaps/)
 
+- [A fractional moment bound for covering systems over Dedekind domains](papers/ideal-coverings/)
+
 ## Erdős problem 273
 
 [Sharp bounds for shifted-prime coverings](papers/erdos-273/) · [Configuration 427 and residual densities](papers/erdos-273/frontier/Frontier.md)
