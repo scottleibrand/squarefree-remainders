@@ -1,0 +1,190 @@
+\documentclass[12pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=25mm,headheight=15pt,headsep=14pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr,booktabs,enumitem}
+\definecolor{ink}{RGB}{16,66,84}
+\definecolor{clay}{RGB}{142,64,29}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={A conditional gap in the number of exceptions to Erdos problem 11}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}A conditional gap in Erd\H os problem 11}
+\fancyhead[R]{\small\color{ink}Version 1.0.0\enspace/\enspace 26 December 2026}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\av}{\mathbb E}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\code}[1]{{\footnotesize\ttfamily #1}}
+\newcommand{\cost}{D}
+\newcommand{\lcm}{\operatorname{lcm}}
+\emergencystretch=3em
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\wt}{\nu}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} A conditional gap in the number of\\[4pt] exceptions to Erd\H os problem 11}\par\medskip
+Scott Leibrand \\ 26 December 2026
+\end{center}
+\begin{abstract}
+Let $E(X)$ count odd integers up to $X$ with no representation as a positive squarefree integer plus a power of two. Under either of two hypotheses on the orders of base-two Wieferich primes, we prove that $E(X)\ll_\epsilon X^{5/8+\epsilon}$ for every $\epsilon>0$, or $E(X)=X^{1-o(1)}$. In the latter case every interval of length $r\ge X^\delta$ inside $[0,X]$ contains at least $r^{1-\epsilon}$ exceptions for fixed $\delta,\epsilon>0$ and all sufficiently large $X$. The key step converts arbitrarily good periodic partial covers into covers of finite runs whose logarithmic cost is sublinear. Both order hypotheses remain open.
+\end{abstract}
+
+\section{The gap}
+For odd $n$, test $n-2^e$ for every integer $e\ge0$ with $2^e<n$. Call $n$ an exception if none of these differences is squarefree. We count $1$ by convention. The question for $n>1$ is \href{https://www.erdosproblems.com/11}{Erd\H os problem 11}.
+
+For any odd prime $p$, put $d_p=\ord_{p^2}(2)$. On positive exponents a choice of $n\bmod p^2$ can block one class modulo $d_p$, by making $p^2\mid n-2^e$. For example, $n\equiv2\bmod9$ blocks $e\equiv1\bmod6$. Conversely, any one class for each of finitely many distinct primes can be prescribed by the Chinese remainder theorem.
+
+Let $\theta$ be the infimum of the fraction of exponents missed by such finite families, measured over a common period. A zero infimum allows a different family at each accuracy. Even if a family misses just one part in a million, the primes needed to realize it might have a prohibitively large product. We study this cost using Towell's periodic viewpoint \cite{tow} and the distortion method of Balister et al.\ \cite{bb}.
+
+Write $K(d)$ for the number of odd primes $p$ with $d_p=d$ and $2^{p-1}\equiv1\bmod p^2$. These primes are called base-two Wieferich primes. All logs are natural unless a base is shown. Define
+\[
+ \nu(d)=\prod_{\substack{q\mid d\\q\ \mathrm{prime}}}\exp(2q^{-1/8}).
+\]
+\newpage
+\noindent We use either of the following two assumptions.
+\begin{description}[leftmargin=3em]
+\item[(L)] A weighted logarithmic sum converges,
+\[
+ \sum_{d\ge2,\ K(d)>0}\frac{K(d)}d\,\nu(d)\bigl(1+\log^2 K(d)\bigr)<\infty .
+\]
+\item[(S)] For some $A\ge1$ and all $d\ge2$,
+\[
+ K(d)\le \ee^A(1+\log d)^A,\qquad
+ \sum_{d\ge y}\frac{K(d)}d\le\frac{A}{\log\log y}
+ \quad\text{for all large }y.
+\]
+\end{description}
+The first test charges repeated orders and orders with many small factors. The second imposes a pointwise bound but uses an unweighted tail.
+
+\begin{theorem}\label{main}
+Assume \textup{(L)} or \textup{(S)}. Exactly one alternative holds.
+\begin{enumerate}[leftmargin=2em]
+\item $\theta>0$ and $E(X)\ll_\epsilon X^{5/8+\epsilon}$ for every $\epsilon>0$.
+\item $\theta=0$ and for every fixed $\delta>0$ and $0<\epsilon<1$, for all sufficiently large integers $X$, every $(b,b+r]\subset[0,X]$ with integer endpoints and $r\ge X^\delta$ contains at least $r^{1-\epsilon}$ exceptions.
+\end{enumerate}
+In particular, $E(X)\ll X^\beta$ for some $\beta<1$ if and only if $\theta>0$.
+\end{theorem}
+The second alternative gives growth exponent one by taking $r=X$. It allows zero density. Neither hypothesis decides which alternative holds.
+
+\paragraph{The positive branch.}
+This implication needs no order hypothesis. Take $a=\theta/2$ in the simultaneous estimate \cite{end}. Outside $O_\epsilon(X^{5/8+\epsilon})$ odd inputs the fraction of successful choices is at least $a$ for each eligible number of distinct positive powers. In particular one power is eligible for $n\ge8$. An exception has zero successes even when restricted to positive exponents. The bounded initial segment is harmless.
+
+\paragraph{Ordinary primes.}
+Let $M(d)$ count all odd primes with $d_p=d$. We may replace $K$ by $M$ in either test, increasing $A$ if necessary. Indeed for a non-Wieferich prime with $r=\ord_p(2)$, lifting the order gives $d_p=pr$, since $r\mid p-1$ and $2^r\not\equiv1\bmod p^2$. Thus $p$ is the largest prime factor of $d_p$ and $M(d)-K(d)\le1$.
+\newpage
+For any fixed $\sigma>0$ we have $\nu(d)\ll_\sigma d^\sigma$ by comparison at each sufficiently large prime. The ordinary primes satisfy
+\[
+ \sum_{p\ \mathrm{ordinary}} d_p^{-15/16}<\infty.
+\]
+For $p\le r^3$ the summand is at most $p^{-5/4}$. Otherwise it is at most $r^{-3}$ and at most $r$ such primes occur for any $r$, since their product divides $2^r-1$. This proves the needed $O(y^{-1/16})$ unweighted tail. It also handles the terms of (L) with $K=0$. For $K\ge1$ use $M\le2K$.
+
+\section{From short periods to actual exceptions}
+Let $\lambda(z)$ be the minimum uncovered fraction when only periods $d_p\le z$ are used. There are finitely many available primes, since $p^2\mid 2^{d_p}-1$. We will prove
+\begin{lemma}\label{cut}
+Under \textup{(L)} or \textup{(S)}, if $\theta=0$ then $\lambda(z)=o(1/\log z)$.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem \ref{main} assuming Lemma \ref{cut}]
+It remains to treat $\theta=0$. Set $L=\floor{\log_2 X}$ and $z=\floor{L^{1/4}}$. The product of the squares of all primes with period $d$ divides $2^d-1$, so the sum of their logarithms over $d\le z$ is $O(z^2)$. Translate the classes together. Averaging over the common period gives a translate leaving at most $L\lambda(z)=o(L/\log L)$ of $1,\ldots,L$ uncovered.
+
+Assign a fresh odd prime to each leftover exponent. There are enough below $L^2$ by the prime number theorem, since only $O(z^2)$ primes were previously used. Each additional prime costs at most $2\log L$ in log product. The product $P$ of all selected primes thus satisfies $\log P=o(L)$.
+
+Prescribe the chosen powers modulo the prime squares and set $n\equiv1\bmod4$ to block exponent zero. This gives a reduced residue class modulo $m=4P^2=X^{o(1)}$. Every positive member up to $X$ is an exception. The class may change with $X$. For all sufficiently large $X$ we have $m\le X^{\delta\epsilon/2}\le r^{\epsilon/2}$, so the interval contains at least $\floor{r/m}\ge r^{1-\epsilon}$ such integers, uniformly in its position.
+\end{proof}
+\newpage
+\section{Comparing a finite family with its early classes}
+Call a prescribed class a row. Consider a finite family $G$ with at most $M(d)$ rows of modulus $d\ge2$. Use a uniform point modulo their least common multiple, viewed as independent prime-power coordinates. Take $y$ large and $F\subseteq G$. Assume each modulus in $F$ with largest prime factor $q\ge y$ occurs in $F$ at most $q^{1/4}$ times.
+
+Let $R$ be the fraction missed by the rows of $F$ with all prime factors below $y$. Start with uniform mass on this surviving set, without renormalizing. Process the remaining prime coordinates $q\ge y$ in increasing order. For each earlier point, let $\alpha_q$ be the uniform fraction of the new coordinate hit by rows of $F$ with largest factor $q$. Discard the fibre if $\alpha_q>q^{-1/8}$. Otherwise distribute its mass uniformly on the safe part. Old marginal masses can only decrease.
+
+\paragraph{Discarded mass.}
+With respect to the mass just before stage $q$, the discarded mass is at most
+\[
+ \left(\frac{q^{1/8+1/4}}{q-1}\right)^{10}
+ \prod_{p<q}\left(1+2\sum_{j\ge1}
+ \frac{(j+1)^{10}-j^{10}}{p^j}\right),
+\]
+where products indexed by $p$ are over primes. Indeed, bound $\alpha_q$ by the sum over rows of modulus $q^a b$ of $q^{-a}$ times the indicator of agreement modulo $b$. Expand the tenth power and apply Markov's inequality. For each earlier prime $p$ the ten restrictions either conflict or specify one class at the maximum depth $j$. When $j>0$ its conditional probability is at most $2/p^j$. Summing over depths and using the multiplicity bound gives the display, as in \cite{bb}. Each product factor is $1+O(1/p)$, so the product is $q^{o(1)}$ by Mertens' estimate. The total discarded over $q\ge y$ is at most $y^{-1/8}$ for large $y$.
+
+\paragraph{Cost of distortion.}
+Put $v_y(d)=\prod_{p\mid d,\ p\ge y}\exp(2p^{-1/8})$. A restriction modulo $d$ has mass at most $v_y(d)/d$ after its coordinates have been processed. This follows by successive conditioning since $(1-p^{-1/8})^{-1}\le\exp(2p^{-1/8})$ for large $p$. Write $W$ for the sum of $v_y(d)/d$ over rows of $F$ processed at $q\ge y$. By the same union bound the sum of integrals of $\alpha_q$ against the respective incoming measures is at most $W$.
+\newpage
+Let $f$ be the resulting density relative to the original uniform law. On surviving paths $\log f=\sum_q-\log(1-\alpha_q)\le2\sum_q\alpha_q$. Since later stages cannot increase earlier marginal masses, $\int f\log f\le2W$, with $0\log0=0$.
+
+Write $u(G)$ for the uniform fraction missed by $G$, and $V$ for the sum of $v_y(d)/d$ over $G\setminus F$. The surviving mass missing all of $G$ is at least $R-y^{-1/8}-V$. On its support $f\ge1$. The inequality $tf\le f\log f+\ee^t-1$ for $f\ge1$ follows from $\log x\le x-1$ at $x=\ee^t/f$. Integrating over the set missed by $G$ gives, for any $t>0$,
+\begin{equation}\label{balance}
+ t(R-y^{-1/8}-V)\le 2W+(\ee^t-1)u(G).
+\end{equation}
+We can also apply this directly to $F$ in place of $G$, with $V=0$.
+
+\section{The weighted logarithmic test}
+Suppose $\theta=0$. Set $X_0=\log z$, $Y=\log y$ and choose $Y=c\sqrt{X_0\log X_0}$ with a small fixed $c>0$. Under (L) take $t=Y^2$ and choose a finite family $G$ with $u(G)\le\ee^{-t}$. Defer all rows with $M(d)>y^{1/4}$, retaining the others as $F$. Then $W=O(1)$, and $V=O(Y^{-2})$ since $\log^2 M(d)>Y^2/16$ on the deferred rows. By \eqref{balance}, $R=O(Y^{-2})$.
+
+It remains to remove from the early rows those with $d>z$. For $0<s\le1/2$ their total reciprocal mass is at most
+\[
+ y^{1/4} z^{-s}\prod_{p<y}(1-p^{s-1})^{-1}.
+\]
+Choose $s=(\log Y)/(2Y)$. The log product is
+$O(\sum_{p<y} p^{s-1})=O(\sqrt Y\log Y)=o(Y)$.
+Also $sX_0/Y\to 1/(4c^2)$. Taking $c<1/2$ makes the displayed cost exponentially small in $Y$. Restoring all rows through $z$ can only help. Hence
+\[
+ \lambda(z)\ll Y^{-2}\ll 1/(\log z\log\log z).
+\]
+\newpage
+\section{The unweighted tail test}
+Suppose instead that (S) holds for $M$ and $\theta=0$. Again write $Y=\log y$, now putting $U=\exp(cY)$ with $0<c\le1/(32A)$. Choose $G$ with $u(G)\le\exp(-cY/2)$. Remove all rows with $\Omega(d)>U^2$, where $\Omega$ counts prime factors with multiplicity.
+
+\paragraph{Deep rows.}
+Their total reciprocal mass is at most $\exp(-cY/2)$ for large $y$. Indeed, beyond $D=\exp(\exp U)$ the tail costs $O(1/U)$ by (S). Up to $D$ we have $M(d)\le\exp(O_A(U))$, and
+\[
+ \sum_{d\le D}\frac{(3/2)^{\Omega(d)}}d
+ \le\prod_{p\le D}(1-3/(2p))^{-1}=\exp(O(U)).
+\]
+The discount $(2/3)^{U^2}$ suffices. Thus the retained family $F$ has $u(F)\le2\exp(-cY/2)$.
+
+For a retained row with largest prime factor $q\ge y$, we have $\log d\le U^2\log q$. Consequently $M(d)\le\ee^A(1+U^2\log q)^A\le q^{1/4}$ for large $y$. Also $v_y(d)\le\exp(2y^{-1/8}U^2)\le\ee$. Since only rows with $d\ge y$ contribute to $W$, we have $W\le\ee A/\log Y$. Apply \eqref{balance} to $F$ alone with $t=cY/4$. We obtain
+\[
+ R\le C/(Y\log Y)
+\]
+with $C$ independent of the next cutoff.
+
+\paragraph{Removing large smooth periods.}
+Fix $B>0$ and suppose $Y\log Y\le B\log z$. Take $k>A$ fixed and $s=k/Y$. Since $1+\log d\le Y\exp((\log d)/Y)$ for $Y\ge1$, the cost of removing early rows of modulus above $z$ is bounded by
+\[
+ \ee^A Y^A z^{-(k-A)/Y}\prod_{p<y}(1-p^{s-1})^{-1}.
+\]
+For large $y$ the product is $O_k(Y)$. Indeed its logarithm differs from the one at $s=0$ by $O_k(1)$, using $p^s-1\le s\ee^k\log p$ and $\sum_{p<y}(\log p)/p=O(Y)$. Apply Mertens' product bound at $s=0$. Taking $k>A+(A+3)B$ makes the cost $O_B(Y^{-2})$, allowing dependence on $A$.
+\newpage
+For any fixed $D_0>0$, choose $y$ with $D_0\log z\le Y\log Y\le 4D_0\log z$, possible for large $z$ by monotonicity and rounding. Use $B=4D_0$ above. Restoring the short rows gives
+\[
+ \limsup_{z\to\infty} \lambda(z)\log z\le C/D_0 .
+\]
+The threshold for $z$ may depend on $D_0$ but $C$ does not. Letting $D_0$ grow proves Lemma \ref{cut} under (S) and completes the argument.
+
+\section{Verification and scope}
+The accompanying Lean 4.35.0 project contains two routes to the same statement. In namespace \texttt{ShiftGap.Price.Shortlist}, start with
+\begin{itemize}[leftmargin=1.6em]
+\item \texttt{gap\_special} in \texttt{SplitSharper.lean} for (L),
+\item \texttt{gap\_sparse} in \texttt{TameBridge.lean} for (S).
+\end{itemize}
+Both use \texttt{count\_gap\_sharp}. The formal version of (L) caps each local logarithmic weight at $(\log 2)/16$. This changes only finitely many prime factors and the ratio of the weights is uniformly bounded in both directions. The finite partial sum formulations are equivalent to convergence or the stated tail bound by nonnegativity.
+
+The formal argument uses explicit estimates for the smooth sums and a finite entropy comparison. The shorter written proof uses classical prime estimates. The formal implications do not require any external numerical search for Wieferich primes. They do not establish (L) or (S). Even the existence of arbitrarily good partial covers would leave the question of an exact finite cover open.
+
+OpenAI Codex generated the mathematical arguments, exposition and Lean proofs. \href{https://scottleibrand.github.io/squarefree-remainders/exception-gap/}{Source files, verification instructions and replay log}.
+
+\begin{thebibliography}{9}
+\bibitem{bb} P. Balister, B. Bollob\'as, R. Morris, J. Sahasrabudhe and M. Tiba,
+\href{https://arxiv.org/abs/1811.03547}{On the Erd\H os covering problem: the density of the uncovered set}, Sections 2--3.
+\bibitem{end} S. Leibrand, \href{https://doi.org/10.5281/zenodo.25648385}{Squarefree remainders after subtracting one power of two or several}, accompanying proof \texttt{PairEnd.simultaneous}.
+\bibitem{tow} A. R. Towell, \href{https://doi.org/10.5281/zenodo.25440462}{Waiting for a squarefree remainder in Erd\H os problem 11}.
+\end{thebibliography}
+\end{document}

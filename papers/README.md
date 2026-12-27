@@ -60,6 +60,10 @@ Erdős #11 exception bounds transfer from the least populated reduced squarefree
 
 [Source](exception-tests/lean/FibreQuestion.lean)
 
+### [A conditional gap in the number of exceptions to Erdős problem 11](exception-gap/README.md)
+
+Under either of two hypotheses on base-two Wieferich orders, the exception count has growth exponent at most 5/8 or exactly one. In the second case every interval of length at least X^δ in [0,X] contains at least r^(1−ε) exceptions for length r and all sufficiently large X, for fixed δ > 0 and 0 < ε < 1. Both order conditions remain open. The sparse bound follows from the simultaneous threshold theorem when the periodic residual is positive. Arbitrarily good partial covers give the local lower bound under either test. Neither test decides Erdős problem 11.
+
 ### [A power saving from the cost of partial prime-square covers](exception-tests/Cover-cost.md)
 
 A power saving in the Erdős one-power problem is equivalent to linear growth of a partial cover cost using small primes and selected base-2 Wieferich primes. Equivalence criterion. A proof of the required cost growth is still needed.
