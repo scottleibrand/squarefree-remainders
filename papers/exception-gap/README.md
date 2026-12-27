@@ -1,6 +1,6 @@
 # A conditional gap in the number of exceptions to Erdős problem 11
 
-[Paper](gap.pdf) · [LaTeX](gap.tex) · [Lean sources](LeanSources.zip) · [Replay](Replay.txt) · [Apache 2.0](LICENSE)
+[Paper](gap.pdf) · [Zenodo DOI 10.5281/zenodo.25675928](https://doi.org/10.5281/zenodo.25675928) · [LaTeX](gap.tex) · [Lean sources](LeanSources.zip) · [Replay](Replay.txt) · [Apache 2.0](LICENSE)
 
 Call an odd integer an exception if subtracting **every** power of two smaller than it, including 1, fails to leave a squarefree integer. We count 1 by convention. Could the number of exceptions up to X grow like X^0.8?
 

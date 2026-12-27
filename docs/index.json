@@ -1102,6 +1102,15 @@
     "mathlib": "v4.35.0",
     "pdf": "exception-gap/gap.pdf",
     "tex": "exception-gap/gap.tex",
-    "release": "https://github.com/scottleibrand/squarefree-remainders/releases/tag/exception-gap-v1.0.0"
+    "release": "https://github.com/scottleibrand/squarefree-remainders/releases/tag/exception-gap-v1.0.0",
+    "doi": "10.5281/zenodo.25675928",
+    "doi_url": "https://doi.org/10.5281/zenodo.25675928",
+    "citation": {
+      "title": "A conditional gap in the number of exceptions to Erdős problem 11",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-26"
+    }
   }
 ]

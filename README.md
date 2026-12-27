@@ -11,7 +11,7 @@ Can every odd integer greater than one be written as a positive squarefree integ
 - **How frequently do attempts succeed?** See the [limiting distribution](papers/one-power-law/), [long runs](papers/run-spacing/) and [comparison with Towell](papers/towell/).
 - **What changes when we subtract several powers?** See the [exception-count equivalence](papers/erdos-transfer/) · [DOI](https://doi.org/10.5281/zenodo.25648385), [two omissions](papers/two-omission/) and two criteria using [one residue class](papers/exception-tests/Single-class.md) or [partial coverings](papers/exception-tests/Cover-cost.md).
 
-- **How many exceptions could there be?** [A conditional gap in the exceptional count](papers/exception-gap/) · [PDF](papers/exception-gap/gap.pdf)
+- **How many exceptions could there be?** [A conditional gap in the exceptional count](papers/exception-gap/) · [PDF](papers/exception-gap/gap.pdf) · [Zenodo DOI 10.5281/zenodo.25675928](https://doi.org/10.5281/zenodo.25675928)
 
 - **Could finitely many prime squares block every exponent?** See the [necessary Wieferich orders and repetitions](papers/wieferich-orders/).
 
