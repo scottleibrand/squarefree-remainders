@@ -1416,6 +1416,15 @@
     "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
     "pdf": "squarefree-digits/digits.pdf",
     "tex": "squarefree-digits/digits.tex",
-    "release": "https://github.com/scottleibrand/squarefree-remainders/releases/tag/squarefree-digits-v1.1.0"
+    "release": "https://github.com/scottleibrand/squarefree-remainders/releases/tag/squarefree-digits-v1.1.0",
+    "doi": "10.5281/zenodo.25696011",
+    "doi_url": "https://doi.org/10.5281/zenodo.25696011",
+    "citation": {
+      "title": "Squarefree binary completions with any fixed positive fraction of free digits",
+      "date": "2026-12-27",
+      "authors": [
+        "Leibrand, Scott"
+      ]
+    }
   }
 ]
