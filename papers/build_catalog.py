@@ -84,6 +84,9 @@ for topic, keys in groups.items():
                  [path(str(Path(e['instructions']).parent/x)) for x in extras.get(key,[])]))
         links = [link(GH+'/blob/main/'+guide,'Verification guide'),
                  link(GH+'/tree/main/'+directory if directory else GH,'Source directory')]
+        if key == 'chen':
+            links.append(link('https://arxiv.org/pdf/2610.35139v1#page=18', 'Chen’s Problem 6.3'))
+            links.append(link('https://doi.org/10.48550/arXiv.2610.35139', 'Chen’s paper'))
         if e.get('pdf'):
             links.append(link(GH+'/blob/main/'+path(e['pdf']),'Paper (PDF)'))
         for field, name in [('doi_url','Zenodo'),('release','Release')]:
