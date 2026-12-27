@@ -84,9 +84,9 @@ A finite cover requires at least 1,601 additional Wieferich primes under Dorais�
 
 ## Squarefree patterns and coverings
 
-### [Squarefree binary completions with any fixed positive fraction of free digits under sharp higher abc](squarefree-digits/README.md)
+### [Squarefree binary completions with any fixed positive fraction of free digits](squarefree-digits/README.md)
 
-Assuming sharp higher abc, the proportion of squarefree completions of an odd binary word tends to 8/π² whenever any fixed positive fraction of the bits remain free. The estimate is uniform in the positions and values of the prescribed bits. This gives a conditional answer to Aleksandr Tuxanidy’s Problem I on prescribing half the digits. The formal proof assumes the precise external height statement. There is no explicit threshold for finite word lengths.
+The proportion of squarefree completions of an odd binary word tends to 8/π² whenever any fixed positive fraction of bits remains free. The estimate is uniform over all prescribed positions and values. This answers Aleksandr Tuxanidy’s Problem I on prescribing half the digits. The Lean build includes OpenAI’s proof of sharp higher abc. There is no explicit threshold for finite word lengths.
 
 ### [Sharp bounds for consecutive integers covered by residue classes with odd or mixed moduli](odd-gaps/README.md)
 

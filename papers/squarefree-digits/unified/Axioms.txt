@@ -1,0 +1,33 @@
+'Preset.Filling.count_completions' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Preset.Filling.count_completions : ∀ (α η : ℝ),
+  0 < α →
+    0 < η →
+      ∃ J,
+        ∀ (H : ℕ) (s u : Finset ℕ),
+          J ≤ H →
+            s ⊆ Ioc 0 H →
+              u ⊆ Ioc 0 H →
+                Disjoint u s →
+                  α * ↑H ≤ ↑(#s) →
+                    |↑(#({t ∈ s.powerset | Squarefree (1 + ∑ i ∈ u, 2 ^ i + ∑ i ∈ t, 2 ^ i)})) - 8 / π ^ 2 * 2 ^ #s| ≤
+                      η * 2 ^ #s :=
+fun α η hα hη => squarefree_digits α hα η hη
+'OAI.NumberTheory.Vojta.Unbounded.sharp_higher_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Preset.Filling.height_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Preset.Filling.squarefree_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Preset.Filling.half_prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Preset.Filling.squarefree_digits : ∀ (α : ℝ), 0 < α → conclusion (fraction α) :=
+fun α hα => (from_sharp height_input α hα).left
+def Preset.conclusion : (ℕ → ℕ → Prop) → Prop :=
+fun P =>
+  ∀ (η : ℝ),
+    0 < η →
+      ∃ J,
+        ∀ (H : ℕ) (s u : Finset ℕ),
+          J ≤ H →
+            s ⊆ BinaryLayer.slots H →
+              u ⊆ BinaryLayer.slots H → Disjoint u s → P H #s → |↑(#(accepted s u)) - 8 / π ^ 2 * 2 ^ #s| ≤ η * 2 ^ #s
+def Preset.accepted : Finset ℕ → Finset ℕ → Finset (Finset ℕ) :=
+fun s u => {t ∈ s.powerset | Squarefree (1 + BinaryLayer.value u + BinaryLayer.value t)}
+def Preset.Filling.fraction : ℝ → ℕ → ℕ → Prop :=
+fun ε H f => ε * ↑H ≤ ↑f

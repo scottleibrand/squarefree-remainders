@@ -1,0 +1,8 @@
+modules 6 upstream 4 depth 4 cached 0
+1 09:22:25 PackSource
+2 09:22:40 OAI.NumberTheory.Vojta.Statements
+3 09:22:46 OAI.NumberTheory.Vojta.Unbounded.ProjectiveRadical
+4 09:22:59 OAI.NumberTheory.Vojta.Unbounded.FieldTerms
+5 09:23:16 OAI.NumberTheory.Vojta.Unbounded.HigherAbc.HeightInequality
+6 09:23:37 CheckInterface
+'identical_height_statements' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -21,7 +21,7 @@ Can every odd integer greater than one be written as a positive squarefree integ
 
 ## Squarefree correlations and sieve methods
 
-[Squarefree binary completions with any fixed positive fraction of free digits under sharp higher abc](papers/squarefree-digits/) · [PDF](papers/squarefree-digits/digits.pdf)
+[Squarefree binary completions with any fixed positive fraction of free digits](papers/squarefree-digits/) · [PDF](papers/squarefree-digits/digits.pdf)
 
 - [Pairs in progressions](papers/squarefree-pairs/) · [Uniform estimates for sums and differences](papers/uniform-pairs/) · [Tuples of growing size](papers/squarefree-tuples/) · [DOI](https://doi.org/10.5281/zenodo.25648746)
 - [Power-free translates and Property Q](papers/power-free-translates/) · [Exact prime covering endpoints](papers/prime-coverings/)
