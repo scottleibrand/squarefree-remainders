@@ -1,0 +1,183 @@
+\documentclass[12pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=25mm,headheight=15pt,headsep=14pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr,booktabs,enumitem}
+\definecolor{ink}{RGB}{16,66,84}
+\definecolor{clay}{RGB}{142,64,29}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={The j-th modulus of a covering system}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}The j-th modulus of a covering system}
+\fancyhead[R]{\small\color{ink}Version 1.0.0\enspace/\enspace 26 December 2026}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\av}{\mathbb E}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\code}[1]{{\footnotesize\ttfamily #1}}
+\newcommand{\cost}{D}
+\newcommand{\lcm}{\operatorname{lcm}}
+\emergencystretch=3em
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Sharp growth of the $j$-th smallest modulus\\[4pt] in a distinct covering system}\par\medskip
+Scott Leibrand \\ 26 December 2026
+\end{center}
+\begin{abstract}
+Let $M_j$ be the largest possible $j$-th smallest modulus of an irredundant cover of the integers by residue classes with distinct moduli. We prove that $M_j/2^j$ increases weakly to a finite positive limit. More generally, if $h$ classes miss an integer, any finite completion by classes with mutually distinct moduli contains a new modulus at most $C2^h$. The proof protects a single digit disagreement for each missed class. Near the upper scale most of these digits must be binary. For moduli of the form $p-1$ with $p$ prime this yields the uniform bound $o(2^j)$.
+\end{abstract}
+
+\section{The extremal question}
+A covering system is a finite family of residue classes whose union is $\Z$. We take moduli greater than one. A cover is minimal if deleting any one class leaves some integer uncovered. For a minimal cover with distinct moduli, write $d_1<\cdots<d_n$ and take the maximum $M_j$ of $d_j$ over all such covers with $n\ge j$.
+
+Klein, Koukoulopoulos and Lemieux \cite[Theorems 1 and 2]{kkl} proved an upper bound $\exp(O(j^2/\log(j+1)))$ and constructed examples growing exponentially in $j$. We obtain a matching exponential scale by applying the distortion method of Balister et al.\ \cite{bb} on a product of restricted digit sets.
+
+\begin{theorem}\label{main}
+There is an absolute $C$ with the following property. Suppose $h$ initial classes miss at least one integer. If finitely many further classes with mutually distinct moduli complete the cover, some further modulus is less than $C2^h$. The initial moduli may repeat.
+\end{theorem}
+\begin{cor}\label{max}
+For every $j\ge1$, $2^j\le M_j<C2^{j-1}$. The sequence $M_j/2^j$ is nondecreasing and converges to a finite positive limit.
+\end{cor}
+\begin{proof}
+Apply Theorem~\ref{main} to the first $j-1$ classes. For the other direction take the residues $0,0,1,5,7$ at moduli $2,3,4,6,12$. They cover all residues modulo 12, and $2,3,1,11,7$ respectively are private witnesses. Double each modulus and residue, then add the odd integers. Each old private witness doubles to a private witness, and 1 witnesses the new class. The old $j$-th modulus becomes twice as large and moves to position $j+1$. This proves existence at every index and the lower bound. Bounded nonempty sets of positive integers have maxima, so the same construction gives $M_{j+1}\ge2M_j$.
+\end{proof}
+
+The seed is chosen for easy verification. Starting instead with a minimal subcover of the reported minimum-48 construction \cite{zb} gives $M_j\ge48\cdot2^{j-1}$, hence a limit at least 24. This numerical comparison uses that external example.
+
+\section{Protecting a missed point}
+Use the Chinese remainder theorem to represent a point modulo a common multiple of all moduli by strings of base-$p$ digits. A class modulo $d$ fixes the first $v_p(d)$ digits at each prime $p$, starting with the units digit. Fix an integer missed by the initial classes. For each class select one specified digit where it disagrees with that integer, and forbid the value specified by the class. Every point in the remaining product misses all the initial classes. All digit sets are nonempty since the fixed point remains.
+
+Let $t_{p,i}$ count the distinct values forbidden at digit $i$ of $p$ and $t_p=\sum_i t_{p,i}$. Beyond the represented strings the counts are zero. Fix $\sqrt3<b<2$, put $b_2=2$ and $b_p=b$ for odd primes, and define
+\[
+ D=\prod_p b_p^{t_p},\qquad
+ w_p(k)=\prod_{i=1}^k(p-t_{p,i})^{-1},\qquad w(d)=\prod_p w_p(v_p(d)).
+\]
+\begin{lemma}\label{box}
+If classes with distinct moduli cover this product, some modulus is less than $C_bD$, uniformly in the number and location of the forbidden digits.
+\end{lemma}
+Since $\sum_p t_p\le h$, the lemma implies Theorem~\ref{main} by fixing $b$. We prove the lemma over the next three sections.
+
+\section{Tracking surviving mass}
+Choose digits independently and uniformly from the allowed values. A specified class modulo $d$ has probability at most $w(d)$. Suppose all completing moduli are at least $XD$, with $X\ge1$. Reveal the primes through a fixed large $y$ and remove the points hit by completing classes supported on those primes. The mass lost is at most
+\begin{equation}\label{small}
+ \sum_{P^+(d)\le y,\ d\ge XD}w(d),
+\end{equation}
+where $P^+$ denotes largest prime factor, with $P^+(1)=1$.
+
+Process each remaining prime $q$ in increasing order. For each surviving assignment of the earlier coordinates, let $\alpha$ be the conditional probability of being hit by a completing class with largest prime factor $q$. Discard this assignment's entire mass if $\alpha>1/2$. Otherwise retain the mass and distribute it by conditioning the original $q$-law on avoiding those hits.
+
+Old marginals cannot increase. A condition on the new coordinate costs at most twice its original probability. Inductively every class modulo $l$ supported on revealed primes has mass at most $2^{\omega(l)}w(l)$, where $\omega$ counts distinct primes. Indeed, at a prime not dividing $l$ sum out that coordinate, and at a prime dividing $l$ use the conditional bound.
+
+A row $q^a u$ with $P^+(u)<q$ contributes at most $w_q(a)$ to the union bound for $\alpha$, and only over its class modulo $u$. The indicator of discard is at most $4\alpha^2$. Intersecting two earlier conditions gives either the empty set or one class modulo $[u,v]=\lcm(u,v)$. Thus the loss at $q$ is at most
+\begin{equation}\label{pairs}
+ 4\sum_{q^a u,\,q^c v} w_q(a)w_q(c)\,2^{\omega([u,v])}w([u,v]),
+\end{equation}
+over ordered pairs of actual moduli at that stage, including the diagonal. The two factors at $q$ come from squaring the conditional bound. At earlier primes we need just the maximum of the two valuations.
+
+\section{Uniform local bounds}
+Take $0<\sigma\le1/4$. For odd $p$ put
+\[
+ r_p=\max\{p^{2\sigma-1},(p/b^{p-1})^{2\sigma}\}<1.
+\]
+Indeed $\log p/(p-1)$ decreases for $p\ge3$. The logarithm of $p^{2\sigma}/((p-t)b^{2\sigma t})$ is convex on $[0,p-1]$, so its maximum occurs at an endpoint. Multiplying over the first $k$ digits, and including the discounts for later prohibitions, yields
+\[
+ p^{2\sigma k}w_p(k)b^{-2\sigma t_p}\le r_p^k.
+\]
+There are $2k+1$ pairs of nonnegative valuations with maximum $k$. Hence
+\begin{align*}
+ b^{-2\sigma t_p}\sum_{a,c\ge0} 2^{1_{\max(a,c)>0}}
+ p^{\sigma(a+c)}w_p(\max(a,c))
+ &\le 1+2\sum_{k\ge1}(2k+1)r_p^k\\
+ &\le (1-r_p)^{-6}.
+\end{align*}
+The last inequality follows coefficient by coefficient. The single sum $b^{-\sigma t_p}\sum_{a\ge0}p^{\sigma a}w_p(a)$ is at most $(1-r_p)^{-3}$ by squaring and using $w_p(a)w_p(c)\le w_p(\max(a,c))$.
+
+At 2 write $s=t_2$. We have $w_2(a)\le\min(1,2^{s-a})$ and $w_2(\max(a,c))\le\sqrt{w_2(a)w_2(c)}$. The corresponding normalized pair sum is at most
+\[
+ 2\left(\sum_{a\ge0}2^{\sigma(a-s)}\min(1,2^{(s-a)/2})\right)^2
+ \ll \sigma^{-2}.
+\]
+Split at $s$ and sum both geometric series. The single sum is $O(1/\sigma)$, independently of $s$.
+
+At the new prime $q$ the valuations are positive. Using the endpoint argument with $\sigma$ in place of $2\sigma$ gives
+\[
+ b^{-\sigma t_q}\sum_{a\ge1} q^{\sigma a}w_q(a)
+ \le R_q/(1-R_q),\qquad R_q=\max\{q^{\sigma-1},(q/b^{q-1})^\sigma\}.
+\]
+\section{Summing the losses}
+For large $q$ choose $\sigma=\log\log q/(4\log q)$. Then $R_q=q^{-1+o(1)}$ and
+\begin{equation}\label{prod}
+ \prod_{3\le p<q}(1-r_p)^{-6}=q^{o(1)}.
+\end{equation}
+To see this, use $1-\max(u,v)\ge(1-u)(1-v)$ for $u,v\in[0,1]$. For the first endpoint the contribution to the logarithm is
+\[
+ \ll\sum_{3\le p<q}p^{2\sigma-1}\ll\sqrt{\log q}\log\log q
+\]
+by the classical reciprocal prime estimate. For the other endpoint let $\delta=\log b-(\log 3)/2>0$. Its base raised to $2\sigma$ is at most $\exp(-2\sigma\delta(p-1))$. The logarithmic contribution is bounded up to a constant by
+\[
+ \sum_{n\ge1}-\log(1-e^{-2\sigma\delta n})
+ =\sum_{k\ge1}\frac1{k(e^{2\sigma\delta k}-1)}
+ \le\frac1{2\sigma\delta}\sum_{k\ge1}\frac1{k^2}.
+\]
+Both estimates are $o(\log q)$.
+
+Multiply each term of (\ref{pairs}) by $(q^a u/(XD))^\sigma(q^c v/(XD))^\sigma\ge1$. Distinctness allows enlargement to all pairs of valuation vectors with largest prime factor $q$, each counted once. The factor $D^{-2\sigma}$ supplies the local normalizations. Any factors from primes above $q$ are at most one. By (\ref{prod}) the total loss at $q$ is at most
+\[
+ X^{-2\sigma}O_b(\sigma^{-2})q^{o(1)}q^{-2+o(1)}\le q^{-2+o(1)}.
+\]
+Choose $y$ so the entire tail costs less than $1/2$, independently of the restrictions. For (\ref{small}), multiply by $(d/(XD))^{1/4}$ and use the single sums with $\sigma=1/4$. This gives
+\[
+ X^{-1/4}O(1)\prod_{3\le p\le y}(1-r_p)^{-3}.
+\]
+Choose $X=C_b$ so this too is less than $1/2$. The surviving mass is positive and avoids every completing class. This contradiction proves Lemma~\ref{box}.
+
+\section{Which covers approach the binary rate?}
+Fix $h=j-1$ and call integers missed by the first $h$ classes survivors. Set
+\[
+ L=\left\lfloor\frac{\log(C_b2^h/d_j)}{\log(2/b)}\right\rfloor,
+ \quad K=\max(0,h-3L-2),\quad H=h-K.
+\]
+If a choice of disagreements uses $s$ distinct binary digits then $d_j<C_b2^s b^{h-s}$, so $s\ge h-L$.
+
+\begin{prop}\label{structure}
+All survivors agree modulo $2^K$. There is an odd $B$ such that at every level $1\le i\le K$ outside a set $U$ the initial moduli include $2^i r_i$ with $r_i\mid B$, and
+\[
+ |U|+\sum_{p\mid B}(p-1)v_p(B)\le H.
+\]
+\end{prop}
+\begin{proof}
+Suppose two survivors differ at digit $i\le K$, numbering digits from 1. At least $h-L-i+1\ge2L+3$ initial classes specify digit $i$, by counting distinct binary witnesses at positions $i$ and above. At least $L+2$ of these classes disagree there with the same survivor. Using that digit for all of them leaves at most $h-L-1$ distinct binary witnesses, a contradiction.
+
+Fix a survivor $x$. Group each initial class by its first specified binary disagreement with $x$ through digit $K$. Put all other classes in $E$. Choose a disagreement with $x$ for each class of $E$, retaining only the prohibitions on odd digits. With $t_p$ counting these prohibitions put $B=\prod_{p>2}p^{\lfloor t_p/(p-1)\rfloor}$.
+
+For each $i\le K$ construct two points by CRT. Both agree with $x$ below $i$, both differ from $x$ at $i$, and they differ from each other at $i+1$. At odd digits the first copies $x$ and the second changes every digit having another allowed value. Only finitely many digits are relevant. Each point must be hit, since it violates the common prefix. Any hitting class specifying digit $i$ belongs to group $i$. A shorter binary specification would agree with $x$ throughout, so its class would be in $E$ with a protected odd disagreement, which precludes the hit.
+
+Thus each group is nonempty. A single class hitting both points must have binary valuation exactly $i$. At odd $p$ each digit it reads must agree at the two points, costing $p-1$ prohibitions. Its odd part therefore divides $B$. Each level lacking the required form uses at least two classes. Counting gives $K+|U|+\sum_{p>2}t_p\le h$, as desired.
+\end{proof}
+
+\begin{theorem}
+Uniformly over minimal distinct covers with all moduli of the form $p-1$ for primes $p$, one has $d_j=o(2^j)$.
+\end{theorem}
+\begin{proof}
+If $d_j\ge\epsilon 2^j$ for fixed $\epsilon>0$, then $L,H$ are bounded in terms of $\epsilon$. So is $B$, since $\log B\le H(\log 3)/2$. For each $r\mid B$ choose a prime $\ell_r\mid 2r+1$ and take $M$ to be the least common multiple of the $\ell_r-1$. Whenever $i>1$ and $i\equiv1\pmod M$, every $2^ir+1$ is divisible by $\ell_r$ and strictly larger. Each such level through $K$ belongs to $U$. Thus $K\le 1+M(H+1)$ and $j$ is bounded in terms of $\epsilon$.
+\end{proof}
+This is a restriction on possible covers in Erd\H os problem 273. It leaves their existence and possible lengths open.
+
+\section*{Verification and attribution}
+The accompanying Lean 4.35.0 project proves the completion and index bounds (\texttt{BoxAnswer}), growth and convergence (\texttt{BoxSharp}), and the results on structure and shifted primes (\texttt{BoxLadder}, \texttt{BoxShift}). It uses natural representatives, equivalent by periodicity, and normalizes by $2^{j-1}$. It proves summability with a different majorant, using a fixed large multiple of $1/\log q$ for large $q$ and one dominated convergence argument. The external minimum-48 comparison is separate. OpenAI Codex generated the mathematical arguments, exposition and Lean proofs.
+\par\smallskip\noindent\href{https://scottleibrand.github.io/squarefree-remainders/sharp-coverings/}{Source, verification instructions and replay log}
+
+\begin{thebibliography}{9}
+\bibitem{bb} P. Balister, B. Bollob\'as, R. Morris, J. Sahasrabudhe and M. Tiba,
+\href{https://arxiv.org/abs/1811.03547}{On the Erd\H os covering problem: the density of the uncovered set}, Sections 2--3.
+\bibitem{kkl} J. Klein, D. Koukoulopoulos and S. Lemieux,
+\href{https://doi.org/10.1142/S1793042124500234}{On the $j$-th smallest modulus of a covering system with distinct moduli}, Int. J. Number Theory 20 (2024).
+\bibitem{zb} C. Zhao and J. Bi, An integer covering system with minimum modulus 48 (2026), construction and verification links in the \href{https://teorth.github.io/optimizationproblems/constants/90a.html}{optimization problems catalogue, entry 90a}.
+\end{thebibliography}
+\end{document}

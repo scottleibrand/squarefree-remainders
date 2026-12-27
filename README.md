@@ -20,6 +20,10 @@ Can every odd integer greater than one be written as a positive squarefree integ
 
 - [How many prime-square hits must a sieve remember?](papers/prime-square-retention/) · [PDF](papers/prime-square-retention/retention.pdf) · [Zenodo DOI 10.5281/zenodo.25665990](https://doi.org/10.5281/zenodo.25665990)
 
+## Covering systems
+
+[Sharp growth of the j-th smallest modulus in a distinct covering system](papers/sharp-coverings/) · [PDF](papers/sharp-coverings/coverings.pdf)
+
 ## Erdős problem 273
 
 [Sharp bounds for shifted-prime coverings](papers/erdos-273/) · [Configuration 427 and residual densities](papers/erdos-273/frontier/Frontier.md)

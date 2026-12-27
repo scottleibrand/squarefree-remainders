@@ -814,7 +814,8 @@
       "11-smooth moduli"
     ],
     "related": [
-      "coverings"
+      "coverings",
+      "sharp"
     ],
     "sources": [
       "erdos-273/Verification.md",
@@ -853,7 +854,8 @@
     ],
     "related": [
       "law",
-      "cost"
+      "cost",
+      "sharp"
     ],
     "sources": [
       "wieferich-orders/Supply73.md",
@@ -897,5 +899,50 @@
     "license": "Apache-2.0",
     "lean": "4.35.0",
     "mathlib": "v4.35.0"
+  },
+  {
+    "id": "sharp",
+    "title": "Sharp growth of the j-th smallest modulus in a distinct covering system",
+    "summary": "The maximum j-th smallest modulus of a minimal distinct covering system, divided by 2ʲ, converges to a finite positive limit. Shifted primes p−1 satisfy a uniform o(2ʲ) bound.",
+    "scope": "Only the completing moduli need to be mutually distinct. The structural bound for Erdős 273 leaves existence open. The numerical comparison with minimum 48 relies on an external example.",
+    "keywords": [
+      "covering systems",
+      "distortion method",
+      "j-th smallest modulus",
+      "shifted primes",
+      "Erdős 273",
+      "Lean 4"
+    ],
+    "related": [
+      "grid273",
+      "orders"
+    ],
+    "sources": [
+      "sharp-coverings/lean/BoxAnswer.lean",
+      "sharp-coverings/lean/BoxSharp.lean",
+      "sharp-coverings/lean/BoxLadder.lean",
+      "sharp-coverings/lean/BoxShift.lean",
+      "sharp-coverings/Replay.txt",
+      "sharp-coverings/replay.py",
+      "sharp-coverings/coverings.tex"
+    ],
+    "declarations": [
+      "Protected.completion",
+      "Protected.jth",
+      "Protected.attain",
+      "Protected.asymptotic",
+      "Protected.stability",
+      "Protected.shifted"
+    ],
+    "instructions": "sharp-coverings/README.md",
+    "url": "https://scottleibrand.github.io/squarefree-remainders/sharp-coverings/",
+    "date": "2026-12-26",
+    "version": "1.0.0",
+    "license": "Apache-2.0",
+    "lean": "4.35.0",
+    "mathlib": "v4.35.0",
+    "pdf": "sharp-coverings/coverings.pdf",
+    "tex": "sharp-coverings/coverings.tex",
+    "release": "https://github.com/scottleibrand/squarefree-remainders/releases/tag/sharp-coverings-v1.0.0"
   }
 ]

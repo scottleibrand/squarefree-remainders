@@ -72,6 +72,10 @@ A finite cover requires at least 1,525 additional Wieferich primes under the Dor
 
 At half-loss tolerance and X = M³, one shift is asymptotically extremal for equal weights on distinct shifts. Arbitrary weights increase the worst exception count by a factor of order log log M. The retained primes have product at most M and may depend on the input. The list is prescribed in advance.
 
+### [Sharp growth of the j-th smallest modulus in a distinct covering system](sharp-coverings/README.md)
+
+The maximum j-th smallest modulus of a minimal distinct covering system, divided by 2ʲ, converges to a finite positive limit. Shifted primes p−1 satisfy a uniform o(2ʲ) bound.
+
 ### [Sharp gap bounds for shifted-prime coverings in Erdős problem 273](erdos-273/README.md)
 
 The 43 admissible divisors of 55,440 leave at least 7,804 gaps. For configuration 427 the optimal tradeoff between total gaps and gaps in the distinguished residue class has slope 9. Exhaustive finite calculations with Lean-checked implications. The stronger 9,429 bound for 371 requires the Pérez–Afwallah estimates. No complete exclusion follows.
