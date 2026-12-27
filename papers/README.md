@@ -64,6 +64,10 @@ Erdős #11 exception bounds transfer from the least populated reduced squarefree
 
 Under either of two hypotheses on base-two Wieferich orders, the exception count has growth exponent at most 5/8 or exactly one. In the second case every interval of length at least X^δ in [0,X] contains at least r^(1−ε) exceptions for length r and all sufficiently large X, for fixed δ > 0 and 0 < ε < 1. Both order conditions remain open. The sparse bound follows from the simultaneous threshold theorem when the periodic residual is positive. Arbitrarily good partial covers give the local lower bound under either test. Neither test decides Erdős problem 11.
 
+### [Waiting probabilities and actual exceptions to Erdős problem 11](waiting-counts/README.md)
+
+An unconditional lower bound in short intervals gives a necessary decay rate for the probability that the first L tries fail. Eventual representation would force decay at least as fast as 2^(−γL) for every fixed γ < 1/2. The reverse implication for counting exponents above 1/2 uses a bound on large square divisors derived from an external sharp higher abc statement. The square-root upper bound also requires positive periodic residual. Neither is used for the necessary condition.
+
 ### [A power saving from the cost of partial prime-square covers](exception-tests/Cover-cost.md)
 
 A power saving in the Erdős one-power problem is equivalent to linear growth of a partial cover cost using small primes and selected base-2 Wieferich primes. Equivalence criterion. A proof of the required cost growth is still needed.

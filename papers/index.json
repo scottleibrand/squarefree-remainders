@@ -86,7 +86,8 @@
       "omissions",
       "classes",
       "cost",
-      "issue11"
+      "issue11",
+      "model"
     ],
     "url": "https://scottleibrand.github.io/squarefree-remainders/erdos-transfer/",
     "doi": "10.5281/zenodo.25648385",
@@ -265,7 +266,8 @@
       "omissions",
       "spacing",
       "search",
-      "orders"
+      "orders",
+      "model"
     ],
     "doi": "10.5281/zenodo.25434083",
     "doi_url": "https://doi.org/10.5281/zenodo.25434083",
@@ -469,7 +471,8 @@
       "classes",
       "transfer",
       "orders",
-      "issue11"
+      "issue11",
+      "model"
     ],
     "url": "https://scottleibrand.github.io/squarefree-remainders/cover-cost/"
   },
@@ -1074,7 +1077,8 @@
       "transfer",
       "cost",
       "orders",
-      "smooth"
+      "smooth",
+      "model"
     ],
     "sources": [
       "exception-gap/statements/SplitSharper.lean",
@@ -1149,6 +1153,55 @@
     ],
     "instructions": "ideal-coverings/README.md",
     "url": "https://scottleibrand.github.io/squarefree-remainders/ideal-coverings/",
+    "date": "2026-12-26",
+    "version": "1.0.0",
+    "license": "Apache-2.0",
+    "lean": "4.35.0",
+    "mathlib": "v4.35.0"
+  },
+  {
+    "id": "model",
+    "title": "Waiting probabilities and actual exceptions to Erdős problem 11",
+    "summary": "An unconditional lower bound in short intervals gives a necessary decay rate for the probability that the first L tries fail. Eventual representation would force decay at least as fast as 2^(−γL) for every fixed γ < 1/2.",
+    "scope": "The reverse implication for counting exponents above 1/2 uses a bound on large square divisors derived from an external sharp higher abc statement. The square-root upper bound also requires positive periodic residual. Neither is used for the necessary condition.",
+    "keywords": [
+      "Erdős problem 11",
+      "power of two",
+      "squarefree numbers",
+      "short intervals",
+      "higher abc",
+      "waiting time",
+      "Lean 4"
+    ],
+    "related": [
+      "transfer",
+      "cost",
+      "issue11",
+      "law"
+    ],
+    "sources": [
+      "waiting-counts/Pack.md",
+      "waiting-counts/Intervals.md",
+      "waiting-counts/Grid.md",
+      "waiting-counts/statements/RepairCriterion.lean",
+      "waiting-counts/statements/RepairLengths.lean",
+      "waiting-counts/statements/PackAnswers.lean",
+      "waiting-counts/statements/PackSource.lean",
+      "waiting-counts/OpenAI-LICENSE.txt",
+      "waiting-counts/LeanSources.zip",
+      "waiting-counts/Replay.txt",
+      "waiting-counts/replay.py"
+    ],
+    "declarations": [
+      "Repair.short",
+      "Repair.necessary",
+      "Repair.last",
+      "Pack.roots",
+      "Pack.criterion_of_sharp",
+      "Pack.half_of_sharp"
+    ],
+    "instructions": "waiting-counts/README.md",
+    "url": "https://scottleibrand.github.io/squarefree-remainders/waiting-counts/",
     "date": "2026-12-26",
     "version": "1.0.0",
     "license": "Apache-2.0",
