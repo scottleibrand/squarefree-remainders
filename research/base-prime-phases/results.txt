@@ -1,0 +1,18 @@
+prime rows: 24
+factored-input/64-position mask checks: 98280
+incremental multiplication checks: 491400
+legal candidate squarefree checks: 45057
+exhaustive minimal-state checks: 49
+exhaustive additive-state checks: 7
+p  period  static_states  allow_x3  allow_x3_x5
+3 6 7 7 7
+5 20 21 21 21
+7 21 22 43 43
+11 110 111 111 111
+13 156 157 157 157
+17 136 137 273 273
+19 342 343 343 343
+23 253 254 254 507
+29 812 813 813 813
+31 155 156 931 931
+mod 49: 3 and 5 both inactive; after x3 their phases are 13, 6
