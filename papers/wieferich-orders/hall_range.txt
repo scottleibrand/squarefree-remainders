@@ -1,0 +1,16 @@
+tightened entries through 10000 3144
+bits 52 budget 1601 min periods with 2,3,5,10 suppliers 56 56 56 28
+bits 52 budget 1700 min periods with 2,3,5,10 suppliers 16 13 6 0
+bits 52 budget 1750 min periods with 2,3,5,10 suppliers 4 1 0 0
+bits 52 budget 1800 min periods with 2,3,5,10 suppliers 0 0 0 0
+bits 52 budget 1850 min periods with 2,3,5,10 suppliers 0 0 0 0
+bits 52 budget 1900 min periods with 2,3,5,10 suppliers 0 0 0 0
+bits 52 budget 2000 min periods with 2,3,5,10 suppliers 0 0 0 0
+tightened entries through 10000 153
+bits 64 budget 1661 min periods with 2,3,5,10 suppliers 69 69 69 23
+bits 64 budget 1700 min periods with 2,3,5,10 suppliers 47 45 37 0
+bits 64 budget 1750 min periods with 2,3,5,10 suppliers 27 23 10 0
+bits 64 budget 1800 min periods with 2,3,5,10 suppliers 12 7 0 0
+bits 64 budget 1850 min periods with 2,3,5,10 suppliers 0 0 0 0
+bits 64 budget 1900 min periods with 2,3,5,10 suppliers 0 0 0 0
+bits 64 budget 2000 min periods with 2,3,5,10 suppliers 0 0 0 0

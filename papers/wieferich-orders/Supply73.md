@@ -1,5 +1,7 @@
 # Can the required periods actually occur?
 
+This intermediate result predates the [weighted thresholds](JointCoordinates.md). Under PrimeGrid the earlier 1,650 budget is now excluded.
+
 **Research note for Erdős #11.** The five cases left at the old bounds all fail. Each needed at least three different Wieferich primes with period 1,752. That period cannot occur for even one. Counting how several periods compete for the same holes gives a further improvement.
 
 Count distinct base-two Wieferich primes besides 1093 and 3511 in a finite system of prime squares spoiling **every** positive exponent. Take an inclusion-minimal subcover before specifying the largest prime factor r of its periods. The unrestricted lower bounds then apply to every finite cover. A and B are alternatives.

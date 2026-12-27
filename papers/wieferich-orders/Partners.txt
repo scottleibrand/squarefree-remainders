@@ -1,0 +1,5 @@
+'FuturePair.Partners.pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuturePair.Partners.intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuturePair.Partners.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuturePair.Partners.force140' depends on axioms: [propext, Quot.sound]
+'FuturePair.Partners.choices' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -10,19 +10,26 @@ A base-two Wieferich prime satisfies 2^(p−1) ≡ 1 modulo p². For such a prim
 
 | Requirement | [Dorais–Klyve](https://cs.uwaterloo.ca/journals/JIS/VOL14/Klyve/klyve3.html) | [PrimeGrid](https://www.primegrid.com/forum_thread.php?id=10037) |
 |---|---:|---:|
-| Additional primes N | ≥1,525 | ≥1,606 |
+| Additional primes N | ≥1,601 | ≥1,661 |
 | Distinct orders, any N | ≥96 | ≥118 |
-| Distinct orders if N ≤ 1,650 | ≥97 | ≥123 |
-| Orders used by at least two primes if N ≤ 1,650 | ≥15 | ≥15 |
+| Primes with orders 1,229–10,000 at the lower endpoint | ≥603 | ≥840 |
+| Orders in that range shared by at least two primes at the endpoint | ≥58 | ≥93 |
+| Orders in that range shared by at least ten primes at the endpoint | ≥28 | ≥23 |
 | Additional primes if all their orders differ | ≥1,824 | ≥1,824 |
 
-Each column assumes the corresponding reported search, through 6.7 × 10¹⁵ or 2⁶⁴. We did not repeat either search. The unrestricted distinct-order row uses no factor tables. A self-contained scan through 2²³ already gives **43 distinct orders**. The remaining rows use additional checked inputs. The 1,650 budget illustrates the tradeoff and imposes no ceiling on covers in general.
+Each column assumes the corresponding reported search, through 6.7 × 10¹⁵ or 2⁶⁴. We did not repeat either search. The unrestricted distinct-order row uses no factor tables. A self-contained scan through 2²³ already gives **43 distinct orders**. The remaining rows use additional checked inputs. The endpoint rows assume exactly 1,601 or 1,661 additional primes respectively. They can weaken at larger budgets. No cover attaining either number is known here.
 
-## Why counting periods together matters
+## Why the weights matter
+
+After accounting for the squares of 3, 5 and 7, some of the uncovered positions are harder to hit than others. Weighting those positions and requiring the same set of primes to meet several coverage constraints rules out every budget through 1,600 or 1,660. The endpoint estimates then count how many periods would have to repeat.
+
+[Weighted argument and tables](JointCoordinates.md) · [Threshold results](priced_counts.txt) · [Endpoint check](crosscheck.txt) · [Verification](Verification.md)
+
+## Earlier steps in the proof
 
 A single period can look efficient if it reaches many positions left uncovered by the earlier periods. Several such estimates may require incompatible arrangements of those same positions. Bounding their combined reach raises the two lower bounds from 1,518 and 1,596 to **1,525 and 1,606** after an audit of 875 additional complete factorizations.
 
-If the largest prime factor of the periods in an inclusion-minimal cover is 73, the corresponding bounds are **1,532 and 1,615**. That extra condition matters. The unrestricted calculation still leaves other largest factors possible.
+In that earlier calculation, if the largest prime factor of the periods in an inclusion-minimal cover is 73, the corresponding bounds are **1,532 and 1,615**. Both figures are superseded by the weighted calculation above.
 
 [Argument and assumptions](Supply73.md) · [Certificate](groups.cert) · [Independent verifier](verify_groups.cpp) · [Results](verify_groups.txt)
 

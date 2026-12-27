@@ -1,0 +1,103 @@
+bits 52 N 1601 profile 320 slack -123048617
+bits 52 N 1601 profile 310 slack 6386454202
+last 83 89 97 101 103 107 109 113 127
+forced 17 19 23 29 31 41 43 53 59 61 73 79
+pooled short rows 539
+at least 2 suppliers on each of 52 short periods
+at least 3 suppliers on each of 50 short periods
+at least 4 suppliers on each of 49 short periods
+at least 5 suppliers on each of 46 short periods
+at least 6 suppliers on each of 43 short periods
+at least 7 suppliers on each of 38 short periods
+at least 8 suppliers on each of 30 short periods
+at least 9 suppliers on each of 18 short periods
+at least 10 suppliers on each of 9 short periods
+at least 11 suppliers on each of 1 short periods
+eligible bonus periods 73 1387 1533 1679 1825 1971 2117 3066
+eligible bonus periods 79 1343 1501 1659 1817 1975 2133 3318
+bits 52 N 1601 profile 317 slack 1801280973
+last 103 109 113
+forced 17 19 23 29 31 37 41 43 47 53 59 61 67 71 73 79 83 89 103
+pooled short rows 1121
+at least 2 suppliers on each of 101 short periods
+at least 3 suppliers on each of 100 short periods
+at least 4 suppliers on each of 99 short periods
+at least 5 suppliers on each of 97 short periods
+at least 6 suppliers on each of 95 short periods
+at least 7 suppliers on each of 91 short periods
+at least 8 suppliers on each of 80 short periods
+at least 9 suppliers on each of 66 short periods
+at least 10 suppliers on each of 47 short periods
+at least 11 suppliers on each of 35 short periods
+at least 12 suppliers on each of 21 short periods
+at least 13 suppliers on each of 14 short periods
+eligible bonus periods 73 1387 1533 1679 1825 1971 3066 3504
+eligible bonus periods 79 1343 1501 1659 1817 1975 2133 3318
+bits 52 N 1601 profile 326 slack -4603709793
+combined last 83 89 97 101 103 107 109 113 127
+combined mandatory 17 19 23 29 31 41 43 53 59 61 73 79
+peak 17 paid short rows 0 repeated short periods 0
+peak 19 paid short rows 6 repeated short periods 1
+peak 23 paid short rows 0 repeated short periods 0
+peak 29 paid short rows 5 repeated short periods 1
+peak 31 paid short rows 1 repeated short periods 0
+peak 41 paid short rows 0 repeated short periods 0
+peak 43 paid short rows 0 repeated short periods 0
+peak 53 paid short rows 2 repeated short periods 0
+peak 59 paid short rows 6 repeated short periods 1
+peak 61 paid short rows 0 repeated short periods 0
+peak 73 paid short rows 10 repeated short periods 1
+peak 79 paid short rows 14 repeated short periods 2
+bits 64 N 1661 profile 320 slack -3651493155
+bits 64 N 1661 profile 310 slack 4121497665
+last 89 97 101 103 107 109 113
+forced 17 19 23 29 31 37 41 43 47 53 59 61 67 71 73 79
+pooled short rows 812
+at least 2 suppliers on each of 90 short periods
+at least 3 suppliers on each of 88 short periods
+at least 4 suppliers on each of 85 short periods
+at least 5 suppliers on each of 81 short periods
+at least 6 suppliers on each of 74 short periods
+at least 7 suppliers on each of 61 short periods
+at least 8 suppliers on each of 39 short periods
+at least 9 suppliers on each of 22 short periods
+at least 10 suppliers on each of 7 short periods
+eligible bonus periods 73 1387 1533 1679 1825 1971 2117 2920 3066 3504
+eligible bonus periods 79 1343 1501 1659 1817 1975 2133 2291 3318
+bits 64 N 1661 profile 317 slack 169790139
+last 103
+forced 17 19 23 29 31 37 41 43 47 53 59 61 67 71 73 79 83 89 103
+pooled short rows 1285
+at least 2 suppliers on each of 140 short periods
+at least 3 suppliers on each of 140 short periods
+at least 4 suppliers on each of 139 short periods
+at least 5 suppliers on each of 138 short periods
+at least 6 suppliers on each of 135 short periods
+at least 7 suppliers on each of 122 short periods
+at least 8 suppliers on each of 93 short periods
+at least 9 suppliers on each of 67 short periods
+at least 10 suppliers on each of 47 short periods
+at least 11 suppliers on each of 33 short periods
+at least 12 suppliers on each of 20 short periods
+at least 13 suppliers on each of 8 short periods
+eligible bonus periods 73 1387 1533 1679 1825 1971 2117 3066 3504
+eligible bonus periods 79 1343 1501 1659 1817 1975 2133 2291 3318 3792
+bits 64 N 1661 profile 326 slack -6813539330
+combined last 89 97 101 103 107 109 113
+combined mandatory 17 19 23 29 31 37 41 43 47 53 59 61 67 71 73 79
+peak 17 paid short rows 3 repeated short periods 0
+peak 19 paid short rows 20 repeated short periods 3
+peak 23 paid short rows 5 repeated short periods 1
+peak 29 paid short rows 15 repeated short periods 2
+peak 31 paid short rows 16 repeated short periods 2
+peak 37 paid short rows 0 repeated short periods 0
+peak 41 paid short rows 9 repeated short periods 1
+peak 43 paid short rows 13 repeated short periods 2
+peak 47 paid short rows 5 repeated short periods 1
+peak 53 paid short rows 15 repeated short periods 2
+peak 59 paid short rows 17 repeated short periods 2
+peak 61 paid short rows 13 repeated short periods 2
+peak 67 paid short rows 5 repeated short periods 1
+peak 71 paid short rows 8 repeated short periods 1
+peak 73 paid short rows 15 repeated short periods 2
+peak 79 paid short rows 22 repeated short periods 3

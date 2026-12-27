@@ -1,0 +1,3 @@
+'FuturePair.CoordinateHall.reverseMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuturePair.CoordinateHall.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuturePair.CoordinateHall.tail' depends on axioms: [propext, Classical.choice, Quot.sound]

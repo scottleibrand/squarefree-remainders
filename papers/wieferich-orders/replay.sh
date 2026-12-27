@@ -15,7 +15,7 @@ if [[ "${1:-}" == --lean ]]; then
     echo "$m"
     lean -j1 -DwarningAsError=true -o "$m.olean" "$m.lean" | tee "$m.log"
   done < modules
-  for m in OrderGroups ReverseSchedule JointSupply HolePairs HoleAverage HoleTheorem HoleLimit Order73 ProjectedRows Forced1387;do diff -u "$root/$m.txt" "$m.log";done
+  for m in OrderGroups ReverseSchedule JointSupply HolePairs HoleAverage HoleTheorem HoleLimit Order73 ProjectedRows Forced1387 GapOrbit GapPrices CoordinateHall HallPrices;do diff -u "$root/$m.txt" "$m.log";done
   echo 'Lean replay passed'
   exit
 fi
@@ -24,7 +24,7 @@ if [[ $# == 0 ]]; then
   exit
 fi
 cp "$1" "$tmp/cun.txt"
-cp *.py *.csv order_groups.txt "$tmp/"
+cp *.py *.csv wheel_prices.txt hall_prices.txt order_groups.txt "$tmp/"
 mkdir "$tmp/cassidy"
 cp cassidy/capacities.py "$tmp/cassidy/"
 "${CXX:-c++}" -O3 -std=c++17 quotient.cpp -o "$tmp/quotient"
@@ -52,4 +52,11 @@ python3 grouped.py cun.txt . groups.cert | diff -u "$root/grouped.txt" -
 cmp "$root/groups.cert" groups.cert
 "${CXX:-c++}" -std=c++17 -O3 "$root/verify_groups.cpp" -o verifier
 python3 supply_menu.py cun.txt labels | ./verifier groups.cert | diff -u "$root/verify_groups.txt" -
+"${CXX:-c++}" -std=c++17 -O3 "$root/verify_partners.cpp" -o priced
+python3 priced_menu.py cun.txt weighted | ./priced --weighted | diff -u "$root/priced_counts.txt" -
+python3 check_prices.py cun.txt | diff -u "$root/priced_counts.txt" -
+python3 hall_prices.py cun.txt | diff -u "$root/hall_result.txt" -
+python3 hall_prices.py cun.txt --partial | diff -u "$root/hall_partial.txt" -
+python3 hall_prices.py cun.txt --range | diff -u "$root/hall_range.txt" -
+python3 crosscheck.py cun.txt | diff -u "$root/crosscheck.txt" -
 echo 'Full numerical replay passed'

@@ -1,0 +1,4 @@
+'FuturePair.GapDebit.weightedOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuturePair.GapDebit.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuturePair.GapDebit.wheelBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FuturePair.GapDebit.combinedPrice' depends on axioms: [propext, Quot.sound]

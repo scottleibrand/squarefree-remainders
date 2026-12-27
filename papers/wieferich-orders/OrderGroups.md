@@ -1,5 +1,7 @@
 # A finite cover needs both diversity and repetition
 
+This intermediate result predates the [weighted thresholds](JointCoordinates.md). Under PrimeGrid the earlier 1,650 budget is now excluded.
+
 A row is one active odd prime square. It blocks a congruence class of exponents, with period the order of two modulo that square. Count only **additional** base-two Wieferich primes, excluding 1093 and 3511. Write N for their number and Mₖ for the number of different exact orders used by more than k of them. Thus M₀ counts distinct orders and M₁ counts orders shared by at least two different primes. These are necessary conditions for a fixed finite cover of all exponents. They apply without any restriction on the largest order.
 
 | Prime search input | M₀ with no bound on N | M₀ if N ≤ 1650 | M₁ if N ≤ 1650 | M₀ and M₁ at the lower endpoint |
