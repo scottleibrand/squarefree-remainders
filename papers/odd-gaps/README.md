@@ -1,6 +1,6 @@
 # Sharp bounds for consecutive integers covered by residue classes with odd or mixed moduli
 
-[Paper](odd.pdf) · [LaTeX](odd.tex) · [Research page](https://scottleibrand.github.io/squarefree-remainders/odd-gaps/)
+[Paper](odd.pdf) · [LaTeX](odd.tex) · [Research page](https://scottleibrand.github.io/squarefree-remainders/odd-gaps/) · [Zenodo DOI 10.5281/zenodo.25694057](https://doi.org/10.5281/zenodo.25694057)
 
 Ten residue classes with odd moduli can cover 242 consecutive integers without covering all integers. They cannot cover 243. We give the exact maximum for any number of classes and for individual upper bounds on the powers of two dividing their moduli. Repeated moduli are allowed. At least one integer must be missed. The matching examples optimize over the permitted moduli. For a fixed list of moduli the bound can be strict.
 

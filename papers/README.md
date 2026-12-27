@@ -88,7 +88,7 @@ A finite cover requires at least 1,601 additional Wieferich primes under Dorais�
 
 The proportion of squarefree completions of an odd binary word tends to 8/π² whenever any fixed positive fraction of bits remains free. The estimate is uniform over all prescribed positions and values. This answers Aleksandr Tuxanidy’s Problem I on prescribing half the digits. The Lean build includes OpenAI’s proof of sharp higher abc. There is no explicit threshold for finite word lengths.
 
-### [Sharp bounds for consecutive integers covered by residue classes with odd or mixed moduli](odd-gaps/README.md)
+### [Sharp bounds for consecutive integers covered by residue classes with odd or mixed moduli](odd-gaps/README.md) · [Zenodo DOI 10.5281/zenodo.25694057](https://doi.org/10.5281/zenodo.25694057)
 
 Ten residue classes with odd moduli can cover 242 consecutive integers without covering all integers. They cannot cover 243. We give the exact maximum for any number of classes and for individual upper bounds on the powers of two dividing their moduli. Repeated moduli are allowed. At least one integer must be missed. The matching examples optimize over the permitted moduli. For a fixed list of moduli the bound can be strict.
 

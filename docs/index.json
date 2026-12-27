@@ -1352,7 +1352,16 @@
     "mathlib": "v4.35.0",
     "pdf": "odd-gaps/odd.pdf",
     "tex": "odd-gaps/odd.tex",
-    "release": "https://github.com/scottleibrand/squarefree-remainders/releases/tag/odd-gaps-v1.0.0"
+    "release": "https://github.com/scottleibrand/squarefree-remainders/releases/tag/odd-gaps-v1.0.0",
+    "doi": "10.5281/zenodo.25694057",
+    "doi_url": "https://doi.org/10.5281/zenodo.25694057",
+    "citation": {
+      "title": "Sharp bounds for consecutive integers covered by residue classes with odd or mixed moduli",
+      "date": "2026-12-27",
+      "authors": [
+        "Leibrand, Scott"
+      ]
+    }
   },
   {
     "id": "squarefree-digits",
