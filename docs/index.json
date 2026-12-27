@@ -559,7 +559,8 @@
     "related": [
       "spacing",
       "transfer",
-      "retention"
+      "retention",
+      "windows"
     ],
     "url": "https://scottleibrand.github.io/squarefree-remainders/towell/"
   },
@@ -855,7 +856,8 @@
     "related": [
       "law",
       "cost",
-      "sharp"
+      "sharp",
+      "windows"
     ],
     "sources": [
       "wieferich-orders/Supply73.md",
@@ -944,5 +946,46 @@
     "pdf": "sharp-coverings/coverings.pdf",
     "tex": "sharp-coverings/coverings.tex",
     "release": "https://github.com/scottleibrand/squarefree-remainders/releases/tag/sharp-coverings-v1.0.0"
+  },
+  {
+    "id": "windows",
+    "title": "Short intervals and periodic coverage by congruence classes",
+    "summary": "A digit representation transfers Boolean Fourier concentration to congruence classes. A one-sided estimate weakens the reciprocal-tail assumption in Towell’s Theorem 6 to o(1/(log z log log z)).",
+    "scope": "The application to Erdős 11 remains conditional. Lean checks finite identities and inequalities. The Fourier analysis and asymptotic deductions are written proofs.",
+    "keywords": [
+      "short intervals",
+      "covering systems",
+      "DNF Fourier concentration",
+      "Erdős 11",
+      "Towell",
+      "squarefree remainders"
+    ],
+    "related": [
+      "towell",
+      "orders"
+    ],
+    "sources": [
+      "congruence-windows/Digit-windows.md",
+      "congruence-windows/Local-windows.md",
+      "congruence-windows/conditional_test.py",
+      "congruence-windows/conditional_test.txt",
+      "congruence-windows/lean/DigitPrice.lean",
+      "congruence-windows/Replay.txt",
+      "congruence-windows/replay.py"
+    ],
+    "declarations": [
+      "DigitCost.transfer",
+      "DigitCost.major_ge",
+      "DigitCost.minor_le",
+      "DigitCost.differences",
+      "DigitCost.restriction_price"
+    ],
+    "instructions": "congruence-windows/README.md",
+    "url": "https://scottleibrand.github.io/squarefree-remainders/congruence-windows/",
+    "date": "2026-12-26",
+    "version": "1.0.0",
+    "license": "Apache-2.0",
+    "lean": "4.35.0",
+    "mathlib": "v4.35.0"
   }
 ]

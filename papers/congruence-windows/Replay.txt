@@ -1,0 +1,16 @@
+7 project files
+DigitWalsh
+'DigitCost.prefix_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+DigitSpread
+'DigitCost.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+DigitTail
+'DigitCost.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+DigitEnvelope
+'DigitCost.minor_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitCost.major_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+DigitBudget
+'DigitCost.all_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+DigitSmooth
+'DigitCost.differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+DigitPrice
+'DigitCost.restriction_price' depends on axioms: [propext, Classical.choice, Quot.sound]

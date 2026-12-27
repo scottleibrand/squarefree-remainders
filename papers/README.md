@@ -44,6 +44,10 @@ A bound on the first odd integer for which subtracting each of the first L posit
 
 [Source](run-spacing/SpaceAnswer.lean) · [DOI 10.5281/zenodo.25460655](https://doi.org/10.5281/zenodo.25460655) · [PDF](run-spacing/runs.pdf) · [Release](https://github.com/scottleibrand/squarefree-remainders/releases/tag/run-spacing-v1.0.0)
 
+### [Short intervals and periodic coverage by congruence classes](congruence-windows/README.md)
+
+A digit representation transfers Boolean Fourier concentration to congruence classes. A one-sided estimate weakens the reciprocal-tail assumption in Towell’s Theorem 6 to o(1/(log z log log z)). The application to Erdős 11 remains conditional. Lean checks finite identities and inequalities. The Fourier analysis and asymptotic deductions are written proofs.
+
 ### [Two bounds for waiting for a squarefree remainder](towell/README.md)
 
 The labelled error exponent improves from 2/3 to 28/43 with arbitrarily small positive slack. The first-occurrence bound improves strictly for positive covering density parameter ρ. For the later 5/8 bound see the separate transfer note. The first occurrence result uses the spacing paper.

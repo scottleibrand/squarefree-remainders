@@ -20,6 +20,8 @@ Can every odd integer greater than one be written as a positive squarefree integ
 
 - [How many prime-square hits must a sieve remember?](papers/prime-square-retention/) · [PDF](papers/prime-square-retention/retention.pdf) · [Zenodo DOI 10.5281/zenodo.25665990](https://doi.org/10.5281/zenodo.25665990)
 
+- [Short intervals and the tail condition in Towell’s Theorem 6](papers/congruence-windows/)
+
 ## Covering systems
 
 [Sharp growth of the j-th smallest modulus in a distinct covering system](papers/sharp-coverings/) · [PDF](papers/sharp-coverings/coverings.pdf)
