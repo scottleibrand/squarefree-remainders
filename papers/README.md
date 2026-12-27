@@ -96,7 +96,7 @@ The maximum j-th smallest modulus of a minimal distinct covering system, divided
 
 For distinct covers the sharp leading constant in the decay of the largest uncovered fraction is 1/log 2. Allowing up to q^β copies at largest prime factor q reduces this constant to (1−β)/log 2 for 0 ≤ β < 1. The matching construction uses unrestricted moduli. A separate bound truncates by modulus size. These estimates do not assume a solution to either Erdős problem.
 
-### [Removing the iterated logarithm in Jihui Chen’s Problem 6.3 on covering systems over Dedekind domains](ideal-coverings/README.md)
+### [Removing the iterated logarithm in Jihui Chen’s Problem 6.3 on covering systems over Dedekind domains](ideal-coverings/README.md) · [Zenodo DOI 10.5281/zenodo.25677558](https://doi.org/10.5281/zenodo.25677558)
 
 A fractional moment removes the iterated logarithm in Jihui Chen’s Problem 6.3. The prime-power weight 1 + (log q)^β/q suffices for β = 3 and even β = 2.99. Assumes finite quotient norms and the stated Mertens upper bound. Multiplicity is bounded per ideal, so different ideals may share a norm.
 

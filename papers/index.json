@@ -1147,7 +1147,8 @@
       "ideal-coverings/statements/FracResult.lean",
       "ideal-coverings/LeanSources.zip",
       "ideal-coverings/Replay.txt",
-      "ideal-coverings/replay.py"
+      "ideal-coverings/replay.py",
+      "ideal-coverings/chen63.tex"
     ],
     "declarations": [
       "Protected.IdealBound.criterion",
@@ -1160,7 +1161,49 @@
     "version": "1.0.0",
     "license": "Apache-2.0",
     "lean": "4.35.0",
-    "mathlib": "v4.35.0"
+    "mathlib": "v4.35.0",
+    "doi": "10.5281/zenodo.25677558",
+    "doi_url": "https://doi.org/10.5281/zenodo.25677558",
+    "release": "https://github.com/scottleibrand/squarefree-remainders/releases/tag/ideal-coverings-v1.0.0",
+    "pdf": "ideal-coverings/chen63.pdf",
+    "tex": "ideal-coverings/chen63.tex",
+    "citation": {
+      "title": "Removing the iterated logarithm in Jihui Chen's Problem 6.3 on covering systems over Dedekind domains",
+      "date": "2026-12-26",
+      "authors": [
+        "Leibrand, Scott"
+      ]
+    },
+    "references": [
+      {
+        "authors": [
+          "Jihui Chen"
+        ],
+        "title": "Weighted density bounds for covering systems over Dedekind domains",
+        "doi": "10.48550/arXiv.2610.35139"
+      },
+      {
+        "authors": [
+          "Xiangjun Dai",
+          "Huixi Li",
+          "Junfeng Li",
+          "Shaoyun Yi"
+        ],
+        "title": "On the moduli of distinct covering systems",
+        "doi": "10.48550/arXiv.2611.15110"
+      },
+      {
+        "authors": [
+          "P. Balister",
+          "B. Bollobás",
+          "R. Morris",
+          "J. Sahasrabudhe",
+          "M. Tiba"
+        ],
+        "title": "On the Erdős covering problem: the density of the uncovered set",
+        "doi": "10.48550/arXiv.1811.03547"
+      }
+    ]
   },
   {
     "id": "model",

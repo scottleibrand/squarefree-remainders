@@ -97,7 +97,12 @@ for topic, keys in groups.items():
             if e.get(field):
                 links.append(link(e[field], 'Zenodo DOI ' + e['doi'] if field == 'doi_url' else name))
         body = '<p class="links">'+' · '.join(links)+'</p><h2>Scope</h2><p>'+esc(e['scope'])+'</p>'
-        for ref in e.get('references', []):
+        if key == 'chen':
+            body += '<h2>References</h2><ul>' + ''.join(
+                '<li>' + esc(', '.join(ref['authors'])) + '. ' +
+                link('https://doi.org/' + ref['doi'], ref['title']) + '</li>'
+                for ref in e['references']) + '</ul>'
+        for ref in (e.get('references', []) if key == 'radar' else []):
             body += '<h2>Original problem</h2><p>We study the codebook bounds in Section 4 under the coverage condition in equation (5) of '
             body += link('https://doi.org/'+ref['doi'],ref['title'])+' by '
             body += esc(' and '.join(ref['authors']))+' ('+link('https://doi.org/'+ref['preprint'],'arXiv')+').</p>'

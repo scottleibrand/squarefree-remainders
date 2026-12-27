@@ -1,5 +1,7 @@
 # Removing the iterated logarithm in Jihui Chen’s Problem 6.3 on covering systems over Dedekind domains
 
+[Paper](chen63.pdf) · [Zenodo DOI 10.5281/zenodo.25677558](https://doi.org/10.5281/zenodo.25677558) · [LaTeX](chen63.tex)
+
 Jihui Chen, [*Weighted density bounds for covering systems over Dedekind domains*](https://doi.org/10.48550/arXiv.2610.35139), arXiv:2610.35139v1.
 
 [Chen’s Problem 6.3](https://arxiv.org/pdf/2610.35139v1#page=18) asks whether the extra iterated logarithm can be removed from a density bound for congruence classes over Dedekind domains. A fractional moment gives the requested cubic weight and also works with exponent **2.99**. The proof uses Chen’s upper bound on the sum of reciprocal prime ideal norms.

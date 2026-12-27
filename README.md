@@ -34,7 +34,7 @@ Can every odd integer greater than one be written as a positive squarefree integ
 
 [Sharp residual density for covers with large prime factors](papers/large-prime-gaps/)
 
-- [Removing the iterated logarithm in Jihui Chen’s Problem 6.3 on covering systems over Dedekind domains](papers/ideal-coverings/)
+- [Removing the iterated logarithm in Jihui Chen’s Problem 6.3 on covering systems over Dedekind domains](papers/ideal-coverings/) · [Zenodo DOI 10.5281/zenodo.25677558](https://doi.org/10.5281/zenodo.25677558)
 
 ## Erdős problem 273
 

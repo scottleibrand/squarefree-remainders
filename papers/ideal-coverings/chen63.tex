@@ -1,0 +1,137 @@
+\documentclass[12pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=25mm,headheight=15pt,headsep=14pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr,booktabs,enumitem}
+\definecolor{ink}{RGB}{16,66,84}
+\definecolor{clay}{RGB}{142,64,29}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Removing the iterated logarithm in Jihui Chen’s Problem 6.3 on covering systems over Dedekind domains},pdfauthor={Scott Leibrand}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Covering systems over Dedekind domains}
+\fancyhead[R]{\small\color{ink}Version 1.0.0\enspace/\enspace 26 December 2026}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\av}{\mathbb E}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\code}[1]{{\footnotesize\ttfamily #1}}
+\newcommand{\cost}{D}
+\newcommand{\lcm}{\operatorname{lcm}}
+\emergencystretch=3em
+\newcommand{\p}{\mathfrak p}
+\newcommand{\ee}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Removing the iterated logarithm in Jihui Chen's Problem 6.3 on covering systems over Dedekind domains\par}
+\medskip Scott Leibrand \quad 26 December 2026
+\end{center}
+\textbf{Abstract.}
+Chen asks whether a factor involving $\log\log q$ can be dropped from a sufficient weight for a lower bound on the uncovered density. We show that the prime-power weight $1+(\log q)^3/q$ suffices, and that the exponent can be reduced to $2.99$. The key is to estimate a moment of order $2.1$ of the fraction covered in a new coordinate. We need only Chen's upper Mertens estimate on prime ideals.
+
+\section{The density bound}
+Let $D$ be a Dedekind domain with finite quotients by nonzero ideals. Write $N(I)=|D/I|$ and let $\p$ run over nonzero prime ideals. Assume, for all sufficiently large $x$,
+\begin{equation}
+ \sum_{N(\p)\le x}\frac1{N(\p)}\le \log\log x+C_D. \label{mert}
+\end{equation}
+For a finite list $(b_\lambda+I_\lambda)$ of residue classes modulo nonzero integral ideals, let $d(R)$ be the fraction of residues modulo $\bigcap_\lambda I_\lambda$ outside their union. Write $\mu_\beta(I)=\prod_{\p\mid I}(1+(\log N(\p))^\beta/N(\p))$.
+
+\begin{theorem}\label{main}
+Fix an integer $s\ge1$ and real numbers $1<k\le3$ and $\beta$ with $\beta(k-1)>2^k-1$. There is an $M=M(D,s,k,\beta)$ such that if all $N(I_\lambda)\ge M$ and each ideal occurs at most $s$ times, then
+\begin{equation}
+ d(R)\ge \tfrac12 e^{-4W},\qquad
+ W=\sum_\lambda \frac{\mu_\beta(I_\lambda)}{N(I_\lambda)}. \label{claim}
+\end{equation}
+\end{theorem}
+Distinct ideals may have equal norm. Each occurrence contributes to $W$.
+
+Chen's Corollary 1.2 \cite{chen} includes a factor $\max(1,\log\log q)^{1+\varepsilon}$ multiplying $(\log q)^3/q$ and assumes a prime-ideal counting bound in addition to \eqref{mert}. For $k=2$ the criterion above still requires $\beta>3$. But for $k=21/10$ we have $2^k<4.289$ since $2^{21}1000^{10}<4289^{10}$. Thus $\beta=2.99$ and $\beta=3$ both work. This answers the removal question in Problem 6.3. The optimal exponent remains open here.
+
+\newpage
+\section{A fractional moment on the quotient}
+We use the distortion method of Balister et al.\ \cite{bb} in Chen's ideal setting. Choose $M\ge2$. Factor the common modulus as $\prod_i\p_i^{e_i}$ in order of increasing $q_i=N(\p_i)$, breaking ties arbitrarily. By the Chinese remainder theorem a uniform residue has independent uniform coordinates modulo $\p_i^{e_i}$. A test modulo $\p_i^a$ has uniform probability $q_i^{-a}$ for $0\le a\le e_i$. Assign each class to the last coordinate occurring in its ideal.
+
+Expose coordinates in order. Given a prefix, let $\alpha_i$ be the uniform fraction of coordinate $i$ forbidden by the classes assigned to it. For a cutoff $Y$ set
+\[
+ c_i=1+\mathbf 1_{\{q_i>Y\}}\frac{(\log q_i)^\beta}{q_i},
+ \qquad \theta_i=1-c_i^{-1}.
+\]
+Take $Y$ large enough that $c_i\le2$. If $\alpha_i\le\theta_i$, choose uniformly on the allowed set. Otherwise multiply uniform mass on the allowed set by $c_i$ and distribute the remaining mass uniformly over the forbidden set. This defines a law $P$ preserving each prefix distribution. Every depth-$a$ test for $a\ge1$ has conditional probability at most $c_i q_i^{-a}$. The conditional forbidden mass is $c_i(\alpha_i-\theta_i)_+$.
+
+\textbf{Comparison.} The following scalar form of Dai et al.\ \cite[Lemma 3.1]{dai} explains why nonintegral moments work. For each $j<i$ take independent integer variables $T_j\ge0$ with
+\[
+ \PP(T_j\ge a)=c_j q_j^{-a}\quad(a\ge1).
+\]
+These tails are valid since $c_j\le q_j$. In a nonnegative weighted sum of indicators of congruence classes on the prefix, replace every depth-$a$ test in coordinate $j$ by $\mathbf 1_{\{T_j\ge a\}}$. For any increasing convex $f$, this can only increase the expectation of $f$ of the sum.
+
+Indeed, replace the coordinates backwards. Condition on the earlier prefix and on the already replaced independent variables. The sum now has the form $\sum_r w_r X_r$ with fixed $w_r\ge0$ and local tests $X_r$ ordered by increasing depth, including constant tests at depth zero. Write $B_r=\sum_{t<r}w_t$. The increment on adding term $r$ is at most
+\[
+ X_r\bigl(f(B_r+w_r)-f(B_r)\bigr)
+\]
+by convexity. Take expectations and bound each test probability by its prescribed tail. In the replacement model this bound is exact, since success forces every preceding test to succeed. Summing the increments proves the comparison.
+
+\newpage
+\section{Summing the losses}
+For a class ending at $i$ at depth $a$, its contribution to $\alpha_i$ is at most $q_i^{-a}$ times the indicator of its prefix tests. Apply the comparison with $f(u)=u^k$ to the sum of these upper bounds. For each depth vector there are at most $s$ classes, by unique ideal factorization. In the replacement model at most $1+T_j$ choices of depth pass at coordinate $j<i$. Summing over $a\ge1$ and using independence gives
+\begin{equation}
+ \ee_P\alpha_i^k\le
+ \left(\frac{s}{q_i-1}\right)^k\prod_{j<i}\ee(1+T_j)^k. \label{moment}
+\end{equation}
+The first step in the tail sum determines the exponent. Indeed,
+\begin{align*}
+ \ee(1+T_j)^k
+ &=1+\sum_{a\ge1}((a+1)^k-a^k)c_jq_j^{-a}\\
+ &=1+(2^k-1)c_j/q_j+O_k(q_j^{-2}).
+\end{align*}
+The error is uniform by comparison with $\sum_{a\ge2}(a+1)^k2^{2-a}$. The sums of $q_j^{-2}$ and $(c_j-1)/q_j$ are bounded independently of $Y$ and of the list. On $2^m\le q_j<2^{m+1}$ their combined contribution is $O_{D,\beta}((1+m)^{\beta+1}2^{-m})$ by \eqref{mert}. Taking logarithms in the product in \eqref{moment} and using \eqref{mert} again gives
+\[
+ \ee_P\alpha_i^k\ll_{D,k,\beta} s^k q_i^{-k}(\log q_i)^{2^k-1}.
+\]
+
+\textbf{Large coordinates.} Put $\gamma=\beta(k-1)-(2^k-1)>0$. For $q_i>Y$ we have $\theta_i=(\log q_i)^\beta/(c_i q_i)$. Thus the probability of violating a class assigned to $i$ is at most
+\[
+ c_i\ee_P(\alpha_i-\theta_i)_+
+ \le c_i\theta_i^{1-k}\ee_P\alpha_i^k
+ \ll_{D,k,\beta}\frac{s^k}{q_i(\log q_i)^\gamma}.
+\]
+The sum over $2^m\le\log q_i<2^{m+1}$ is $O_{D,k,\beta,s}((1+m)2^{-m\gamma})$ by \eqref{mert}. Choose $Y$ so the total large-coordinate loss is at most $1/4$.
+
+\textbf{Small coordinates.} The prefix through $Y$ is uniform. Its loss is at most $s$ times the sum of $1/N(I)$ over ideals with norm at least $M$ supported on primes of norm at most $Y$. This is a tail of the finite Euler product $\prod_{N(\p)\le Y}(1-1/N(\p))^{-1}$. Choose $M$ so this loss is at most $1/4$. The union bound gives $P(R)\ge1/2$.
+
+\newpage
+\section{Returning to uniform density}
+Let $U$ denote uniform measure on the common quotient and $Z=dP/dU$. Along any path of positive $P$-mass, $Z$ is the product of the conditional density factors. On the forbidden part the factor is at most one. On the allowed part it is at most $\min(2,1/(1-\alpha_i))$. Its positive logarithm is therefore at most $2\alpha_i$, using $-\log(1-u)\le2u$ up to $u=1/2$ and $\log2<1$ thereafter.
+
+For a class assigned to $i$, write $a_j$ for its depths. Conditioning successively on the prescribed prefix coordinates bounds its expected contribution to $\alpha_i$ by
+\[
+ q_i^{-a_i}\prod_{\substack{j<i\\a_j>0}}c_j q_j^{-a_j}
+ \le\frac{\mu_\beta(I_\lambda)}{N(I_\lambda)}.
+\]
+Consequently $\ee_P(\log Z)_+\le2\sum_i\ee_P\alpha_i\le2W$. With $m=P(R)\ge1/2$, Jensen's inequality on $R$ gives
+\[
+ U(R)\ge m\,\ee_P[Z^{-1}\mid R]
+ \ge m\exp(-2W/m)\ge\tfrac12\exp(-4W).
+\]
+The first inequality permits residues of zero $P$-mass. This proves Theorem~\ref{main}.
+
+\section{Formal verification}
+The accompanying Lean 4.35.0 project proves the ideal statement in the namespace \code{Protected.IdealBound}. In \code{FracChen.lean}, \code{criterion} gives Theorem~\ref{main}, and \code{cube} and \code{improved} give the two explicit exponents. The formal argument retains only paths that have avoided the forbidden sets, and uses a finite exponential estimate for the return to uniform density. It proves the quotient interpretation by averaging over common translations. The Mertens upper bound remains a hypothesis.
+
+OpenAI Codex generated the arguments, exposition and Lean proofs.
+\href{https://scottleibrand.github.io/squarefree-remainders/ideal-coverings/}{Source files and verification instructions}. The archive contains the replay script and axiom reports for the 84 project modules.
+
+\begin{thebibliography}{9}\small
+\bibitem{chen} J. Chen, \emph{Weighted density bounds for covering systems over Dedekind domains}, arXiv:2610.35139v1, Problem 6.3, p.~18.
+\href{https://doi.org/10.48550/arXiv.2610.35139}{doi:10.48550/arXiv.2610.35139}.
+\bibitem{bb} P. Balister, B. Bollob\'as, R. Morris, J. Sahasrabudhe and M. Tiba, \href{https://arxiv.org/abs/1811.03547}{\emph{On the Erd\H os covering problem: the density of the uncovered set}}, arXiv:1811.03547.
+\bibitem{dai} X. Dai, H. Li, J. Li and S. Yi, \href{https://arxiv.org/abs/2611.15110}{\emph{On the moduli of distinct covering systems}}, arXiv:2611.15110, Lemma 3.1.
+\end{thebibliography}
+\end{document}
