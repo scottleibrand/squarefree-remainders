@@ -937,7 +937,8 @@
       "grid273",
       "orders",
       "smooth",
-      "chen"
+      "chen",
+      "odd-gaps"
     ],
     "sources": [
       "sharp-coverings/lean/BoxAnswer.lean",
@@ -991,7 +992,8 @@
     ],
     "related": [
       "towell",
-      "orders"
+      "orders",
+      "odd-gaps"
     ],
     "sources": [
       "congruence-windows/Digit-windows.md",
@@ -1035,7 +1037,8 @@
       "grid273",
       "orders",
       "issue11",
-      "chen"
+      "chen",
+      "odd-gaps"
     ],
     "sources": [
       "large-prime-gaps/Smooth.md",
@@ -1298,5 +1301,54 @@
     "license": "Apache-2.0",
     "lean": "4.35.0",
     "mathlib": "v4.35.0"
+  },
+  {
+    "id": "odd-gaps",
+    "title": "Sharp bounds for consecutive integers covered by residue classes with odd or mixed moduli",
+    "summary": "Ten residue classes with odd moduli can cover 242 consecutive integers without covering all integers. They cannot cover 243. We give the exact maximum for any number of classes and for individual upper bounds on the powers of two dividing their moduli.",
+    "scope": "Repeated moduli are allowed. At least one integer must be missed. The matching examples optimize over the permitted moduli. For a fixed list of moduli the bound can be strict.",
+    "keywords": [
+      "covering systems",
+      "residue classes",
+      "odd moduli",
+      "arithmetic progressions",
+      "Crittenden and Vanden Eynden",
+      "Lean 4"
+    ],
+    "related": [
+      "windows",
+      "sharp",
+      "smooth"
+    ],
+    "sources": [
+      "odd-gaps/odd.tex",
+      "odd-gaps/statements/OddRunMixed.lean",
+      "odd-gaps/statements/OddRunSharp.lean",
+      "odd-gaps/statements/OddRunWidth.lean",
+      "odd-gaps/statements/OddRunParity.lean",
+      "odd-gaps/statements/OddRunExamples.lean",
+      "odd-gaps/statements/OddRunPrimes.lean",
+      "odd-gaps/odd_gap.py",
+      "odd-gaps/odd_gap.txt",
+      "odd-gaps/prices.py",
+      "odd-gaps/LeanSources.zip",
+      "odd-gaps/Replay.txt",
+      "odd-gaps/replay.py"
+    ],
+    "declarations": [
+      "OddRun.odd",
+      "OddRun.mixed",
+      "OddRun.sharp"
+    ],
+    "instructions": "odd-gaps/README.md",
+    "url": "https://scottleibrand.github.io/squarefree-remainders/odd-gaps/",
+    "date": "2026-12-27",
+    "version": "1.0.0",
+    "license": "Apache-2.0",
+    "lean": "4.35.0",
+    "mathlib": "v4.35.0",
+    "pdf": "odd-gaps/odd.pdf",
+    "tex": "odd-gaps/odd.tex",
+    "release": "https://github.com/scottleibrand/squarefree-remainders/releases/tag/odd-gaps-v1.0.0"
   }
 ]

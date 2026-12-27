@@ -1,0 +1,167 @@
+\documentclass[12pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=25mm,headheight=15pt,headsep=14pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr,booktabs,enumitem}
+\definecolor{ink}{RGB}{16,66,84}
+\definecolor{clay}{RGB}{142,64,29}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Sharp bounds for consecutive integers covered by residue classes with odd or mixed moduli},pdfauthor={Scott Leibrand}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Consecutive coverage by residue classes}
+\fancyhead[R]{\small\color{ink}Version 1.0.0\enspace/\enspace 27 December 2026}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\av}{\mathbb E}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\code}[1]{{\footnotesize\ttfamily #1}}
+\newcommand{\cost}{D}
+\newcommand{\lcm}{\operatorname{lcm}}
+\emergencystretch=3em
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\E}{\mathbb E}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Sharp bounds for consecutive integers covered by residue classes with odd or mixed moduli\par}
+\medskip Scott Leibrand \quad 27 December 2026
+\end{center}
+\textbf{Abstract.}
+Ten residue classes with odd moduli can cover 242 consecutive integers while missing an integer elsewhere. They cannot cover 243. We determine the exact maximum for any number of classes, allowing repeated moduli. We also determine it when each modulus has its own upper bound on the exponent of 2 in its factorization. The proof reduces the odd case to a finite calculation and an estimate valid from 65 classes onward. The accompanying Lean proof checks the finite inequalities as well as the general bound and matching constructions.
+
+\section{How long can a covered run be?}
+Fix $r$ single residue classes $a_i\bmod m_i$ with positive integral moduli. Suppose some integer belongs to none of them. Crittenden and Vanden Eynden \cite{cv} showed that every interval of $2^r$ consecutive integers contains such a missed point. The classes $2^j\bmod 2^{j+1}$ for $0\le j<r$ attain this bound. What if there are limits on the available powers of two?
+
+Define
+\[
+ F(2s)=3^s,\qquad F(2s+1)=2\cdot3^s\qquad(s\ge0).
+\]
+\begin{theorem}\label{odd}
+For odd moduli every interval of $F(r)$ consecutive integers contains a missed point. The maximum length of a covered run is $F(r)-1$.
+\end{theorem}
+\begin{theorem}\label{mixed}
+Give each index a nonnegative integer ceiling $d_i$ and require $v_2(m_i)\le d_i$. Put
+\[
+ c_j=\#\{i:d_i\ge j+1\},\qquad b=\min\{r,\min_{j\ge0}(j+c_j)\}.
+\]
+The maximum length of a covered run is $2^bF(r-b)-1$.
+\end{theorem}
+For fixed moduli the formula with $d_i=v_2(m_i)$ gives an upper bound. Equality is asserted over all moduli satisfying the ceilings. In particular, ten classes with $d_i=1$ have maximum run $2F(9)-1=323$. A lower bound on the moduli, studied for example by Simpson \cite{sim}, is a different restriction.
+
+\newpage
+\section{Reducing odd moduli to prime groups}
+We prove the upper bound of Theorem~\ref{odd} by induction on a budget of at most $r$ classes. The empty case is immediate. No modulus is 1. Choose an odd prime divisor of each modulus and enlarge that class to its reduction modulo this prime. Combine duplicates within each prime.
+
+Suppose all residues at a prime $p$ now occur. Restrict the \emph{original} classes to the progression modulo $p$ through a missed point. At least $p-1$ classes disappear. Each remaining restriction is empty or a single class in the progression index, with modulus $m_i/\gcd(p,m_i)$. A missed index survives. The progression meets any interval of length $F(r)$ in at least $F(r-p+1)$ points because
+\[
+ F(r)=3^{(p-1)/2}F(r-p+1)\ge pF(r-p+1).
+\]
+Here $3^h\ge 2h+1$ by induction. The smaller budget settles this case.
+
+We may therefore assume there are $k_p<p$ forbidden residues at each odd prime $p$, with $\sum k_p\le r$. A point avoiding all these residues suffices.
+
+\subsection*{An estimate that survives restriction}
+Process primes in increasing order. Set
+\[
+ \rho=\prod_p(1-k_p/p),\qquad E=\prod_p D(p,k_p),\qquad
+ D(p,k)=\min\left(p,\frac{p(1+k)}{p-k}\right)
+\]
+over the processed primes. On any half-open real interval of length $X$, the count of surviving integers differs from $\rho X$ by at most $\rho E$.
+
+For an empty list the error is at most one. At the next prime $p$, split into progressions. Each has index interval of length $X/p$ and inherits the same earlier group sizes since $p$ is invertible modulo every earlier prime. Count the $p-k$ allowed progressions, or subtract the $k$ forbidden ones from the previous count. The absolute error multipliers are $p-k$ and $1+k$. Dividing their minimum by $1-k/p$ gives $D(p,k)$.
+
+If $t$ residues remain at primes at least $P$, each hits at most $\rho(X/P+E)$ survivors. Thus a point escapes whenever $\rho(X-E)>t\rho(X/P+E)$, or
+\begin{equation}
+ X(P-t)>P(1+t)E. \label{stop}
+\end{equation}
+In what follows $X=F(r)$ and $t$ may include unused budget.
+
+\newpage
+\section{The range from 65 onward}
+Process all odd primes through $r$. For $0\le k<p$ we have $D(p,k)\le2k+1$. Indeed, use the first term of the minimum for $p\le2k+1$ and the second otherwise. Hence
+\[
+ D(p,k)\le 3(4/3)^k,\qquad D(p,k)\le 2(4/3)^k\quad(p\ge23).
+\]
+For $k\ge8$ the stronger inequality follows from $17\le2(4/3)^8$ and the ratio $(2k+3)/(2k+1)\le4/3$. For $0\le k\le7$ substitute directly, using $23(1+k)/(23-k)$ for the second bound.
+
+Seven odd primes are below 23. Write $h(r)$ for the number of primes from 23 through $r$. With $t=r-\sum_{p\le r}k_p$ this gives
+\[
+ E\le3^7 2^{h(r)}(4/3)^{r-t}.
+\]
+Use $P=r+1$ in \eqref{stop}. The remaining cost is bounded by
+\[
+ \frac{(1+t)(r+1)}{r+1-t}(3/4)^t
+ \le (1+t)^2(3/4)^t\le9.
+\]
+Check the last inequality through $t=8$, after which the ratio is below one. It remains to show
+\[
+ F(r)3^r>9\cdot3^7\,2^{h(r)}4^r.
+\]
+Substitution works for $65\le r\le70$, where $h$ takes the values $10,10,11,11,11,11$. Increasing $r$ by six multiplies the left side by $27\cdot3^6$ and the right by at most $4\cdot4^6$, since primes in this range are $1$ or $5$ modulo six. The first multiplier is larger.
+
+\section{Finite verification}
+\textbf{Budgets 19 through 64.} Start with the pair $(t,e)=(r,1)$, where $e$ bounds $E$. At each odd prime $p$ discard a pair if \eqref{stop} holds with $P=p$ and $E=e$. Otherwise for each $0\le k\le\min(t,p-1)$ send the pair
+\[
+ \left(t-k,\min\left(pe,\left\lceil\frac{pe(1+k)}{p-k}\right\rceil\right)\right)
+\]
+to the next stage. For each first entry retain only the greatest second entry. Both extension and the difficulty of passing the stopping test increase with $e$, so this is safe. The list empties by $p=67$ for every such budget.
+
+\newpage
+\textbf{Budgets 1 through 18.} We keep lower and upper counts for each interval length $N$, starting with $(N,N)$. At prime $p$ write $N=qp+b$ with $0\le b<p$. Let the previous bounds for lengths $N,q,q+1$ be $(l,u),(a,c),(a',c')$. Put
+\[
+ z=\min(a,a'),\qquad B(j)=jc+\min(j,b)\max(0,c'-c).
+\]
+Among any $j$ progressions at most $b$ have the longer length, so their combined count lies between $jz$ and $B(j)$. Removing $k$ residues gives the bounds
+\[
+ \max(l-B(k),(p-k)z),\qquad \min(u-kz,B(p-k)).
+\]
+Branch over the same choices of $k$ as before. Before each step, if $P$ is the next prime and $t$ the remaining budget, compare the lower count at $F(r)$ with $t$ times the upper count at $\lceil F(r)/P\rceil$. A strict excess ends the branch, since every later class can be counted on a progression of at most this length. For shorter intervals extend the interval before applying the upper bound.
+
+Six profiles use direct enumeration. For each prime $3,5,7$ choose the indicated number of residues in all possible ways, then count survivors in $[0,F(r))$. Arbitrary translations are included because they permute the choices.
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$r$ & $(k_3,k_5,k_7)$ & minimum left & later hits at most\\
+\midrule
+4 & $(1,1,2)$ & 1 & 0\\
+4 & $(1,2,1)$ & 1 & 0\\
+4 & $(1,3,0)$ & 1 & 0\\
+7 & $(1,2,3)$ & 9 & 3\\
+7 & $(1,2,4)$ & 6 & 0\\
+7 & $(1,3,3)$ & 5 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The recursion closes every branch by the test at 23. The accompanying \code{odd\_gap.py} implements both finite calculations using integers. For example, it closes 2,261 branches for $r=18$. The Lean proof independently checks the short recursion and a backwards table for the middle range by kernel reduction. It needs no assumption on the outcome of a numerical search.
+
+\textbf{Odd equality examples.} For $r=2s$, take $3^j$ and $2\cdot3^j$ modulo $3^{j+1}$ for each $0\le j<s$. These cover every integer whose first nonzero ternary digit is below level $s$. Only multiples of $3^s$ remain. For $r=2s+1$ add $3^s\bmod 3^{s+1}$. In both cases 0 is missed and every integer from 1 to $F(r)-1$ is covered. This proves Theorem~\ref{odd}.
+
+\newpage
+\section{How many binary restrictions are possible?}
+If any modulus is even, take the parity of a missed integer. If at least one even class disappears on that parity, use it. Otherwise take the other parity. All even classes then disappear, and a missed point exists there because translating the original missed point by the product of the odd moduli changes parity and preserves avoidance of all odd classes.
+
+On the chosen progression, every surviving even modulus loses one factor of two. Each restriction discards at least one even class. If there are $a$ restrictions before all remaining moduli are odd, then $a\le r$. After $j$ restrictions any class discarded at a later step originally had modulus divisible by $2^{j+1}$. Thus $a\le j+c_j$ for every $j$, so $a\le b$.
+
+The resulting progression has step $2^a$ and at most $r-a$ odd classes. An interval of length $2^aF(r-a)$ suffices by Theorem~\ref{odd}. This length is nondecreasing in $a$ since $F(t+1)\le2F(t)$.
+
+For equality, assign distinct indices to levels $h=b,b-1,\ldots,1$. At least $b-h+1$ indices admit level $h$ by the inequality at $j=h-1$, and only $b-h$ have been used. Give that index the class $2^{h-1}\bmod 2^h$. On multiples of $2^b$ use the odd example with $r-b$ indices, multiplying its residues by $2^b$ and keeping its moduli odd. This works since $2^b$ is invertible modulo each odd modulus. The resulting list misses 0 and covers all positive integers below $2^bF(r-b)$. This proves Theorem~\ref{mixed}.
+
+\section{Scope of verification}
+The Lean 4.35.0 theorems \code{OddRun.odd} and \code{OddRun.mixed} handle arbitrary starts in the natural numbers. Translating by a multiple of the common period gives the integer version. The theorem \code{OddRun.sharp} constructs the binary levels and odd tail. The assignment to individual ceilings is the elementary argument above. A system covering every integer falls outside both theorems.
+
+OpenAI Codex generated the arguments, exposition and Lean proofs.
+\href{https://scottleibrand.github.io/squarefree-remainders/odd-gaps/}{Sources and verification instructions}.
+
+\begin{thebibliography}{9}\small
+\bibitem{cv} R. B. Crittenden and C. L. Vanden Eynden, \href{https://doi.org/10.1090/S0002-9939-1970-0258719-2}{Any $n$ arithmetic progressions covering the first $2^n$ integers cover all integers} (1970).
+\bibitem{sim} R. J. Simpson, \href{https://doi.org/10.1017/S1446788700000975}{On a conjecture of Crittenden and Vanden Eynden concerning coverings by arithmetic progressions}.
+\end{thebibliography}
+\end{document}

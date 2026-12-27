@@ -1,0 +1,23 @@
+small range, leaves and direct checks (counts, minimum left, maximum later hits)
+1 1 []
+2 1 []
+3 8 []
+4 12 [((1, 1, 2), 1, 0), ((1, 2, 1), 1, 0), ((1, 3), 1, 0)]
+5 14 []
+6 11 []
+7 39 [((1, 2, 3), 9, 3), ((1, 2, 4), 6, 0), ((1, 3, 3), 5, 0)]
+8 45 []
+9 57 []
+10 75 []
+11 97 []
+12 139 []
+13 217 []
+14 355 []
+15 595 []
+16 963 []
+17 1501 []
+18 2261 []
+middle range, last prime needed for each r from 19 to 64
+23 23 23 23 29 29 29 29 29 29 31 31 37 37 37 37 37 37 41 41 41 41 43 43 47 47 47 47 53 53 53 53 53 53 59 59 59 59 59 59 61 61 67 67 67 67
+tail inequalities verified from 65 onwards, step six
+sharp examples through 20, including the endpoints

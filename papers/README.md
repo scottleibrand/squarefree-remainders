@@ -84,6 +84,10 @@ A finite cover requires at least 1,601 additional Wieferich primes under Dorais�
 
 ## Squarefree patterns and coverings
 
+### [Sharp bounds for consecutive integers covered by residue classes with odd or mixed moduli](odd-gaps/README.md)
+
+Ten residue classes with odd moduli can cover 242 consecutive integers without covering all integers. They cannot cover 243. We give the exact maximum for any number of classes and for individual upper bounds on the powers of two dividing their moduli. Repeated moduli are allowed. At least one integer must be missed. The matching examples optimize over the permitted moduli. For a fixed list of moduli the bound can be strict.
+
 ### [How many prime-square hits must a sieve remember?](prime-square-retention/README.md) · [Zenodo DOI 10.5281/zenodo.25665990](https://doi.org/10.5281/zenodo.25665990)
 
 At half-loss tolerance and X = M³, one shift is asymptotically extremal for equal weights on distinct shifts. Arbitrary weights increase the worst exception count by a factor of order log log M. The retained primes have product at most M and may depend on the input. The list is prescribed in advance.

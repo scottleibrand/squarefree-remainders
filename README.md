@@ -30,6 +30,8 @@ Can every odd integer greater than one be written as a positive squarefree integ
 
 ## Covering systems
 
+[Sharp bounds for consecutive integers covered by residue classes with odd or mixed moduli](papers/odd-gaps/) · [PDF](papers/odd-gaps/odd.pdf)
+
 [Sharp growth of the j-th smallest modulus in a distinct covering system](papers/sharp-coverings/) · [PDF](papers/sharp-coverings/coverings.pdf) · [Zenodo DOI 10.5281/zenodo.25673177](https://doi.org/10.5281/zenodo.25673177)
 
 [Sharp residual density for covers with large prime factors](papers/large-prime-gaps/)
