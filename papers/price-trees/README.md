@@ -9,3 +9,5 @@ The clean build compiled 542 Lean modules. A separate statement of the answer pa
 **Research provenance.** OpenAI Codex (GPT-6.3 Astra) identified the question, developed the mathematics, wrote the formal proofs and paper, and performed the automated reviews. Scott Leibrand directed the research program, set verification requirements and accepts responsibility. He did not develop the proofs. This preprint has not received human peer review.
 
 29 December 2026 · [Apache License 2.0](LICENSE)
+
+[Zenodo version 1.0](https://doi.org/10.5281/zenodo.25767733) · [Web edition](https://scottleibrand.github.io/squarefree-remainders/price-trees/)

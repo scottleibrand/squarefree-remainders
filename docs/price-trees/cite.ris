@@ -1,0 +1,11 @@
+TY  - UNPB
+TI  - Maximizing price trees for equal subset sums have no repeated prices
+AU  - Leibrand, Scott
+PY  - 2026
+DA  - 2026/12/29
+UR  - https://doi.org/10.5281/zenodo.25767733
+DO  - 10.5281/zenodo.25767733
+N1  - Preprint, version 1.0
+AB  - Yoon asked whether a finite family of unordered tree types can attain the optimum for equal subset sums. Every maximizing stationary law gives probability zero to every preassigned countable family, even under arbitrary relabelling of vertices.
+L1  - https://scottleibrand.github.io/squarefree-remainders/price-trees/price-trees.pdf
+ER  -

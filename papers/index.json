@@ -2129,5 +2129,69 @@
       "snapshot": "942875aac8bd835c6ff9437b07c7a6c800b74339",
       "hexagon_url": "https://hexagonmath.org/2612.11190v1"
     }
+  },
+  {
+    "id": "price-trees",
+    "title": "Maximizing price trees for equal subset sums have no repeated prices",
+    "summary": "Yoon asked whether a finite family of unordered tree types can attain the optimum for equal subset sums. Every maximizing stationary law gives probability zero to every preassigned countable family, even under arbitrary relabelling of vertices.",
+    "research_credit": "OpenAI Codex (GPT-6.3 Astra) developed the mathematics, proofs and manuscript. Scott Leibrand directed the research and accepts responsibility. No human peer review has taken place.",
+    "scope": "Almost surely every vertex has a distinct price. The proof leaves open the uniqueness of the maximizing law and the cost of approximation. The archive includes 542 Lean modules and the explicit answer checked by Nanoda.",
+    "keywords": [
+      "equal subset sums",
+      "Yoon",
+      "concentration of divisors",
+      "stationary laws",
+      "Lean"
+    ],
+    "date": "2026-12-29",
+    "license": "Apache-2.0",
+    "lean": "4.35.0",
+    "mathlib": "v4.35.0",
+    "instructions": "price-trees/BUILD.md",
+    "sources": [
+      "price-trees/Question.lean",
+      "price-trees/check_question.py"
+    ],
+    "declarations": [
+      "Question.answer"
+    ],
+    "related": [],
+    "url": "https://scottleibrand.github.io/squarefree-remainders/price-trees/",
+    "version": "1.0",
+    "pdf": "price-trees/paper.pdf",
+    "tex": "price-trees/paper.tex",
+    "archive": "site/price-trees-sources.zip",
+    "references": [
+      {
+        "doi": "10.5281/zenodo.25510714",
+        "authors": [
+          "Hoonseok Yoon"
+        ],
+        "title": "The concentration of divisors I. Equal subset sums, separation thresholds, and the Erdős–Hooley exponent",
+        "venue": "Paper I, Section 7.9, version 1.0, 22 December 2026"
+      },
+      {
+        "doi": "10.1007/s00222-022-01177-y",
+        "authors": [
+          "Kevin Ford",
+          "Ben Green",
+          "Dimitris Koukoulopoulos"
+        ],
+        "title": "Equal sums in random sets and the concentration of divisors",
+        "venue": "Inventiones mathematicae 232 (2023), 1027–1160"
+      }
+    ],
+    "doi": "10.5281/zenodo.25767733",
+    "doi_url": "https://doi.org/10.5281/zenodo.25767733",
+    "concept_doi": "10.5281/zenodo.25767732",
+    "citation": {
+      "title": "Maximizing price trees for equal subset sums have no repeated prices",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-29"
+    },
+    "pdf_url": "https://scottleibrand.github.io/squarefree-remainders/price-trees/price-trees.pdf",
+    "archive_url": "https://scottleibrand.github.io/squarefree-remainders/price-trees/price-trees-sources.zip"
   }
 ]
