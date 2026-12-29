@@ -10,6 +10,7 @@ GH = 'https://github.com/scottleibrand/squarefree-remainders'
 SNAP = '94caf5269f15fbc85d3edae981dc1185a9cc13fd'
 groups = {
     'Erdős problem 11 and powers of two': 'search upper-bounds window-costs horizon law spacing towell windows transfer omissions classes cost orders issue11 model',
+    'Concentration of divisors': 'hooley',
     'Squarefree correlations and sieve methods': 'uniform progressions tuples property-q coverings retention squarefree-digits',
     'Distinct and shifted-prime coverings': 'sharp grid273 smooth chen odd-gaps',
     'Discrete geometry and scheduling': 'rulers radar aachen',
@@ -97,7 +98,8 @@ for topic, keys in groups.items():
         for field, name in [('doi_url','Zenodo'),('release','Release')]:
             if e.get(field):
                 links.append(link(e[field], 'Zenodo DOI ' + e['doi'] if field == 'doi_url' else name))
-        body = '<p class="links">'+' · '.join(links)+'</p><h2>Scope</h2><p>'+esc(e['scope'])+'</p>'
+        body = '<p>' + esc(e['research_credit']) + '</p>' if e.get('research_credit') else ''
+        body += '<p class="links">'+' · '.join(links)+'</p><h2>Scope</h2><p>'+esc(e['scope'])+'</p>'
         if key == 'chen':
             body += '<h2>References</h2><ul>' + ''.join(
                 '<li>' + esc(', '.join(ref['authors'])) + '. ' +

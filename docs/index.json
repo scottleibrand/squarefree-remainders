@@ -1601,5 +1601,40 @@
     "date": "2026-12-27",
     "license": "Apache-2.0",
     "lean": "4.35.0"
+  },
+  {
+    "id": "hooley",
+    "title": "The second moment of the Erdős–Hooley Delta-function",
+    "summary": "For each integer, move a window of fixed width w along the logarithms of its divisors. The sum of the squared maximum counts through x is asymptotic to c w² x log x. The same positive constant c works for every fixed w > 0.",
+    "research_credit": "OpenAI Codex (GPT-6.3 Astra) identified the problem, did all the mathematics, wrote the Lean proofs and conducted the automated checks. Scott Leibrand directed the exploratory research program. No human peer review has taken place.",
+    "scope": "The cutoff x is real. The window is open on the left and closed on the right. The limit holds separately for each fixed width. The proof gives no rate for widths varying with x.",
+    "keywords": [
+      "Erdős–Hooley",
+      "Hooley Delta function",
+      "divisor concentration",
+      "second moment",
+      "short intervals",
+      "divisor sums",
+      "analytic number theory",
+      "Fourier transform"
+    ],
+    "date": "2026-12-29",
+    "license": "Apache-2.0",
+    "lean": "4.35.0",
+    "mathlib": "v4.35.0",
+    "instructions": "hooley/README.md",
+    "sources": [
+      "hooley/lean/Statement.lean",
+      "hooley/lean/Hooley.lean",
+      "hooley/replay.py",
+      "hooley/replay.txt"
+    ],
+    "declarations": [
+      "Hooley.statement",
+      "Hooley.second_moment",
+      "Hooley.with_bands"
+    ],
+    "related": [],
+    "url": "https://scottleibrand.github.io/squarefree-remainders/hooley/"
   }
 ]
