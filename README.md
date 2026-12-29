@@ -21,7 +21,7 @@ Can every odd integer greater than one be written as a positive squarefree integ
 
 ## Concentration of divisors
 
-[The second moment of the Erdős–Hooley delta function](papers/hooley/) · [Paper](papers/hooley/paper/hooley.pdf) · [Formal theorem](papers/hooley/lean/Statement.lean) · [Lean replay](papers/hooley/replay.txt)
+[The second moment of the Erdős–Hooley delta function](papers/hooley/) · [Paper](papers/hooley/paper/hooley.pdf) · [Formal theorem](papers/hooley/lean/Statement.lean) · [Lean replay](papers/hooley/replay.txt) · [DOI 10.5281/zenodo.25751587](https://doi.org/10.5281/zenodo.25751587)
 
 For any fixed logarithmic width w > 0, the sum of squared maximum divisor counts through x is asymptotic to c w² x log x, with the same c > 0.37672738274 at every width. The paper identifies c through the maximum of a random subset-sum density.
 

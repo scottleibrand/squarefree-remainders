@@ -40,7 +40,11 @@ def citation_tags(entry):
         return ''
     c = entry['citation']
     fields = [('title', c['title']), ('publication_date', c['date'].replace('-', '/')),
-              ('doi', entry['doi']), ('abstract_html_url', entry['url'])]
+              ('abstract_html_url', entry['url'])]
+    if entry.get('doi'):
+        fields.insert(2, ('doi', entry['doi']))
+    if entry.get('pdf_url'):
+        fields.append(('pdf_url', entry['pdf_url']))
     fields.extend(('author', name) for name in c['authors'])
     for ref in entry.get('references', []):
         fields.append(('reference', ', '.join(ref['authors']) + '. ' + ref['title']
