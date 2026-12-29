@@ -1,4 +1,5 @@
 import ProfileProduct
+import ProfileFinite
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 
 /-! A small bias removes the real zeros of each fair bit. Its cost
@@ -39,21 +40,21 @@ lemma biased_slit {δ : ℝ} (hδ : 0 < δ) (hd : δ ≤ 1) (t : ℝ) :
     Complex.one_re,Complex.sub_im,Complex.one_im,Complex.ofReal_im,sub_zero,zero_mul]
   exact add_pos_of_pos_of_nonneg hδ (mul_nonneg (sub_nonneg.mpr hd) br)
 
-def biasedProduct (δ : ℝ) (x n : ℕ) (u : ℝ) : ℂ :=
-  ∏ p ∈ n.primeFactors, biased δ (↑(u*ratio x p:ℝ))
+def biasedProduct (δ : ℝ) (a : Pieces) (u : ℝ) : ℂ :=
+  ∏ p ∈ a.indices, biased δ (↑(u*a.size p:ℝ))
 
-lemma biased_error {x n : ℕ} (h : Valid x n) {δ : ℝ} (hδ : 0 < δ) (hd : δ ≤ 1) (u : ℝ) :
-    ‖simple x n u - biasedProduct δ x n u‖ ≤ δ * |2*π*u| := by
+lemma biased_error (a : Pieces) {δ : ℝ} (hδ : 0 < δ) (hd : δ ≤ 1) (u : ℝ) :
+    ‖a.spectrum u - biasedProduct δ a u‖ ≤ δ * |2*π*u| := by
   refine (prod_diff _ _ _ (fun _ _ => bit_norm _ _) (fun _ _ => biased_unit hδ hd _ _)).trans ?_
   refine le_trans ?_ (mul_le_of_le_one_right
-    (show 0 ≤ δ * |2*π*u| by positivity) (first h))
+    (show 0 ≤ δ * |2*π*u| by positivity) a.cap)
   rw [mul_sum]
   refine sum_le_sum fun p hp => ?_
-  rw [biased_at, show bit u (ratio x p) - (δ + (1-(δ:ℂ))*bit u (ratio x p)) =
-    δ * (bit u (ratio x p)-1) by ring,norm_mul,Complex.norm_real,
+  rw [biased_at, show bit u (a.size p) - (δ + (1-(δ:ℂ))*bit u (a.size p)) =
+    δ * (bit u (a.size p)-1) by ring,norm_mul,Complex.norm_real,
     Real.norm_of_nonneg hδ.le,mul_assoc]
-  have hb := bit_cost u (ratio x p)
-  rw [abs_of_nonneg (ratio_mem h hp).1] at hb
+  have hb := bit_cost u (a.size p)
+  rw [abs_of_nonneg (a.unit p hp).1] at hb
   exact mul_le_mul_of_nonneg_left hb hδ.le
 
 private def clogBit (δ : ℝ) (z : ℂ) := Complex.log (biased δ z)

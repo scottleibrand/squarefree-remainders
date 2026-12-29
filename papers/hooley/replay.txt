@@ -1,4 +1,6 @@
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Checked ActualMax.lean
+'DeltaLimit.delta_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checked BandConstants.lean
 'DeltaLimit.Width.complete_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checked BandDecay.lean
@@ -8,6 +10,37 @@ Checked BandMoments.lean
 Checked BandWindow.lean
 'DeltaLimit.Width.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checked Bits.lean
+Checked CenterCount.lean
+'CenterWindow.delta_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenterWindow.center_lcm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenterWindow.center_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked CenterDecimal.lean
+'CenterWindow.decimal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked CenterGcd.lean
+'CenterWindow.reciprocal_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenterWindow.lcm_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked CenterLimit.lean
+'CenterWindow.center_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenterWindow.center_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenterWindow.center_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked CenterLower.lean
+'CenterWindow.sampled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenterWindow.with_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenterWindow.improved' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked CenterPrimes.lean
+'CenterWindow.large_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenterWindow.layer_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenterWindow.layer_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked CenterSeparate.lean
+'CenterWindow.missed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenterWindow.at_most_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenterWindow.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked CenterShare.lean
+'CenterWindow.prime_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenterWindow.gain_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked CenterTotient.lean
+'CenterWindow.totient_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenterWindow.harmonic_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checked Coupling.lean
 Checked DeltaCosine.lean
 'DeltaOrder.cosineBound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -39,7 +72,14 @@ Checked DeltaPole.lean
 'DeltaOrder.zeta_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checked DeltaReciprocal.lean
 'DeltaOrder.reciprocal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked DivisorAsymptotic.lean
 Checked Divisors.lean
+Checked FairComplex.lean
+'DeltaLimit.Fair.complex_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked FairDensity.lean
+'DeltaLimit.Fair.subset_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked FairLaw.lean
+'DeltaLimit.Fair.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checked FiniteBand.lean
 Checked FiniteLower.lean
 'DeltaOrder.window_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -51,9 +91,13 @@ Checked FullWidth.lean
 'DeltaLimit.constant_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DeltaLimit.fromBands' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checked Height.lean
+Checked Higher.lean
 Checked Hooley.lean
 'Hooley.with_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Hooley.second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked HooleyDistribution.lean
+'Hooley.subset_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hooley.distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checked Inversion.lean
 Checked Kernel.lean
 Checked Leading.lean
@@ -72,6 +116,7 @@ Checked LogSum.lean
 Checked LogTransfer.lean
 'PrimeLogs.compare_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PrimeLogs.Mean.mangoldt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked MainTerm.lean
 Checked MarkCompare.lean
 'PrimeLogs.charge_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PrimeLogs.expansion_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -85,6 +130,7 @@ Checked MarkExpansion.lean
 'PrimeLogs.charge_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PrimeLogs.actual_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PrimeLogs.charge_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked MertensOne.lean
 Checked Moments.lean
 Checked Pairs.lean
 Checked PowerExcess.lean
@@ -111,6 +157,7 @@ Checked PrimeMoments.lean
 'DeltaLimit.primeMoment_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DeltaLimit.primeMoment_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checked ProfileApprox.lean
+'DivisorProfile.pieces_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DivisorProfile.profile_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checked ProfileBand.lean
 Checked ProfileBias.lean
@@ -121,8 +168,27 @@ Checked ProfileClosed.lean
 'DeltaLimit.bandConvergence' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checked ProfileConvergence.lean
 'DivisorProfile.band_of_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked ProfileFinite.lean
+'DivisorProfile.Pieces.state_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked ProfileHeight.lean
+'DivisorProfile.height_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked ProfileIdentification.lean
+'DivisorProfile.identify_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked ProfileInfinite.lean
+'DivisorProfile.summable_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorProfile.measurable_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked ProfileLaw.lean
+'DivisorProfile.continuous_to_law' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checked ProfileMean.lean
 'DivisorProfile.by_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked ProfileObservable.lean
+'DivisorProfile.peakTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorProfile.pairTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorProfile.BandTest.approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked ProfilePair.lean
+'DivisorProfile.band_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorProfile.pair_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorProfile.global_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checked ProfilePeak.lean
 'DivisorProfile.peak_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DivisorProfile.peak_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -134,16 +200,49 @@ Checked ProfileState.lean
 'DivisorProfile.point_val' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checked ProfileStone.lean
 'DivisorProfile.continuous_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked ProfileSupport.lean
+'DivisorProfile.shared_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked ProfileTail.lean
+'DivisorProfile.peak_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked ProfileTests.lean
+'DivisorProfile.dense_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked ProfileTransfer.lean
+'DivisorProfile.BandTest.integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorProfile.BandTest.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checked Reduction.lean
 Checked Separation.lean
 Checked Spectra.lean
+Checked SquareLift.lean
 Checked SquareMobius.lean
 'DivisorMean.sqMu_mult' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DivisorMean.sqMu_prime_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checked Statement.lean
+Checked StickBandBase.lean
+'StickFour.moment_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StickFour.bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StickFour.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked StickCoefficient.lean
+'StickFour.profile_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StickFour.profile_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StickFour.identification' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checked StickFixed.lean
 'PrimeLogs.constant_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PrimeLogs.constant_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked StickIdentify.lean
+'StickFour.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StickFour.prime_to_sticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StickFour.full_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked StickLaw.lean
+'StickFour.beta_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StickFour.law_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StickFour.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked StickMoment.lean
+'StickFour.partial_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StickFour.moments_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked StickProfile.lean
+'StickFour.power_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StickFour.power_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StickFour.mark_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checked TauIdentity.lean
 'DivisorMean.sqMu_convolve' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DivisorMean.four_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -166,6 +265,11 @@ Checked TauTotal.lean
 'DeltaLimit.total_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DeltaLimit.total_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checked Tent.lean
+Checked TentInversion.lean
+'DeltaLimit.Tent.inverse_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked TentLaw.lean
+'DeltaLimit.Tent.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked TentTest.lean
 Checked Transfer.lean
 Checked Windows.lean
-Passed 70 modules in a fresh directory. Only the standard axioms occurred.
+Passed 109 modules in a fresh directory. Only the standard axioms occurred.

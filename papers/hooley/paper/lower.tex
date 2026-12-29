@@ -1,0 +1,52 @@
+\section{A lower bound from two disjoint contributions}\label{sec:lower}
+
+We now prove \eqref{eq:center-lower}. A single window near $\sqrt x$
+already gives $c\ge 3/\pi^2$. For some integers this window is empty
+because a large prime forces every divisor to be very small or very
+large. On these integers we can move the window and recover
+a contribution proportional to $c$ itself.
+
+Write $x=\ee^{2t}$, fix $w>2$ and put $y=\ee^{t-w}$, $z=\ee^t$.
+For $J=(y,z]$, set $D_J(n)=\#\{d\mid n:d\in J\}$.
+Counting ordered pairs and using
+$\gcd(d,e)=\sum_{a\mid d,\,a\mid e}\phi(a)$, with $\phi$ Euler's totient, gives
+\[
+ \sum_{n\le x}D_J(n)^2
+  =\sum_{d,e\in J}\left\lfloor\frac{x\gcd(d,e)}{de}\right\rfloor
+  \ge x\sum_{a\le y}\frac{\phi(a)}{a^2}
+           \left(\sum_{y/a<m\le z/a}\frac1m\right)^2-x .
+\]
+The rounding costs at most $z^2=x$. For $a\le y$ the inner sum is
+at least $w-2$ by integral comparison. Also
+\[
+ \log y-1\le\sum_{n\le y}\frac1n
+  =\sum_{a\le y}\frac{\phi(a)}{a^2}\sum_{m\le y/a}\frac1{m^2}
+  \le \zeta(2)\sum_{a\le y}\frac{\phi(a)}{a^2}.
+\]
+Thus this window contributes at least
+$\{3(w-2)^2/\pi^2+o(1)\}x\log x$ as $t\to\infty$.
+
+For $n=pm\le x$ with $p>\ee^{t+w}$ prime, $m<y$ and $p>z$.
+Every divisor of $n$ either divides $m$ or is a multiple of $p$.
+Hence $D_J(n)=0$, yet $\Delta_w(n)\ge\Delta_w(m)$, and $p$ is unique.
+Fix $0<r<c$ and choose $v>0$ large enough that
+$\sum_{m\le X}\Delta_w(m)^2\ge rw^2X\log X$ for $X\ge\ee^v$.
+Put $a=t+w$ and $b=2t-v$. Once $b>a$, sum over
+$a<\log p\le b$ with $X=x/p\ge\ee^v$. Since
+$\log(x/p)/\log x\ge1-(\log p)/b$, the contribution is at least
+\[
+  rw^2 x\log x\sum_{a<\log p\le b}
+         \frac{\log p}p\left(\frac1{\log p}-\frac1b\right).
+\]
+By Mertens' estimate $\sum_{\log p\le u}(\log p)/p=u+O(1)$,
+the last sum equals
+\[
+ \int_a^b \frac{u-a+O(1)}{u^2}\dx u
+    =\log(b/a)-1+a/b+O(1/a)\ \longrightarrow\ \log 2-\tfrac12 .
+\]
+Adding the disjoint contributions and taking $t\to\infty$ gives
+$cw^2\ge 3(w-2)^2/\pi^2+rw^2(\log 2-1/2)$.
+Now let $w\to\infty$ and then $r\uparrow c$.
+This proves \eqref{eq:center-lower} and completes Theorem~\ref{thm:main}.
+Here we used the same $c$ for all fixed widths. We took the limit in $x$
+before varying $w$.

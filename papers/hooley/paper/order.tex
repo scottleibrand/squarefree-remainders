@@ -1,0 +1,148 @@
+\section{A bound for two frequencies}\label{sec:order}
+
+We first work with integer $x\ge2$. For $r\ge1$ let $d_r$ count ordered
+factorizations into $r$ positive factors. The elementary estimate
+\begin{equation}\label{eq:dr}
+   \sum_{n\le x}d_r(n)\sim \frac{xL^{r-1}}{(r-1)!}
+\end{equation}
+follows by induction. Indeed, partial summation gives
+$\sum_{n\le x}d_r(n)/n\sim L^r/r!$, and replacing $\lfloor x/n\rfloor$
+by $x/n$ in the sum for $d_{r+1}$ costs at most $\sum_{n\le x}d_r(n)$.
+The identity
+\[
+   \sum_{a\ge0}(a+1)^2 z^a=\frac{1-z^2}{(1-z)^4}
+\]
+gives $t(n)=\sum_{k^2\mid n}\mu(k)d_4(n/k^2)$, where $\mu$ is the
+M\"obius function. After division by $xL^3$ the $k$-th contribution to
+$A(x)$ is $O(k^{-2})$, by \eqref{eq:dr}. Dominated convergence gives
+\begin{equation}\label{eq:total}
+   A(x)\sim \frac{x L^3}{6\zeta(2)}=\frac{x L^3}{\pi^2}.
+\end{equation}
+
+\begin{proposition}\label{prop:pair}
+For every $B>0$, uniformly for $|u|,|v|\le BL$,
+\begin{equation}\label{eq:pair}
+   \Ex |\ph(u)\ph(v)|\ll_B K(u,v),\qquad
+   K(u,v)=\frac{1}{(1+|u|)(1+|v|)(1+\big||u|-|v|\big|)^{1/8}} .
+\end{equation}
+In particular, $K$ is integrable on $\R^2$.
+\end{proposition}
+
+We record the two arithmetic estimates needed for the proof.
+\begin{lemma}\label{lem:mean}
+If $f$ is nonnegative and multiplicative with $f(p^a)\le(a+1)^2$ at
+every prime power, then
+\begin{equation}\label{eq:mean}
+   \sum_{n\le x}f(n)\ll\frac{x}{L}
+       \exp\left(\sum_{p\le x}\frac{f(p)}p\right)
+\end{equation}
+with an absolute implied constant.
+\end{lemma}
+\begin{proof}
+Expanding the Euler product for $p\le x$ bounds
+$\sum_{m\le x} f(m)/m$ by the exponential in \eqref{eq:mean} times
+an absolute constant, since each higher-power tail is at most $36/p^2$.
+Write $\log n=\sum_{p^a\parallel n}a\log p$, split off the full prime
+power, and then drop the coprimality condition on the remaining factor.
+This gives
+\[
+ \sum_{n\le x}f(n)\log n
+ \le\sum_{m\le x} f(m)\sum_{a\ge1}a(a+1)^2
+       \sum_{p^a\le x/m}\log p
+ \ll x\sum_{m\le x}\frac{f(m)}m .
+\]
+Here $p^a\ge 2^{a-1}p$ and Chebyshev's estimate bounds
+$\sum_{p\le y}\log p$ by $O(y)$. Finally $\log x\le \log n+x/n$.
+\end{proof}
+
+\begin{lemma}\label{lem:cos}
+For $B>0$ and $|s|\le 2BL$,
+\begin{equation}\label{eq:cos}
+   C(s):=\sum_{p\le x}\frac{\cos(2\pi s\log p/L)}p
+    =\log L-\log(1+|s|)+O_B(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The function $(z-1)\zeta(z)$, extended by $1$ at $z=1$, is continuous
+and nonvanishing on each compact subset of $\Rea z\ge1$ by the classical
+zero-free line theorem. Consequently, for $0<a\le4$ and $|b|\le4\pi B$,
+\[
+ \sum_p\frac{\ee^{-a\log p}\cos(b\log p)}p
+  =\log|\zeta(1+a+\ip b)|+O(1)
+  =-\log(a+|b|)+O_B(1).
+\]
+The first error is bounded by the absolutely summable prime-power terms
+of the logarithmic Euler product. To cut off the sum at $p=x$ use
+\[
+  |\one_{[0,1]}(r)-\ee^{-r}|\le4(\ee^{-r}-\ee^{-2r})
+   \qquad (r\ge0).
+\]
+With $r=\log p/L$, the sum of the right side against $1/p$ is $O(1)$
+by the preceding formula at $b=0$ with $a=1/L$ and $2/L$. Taking
+$b=2\pi s/L$ now proves \eqref{eq:cos}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:pair}]
+By conjugation take $u,v\ge0$. For fixed $x,u,v$ the function
+$f(n)=t(n)|\ph(u)\ph(v)|$ is multiplicative, since divisor sums
+factor over relatively prime arguments. It satisfies the hypothesis
+of Lemma~\ref{lem:mean}. At $p$ put
+$\alpha=2\pi u\log p/L$, $\beta=2\pi v\log p/L$,
+$a=|1+\ee^{\ip\alpha}|$ and $b=|1+\ee^{\ip\beta}|$. Then
+\begin{align}
+ f(p)=ab
+   &=2+\cos\alpha+\cos\beta-\tfrac12(a-b)^2 \notag\\
+   &\le 2+\cos\alpha+\cos\beta
+              -\tfrac18(\cos\alpha-\cos\beta)^2 .\label{eq:keep}
+\end{align}
+Indeed $2|\cos\alpha-\cos\beta|=|a-b|(a+b)\le4|a-b|$.
+The last square, summed with weight $1/p$, is exactly
+\begin{align*}
+   C(0)+\tfrac12(C(2u)+C(2v))-C(u-v)-C(u+v)
+   &=\log(1+|u-v|)\\
+   &\quad+\log\frac{1+u+v}{\sqrt{(1+2u)(1+2v)}}+O_B(1).
+\end{align*}
+The second logarithm is nonnegative. Thus the prime sum in
+\eqref{eq:mean} is at most $4\log L+\log K(u,v)+O_B(1)$.
+Now \eqref{eq:mean} and \eqref{eq:total} prove \eqref{eq:pair}.
+
+For integrability restrict by symmetry to $u\ge v\ge0$ and put $q=u-v$.
+The integral with respect to $v$ of $((1+v)(1+v+q))^{-1}$ equals
+$\log(1+q)/q$, extended by continuity at $0$. Multiplication by
+$(1+q)^{-1/8}$ makes the remaining integral finite.
+\end{proof}
+
+Discarding the square in \eqref{eq:keep} leaves the nonintegrable
+majorant $((1+|u|)(1+|v|))^{-1}$. The saving is allowed to vanish
+on the diagonal. The gain away from it is enough for integrability.
+
+\paragraph{The order of magnitude.}
+For a fixed $B>0$ let $J_B(\xi)=(1-|\xi|/B)_+$ and let $k_B$ be its
+inverse Fourier transform, $B(\sin(\pi Bt)/(\pi Bt))^2$ at $t$, with
+the continuous value at zero. It is nonnegative, has integral one,
+and $k_B(t)=B k_1(Bt)$. Put
+\begin{equation}\label{eq:smooth}
+ S_B(t)=\frac{L}{\tau(n)}\sum_{d\mid n} k_B(t-\log d)
+   =\Rea\int_{-BL}^{BL}\ee^{2\pi\ip ut/L}
+                 J_B(u/L)\ph(u)\dx u .
+\end{equation}
+Here and below we suppress $n,x$ on the left. Given $0<\delta<1$,
+choose $B$ large enough that $\int_{-\delta}^\delta k_B(t)\dx t\ge1-\delta$.
+For each interval $(a,a+w]$ every point of it contributes at least
+this fraction of its mass to the integral over $(a-\delta,a+w+\delta]$.
+Consequently
+\begin{equation}\label{eq:sup}
+ (1-\delta)M_w\le(w+2\delta)\sup_t S_B(t)
+      \le(w+2\delta)\int_{-BL}^{BL}|\ph(u)|\dx u .
+\end{equation}
+Fix $\delta=1/2$. Squaring and applying Proposition~\ref{prop:pair}
+yields $\Ex M_w^2\ll_w1$.
+
+Conversely, integrate the number of divisors with $\log d\in(y-w,y]$
+over $0\le y<L+w$. Each divisor contributes exactly $w$ on
+$[\log d,\log d+w)$. Thus
+\begin{equation}\label{eq:lower}
+  w\tau(n)\le (L+w)\Delta_w(n),\qquad M_w\ge wL/(L+w).
+\end{equation}
+Together with \eqref{eq:change} and \eqref{eq:total} this proves
+$\sum_{n\le x}\Delta_w(n)^2\asymp_w x\log x$ and gives $c\ge1/\pi^2$ once the limit exists.

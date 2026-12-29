@@ -1,0 +1,398 @@
+Exported 25 audited declarations with dependencies.
+Local export SHA-256 2924525d85f285a438c776aecd2ad7ec5129f0b72d8ee0840f78cbf0b83766cb
+theorem DeltaOrder.hooley :
+  Exists
+    (fun (a : Real) =>
+    Exists
+      (fun (b : Real) =>
+      And (LT.lt (OfNat.ofNat 0) a)
+        (And (LT.lt (OfNat.ofNat 0) b)
+          (forall (x : Nat),
+          LE.le (OfNat.ofNat 2) x → Membership.mem
+            (Set.Icc (HMul.hMul a (HMul.hMul (Nat.cast x) (Real.log (Nat.cast x))))
+              (HMul.hMul b (HMul.hMul (Nat.cast x) (Real.log (Nat.cast x)))))
+            (Finset.sum (Finset.Icc (OfNat.ofNat 1) x)
+              (fun (n : Nat) =>
+              HPow.hPow
+                (iSup
+                  (fun (u : Real) =>
+                  Nat.cast
+                    (Finset.card
+                      (Finset.filter
+                        (fun (d : Nat) =>
+                        Membership.mem (Set.Ioc u (HAdd.hAdd u (OfNat.ofNat 1))) (Real.log (Nat.cast d)))
+                        (Nat.divisors n))))) (OfNat.ofNat 2))))))) :=
+  _
+
+theorem DeltaOrder.quadraticOrder :
+  forall {w : Real},
+  LT.lt (OfNat.ofNat 0) w → Exists
+    (fun (a : Real) =>
+    Exists
+      (fun (b : Real) =>
+      And (LT.lt (OfNat.ofNat 0) a)
+        (And (LT.lt (OfNat.ofNat 0) b)
+          (forall (x : Nat),
+          LE.le (OfNat.ofNat 2) x → And
+            (LE.le (HMul.hMul a (HMul.hMul (Nat.cast x) (Real.log (Nat.cast x))))
+              (Finset.sum (Finset.Icc (OfNat.ofNat 1) x)
+                (fun (n : Nat) => HPow.hPow (DeltaLimit.delta n w) (OfNat.ofNat 2))))
+            (LE.le
+              (Finset.sum (Finset.Icc (OfNat.ofNat 1) x)
+                (fun (n : Nat) => HPow.hPow (DeltaLimit.delta n w) (OfNat.ofNat 2)))
+              (HMul.hMul b (HMul.hMul (Nat.cast x) (Real.log (Nat.cast x))))))))) :=
+  _
+
+theorem DeltaOrder.rawPair (B : Real) (a._@._internal._hyg.0 : LT.lt (OfNat.ofNat 0) B) :
+  Exists
+    (fun (C : Real) =>
+    And (LE.le (OfNat.ofNat 0) C)
+      (forall (x : Nat),
+      LT.lt (OfNat.ofNat 0) (Real.log (Nat.cast x)) → (forall (u v : Real),
+      LE.le (abs (HMul.hMul u (Inv.inv (Real.log (Nat.cast x))))) B → LE.le
+          (abs (HMul.hMul v (Inv.inv (Real.log (Nat.cast x))))) B →
+      LE.le
+        (Finset.sum (Finset.Icc (OfNat.ofNat 1) x)
+          (fun (n : Nat) =>
+          HMul.hMul
+            (DeltaLimit.weight
+              (fun (x._@.Mathlib.Topology.Neighborhoods.3329279623._hygCtx._hyg.22 : Nat) => OfNat.ofNat 1) n)
+            (HMul.hMul (Norm.norm (DeltaLimit.phi n (Inv.inv (Real.log (Nat.cast x))) u))
+              (Norm.norm (DeltaLimit.phi n (Inv.inv (Real.log (Nat.cast x))) v)))))
+        (HMul.hMul (HMul.hMul C (HMul.hMul (Nat.cast x) (HPow.hPow (Real.log (Nat.cast x)) (OfNat.ofNat 3))))
+          (DeltaLimit.kernel (Prod.mk u v)))))) :=
+  _
+
+theorem DeltaOrder.normalizedPair :
+  forall {x : Nat → Nat},
+  (forall (i : Nat), LT.lt (OfNat.ofNat 0) (Real.log (Nat.cast (x i)))) → DeltaLimit.PairEstimate
+    (fun (x._@.Mathlib.Topology.Neighborhoods.3329279623._hygCtx._hyg.22 : Nat) => OfNat.ofNat 1) x :=
+  _
+
+theorem DivisorProfile.band_of_moments (hm : DivisorProfile.Joint) (hf : DivisorProfile.Full) :
+  DeltaLimit.BandConvergence :=
+  _
+
+theorem DeltaLimit.primeMoment_first :
+  Filter.Tendsto
+    (fun (x : Nat) =>
+    HDiv.hDiv
+      (Finset.sum (Finset.Icc (OfNat.ofNat 1) x)
+        (fun (n : Nat) =>
+        HMul.hMul
+          (DeltaLimit.weight
+            (fun (x._@.Mathlib.Topology.Neighborhoods.3329279623._hygCtx._hyg.22 : Nat) => OfNat.ofNat 1) n)
+          (DeltaLimit.primeMoment n x (OfNat.ofNat 1))))
+      (DeltaLimit.total (fun (x._@.Mathlib.Topology.Neighborhoods.3329279623._hygCtx._hyg.22 : Nat) => OfNat.ofNat 1)
+        x)) Filter.atTop (nhds (OfNat.ofNat 1)) :=
+  _
+
+theorem DeltaLimit.primeMoment_value (J : List Nat)
+  (hJ : (forall (i : Nat), Membership.mem J i → LE.le (OfNat.ofNat 1) i)) :
+  Filter.Tendsto
+    (fun (x : Nat) =>
+    HDiv.hDiv
+      (Finset.sum (Finset.Icc (OfNat.ofNat 1) x)
+        (fun (n : Nat) =>
+        HMul.hMul
+          (DeltaLimit.weight
+            (fun (x._@.Mathlib.Topology.Neighborhoods.3329279623._hygCtx._hyg.22 : Nat) => OfNat.ofNat 1) n)
+          (List.prod (List.map (DeltaLimit.primeMoment n x) J))))
+      (DeltaLimit.total (fun (x._@.Mathlib.Topology.Neighborhoods.3329279623._hygCtx._hyg.22 : Nat) => OfNat.ofNat 1)
+        x)) Filter.atTop (nhds (PrimeLogs.constant J)) :=
+  _
+
+theorem DeltaLimit.bandConvergence : DeltaLimit.BandConvergence := _
+
+theorem DeltaLimit.fromBands (hc : DeltaLimit.BandConvergence) :
+  Exists
+    (fun (b : Real → Real) =>
+    Exists
+      (fun (c : Real) =>
+      And (LT.lt (OfNat.ofNat 0) c)
+        (And
+          (forall (R : Real),
+          LT.lt (OfNat.ofNat 0) R → Filter.Tendsto
+            (fun (x : Nat) =>
+            HDiv.hDiv
+              (Finset.sum (Finset.Icc (OfNat.ofNat 1) x)
+                (fun (n : Nat) =>
+                HMul.hMul
+                  (DeltaLimit.weight
+                    (fun (x._@.Mathlib.Topology.Neighborhoods.3329279623._hygCtx._hyg.22 : Nat) => OfNat.ofNat 1) n)
+                  (HPow.hPow (DeltaLimit.bandHeight R x n) (OfNat.ofNat 2))))
+              (DeltaLimit.total
+                (fun (x._@.Mathlib.Topology.Neighborhoods.3329279623._hygCtx._hyg.22 : Nat) => OfNat.ofNat 1) x))
+            Filter.atTop (nhds (b R)))
+          (And (Filter.Tendsto b Filter.atTop (nhds (HMul.hMul (HPow.hPow Real.pi (OfNat.ofNat 2)) c)))
+            (forall (w : Real),
+            LT.lt (OfNat.ofNat 0) w → Filter.Tendsto
+              (fun (x : Nat) =>
+              HDiv.hDiv
+                (Finset.sum (Finset.Icc (OfNat.ofNat 1) x)
+                  (fun (n : Nat) => HPow.hPow (DeltaLimit.delta n w) (OfNat.ofNat 2)))
+                (HMul.hMul (Nat.cast x) (Real.log (Nat.cast x)))) Filter.atTop
+              (nhds (HMul.hMul (HPow.hPow w (OfNat.ofNat 2)) c))))))) :=
+  _
+
+theorem DeltaLimit.constant_lower :
+  forall {c : Real},
+  Filter.Tendsto (DeltaLimit.Width.P (OfNat.ofNat 1)) Filter.atTop (nhds c) → LE.le
+    (HDiv.hDiv (OfNat.ofNat 1) (HPow.hPow Real.pi (OfNat.ofNat 2))) c :=
+  _
+
+theorem PrimeLogs.constant_fixed :
+  forall {J : List Nat},
+  PrimeLogs.Positive J → Eq (PrimeLogs.constant J)
+    (HMul.hMul (OfNat.ofNat 4) (PrimeLogs.splits (PrimeLogs.rate PrimeLogs.constant) (OfNat.ofNat 0) J List.nil)) :=
+  _
+
+theorem Hooley.with_bands :
+  Exists
+    (fun (b : Real → Real) =>
+    Exists
+      (fun (c : Real) =>
+      And (LT.lt (OfNat.ofNat 0) c)
+        (And
+          (forall (R : Real),
+          LT.lt (OfNat.ofNat 0) R → Filter.Tendsto
+            (fun (x : Nat) =>
+            HDiv.hDiv
+              (Finset.sum (Finset.Icc (OfNat.ofNat 1) x)
+                (fun (n : Nat) =>
+                HMul.hMul
+                  (DeltaLimit.weight
+                    (fun (x._@.Mathlib.Topology.Neighborhoods.3329279623._hygCtx._hyg.22 : Nat) => OfNat.ofNat 1) n)
+                  (HPow.hPow (DeltaLimit.bandHeight R x n) (OfNat.ofNat 2))))
+              (DeltaLimit.total
+                (fun (x._@.Mathlib.Topology.Neighborhoods.3329279623._hygCtx._hyg.22 : Nat) => OfNat.ofNat 1) x))
+            Filter.atTop (nhds (b R)))
+          (And (Filter.Tendsto b Filter.atTop (nhds (HMul.hMul (HPow.hPow Real.pi (OfNat.ofNat 2)) c)))
+            (forall (w : Real),
+            LT.lt (OfNat.ofNat 0) w → Filter.Tendsto
+              (fun (x : Nat) =>
+              HDiv.hDiv
+                (Finset.sum (Finset.Icc (OfNat.ofNat 1) x)
+                  (fun (n : Nat) => HPow.hPow (DeltaLimit.delta n w) (OfNat.ofNat 2)))
+                (HMul.hMul (Nat.cast x) (Real.log (Nat.cast x)))) Filter.atTop
+              (nhds (HMul.hMul (HPow.hPow w (OfNat.ofNat 2)) c))))))) :=
+  _
+
+theorem Hooley.second_moment : Hooley.statement := _
+
+theorem CenterWindow.center_lower :
+  forall {c : Real},
+  CenterWindow.HasConstant c → LE.le (HDiv.hDiv (OfNat.ofNat 3) (HPow.hPow Real.pi (OfNat.ofNat 2))) c :=
+  _
+
+theorem CenterWindow.improved :
+  forall {c : Real},
+  CenterWindow.HasConstant c → LE.le
+    (HDiv.hDiv (OfNat.ofNat 3)
+      (HMul.hMul (HPow.hPow Real.pi (OfNat.ofNat 2))
+        (HSub.hSub (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2)) (Real.log (OfNat.ofNat 2))))) c :=
+  _
+
+theorem CenterWindow.decimal_bound :
+  And
+    (LT.lt (OfScientific.ofScientific 37672738274 Bool.true 11)
+      (HDiv.hDiv (OfNat.ofNat 3)
+        (HMul.hMul (HPow.hPow Real.pi (OfNat.ofNat 2))
+          (HSub.hSub (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2)) (Real.log (OfNat.ofNat 2))))))
+    (LT.lt
+      (HDiv.hDiv (OfNat.ofNat 3)
+        (HMul.hMul (HPow.hPow Real.pi (OfNat.ofNat 2))
+          (HSub.hSub (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2)) (Real.log (OfNat.ofNat 2)))))
+      (OfScientific.ofScientific 37672738275 Bool.true 11)) :=
+  _
+
+theorem DeltaLimit.delta_attained (n : Nat) (w : Real) :
+  IsGreatest
+    (Set.range
+      (fun (a : Real) =>
+      Nat.cast
+        (Finset.card
+          (Finset.filter (fun (i : Nat) => Membership.mem (Set.Ioc a (HAdd.hAdd a w)) (Real.log (Nat.cast i)))
+            (Nat.divisors n))))) (DeltaLimit.delta n w) :=
+  _
+
+theorem StickFour.identify (J : List Nat) (hJ : PrimeLogs.Positive J) :
+  Eq (StickFour.moments J) (PrimeLogs.constant J) :=
+  _
+
+theorem StickFour.profile_law : DivisorProfile.ProfileLaw StickFour.sticks StickFour.profile := _
+
+theorem StickFour.identification :
+  And
+    (Filter.Eventually
+      (fun («ω» : StickFour.Path) =>
+      MeasureTheory.Integrable (fun (u : Real) => Norm.norm (DeltaLimit.bits (StickFour.piece «ω») u))
+        MeasureTheory.MeasureSpace.volume) (MeasureTheory.ae StickFour.sticks))
+    (And
+      (MeasureTheory.Integrable
+        (fun («ω» : StickFour.Path) =>
+        HPow.hPow
+          (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+            (fun (u : Real) => Norm.norm (DeltaLimit.bits (StickFour.piece «ω») u))) (OfNat.ofNat 2))
+        StickFour.sticks)
+      (And
+        (MeasureTheory.Integrable
+          (fun («ω» : StickFour.Path) => HPow.hPow (DeltaLimit.height (StickFour.piece «ω»)) (OfNat.ofNat 2))
+          StickFour.sticks)
+        (And (LE.le (HDiv.hDiv (OfNat.ofNat 1) (HPow.hPow Real.pi (OfNat.ofNat 2))) StickFour.coefficient)
+          (forall (w : Real),
+          LT.lt (OfNat.ofNat 0) w → Filter.Tendsto
+            (fun (x : Real) =>
+            HDiv.hDiv
+              (Finset.sum (Finset.Icc (OfNat.ofNat 1) (Nat.floor x))
+                (fun (n : Nat) => HPow.hPow (DeltaLimit.delta n w) (OfNat.ofNat 2))) (HMul.hMul x (Real.log x)))
+            Filter.atTop (nhds (HMul.hMul (HPow.hPow w (OfNat.ofNat 2)) StickFour.coefficient)))))) :=
+  _
+
+theorem DivisorProfile.global_pair.{u_1} :
+  forall {«Ω» : Type u_1} [inst._@.ProfilePair.3358801756._hygCtx._hyg.3 : MeasurableSpace «Ω»]
+    {μ : MeasureTheory.Measure «Ω»}
+    [inst._@.ProfilePair.3358801756._hygCtx._hyg.8 : MeasureTheory.IsProbabilityMeasure μ]
+    {Z : «Ω» → DivisorProfile.Space} {Y : «Ω» → Real → Complex},
+  Measurable Z → DivisorProfile.ProfileLaw μ Z → DivisorProfile.Full → (forall («ω» : «Ω»),
+    DivisorProfile.Supported (Z «ω») (Y «ω»)) →
+  Measurable (fun (z : Prod «Ω» Real) => Y (Prod.fst z) (Prod.snd z)) → Exists
+    (fun (C : Real) =>
+    And (LE.le (OfNat.ofNat 0) C)
+      (DeltaLimit.Band μ (fun (p : Prod Real Real) => HMul.hMul C (DeltaLimit.kernel p))
+        (fun (z : Prod «Ω» Real) => Norm.norm (Y (Prod.fst z) (Prod.snd z))))) :=
+  _
+
+theorem DeltaLimit.Fair.subset_density :
+  forall {p : Nat → Real},
+  HasSum p (OfNat.ofNat 1) (SummationFilter.unconditional Nat) → (forall (n : Nat), LE.le (OfNat.ofNat 0) (p n)) →
+  MeasureTheory.Integrable (fun (u : Real) => Norm.norm (DeltaLimit.bits p u)) MeasureTheory.MeasureSpace.volume →
+  (let f : Real → Real := DeltaLimit.invert (DeltaLimit.bits p);
+  And (Continuous f)
+    (And (forall (z : Real), LE.le (OfNat.ofNat 0) (f z))
+      (And
+        (forall (y : Real),
+        Not (Membership.mem (Set.Icc (OfNat.ofNat 0) (OfNat.ofNat 1)) y) → Eq (f y) (OfNat.ofNat 0))
+        (And (Eq (MeasureTheory.integral MeasureTheory.MeasureSpace.volume (fun (x : Real) => f x)) (OfNat.ofNat 1))
+          (And
+            (Eq (DeltaLimit.Fair.law p)
+              (MeasureTheory.Measure.withDensity MeasureTheory.MeasureSpace.volume
+                (fun (y : Real) => ENNReal.ofReal (f y))))
+            (And (IsGreatest (Set.range f) (DeltaLimit.height p))
+              (Exists
+                (fun (y : Real) =>
+                And (Membership.mem (Set.Icc (OfNat.ofNat 0) (OfNat.ofNat 1)) y)
+                  (Eq (f y) (DeltaLimit.height p)))))))))) :=
+  _
+
+theorem DeltaLimit.Fair.complex_formula :
+  forall {p : Nat → Real},
+  HasSum p (OfNat.ofNat 1) (SummationFilter.unconditional Nat) → (forall (y : Real),
+  Eq (Complex.ofReal (DeltaLimit.invert (DeltaLimit.bits p) y))
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (u : Real) => HMul.hMul (DeltaLimit.phase y u) (DeltaLimit.bits p u)))) :=
+  _
+
+theorem Hooley.subset_sums :
+  Filter.Eventually
+    (fun («ω» : StickFour.Path) =>
+    And (HasSum (StickFour.piece «ω») (OfNat.ofNat 1) (SummationFilter.unconditional Nat))
+      (And
+        (MeasureTheory.Integrable (fun (u : Real) => Norm.norm (DeltaLimit.bits (StickFour.piece «ω») u))
+          MeasureTheory.MeasureSpace.volume)
+        (And (Continuous (Hooley.densityAt «ω»))
+          (And (forall (y : Real), LE.le (OfNat.ofNat 0) (Hooley.densityAt «ω» y))
+            (And
+              (forall (y : Real),
+              Not (Membership.mem (Set.Icc (OfNat.ofNat 0) (OfNat.ofNat 1)) y) → Eq (Hooley.densityAt «ω» y)
+                (OfNat.ofNat 0))
+              (And
+                (Eq
+                  (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+                    (fun (y : Real) => Hooley.densityAt «ω» y)) (OfNat.ofNat 1))
+                (And
+                  (Eq (DeltaLimit.Fair.law (StickFour.piece «ω»))
+                    (MeasureTheory.Measure.withDensity MeasureTheory.MeasureSpace.volume
+                      (fun (y : Real) => ENNReal.ofReal (Hooley.densityAt «ω» y))))
+                  (And (IsGreatest (Set.range (Hooley.densityAt «ω»)) (Hooley.maximum «ω»))
+                    (And
+                      (Exists
+                        (fun (y : Real) =>
+                        And (Membership.mem (Set.Icc (OfNat.ofNat 0) (OfNat.ofNat 1)) y)
+                          (Eq (Hooley.densityAt «ω» y) (Hooley.maximum «ω»))))
+                      (forall (y : Real),
+                      Eq (Complex.ofReal (Hooley.densityAt «ω» y))
+                        (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+                          (fun (u : Real) =>
+                          HMul.hMul (DeltaLimit.phase y u) (DeltaLimit.bits (StickFour.piece «ω») u)))))))))))))
+    (MeasureTheory.ae StickFour.sticks) :=
+  _
+
+theorem Hooley.distribution :
+  And
+    (MeasureTheory.Integrable (fun («ω» : StickFour.Path) => HPow.hPow (Hooley.maximum «ω») (OfNat.ofNat 2))
+      StickFour.sticks)
+    (And
+      (LE.le
+        (HDiv.hDiv (OfNat.ofNat 3)
+          (HMul.hMul (HPow.hPow Real.pi (OfNat.ofNat 2))
+            (HSub.hSub (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2)) (Real.log (OfNat.ofNat 2)))))
+        (HDiv.hDiv
+          (MeasureTheory.integral StickFour.sticks
+            (fun («ω» : StickFour.Path) => HPow.hPow (Hooley.maximum «ω») (OfNat.ofNat 2)))
+          (HPow.hPow Real.pi (OfNat.ofNat 2))))
+      (forall (w : Real),
+      LT.lt (OfNat.ofNat 0) w → Filter.Tendsto
+        (fun (x : Real) =>
+        HDiv.hDiv
+          (Finset.sum (Finset.Icc (OfNat.ofNat 1) (Nat.floor x))
+            (fun (n : Nat) =>
+            HPow.hPow
+              (iSup
+                (fun (a : Real) =>
+                Nat.cast
+                  (Finset.card
+                    (Finset.filter (fun (i : Nat) => Membership.mem (Set.Ioc a (HAdd.hAdd a w)) (Real.log (Nat.cast i)))
+                      (Nat.divisors n))))) (OfNat.ofNat 2))) (HMul.hMul x (Real.log x))) Filter.atTop
+        (nhds
+          (HMul.hMul (HPow.hPow w (OfNat.ofNat 2))
+            (HDiv.hDiv
+              (MeasureTheory.integral StickFour.sticks
+                (fun («ω» : StickFour.Path) => HPow.hPow (Hooley.maximum «ω») (OfNat.ofNat 2)))
+              (HPow.hPow Real.pi (OfNat.ofNat 2))))))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 65018 declarations with no errors
+Checked DeltaOrder.hooley
+Checked DeltaOrder.quadraticOrder
+Checked DeltaOrder.rawPair
+Checked DeltaOrder.normalizedPair
+Checked DivisorProfile.band_of_moments
+Checked DeltaLimit.primeMoment_first
+Checked DeltaLimit.primeMoment_value
+Checked DeltaLimit.bandConvergence
+Checked DeltaLimit.fromBands
+Checked DeltaLimit.constant_lower
+Checked PrimeLogs.constant_fixed
+Checked Hooley.with_bands
+Checked Hooley.second_moment
+Checked CenterWindow.center_lower
+Checked CenterWindow.improved
+Checked CenterWindow.decimal_bound
+Checked DeltaLimit.delta_attained
+Checked StickFour.identify
+Checked StickFour.profile_law
+Checked StickFour.identification
+Checked DivisorProfile.global_pair
+Checked DeltaLimit.Fair.subset_density
+Checked DeltaLimit.Fair.complex_formula
+Checked Hooley.subset_sums
+Checked Hooley.distribution
+Allowed axioms: propext, Classical.choice, Quot.sound
+Checked 65018 declarations with no errors

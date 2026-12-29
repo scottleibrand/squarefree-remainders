@@ -1,7 +1,7 @@
-import ProfileState
+import ProfileFinite
 import Mathlib.Topology.ContinuousMap.Weierstrass
 
-/-! A polynomial charges each prime proportionally to its normalized log.
+/-! Each error is charged proportionally to its piece of the total mass.
 The approximation error therefore stays bounded as the number of factors
 increases. Both the test frequency and all moments may vary. -/
 noncomputable section
@@ -18,10 +18,10 @@ lemma aggregate_cont (P : Polynomial ℝ) :
   exact (continuous_const.mul (continuous_snd.pow _)).mul
     (((continuous_apply j).comp continuous_fst).subtype_val)
 
-lemma aggregate_eq {x n : ℕ} (h : Valid x n) (P : Polynomial ℝ) (u : ℝ) :
-    aggregate P (point x n) u =
-      ∑ p ∈ n.primeFactors, P.eval (u * ratio x p) * (u * ratio x p) := by
-  simp only [aggregate,point_val h,moment,mul_sum,Polynomial.eval_eq_sum_range,sum_mul]
+lemma aggregate_eq (a : Pieces) (P : Polynomial ℝ) (u : ℝ) :
+    aggregate P (a.state) u =
+      ∑ p ∈ a.indices, P.eval (u * a.size p) * (u * a.size p) := by
+  simp only [aggregate,Pieces.state_val,Pieces.value,mul_sum,Polynomial.eval_eq_sum_range,sum_mul]
   rw [sum_comm]
   exact sum_congr rfl fun p _ => sum_congr rfl fun j _ => by
     rw [mul_pow,pow_succ,pow_succ]
@@ -31,9 +31,9 @@ lemma aggregate_eq {x n : ℕ} (h : Valid x n) (P : Polynomial ℝ) (u : ℝ) :
 theorem weighted_polynomial (g : ℝ → ℂ) (hg : Continuous g)
     {R ε : ℝ} (hR : 0 < R) (he : 0 < ε) :
     ∃ F : Space → ℝ → ℂ, Continuous (fun y : Space × ℝ => F y.1 y.2) ∧
-      ∀ x n, Valid x n → ∀ u, |u| ≤ R →
-        ‖F (point x n) u -
-          ∑ p ∈ n.primeFactors, g (u * ratio x p) * ↑(u * ratio x p)‖ ≤ ε := by
+      ∀ a : Pieces, ∀ u, |u| ≤ R →
+        ‖F (a.state) u -
+          ∑ p ∈ a.indices, g (u * a.size p) * ↑(u * a.size p)‖ ≤ ε := by
   let d := ε/(2*R)
   have hd : 0 < d := by unfold d; positivity
   obtain ⟨P,hP⟩ := exists_polynomial_near_of_continuousOn (-R) R
@@ -51,25 +51,25 @@ theorem weighted_polynomial (g : ℝ → ℂ) (hg : Continuous g)
   refine ⟨fun s u => ↑(aggregate P s u) + ↑(aggregate Q s u) * Complex.I,
     (Complex.continuous_ofReal.comp (aggregate_cont P)).add
       ((Complex.continuous_ofReal.comp (aggregate_cont Q)).mul continuous_const),?_⟩
-  intro x n h u hu
-  have id : (↑(aggregate P (point x n) u):ℂ) +
-      ↑(aggregate Q (point x n) u) * Complex.I =
-      ∑ p ∈ n.primeFactors, H (u*ratio x p) * ↑(u * ratio x p) := by
-    rw [aggregate_eq h,aggregate_eq h,Complex.ofReal_sum,Complex.ofReal_sum,
+  intro a u hu
+  have id : (↑(aggregate P (a.state) u):ℂ) +
+      ↑(aggregate Q (a.state) u) * Complex.I =
+      ∑ p ∈ a.indices, H (u*a.size p) * ↑(u * a.size p) := by
+    rw [aggregate_eq a,aggregate_eq a,Complex.ofReal_sum,Complex.ofReal_sum,
       sum_mul,← sum_add_distrib]
     exact sum_congr rfl fun p _ => by unfold H; push_cast; ring
   dsimp only
   rw [id,← sum_sub_distrib]
   refine (norm_sum_le _ _).trans ?_
-  refine le_trans ?_ (mul_le_of_le_one_right he.le (first h))
+  refine le_trans ?_ (mul_le_of_le_one_right he.le a.cap)
   rw [mul_sum]
   refine sum_le_sum fun p hp => ?_
-  obtain ⟨lo,hi⟩ := ratio_mem h hp
-  have a : |u*ratio x p| ≤ R*ratio x p := by
+  obtain ⟨lo,hi⟩ := a.unit p hp
+  have ab : |u*a.size p| ≤ R*a.size p := by
     rw [abs_mul,abs_of_nonneg lo]
     exact mul_le_mul_of_nonneg_right hu lo
   rw [← sub_mul,norm_mul,Complex.norm_real,Real.norm_eq_abs]
-  refine (mul_le_mul (near _ (a.trans (mul_le_of_le_one_right hR.le hi))) a
+  refine (mul_le_mul (near _ (ab.trans (mul_le_of_le_one_right hR.le hi))) ab
     (abs_nonneg _) (by positivity)).trans_eq ?_
   unfold d
   field_simp

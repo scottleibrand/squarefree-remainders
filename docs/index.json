@@ -1606,8 +1606,8 @@
     "id": "hooley",
     "title": "The second moment of the Erdős–Hooley Delta-function",
     "summary": "For each integer, move a window of fixed width w along the logarithms of its divisors. The sum of the squared maximum counts through x is asymptotic to c w² x log x. The same positive constant c works for every fixed w > 0.",
-    "research_credit": "OpenAI Codex (GPT-6.3 Astra) identified the problem, did all the mathematics, wrote the Lean proofs and conducted the automated checks. Scott Leibrand directed the exploratory research program. No human peer review has taken place.",
-    "scope": "The cutoff x is real. The window is open on the left and closed on the right. The limit holds separately for each fixed width. The proof gives no rate for widths varying with x.",
+    "research_credit": "OpenAI Codex (GPT-6.3 Astra) identified the problem, did all the mathematics, wrote the manuscript and Lean proofs and conducted the automated checks. Scott Leibrand directed the exploratory research program. No human peer review has taken place.",
+    "scope": "The coefficient c exceeds 0.37672738274. It is the expected squared maximum of a random subset-sum density divided by π². The cutoff x may be real. The window is open on the left and closed on the right. The limit holds for each fixed w > 0. The ordinary mean is a separate problem.",
     "keywords": [
       "Erdős–Hooley",
       "Hooley Delta function",
@@ -1616,7 +1616,12 @@
       "short intervals",
       "divisor sums",
       "analytic number theory",
-      "Fourier transform"
+      "Fourier transform",
+      "Poisson–Dirichlet distribution",
+      "GEM(4)",
+      "subset sums",
+      "Lean 4",
+      "Nanoda"
     ],
     "date": "2026-12-29",
     "license": "Apache-2.0",
@@ -1626,15 +1631,93 @@
     "sources": [
       "hooley/lean/Statement.lean",
       "hooley/lean/Hooley.lean",
+      "hooley/lean/HooleyDistribution.lean",
+      "hooley/lean/CenterLower.lean",
       "hooley/replay.py",
-      "hooley/replay.txt"
+      "hooley/replay.txt",
+      "hooley/check_kernel.py",
+      "hooley/kernel.txt",
+      "hooley/MANIFEST.sha256",
+      "hooley-checks/RootMeanSquare.lean"
     ],
     "declarations": [
       "Hooley.statement",
       "Hooley.second_moment",
-      "Hooley.with_bands"
+      "Hooley.subset_sums",
+      "Hooley.distribution",
+      "CenterWindow.improved",
+      "Hooley.rms_unit"
     ],
     "related": [],
-    "url": "https://scottleibrand.github.io/squarefree-remainders/hooley/"
+    "url": "https://scottleibrand.github.io/squarefree-remainders/hooley/",
+    "version": "1.0.0",
+    "pdf": "hooley/paper/hooley.pdf",
+    "tex": "hooley/paper/hooley.tex",
+    "archive": "../docs/hooley/hooley-sources.zip",
+    "references": [
+      {
+        "doi": "10.48550/arXiv.1401.1555",
+        "authors": [
+          "Richard Arratia",
+          "Fred Kochman",
+          "Victor S. Miller"
+        ],
+        "title": "Extensions of Billingsley's theorem via multi-intensities",
+        "venue": "arXiv:1401.1555v1 (2014)"
+      },
+      {
+        "doi": "10.4064/aa250107-13-2",
+        "authors": [
+          "Régis de la Bretèche",
+          "Gérald Tenenbaum"
+        ],
+        "title": "Note on the mean value of the Erdős–Hooley Delta-function",
+        "venue": "Acta Arithmetica 219 (2025), 379–394"
+      },
+      {
+        "doi": "10.48550/arXiv.2512.05652",
+        "authors": [
+          "Régis de la Bretèche",
+          "Gérald Tenenbaum"
+        ],
+        "title": "On moments of the Erdős–Hooley Delta-function",
+        "venue": "arXiv:2512.05652v2 (2026)"
+      },
+      {
+        "doi": "10.1112/plms.12618",
+        "authors": [
+          "Kevin Ford",
+          "Dimitris Koukoulopoulos",
+          "Terence Tao"
+        ],
+        "title": "A lower bound on the mean value of the Erdős–Hooley Delta function",
+        "venue": "Proceedings of the London Mathematical Society 129 (2024), e12618"
+      },
+      {
+        "doi": "10.48550/arXiv.2512.13669",
+        "authors": [
+          "Tony Haddad"
+        ],
+        "title": "Poisson–Dirichlet approximation for counting integers with divisors in an interval",
+        "venue": "arXiv:2512.13669v3 (2026)"
+      },
+      {
+        "doi": "10.1112/plms/s3-38.1.115",
+        "authors": [
+          "C. Hooley"
+        ],
+        "title": "On a new technique and its applications to the theory of numbers",
+        "venue": "Proceedings of the London Mathematical Society 38 (1979), 115–151"
+      },
+      {
+        "doi": "10.1112/plms.12572",
+        "authors": [
+          "Dimitris Koukoulopoulos",
+          "Terence Tao"
+        ],
+        "title": "An upper bound on the mean value of the Erdős–Hooley Delta function",
+        "venue": "Proceedings of the London Mathematical Society 127 (2023), 1865–1885"
+      }
+    ]
   }
 ]

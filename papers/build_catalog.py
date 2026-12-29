@@ -86,6 +86,8 @@ for topic, keys in groups.items():
                  [path(str(Path(e['instructions']).parent/x)) for x in extras.get(key,[])]))
         links = [link(GH+'/blob/main/'+guide,'Verification guide'),
                  link(GH+'/tree/main/'+directory if directory else GH,'Source directory')]
+        if key == 'hooley':
+            links.extend([link('hooley.pdf', 'Read locally (PDF)'), link('hooley-sources.zip', 'Full source archive'), link('SHA256SUMS', 'Checksums')])
         if key == 'chen':
             links.append(link('https://arxiv.org/pdf/2610.35139v1#page=18', 'Chen’s Problem 6.3'))
             links.append(link('https://doi.org/10.48550/arXiv.2610.35139', 'Chen’s paper'))
@@ -100,7 +102,7 @@ for topic, keys in groups.items():
                 links.append(link(e[field], 'Zenodo DOI ' + e['doi'] if field == 'doi_url' else name))
         body = '<p>' + esc(e['research_credit']) + '</p>' if e.get('research_credit') else ''
         body += '<p class="links">'+' · '.join(links)+'</p><h2>Scope</h2><p>'+esc(e['scope'])+'</p>'
-        if key == 'chen':
+        if key in {'chen', 'hooley'}:
             body += '<h2>References</h2><ul>' + ''.join(
                 '<li>' + esc(', '.join(ref['authors'])) + '. ' +
                 link('https://doi.org/' + ref['doi'], ref['title']) + '</li>'

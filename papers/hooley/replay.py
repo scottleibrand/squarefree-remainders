@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+from contextlib import nullcontext
 import graphlib
 import os
 from pathlib import Path
@@ -41,7 +42,12 @@ def run_module(directory: Path, name: str) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("-j", "--jobs", type=int, default=2, help="number of concurrent modules")
+    parser.add_argument("--build-dir", type=Path, help="retain compiled modules in a new directory")
     args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error("use one or more workers")
+    if args.build_dir is not None:
+        args.build_dir.mkdir(parents=True, exist_ok=False)
     version = subprocess.check_output(["lean", "--version"], text=True).strip()
     if "version 4.35.0," not in version:
         raise RuntimeError("Expected Lean 4.35.0, found " + version)
@@ -55,7 +61,8 @@ def main() -> None:
         if re.search(r"(?m)^\s*(?:unsafe\s+)?(?:axiom|opaque)\b|\b(?:sorry|admit|native_decide)\b", source):
             raise ValueError("Unexpected declaration or proof command in " + name)
     reports: dict[str, str] = {}
-    with tempfile.TemporaryDirectory() as tmp, concurrent.futures.ThreadPoolExecutor(args.jobs) as pool:
+    work = nullcontext(args.build_dir) if args.build_dir is not None else tempfile.TemporaryDirectory()
+    with work as tmp, concurrent.futures.ThreadPoolExecutor(args.jobs) as pool:
         folder = Path(tmp).resolve()
         for name, source in sources.items():
             (folder / (name + ".lean")).write_text(source)

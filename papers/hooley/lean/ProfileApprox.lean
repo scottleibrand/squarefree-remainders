@@ -19,9 +19,9 @@ lemma frequency {u R : ℝ} (h : |u| ≤ R) : |2*π*u| ≤ 2*π*R := by
   rw [abs_mul,abs_of_pos (by positivity : 0 < 2*π)]
   exact mul_le_mul_of_nonneg_left h (by positivity)
 
-theorem simple_approx {R ε : ℝ} (hR : 0 < R) (he : 0 < ε) (he' : ε ≤ 1) :
+theorem pieces_approx {R ε : ℝ} (hR : 0 < R) (he : 0 < ε) (he' : ε ≤ 1) :
     ∃ F : Space → ℝ → ℂ, Continuous (fun z : Space × ℝ => F z.1 z.2) ∧
-      ∀ x n, Valid x n → ∀ u, |u| ≤ R → ‖simple x n u - F (point x n) u‖ ≤ ε := by
+      ∀ a : Pieces, ∀ u, |u| ≤ R → ‖a.spectrum u - F (a.state) u‖ ≤ ε := by
   let δ := ε / (4*π*R + 1)
   have hδ : 0 < δ := by unfold δ; positivity
   have hd : δ ≤ 1 := (div_le_one (by positivity : 0 < 4*π*R + 1)).mpr
@@ -29,25 +29,33 @@ theorem simple_approx {R ε : ℝ} (hR : 0 < R) (he : 0 < ε) (he' : ε ≤ 1) :
   obtain ⟨F,hF,h⟩ := weighted_polynomial _ (slope_continuous hδ hd) hR
     (by positivity : 0 < ε/4)
   refine ⟨fun s u => Complex.exp (F s u),hF.cexp,?_⟩
-  intro x n hxn u hu
+  intro a u hu
   have d : δ * |2*π*u| ≤ ε/2 := by
     refine (mul_le_mul_of_nonneg_left (frequency hu) hδ.le).trans ?_
     unfold δ
     field_simp
     linarith
-  let w := ∑ p ∈ n.primeFactors, logSlope δ (u * ratio x p) * ↑(u * ratio x p)
-  have eq : biasedProduct δ x n u = Complex.exp w := by
+  let w := ∑ p ∈ a.indices, logSlope δ (u * a.size p) * ↑(u * a.size p)
+  have eq : biasedProduct δ a u = Complex.exp w := by
     rw [biasedProduct,Complex.exp_sum]
     exact prod_congr rfl fun p _ => (slope_exp hδ hd _).symm
   have hw : ‖Complex.exp w‖ ≤ 1 := by
     rw [← eq, biasedProduct,norm_prod]
     exact prod_le_one₀ (fun _ _ => norm_nonneg _) (fun _ _ => biased_unit hδ hd _ _)
-  have ht : ‖F (point x n) u - w‖ ≤ ε/4 := h x n hxn u hu
-  refine (norm_sub_le_norm_sub_add_norm_sub _ (biasedProduct δ x n u) _).trans ?_
-  refine (add_le_add ((biased_error hxn hδ hd u).trans d) ?_).trans
+  have ht : ‖F (a.state) u - w‖ ≤ ε/4 := h a u hu
+  refine (norm_sub_le_norm_sub_add_norm_sub _ (biasedProduct δ a u) _).trans ?_
+  refine (add_le_add ((biased_error a hδ hd u).trans d) ?_).trans
     (by linarith : ε/2 + 2*(ε/4) ≤ ε)
   rw [eq,norm_sub_rev]
   exact (exp_compare hw (ht.trans (by linarith))).trans (mul_le_mul_of_nonneg_left ht zero_le_two)
+
+theorem simple_approx {R ε : ℝ} (hR : 0 < R) (he : 0 < ε) (he' : ε ≤ 1) :
+    ∃ F : Space → ℝ → ℂ, Continuous (fun z : Space × ℝ => F z.1 z.2) ∧
+      ∀ x n, Valid x n → ∀ u, |u| ≤ R → ‖simple x n u - F (point x n) u‖ ≤ ε := by
+  obtain ⟨F,hF,h⟩ := pieces_approx hR he he'
+  exact ⟨F,hF,fun _ _ hxn => h (Pieces.ofPrimes hxn)⟩
+
+#print axioms pieces_approx
 
 theorem profile_approx {R ε : ℝ} (hR : 0 < R) (he : 0 < ε) (he' : ε ≤ 1) :
     ∃ F : Space → ℝ → ℂ, Continuous (fun z : Space × ℝ => F z.1 z.2) ∧

@@ -1,0 +1,63 @@
+\section{Formal verification and scope}\label{sec:formal}
+
+Theorems~\ref{thm:main} and~\ref{thm:PD} are formalized in Lean 4.35.0 using
+the pinned mathlib revision in the accompanying sources. The statement
+in \cod{Statement.lean} imports only mathlib. It takes a supremum over
+all real centers of the cardinality of the positive divisors with
+logarithms in $(a,a+w]$. This agrees with the maximum because the set of
+attained counts is finite and nonempty. The cutoff is real, with the
+sum taken from $1$ through its natural floor. The existential quantifier
+for $c$ precedes the universal quantifier for $w$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\hline
+Mathematical step & Lean declaration\\
+\hline
+Divisor-square asymptotic \eqref{eq:total} & \cod{DeltaLimit.total_limit}\\
+Attainment of the divisor maximum & \cod{DeltaLimit.delta_attained}\\
+Multiplicative estimate \eqref{eq:mean} & \cod{DeltaOrder.upper_mean}\\
+Prime cosine estimate \eqref{eq:cos} & \cod{DeltaOrder.band_cosine}\\
+Proposition~\ref{prop:pair} & \cod{DeltaOrder.normalizedPair}\\
+Two-sided order at fixed width & \cod{DeltaOrder.quadraticOrder}\\
+Proposition~\ref{prop:moments} & \cod{DeltaLimit.primeMoment_value}\\
+Proposition~\ref{prop:band} & \cod{DeltaLimit.bandConvergence}\\
+Passage to sharp windows & \cod{DeltaLimit.fromBands}\\
+Formula \eqref{eq:coefficient} & \cod{Hooley.with_bands}\\
+Lower bound \eqref{eq:center-lower} & \cod{CenterWindow.improved}\\
+Decimal enclosure of the lower bound & \cod{CenterWindow.decimal_bound}\\
+Theorem~\ref{thm:main} & \cod{Hooley.second_moment}\\
+Random partition moments & \cod{StickFour.identify}\\
+Two-frequency bound on the whole plane & \cod{DivisorProfile.global_pair}\\
+Expected squared maximum & \cod{StickFour.identification}\\
+Conditional subset-sum density & \cod{Hooley.subset_sums}\\
+Theorem~\ref{thm:PD}, formula \eqref{eq:PD} & \cod{Hooley.distribution}\\
+\hline
+\end{tabular}
+\end{center}
+
+The formal proof uses the classical nonvanishing of $\zeta$ on
+$\Rea z=1$ away from its pole, as proved in mathlib. It does not assume
+the Riemann hypothesis. Several intermediate proofs differ slightly
+from the presentation above. For example, the formal proof of
+integrability in Proposition~\ref{prop:pair} bounds the kernel by a sum
+of products of integrable one-variable functions after linear changes
+of variables. The proof of the limit compares the two squared moments
+directly. Neither proof requires a rate of convergence.
+
+Run \cod{lake env python3 replay.py} with the specified toolchain and mathlib
+available as described in the source archive. The script rebuilds the
+local modules in a fresh directory, treats warnings as errors and
+checks the reported dependencies of the audited declarations. The
+only axioms reported for the main theorem are \cod{propext},
+\cod{Classical.choice} and \cod{Quot.sound}. The proof of
+Theorem~\ref{thm:main} does not depend on Theorem~\ref{thm:PD}.
+
+The random model is implemented directly on a countable product of
+unit intervals with the stated beta density. The fair choices use a
+separate product of two-point probability spaces. The proof identifies
+the subset-sum law with the measure given by the continuous density
+for almost every partition. It also proves that the maximum is attained
+in $[0,1]$. No result about convergence in law of ranked prime factors
+or independent representation on a common probability space is needed.

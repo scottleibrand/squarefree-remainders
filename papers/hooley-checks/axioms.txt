@@ -1,0 +1,2 @@
+'Hooley.root_mean_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hooley.rms_unit' depends on axioms: [propext, Classical.choice, Quot.sound]

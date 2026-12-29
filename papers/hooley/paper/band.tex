@@ -1,0 +1,68 @@
+\section{Passing from a bounded frequency range to a sharp window}\label{sec:band}
+
+For $R>0$ put
+\[
+   V_R(y)=\Rea\int_{-R}^{R}\ee^{2\pi\ip uy}\ph(u)\dx u,\qquad
+   H_R(n,x)=\max\left(0,\sup_{y\in\R} V_R(y)\right).
+\]
+We need only the following convergence statement at each fixed $R$.
+\begin{proposition}\label{prop:band}
+The limit $b(R)=\lim_{x\to\infty}\Ex H_R^2$ exists for every $R>0$.
+\end{proposition}
+We defer the proof to Section~\ref{sec:profile}. The point of the
+reduction is that $R$ may be held fixed while taking the arithmetic
+limit, even though the window in the normalized variable has length
+$w/L$.
+
+Write $\|F\|_{2,x}=(\Ex |F|^2)^{1/2}$. For $R'\ge R$,
+\[
+   |H_{R'}-H_R|\le\int_{R<|u|\le R'}|\ph(u)|\dx u.
+\]
+When $L\ge R'$ Proposition~\ref{prop:pair} with $B=1$ bounds the square
+of the $L^2$ norm of the right side by a constant times
+$\iint_{|u|,|v|>R} K(u,v)\dx u\dx v$. Taking $x\to\infty$ first,
+we see that $\sqrt{b(R)}$ is Cauchy at infinity. Thus there is a finite
+limit $b_\infty=\lim_{R\to\infty}b(R)$.
+
+Fix $w>0$ and $0<\delta<1$. Choose $B$ as in \eqref{eq:sup} and keep
+it fixed. For $R\le BL$ we have, simultaneously for $t\in\R$ and
+$0\le h\le w$,
+\begin{align*}
+   |S_B(t+h)-V_R(t/L)|&\le E_{R,x}(n),\\
+   E_{R,x}(n)&=\int_{R<|u|\le BL}|\ph(u)|\dx u
+     +\frac{(B^{-1}+2\pi w)R^2}{L}.
+\end{align*}
+Indeed, in \eqref{eq:smooth} the difference of the two multipliers
+on $[-R,R]$ is at most $(B^{-1}+2\pi w)|u|/L$ and $|\ph(u)|\le1$.
+The same tail argument, now using Proposition~\ref{prop:pair} at $B$,
+proves
+\begin{equation}\label{eq:tail}
+    \lim_{R\to\infty}\limsup_{x\to\infty}\|E_{R,x}\|_{2,x}=0 .
+\end{equation}
+
+For the upper estimate on $M_w$ use \eqref{eq:sup} with $h=0$.
+For the reverse estimate note that
+$\int_0^w S_B(t+h)\dx h\le M_w$ for every $t$. Indeed it is an
+average against $k_B$ of translated window counts with the same
+factor $L/\tau(n)$, by Fubini's theorem. Thus
+\[
+    w H_R\le M_w+wE_{R,x},
+    \qquad
+    M_w\le\frac{w+2\delta}{1-\delta}\,(H_R+E_{R,x}).
+\]
+Take $L^2$ norms and let $x$ tend to infinity, then let $R$ tend to
+infinity. By \eqref{eq:tail},
+\[
+ w\sqrt{b_\infty}\le\liminf_{x\to\infty}\|M_w\|_{2,x}
+ \le\limsup_{x\to\infty}\|M_w\|_{2,x}
+ \le\frac{w+2\delta}{1-\delta}\sqrt{b_\infty}.
+\]
+Letting $\delta\downarrow0$ and using \eqref{eq:change} and
+\eqref{eq:total} proves \eqref{eq:main} from
+Proposition~\ref{prop:band} with
+\begin{equation}\label{eq:coefficient}
+   c=\pi^{-2}\lim_{R\to\infty}b(R).
+\end{equation}
+The bound $c\ge1/\pi^2$ follows from \eqref{eq:lower}. For real $x$
+the numerator of \eqref{eq:main} is unchanged on replacing $x$ by
+$\lfloor x\rfloor$, and the ratio of the two denominators tends to one.

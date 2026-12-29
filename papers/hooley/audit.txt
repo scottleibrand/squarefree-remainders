@@ -11,3 +11,15 @@ DeltaLimit.constant_lower
 PrimeLogs.constant_fixed
 Hooley.with_bands
 Hooley.second_moment
+CenterWindow.center_lower
+CenterWindow.improved
+CenterWindow.decimal_bound
+DeltaLimit.delta_attained
+StickFour.identify
+StickFour.profile_law
+StickFour.identification
+DivisorProfile.global_pair
+DeltaLimit.Fair.subset_density
+DeltaLimit.Fair.complex_formula
+Hooley.subset_sums
+Hooley.distribution

@@ -1,0 +1,81 @@
+\section{A random subset-sum formula for the constant}\label{sec:constant}
+
+We can specify $c$ without an arithmetic limit. Let $V_i$, $i\ge1$, be
+independent with density $4(1-v)^3$ on $[0,1]$, and put
+\[
+    P_i=V_i\prod_{h<i}(1-V_h).
+\]
+This is the $\mathrm{GEM}(4)$ sequence. Its decreasing rearrangement has
+the Poisson--Dirichlet distribution $\PD(4)$, in the convention of
+\cite[\S 2.1]{AKM}. The nonnegative mass left after $m$ steps has
+expectation $(4/5)^m$ and decreases to zero almost surely. Hence
+$\sum_iP_i=1$ almost surely.
+
+\begin{theorem}\label{thm:PD}
+Given $P=(P_i)$, let $\nu_P$ be the law of $\sum_i\epsilon_i P_i$,
+where the $\epsilon_i$ are independent fair bits, independent of $P$.
+Almost surely $\nu_P$ has a continuous density $g_P$ supported on $[0,1]$.
+Its maximum has finite second moment, and
+\begin{equation}\label{eq:PD}
+   c=\frac{1}{\pi^2}\E\!\left[\Norm{g_P}_\infty^2\right].
+\end{equation}
+\end{theorem}
+The conditioning is essential. The maximum is computed for one sequence
+of pieces before averaging over sequences. For a related use of
+Poisson--Dirichlet approximation in the distribution of divisors,
+Haddad~\cite{Haddad} studies the presence of at least one divisor in
+a prescribed interval whose endpoint ratio tends to infinity. Here the
+width stays fixed and the squared-divisor weight leads to parameter four.
+
+\begin{proof}
+For $j\ge1$ put $Z_j=\sum_i P_i^j$. We first show that
+$\E\prod_{j\in J}Z_j=c_J$. Since $S_j\in[0,1]$, inserting $S_1$ into
+a product changes its expectation by at most $\Ex(1-S_1)\to0$.
+Hence $c_{(1,J)}=c_J$. Taking $j=1$ in \eqref{eq:rec} gives
+\[
+   c_J=4\sum_{U\subseteq J}
+       \mathrm B\big(1+s(U),4+s(J\setminus U)\big)c_{J\setminus U}.
+\]
+The first piece of the random partition gives exactly the same equation
+for the moments of $Z$, since
+\[
+   Z_j=V_1^j+(1-V_1)^j Z'_j ,
+\]
+where $Z'$ has the law of $Z$ and is independent of $V_1$. For
+nonempty $J$ the term with $U=\varnothing$ has coefficient
+$4/(4+s(J))<1$. All other terms involve shorter lists. This proves
+uniqueness by induction, starting from the empty moment $1$.
+
+It follows that $\Ex G(S)\to\E G(Z)$ for every continuous $G$ on
+$\mathcal K$. The Fourier transform of $\nu_P$ is
+$Q_P(u)=\prod_i b_0(uP_i)$, by independence and bounded convergence.
+Use the same function $F$ of Lemma~\ref{lem:approx} on both sides
+of the last convergence. Applied to $\mathcal H_R^2$ as in
+Section~\ref{sec:profile}, this gives
+\[
+       b(R)=\E\big[\mathcal H_R(Q_P)^2\big].
+\]
+The argument also applies to $f\mapsto |f(u)f(v)|$ on a band containing
+fixed $u,v$. Indeed this functional is Lipschitz on the ball of radius
+two in the uniform norm. We deduce
+\[
+     \E |Q_P(u)Q_P(v)|=\lim_{x\to\infty}\Ex|\ph(u)\ph(v)|
+        \ll K(u,v).
+\]
+The implied constant is absolute since we may take $B=1$ in
+Proposition~\ref{prop:pair} once $L\ge\max(|u|,|v|)$.
+
+By Tonelli's theorem,
+$\E(\int_\R |Q_P(u)|\dx u)^2<\infty$. In particular $Q_P$ is
+integrable almost surely. Fourier inversion for finite measures gives
+the continuous density
+\[
+      g_P(y)=\int_\R \ee^{2\pi\ip uy}Q_P(u)\dx u .
+\]
+It is nonnegative and vanishes off $[0,1]$ by continuity and the
+support of $\nu_P$. Truncation at $R$ converges uniformly in $y$,
+with each truncated maximum bounded by $\int_\R|Q_P(u)|\dx u$.
+The maxima are measurable since the suprema can be taken over
+rational $y$. Dominated convergence in \eqref{eq:coefficient}
+proves \eqref{eq:PD}.
+\end{proof}

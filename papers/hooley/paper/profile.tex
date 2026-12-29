@@ -1,0 +1,80 @@
+\section{Recovering the divisor profile from prime moments}\label{sec:profile}
+
+The vector $S=(S_j)_{j\ge1}$ belongs to the compact product
+$\mathcal K=[0,1]^{\{1,2,\ldots\}}$. By Proposition~\ref{prop:moments},
+$\Ex G(S)$ has a limit for each polynomial in finitely many coordinates.
+Such polynomials form a unital algebra separating points, so the
+Stone--Weierstrass theorem gives the same conclusion for every
+continuous $G:\mathcal K\to\R$.
+
+The difficulty is to approximate a maximum taken over \emph{all}
+real centers using these coordinates. We do this first for the whole
+Fourier transform on the chosen frequency interval. Write
+\[
+    b_0(y)=\tfrac12(1+\ee^{-2\pi\ip y}),\qquad
+    Q_{n,x}(u)=\prod_{p\mid n}b_0(ur_p).
+\]
+The prime factor of $\ph(u)$ for $p^e\parallel n$ is
+$(e+1)^{-1}\sum_{\ell=0}^e\ee^{-2\pi\ip u\ell r_p}$.
+For $e=1$ this equals $b_0(ur_p)$. For $e\ge2$, comparing both factors
+to $1$ gives a difference at most $2\pi|u|(e+1)r_p$.
+All factors have modulus at most $1$. Telescoping, using
+$e+1\le3(e-1)$ for $e\ge2$, gives
+\begin{equation}\label{eq:repeat}
+  |\ph(u)-Q_{n,x}(u)|\le6\pi|u|\,(1-S_1),
+\end{equation}
+because $\sum_{p^e\parallel n}e r_p=\log n/L\le1$.
+
+\begin{lemma}\label{lem:approx}
+For $R>0$ and $\epsilon>0$ there is a continuous function
+$F:\mathcal K\times[-R,R]\to\C$, depending on finitely many
+coordinates, with the following property. For any finite or countable
+sequence $r_i\ge0$ with $\sum_i r_i\le1$, set $s_j=\sum_i r_i^j$.
+Then
+\[
+   \sup_{|u|\le R}\abs{\prod_i b_0(ur_i)-F(s,u)}\le\epsilon.
+\]
+\end{lemma}
+\begin{proof}
+The products converge uniformly on the band since
+$|b_0(ur_i)-1|\le2\pi R r_i$. The factors may vanish, so introduce
+a small bias $b_\eta=\eta+(1-\eta)b_0$, $0<\eta<1$. The product
+changes by at most $2\pi R\eta$, independently of the number of
+factors. Since $\Rea b_\eta(y)\ge\eta$, the principal logarithm is
+continuous and $g(y)=\log b_\eta(y)/y$ extends continuously to $0$.
+Choose a complex polynomial $P(y)=\sum_{j=0}^m a_j y^j$ approximating
+$g$ within $\gamma$ on $[-R,R]$. Then
+\[
+  \abs{\sum_i \log b_\eta(ur_i)-
+           \sum_{j=0}^m a_j u^{j+1}s_{j+1}}
+    \le \gamma\sum_i|u|r_i\le R\gamma .
+\]
+Exponentiate the polynomial sum to obtain $F$. The biased product has
+modulus at most one, so the error from this last approximation is at
+most $\exp(R\gamma)-1$. Take $\eta$ and then $\gamma$ sufficiently small.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:band}]
+For a continuous complex function $f$ on $[-R,R]$ set
+\[
+ \mathcal H_R(f)=\max\left(0,\sup_{y\in\R}
+    \Rea\int_{-R}^R\ee^{2\pi\ip uy} f(u)\dx u\right).
+\]
+We have $\mathcal H_R(\ph)=H_R$ and
+\[
+     |\mathcal H_R(f)-\mathcal H_R(g)|\le2R\Norm{f-g}_\infty.
+\]
+The estimate is uniform in the center, even if the maximizing center
+changes discontinuously. Thus $s\mapsto\mathcal H_R(F(s,\cdot))^2$
+is continuous on $\mathcal K$. On actual profiles, for $\epsilon\le1$,
+$|\ph|\le1$ and $|F(S,\cdot)|\le2$. By \eqref{eq:repeat} and
+Lemma~\ref{lem:approx},
+\[
+   \abs{\Ex H_R^2-\Ex \mathcal H_R(F(S,\cdot))^2}
+     \le 12 R^2\big(\epsilon+6\pi R\,\Ex(1-S_1)\big).
+\]
+The second expectation on the left converges. The expected deficit
+on the right tends to zero by Proposition~\ref{prop:moments}.
+Letting $\epsilon\downarrow0$ gives the required convergence and
+proves \eqref{eq:main}.
+\end{proof}

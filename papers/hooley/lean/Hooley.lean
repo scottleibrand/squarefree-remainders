@@ -1,4 +1,5 @@
 import Statement
+import CenterLower
 import FullWidth
 import ProfileClosed
 
@@ -19,7 +20,7 @@ theorem with_bands :
         (∑ n ∈ Icc 1 x, delta n w ^ 2) / ((x:ℝ)*Real.log x)) atTop (𝓝 (w^2*c)) :=
   fromBands bandConvergence
 
-private theorem real_cutoff (f : ℕ → ℝ) {c : ℝ}
+theorem real_cutoff (f : ℕ → ℝ) {c : ℝ}
     (h : Tendsto (fun n : ℕ => f n / ((n:ℝ) * Real.log n)) atTop (𝓝 c)) :
     Tendsto (fun x : ℝ => f ⌊x⌋₊ / (x * Real.log x)) atTop (𝓝 c) := by
   have a := tendsto_nat_floor_div_atTop (R:=ℝ)
@@ -50,12 +51,9 @@ private theorem real_cutoff (f : ℕ → ℝ) {c : ℝ}
 /-- The full real-cutoff statement in Statement.lean. -/
 theorem second_moment : statement := by
   obtain ⟨_, c, hc, _, _, h⟩ := with_bands
-  have h1 : Tendsto (Width.P 1) atTop (𝓝 c) := by
-    have u := h 1 zero_lt_one
-    rw [one_pow,one_mul] at u
-    exact u
-  refine ⟨c, constant_lower h1, hc, fun w hw => ?_⟩
-  exact real_cutoff (fun m => ∑ n ∈ Icc 1 m, delta n w ^ 2) (h w hw)
+  have ht : CenterWindow.HasConstant c := fun w hw =>
+    real_cutoff (fun m => ∑ n ∈ Icc 1 m, delta n w ^ 2) (h w hw)
+  exact ⟨c,CenterWindow.improved ht,hc,ht⟩
 
 #print axioms with_bands
 #print axioms second_moment
