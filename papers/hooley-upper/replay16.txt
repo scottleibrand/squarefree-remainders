@@ -1,0 +1,40 @@
+Checked FourierCap
+'FourierCap.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierCap.angular_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierCap.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierCap.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Comparison
+'PeakUpper.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked PeakTransfer
+'PeakUpper.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Break
+'PeakUpper.z_break' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Volterra
+'PeakUpper.volterra' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Harmonics
+'PeakUpper.major' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Transform
+'PeakUpper.raw_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeakUpper.g_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Envelope
+'PeakUpper.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Plane
+'PeakUpper.plane_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeakUpper.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Decay
+'PeakUpper.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeakUpper.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Tail
+'PeakUpper.inner_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeakUpper.tail_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Wedge
+'PeakUpper.wedge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Symmetry
+'PeakUpper.finite_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Square
+'PeakUpper.square_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Cells
+'PeakUpper.cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Certificate
+'PeakUpper.Certificate.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 16 additional modules

@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[left=29mm,right=29mm,top=26mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{164C5F}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={A lower bound for the second-moment constant of the Erdos-Hooley Delta-function},pdfauthor={Scott Leibrand}]{hyperref}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo15\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}The Erd\H os--Hooley second-moment constant}
+\fancyhead[R]{\small\color{ink}Conditional peaks}
+\fancyfoot[C]{\thepage}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\PD}{\mathrm{PD}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\measure}{\mathrm d\nu}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\sect}[1]{\section{\textcolor{ink}{#1}}}
+\setlength{\parindent}{1.2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries A lower bound for the second-moment constant\\[4pt]
+of the Erd\H os--Hooley Delta-function\par}
+\medskip
+{\small Directed by Scott Leibrand \quad $\cdot$ \quad 29 December 2026\par}
+\end{center}
+
+\begin{abstract}
+The leading coefficient in the second moment of the divisor concentration function is the expected squared peak of a random density divided by $\pi^2$. We prove that it exceeds $0.425$. After exposing several large pieces of a Poisson--Dirichlet partition, we can evaluate the expected squared density at any prescribed point by a finite sum of minima. This lets us retain the center when two pieces are close and recover additional peaks from clusters of three or four pieces. Lean verifies the deduction from finite row bounds. Two integer enumerations independently check those bounds.
+\end{abstract}
+
+\sect{The coefficient}
+For $w>0$, write
+\[
+ \Delta_w(n)=\sup_{u\in\R}\#\{d\mid n:u<\log d\le u+w\},
+ \qquad \sum_{n\le x}\Delta_w(n)^2\sim c\,w^2 x\log x .
+\]
+Here the divisors are positive and $w$ is fixed as $x\to\infty$.
+\begin{theorem}\label{main}
+The coefficient satisfies $c>17/40$.
+\end{theorem}
+Yoon \cite[Proposition 4.5(a)]{Y} proved the unit-width equivalent including the coefficient formula. An independent Lean proof for all fixed widths \cite{L} gives $c\ge3/(\pi^2(3/2-\log 2))>0.37672738$. We use the known formula. With $P\sim\PD(0,4)$ in two-parameter notation, let $g$ be the continuous density of the sum of a random subset of its parts, conditional on $P$. The choices are independent fair bits. In size-biased order the partition is obtained by successively removing an independent $\mathrm{Beta}(1,4)$ fraction of the remaining mass. Extend $g$ by zero outside $[0,1]$. Then
+\begin{equation}\label{law}
+ M=\|g\|_\infty,\qquad m=\E M^2=\pi^2 c<\infty .
+\end{equation}
+Indeed in \cite{Y} take $f=1$, $z=1$, $q=2$ and $\theta=4$. With $t=1/p$ the local factor is $(1-t)^4\sum_{j\ge0}(j+1)^2t^j=1-t^2$, giving $1/(\Gamma(4)\zeta(2))=1/\pi^2$. The necessity argument in \cite[Lemma 4.16]{Y} already uses deletion of a single piece to bound the peak. Our question is when to forgo deletion to retain more of the center.
+
+A related computational strategy occurs in Matsunami \cite{M}, who exposes a finite number of stick lengths to bound a functional of gaps in subset-sum support. Here we need the heights of the conditional density, including overlaps of translates.
+
+\medskip\hrule\smallskip
+{\footnotesize\noindent\textbf{Research disclosure.} OpenAI Codex generated the mathematical arguments, manuscript, code and Lean proofs. Scott Leibrand directed the research and coordinated the project. The automated checks described here do not constitute human peer review.\par}
+\newpage
+
+\sect{A conditional second-moment calculation}
+Write $H=g(1/2)^2$. We use two samples with independent bits on the \emph{same} partition.
+\begin{lemma}\label{kernel}
+For $x,y\in\R$,
+$\E[g(x)g(y)]=6\pos{\min(x,y,1-x,1-y)}$, where $[t]_+=\max(t,0)$. In particular $\E H=3$.
+\end{lemma}
+\begin{proof}
+The masses of the four bit pairs $00,01,10,11$ are uniform on the simplex, by the Dirichlet stick-breaking construction \cite{S}. To see this directly, the first size-biased fraction is $V\sim\mathrm{Beta}(1,4)$ and the normalized remainder is independent and fresh \cite{G}. For a uniform simplex vector $D$ independent of $V$, the vector $Ve_i+(1-V)D$ has the Dirichlet law with parameter two at $i$ and one elsewhere. This follows by grouping five independent unit exponentials before normalization. Its density relative to uniform is $4x_i$. Averaging over the four possible labels gives one. Iterating identifies the law uniquely since the expected residual mass after $n$ breaks is $(4/5)^n$.
+
+The common $11$ mass ranges from $\max(0,x+y-1)$ to $\min(x,y)$ for sample sums $x,y$. The change of variables has absolute determinant one. Integrating the constant simplex density 6 gives the claimed expression. It equals $\E[g(x)g(y)]$ almost everywhere by conditional independence. Continuity and domination by $M^2$ give equality everywhere.
+\end{proof}
+
+Sum over ordered tuples of distinct parts $p_1,\ldots,p_k$ and write $s=1-\sum_i p_i>0$. Their intensity is
+\begin{equation}\label{palm}
+ 4^k s^3\measure,\qquad \measure=\prod_{i=1}^k\frac{\mathrm dp_i}{p_i}.
+\end{equation}
+The normalized residual has the original law under this integration. For one part, divide its size-biased density $4(1-p)^3$ by the sampling probability $p$ and use independent deletion \cite{G}. Iterate on each normalized remainder. The cubes of the remaining fractions telescope and the logarithmic differential is unchanged by rescaling. This also gives the correlation function of \cite[Theorem 2.1]{H}. Whenever $p_1>\cdots>p_k>s$, the tuple is unique in that order. Ties and equality boundaries below have zero measure by \eqref{palm}.
+
+Call the integrand against $\measure$ after residual expectation a \emph{score}. The normalization $4^ks^3/(2^ks)^2=s$ is what makes the residual comparison linear in $s$. Let $v$ run over the $2^k$ subset sums of the marked tuple with multiplicities. For the fresh residual density $g'$ we have
+\[
+ g(x)=\frac1{2^ks}\sum_v g'((x-v)/s).
+\]
+By Lemma~\ref{kernel}, the score of $g(x)^2$ is therefore
+\begin{equation}\label{score}
+ \sum_{v,u}\min(L_v,L_u),\qquad L_v=6\pos{\min(x-v,s+v-x)} .
+\end{equation}
+The peak score is at least $ms$ by using a single translate, and at least \eqref{score} for any $x$ chosen from the marked data. We take maxima of lower bounds on the expected peak.
+\newpage
+\sect{A signed correction for deletion}
+Suppose for a contradiction that $m\le R=4.195$ and set $\delta=R-m$. We measure gains over $H$. With $p$ the largest part, use the center unless $p>3/8$. Above this cutoff the candidate replacement is
+\[
+ B_p=\frac{(M')^2}{4(1-p)^2},
+\]
+where $M'$ is the peak after deleting $p$ and normalizing. This is bounded by $M^2$ pointwise. We will sometimes revert to $H$.
+
+First sum $B_p-H$ over \emph{every} part $p>3/8$. Its unrestricted one-mark score, by \eqref{score}, is
+\[
+ (1-p)m-12\pos{1-2p}.
+\]
+If $p$ is not largest, there is exactly one $q>p$. Write $s=1-p-q$. Then $q>s$, so in the remainder after removing $p$ the two translates arising from $q$ have disjoint interiors. Consequently the score of $B_p$ for this pair is exactly $sm$. For the center only the two singleton starts can contribute. Each has distance to its nearer endpoint $\pos{1/2-\max(p,q)}$. Thus to cancel the unwanted term add
+\begin{equation}\label{fix}
+ 12\pos{1-2\max(p,q)}-sm .
+\end{equation}
+This adjustment is signed. Discarding a negative value here could invalidate the bound.
+
+For $q<p$, make the same adjustment when $p+2q>1$ and
+\[
+ J(p,q)=12(1-2p)-R(1-p-q)\ge0 .
+\]
+Here $q>s$ again, so $p,q$ are the largest two parts in order. This time the adjustment restores $H$ on purpose. It is nonnegative in expectation for these marks, and we can now improve on the center there. Either kind of adjustment requires $1/4<q<5/8$ and $p<1/2$.
+
+Let $C(p)$ integrate \eqref{fix} with $R$ replacing $m$ over these two regions against $\mathrm dq/q$. Since $s>0$ this replacement is conservative. With the indicated choice between $B_p$ and $H$, the expected gain is at least
+\begin{equation}\label{base}
+ \int_{3/8}^1\big((1-p)m-12\pos{1-2p}+C(p)\big)\frac{\mathrm dp}p .
+\end{equation}
+To ensure a nonnegative gain on each first-mark interval, replace $B_p$ by $\max(B_p,H)$ wherever deletion remains in use. This can only increase the gain and permits an upper denominator even for a negative lower estimate of the numerator.
+\newpage
+\sect{Additional peaks and disjoint boxes}
+Where the center remains in use, we may add the full excess $M^2-H$. Take decreasing triples or quadruples with last part larger than the remaining mass. On such a box we need no further restriction on the residual law. We can use any fixed trial location, even one selected separately for each box.
+
+Use mesh $1/n$, $n=1024$. In this section $P,Q,Z,W$ are integer left indices of the successive parts, so the first part is in $(P/n,(P+1)/n)$. Take
+\[
+ \lfloor n/5\rfloor\le P<n/2,\qquad 1\le Q<P,\qquad h=n-P-Q.
+\]
+When $8P\ge3n$ also require $P+2Q\ge n$ and $J((P+1)/n,Q/n)\ge0$. The signs of the coefficients in $J$ ensure the entire box uses the center. Use the following two disjoint sets of continuations.
+\begin{align*}
+ \text{Three parts}\quad & Z<Q,\quad 2Z\ge h,\quad Z\le h-3.\\
+ \text{Four parts}\quad & Z<Q,\quad 3Z\ge h,\quad 2Z+4\le h,\\
+ & W<Z,\quad 2W\ge h-Z,\quad W\le h-Z-4 .
+\end{align*}
+The inequalities on the last index guarantee it dominates even the largest possible residual. Thus each selected tuple is the initial segment in decreasing order. The separate tests on $2Z$ prevent counting both lengths for the same partition.
+
+For a corner of a $k$-mark box write $r$ for $n$ minus the sum of the corner indices. With $v$ running over their subset sums in grid units, set
+\[
+ h_v(y)=\pos{r-|y-r-2v|},\qquad
+ F(y)=3\sum_{v,u}\min(h_v(y),h_u(y)).
+\]
+This is $n$ times \eqref{score} at $x=y/(2n)$. Increasing any marked length moves the left endpoint of each translate rightwards or keeps it fixed. The right endpoint stays fixed or moves leftwards. Hence for fixed $y$ the score decreases weakly. Use the low corner for an upper bound $F_-(n)$ on the scaled center and the high corner for lower bounds $F_+(y)$ on trial peaks.
+
+Write $s_+$ for $r$ at the high corner. Form trial starts from the individual high indices and, for quadruples, also their pair sums. Try $y=s_++v+u\le n$ for these starts with $|v-u|<s_+$, allowing $u=v$. Evaluate with \emph{all} subset sums. Retain only boxes with
+\[
+ g_*=\max\big(\{\lfloor R s_+\rfloor\}\cup\{F_+(y):y\text{ tried}\}\big)-F_-(n)>0.
+\]
+The scaled excess score is at least $g_*-s_+\delta$ by the single-translate bound and the trial scores. Omitted boxes cost nothing.
+\newpage
+\sect{Outward rounding and conclusion}
+Let $N=32768$, $T=10^{12}$ and $K=10^6$. Use fine rows $1\le i<N$, $a=i/N$, $b=(i+1)/N$. Each row contributes a lower bound $(V_i-D_i\delta)/T$. All floors round toward minus infinity.
+
+For $8i<3N$ start both integers at zero. Otherwise bound $C(p)$ from below for $a<p<b$ as follows. For each $N/4\le j<5N/8$ take $w=0$ if $2i\ge N$ or $i+j\ge N$. In the remaining cells use
+\[
+ w=\begin{cases}
+ \pos{7805N-19805(i+1)+4195j}&j<i,\ i+2j\ge N,\\
+ 0&j<i,\ i+2j<N,\\
+ 12000\pos{N-2(j+1)}-4195(N-i-j)&j\ge i.
+ \end{cases}
+\]
+In the last case replace $w$ by $\min(0,w)$ if $j=i$ or $i+j+2>N$. This covers partial cells by allowing zero off the integration region. The first case uses the minimum of $J$, the last a lower bound for \eqref{fix} at the cap, both scaled by $1000N$. Set
+\[
+ C_i=\frac1{1000KN}\sum_j\left\lfloor\frac{Kw}{j+\ind_{\{w\ge0\}}}\right\rfloor .
+\]
+The sign selects the conservative endpoint of $1/q$. Initialize
+\[
+ V_i=\left\lfloor T\frac{(1-b)R-12\pos{1-2a}+C_i}{i+1}\right\rfloor,
+ \qquad D_i=\left\lceil T\frac{1-b}{i+1}\right\rceil .
+\]
+Indeed $(1-p)m\ge(1-b)m$, and the width $1/N$ divided by $b$ is $1/(i+1)$. If the numerator bound is negative, the nonnegative gain still suffices.
+
+For every row take $P=\lfloor i/32\rfloor$. For each retained box with that first index let $B$ be the product of all $k$ upper indices. Add to $V_i,D_i$ respectively
+\[
+ \left\lfloor\frac1N\sum\left\lfloor Tg_*/B\right\rfloor\right\rfloor,\qquad
+ \left\lceil\frac1N\sum\left\lceil Ts_+/B\right\rceil\right\rceil .
+\]
+Indeed the $k-1$ full widths and one fine width times the reciprocal upper endpoints give $n/(NB)$, canceling the score scale $n$. Nonnegativity again handles a negative affine estimate. The omitted first interval has no selected boxes.
+\newpage
+\sect{Verification and scope}
+The integer calculation yields the following totals.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Contribution & $\sum V_i$ & $\sum D_i$\\
+\midrule
+Deletion with corrections & 1,123,573,627,609 & 355,803,832,413\\
+Additional peaks & 72,475,267,456 & 7,725,671,520\\
+\midrule
+Total & 1,196,048,895,065 & 363,529,503,933\\
+\bottomrule
+\end{tabular}
+\end{center}
+Since $\E H=3$, we have
+\[
+ R-\delta=m\ge3+1.196048895065-0.363529503933\,\delta.
+\]
+This is impossible for $\delta\ge0$. Hence $m>4.195$, and $\pi<3.1416$ gives $c>17/40$ by \eqref{law}, proving Theorem~\ref{main}.
+
+\paragraph{Finite computation.}
+The accompanying archive contains two C++17 implementations. Run \texttt{bash compare.sh} to reproduce the table and compare every row. The first visits decreasing parts and sorts heights in descending order. The height of rank $j$ starting at one contributes with weight $2j-1$ since exactly that many ordered pairs have larger rank $j$. The second enumerates from the residual outwards and sums minima directly. Both use integer arithmetic. Both recover identical pairs $(V_i,D_i)$ on all 32,767 rows. The enumeration covers 2,213,491 triple and 58,633,585 quadruple boxes, retaining 1,917,354 and 34,965,758 respectively.
+
+\paragraph{Formal scope.}
+The archive contains 34 Lean modules extending the 109 modules of \cite{L}. The theorem \texttt{Peaks.Computation.result} in \texttt{Numerical.lean} takes a finite witness and derives the all-fixed-width limit with a common coefficient exceeding $0.425$. The witness requires all row inequalities with their supporting data as well as the two totals. The analytic implication has been checked in Lean and its dependencies checked with Nanoda. The construction of the witness relies on the external enumeration and its correspondence to the row definitions, described in the archive. Lean does not certify the execution of either program. Agreement of the implementations checks the calculation but cannot exclude a shared error in translating the definitions.
+
+\paragraph{Interpretation.}
+The inequality concerns the mean squared peak in \eqref{law}. The decisions to retain the center or use a trial location depend on a few observed parts. They need not locate the true maximum, and the numerical bound does not assert a minimum peak for each partition.
+\newpage
+\begin{thebibliography}{9}
+\bibitem{G} A. Gnedin, C. Haulk and J. Pitman.
+\emph{Characterizations of exchangeable partitions and random discrete distributions by deletion properties}. Equations (4), (7)--(9).
+\href{https://arxiv.org/abs/0909.3642v2}{arXiv:0909.3642v2}.
+\bibitem{H} K. Handa.
+\emph{The two-parameter Poisson--Dirichlet point process}.
+Bernoulli \textbf{15} (2009), 1082--1116.
+\href{https://doi.org/10.3150/08-BEJ180}{doi:10.3150/08-BEJ180}.
+\bibitem{L} S. Leibrand.
+\emph{The second moment of the Erd\H os--Hooley Delta-function}.
+Version 1.0.1, 29 December 2026.
+\href{https://doi.org/10.5281/zenodo.25763504}{doi:10.5281/zenodo.25763504}.
+\bibitem{M} H. Matsunami.
+\emph{An explicit computer-assisted upper bound for the quadratic logarithmic divisor-gap constant}.
+\href{https://hexagonmath.org/pdf/2611.01270v1}{Hexagon 2611.01270v1}, November 2026.
+\bibitem{S} J. Sethuraman.
+\emph{A constructive definition of Dirichlet priors}.
+\href{https://www3.stat.sinica.edu.tw/statistica/j4n2/j4n216/j4n216.htm}{Statistica Sinica \textbf{4} (1994), 639--650}.
+\bibitem{Y} H. Yoon.
+\emph{The concentration of divisors II. Sharp orders of the Erd\H os--Hooley $\Delta$-function in integers, permutations, and polynomials}.
+Version 1.0, 22 December 2026.
+\href{https://doi.org/10.5281/zenodo.25510714}{doi:10.5281/zenodo.25510714}.
+\end{thebibliography}
+\end{document}

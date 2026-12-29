@@ -1,0 +1,188 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[left=29mm,right=29mm,top=26mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{164C5F}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={An upper bound for the second-moment constant of the Erdos-Hooley Delta-function},pdfauthor={Scott Leibrand}]{hyperref}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo15\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}The Erd\H os--Hooley second-moment constant}
+\fancyhead[R]{\small\color{ink}Fourier bounds}
+\fancyfoot[C]{\thepage}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\PD}{\mathrm{PD}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\measure}{\mathrm d\nu}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\sect}[1]{\section{\textcolor{ink}{#1}}}
+\setlength{\parindent}{1.2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries An upper bound for the second-moment constant\\[4pt]
+of the Erd\H os--Hooley Delta-function\par}
+\medskip
+{\small Directed by Scott Leibrand \quad $\cdot$ \quad 29 December 2026\par}
+\end{center}
+
+\begin{abstract}
+We prove that the leading coefficient in the second moment of the divisor concentration function is less than $2.71$. A first-break recursion for a pair of absolute characteristic functions gives a differential equation after Laplace transformation. A trigonometric majorant then bounds the expected squared peak by an explicit integral over two frequencies. Lean verifies the reduction to a finite cover by rectangles. An external calculation checks the cover using integer inequalities.
+\end{abstract}
+
+\sect{The coefficient}
+For $w>0$, write
+\[
+ \Delta_w(n)=\sup_{u\in\R}\#\{d\mid n:u<\log d\le u+w\},
+ \qquad \sum_{n\le x}\Delta_w(n)^2\sim c\,w^2 x\log x .
+\]
+Here the divisors are positive and $w$ is fixed as $x\to\infty$.
+\begin{theorem}\label{main}
+The coefficient satisfies $c<2.71$.
+\end{theorem}
+Yoon \cite[Proposition 4.5(a)]{Y} proved the unit-width equivalent including the coefficient formula. An independent Lean proof for all fixed widths \cite{L} gives $c\ge3/(\pi^2(3/2-\log 2))>0.37672738$. We use the known formula. With $P\sim\PD(0,4)$ in two-parameter notation, let $g$ be the continuous density of the sum of a random subset of its parts, conditional on $P$. The choices are independent fair bits. In size-biased order the partition is obtained by successively removing an independent $\mathrm{Beta}(1,4)$ fraction of the remaining mass. Extend $g$ by zero outside $[0,1]$. Then
+\begin{equation}\label{law}
+ M=\|g\|_\infty,\qquad m=\E M^2=\pi^2 c<\infty .
+\end{equation}
+The formula follows from \cite{Y} with $f=1$, $z=1$, $q=2$, $\theta=4$. At $t=1/p$ the local factor is $(1-t)^4\sum_{j\ge0}(j+1)^2t^j=1-t^2$, giving $1/(\Gamma(4)\zeta(2))=1/\pi^2$.
+
+For angular frequency $t$ put $Z_P(t)=\prod_i|\cos(tP_i/2)|$. This is the modulus of the conditional characteristic function, by taking limits of finite products. The Fourier inversion result of \cite{L} gives almost surely
+\[
+ M\le A(P)=\frac{1}{2\pi}\int_\R Z_P(t)\dd t<\infty.
+\]
+Our task is to control the \emph{second moment} of this integral. We retain both frequencies on the same partition. Their dependence near the diagonal will enter the bound explicitly.
+\medskip\hrule\smallskip
+{\footnotesize\noindent\textbf{Research disclosure.} OpenAI Codex generated the mathematical arguments, manuscript, code and Lean proofs. Scott Leibrand directed the research and coordinated the project. The automated checks described here do not constitute human peer review.\par}
+\newpage
+\sect{A Laplace transform of the first break}
+Fix $t,u\in\R$. For $x>0$ set
+\[
+ k(x)=|\cos(tx/2)\cos(ux/2)|,\quad
+ C(x)=x^3\E[Z_P(tx)Z_P(ux)] .
+\]
+All products are measurable limits, bounded by one. Conditional on the first fraction $v$ in size-biased order, the remaining partition divided by $1-v$ has the original law. The two products share this residual partition. Integrate the first factor $k(xv)$ against $4(1-v)^3\dd v$ and put $y=xv$. This gives
+\begin{equation}\label{vol}
+ xC(x)=4\int_0^x k(y)C(x-y)\dd y.
+\end{equation}
+For $a>0$ define
+\[
+ F(a)=\frac16\int_0^\infty e^{-ax}C(x)\dd x,\quad
+ G(a)=a^4 F(a),\quad L(a)=\int_0^\infty e^{-ay}k(y)\dd y .
+\]
+Here $0\le G\le1$ since $C(x)\le x^3$. Differentiation of $F$ is justified locally by the integrable majorant $x^4 e^{-ax/2}/6$. By \eqref{vol} and the Laplace transform of a convolution,
+\begin{equation}\label{ode}
+ F'=-4LF,\qquad G'(a)=4(1/a-L(a))G(a).
+\end{equation}
+
+\paragraph{Normalization.} Write $F_{t,u}$ to display the frequency parameters. Tonelli's theorem and the substitution $s=tx$ give
+\begin{align*}
+ \int_{\R^2} F_{t,u}(1)\dd t\dd u
+ &=\frac16\int_0^\infty x^3 e^{-x}\E\left[\left(\int_\R Z_P(tx)\dd t\right)^2\right]\dd x\\
+ &=\frac{4\pi^2}{6}\E[A^2]\int_0^\infty x e^{-x}\dd x
+ =\frac{2\pi^2}{3}\E[A^2].
+\end{align*}
+These equalities hold initially for extended nonnegative integrals. It follows from \eqref{law} that
+\begin{equation}\label{goal}
+ c\pi^4\le\frac32\int_{\R^2} F_{t,u}(1)\dd t\dd u .
+\end{equation}
+We shall majorize $F_{t,u}(1)$ by a function invariant under changing either sign or interchanging the two coordinates. Its integral on the plane is eight times its integral on $0<u<t$.
+
+\newpage
+\sect{A two-frequency envelope}
+Set $a_0=2/3$, $b=7/18$, $d=1/18$ and $P_0(v)=a_0+b\cos v-d\cos(2v)$. For $r=|\cos(v/2)|$,
+\[
+ P_0(v)-r=(1-r)(r+2)(2r-1)^2/9\ge0.
+\]
+Both factors are nonnegative, so $k(y)\le P_0(ty)P_0(uy)$. Expand the product as $1+\sum h(\cos(wy)-1)$ using $P_0(0)=1$. The following table lists $-648h$ for each frequency, with both signs counted separately even at coincidences.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+$w$ & $t,u$ & $2t,2u$ & $t\pm u$ & $2t\pm2u$ & $2t\pm u,t\pm2u$\\
+\midrule
+$-648h$ & $-168$ & $24$ & $-49$ & $-1$ & $7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Integrate the entire polynomial against $e^{-ay}$, using the real part of $(a-iw)^{-1}$. This yields
+\[
+ L(a)\le \frac1a+\sum h\left(\frac{a}{a^2+w^2}-\frac1a\right).
+\]
+The last sum is $B'(a)/4$ for $B(a)=2\sum h\log(1+(w/a)^2)$. By \eqref{ode}, $G(a)e^{B(a)}$ is nondecreasing for $a\ge1$. Its upper limit is at most one since $G\le1$ and $B(a)\to0$. We conclude that
+\begin{equation}\label{envelope}
+ F_{t,u}(1)\le U(t,u)=\min(1,e^{-B(1)}).
+\end{equation}
+The table makes the stated symmetries explicit.
+
+\paragraph{Decay.} Put $[w]=\sqrt{1+w^2}$. Each harmonic contributes the factor $[w]^{-4h}$ to $e^{-B(1)}$. In the sector $0<u<t$, use $[2t]\le2[t]$ and likewise for $u$, $[2(t\pm u)]\ge[t\pm u]$, and $[w]\le2[t+u]$ for the four frequencies in the last column. Thus
+\[
+ U(t,u)\le2^{38/81}[t]^{-8/9}[u]^{-8/9}[t-u]^{-25/81}[t+u]^{-11/81}.
+\]
+Using $[t+u]\ge t$ and dropping the ones inside the other brackets gives
+\[
+ U(t,u)\le 1.39\,t^{-83/81}u^{-8/9}(t-u)^{-25/81}.
+\]
+Both endpoint singularities are integrable, and the diagonal factor supplies decay needed for the outer integral.
+\newpage
+\sect{Integration and certificate}
+Take $T=2^{45}$. On $u\le t/2$ bound $(t-u)^{-25/81}$ by $(5/4)t^{-25/81}$, and on $u\ge t/2$ bound $u^{-8/9}$ by $2t^{-8/9}$. The inequalities on powers of two here and on the previous page follow by taking 81st powers. Extend each remaining inner integral to $(0,t)$. We get
+\[
+ \int_T^\infty\int_0^t U(t,u)\dd u\dd t
+ \le 1.39\left(\frac54\cdot9+2\cdot\frac{81}{56}\right)
+ \int_T^\infty t^{-11/9}\dd t <0.09
+\]
+since the final integral equals $(9/2)2^{-10}$.
+
+For $t\le T$ use coordinates $u,v=t-u$ with Jacobian one and enlarge the triangle to $[0,T]^2$. Put $Q(x)=1+x^2$. The table gives
+\[
+ e^{-324B(1)}=\frac{N(u,v,v-u)}{D(u,v)},
+\]
+where
+\begin{align*}
+ N(u,v,z)&=(Q(2u+2v)Q(2u))^{24}\\
+ &\quad\cdot(Q(3u+2v)Q(u+2v)Q(3u+v)Q(z))^7,\\
+ D(u,v)&=(Q(u+v)Q(u))^{168}(Q(2u+v)Q(v))^{49}Q(4u+2v)Q(2v).
+\end{align*}
+On $[a,b]\times[c_0,d_0]$ a positive height $H$ bounds $U(u+v,u)$ if $H\ge1$ or
+\begin{equation}\label{check}
+ N(b,d_0,\max(b-c_0,d_0-a))\le H^{324}D(a,c_0).
+\end{equation}
+Indeed $|v-u|$ is bounded by that maximum and all other arguments are nonnegative and increasing in each coordinate.
+
+Use the same grid on both axes. In units of $1/32$ start at $j=0$, increasing by the largest power of two at most $\max(1,j/32)$ until $2^{50}$. The 1,472 intervals yield 2,166,784 boxes. The integer checks below give the following upper bound for the sum of area times height:
+\[
+ C_*=\frac{52932467367615531703514553}{2^{81}}<21.892356.
+\]
+Hence by \eqref{goal} and \eqref{envelope},
+$c\le12(C_*+0.09)/\pi^4<2.71$ using $\pi>3.14159$.
+\newpage
+\sect{Verification boundary}
+\paragraph{Direct integer check.}
+The program \texttt{boxes.cpp} proposes $H=h/2^{128}$ using a floating-point estimate. Every proposal below one must pass \eqref{check} exactly. At integer grid argument $j$, the bracket $Q(j/32)$ is $(1024+j^2)/1024$. Replacing every bracket by its numerator gives integer products $N_0,D_0$ at the indicated corners. The total multiplicities are $76$ and $436$. The test is therefore
+\[
+ 2^{3600+128\cdot324}N_0\le h^{324}D_0.
+\]
+The program uses arbitrary-precision integers and rejects a failing proposal. It sums $h$ times the two integer side lengths, giving a total in units of $2^{-138}$. Only acceptance of the exact inequalities and total matters for the proof.
+
+\paragraph{Independent enclosure.}
+The script \texttt{verify.py} bounds each $\log_2 Q$ in units of $1/512$ by taking the bit length of $(1024+j^2)^{512}$ and accounting for the denominator. It uses the lower corner for negative weights in the table and the largest absolute argument over all corners for positive weights. It rounds the weighted sum divided by $324$ upward, capped at zero. For exponent $e+k/512$ with integer $e$ and $0\le k<512$, binary search gives the least integer $r$ with $r^{512}\ge 2^{30\cdot512+k}$. The upper height is $2^e r/2^{30}$. This calculation gives $C_*$ exactly as a rounded enclosure. Only its compact integral is used here.
+
+\paragraph{Lean.}
+The accompanying 16 modules extend the 109-module proof of \cite{L}. The theorem \texttt{PeakUpper.Certificate.result} derives the full fixed-width conclusion from a finite certificate. It requires a cover of the square, the indicated corner checks or unit heights, and the budget on the sum of area times height. All analytic reductions, the infinite tail and the passage from that certificate to the limit are formalized. The certificate is supplied by external calculation. No Lean proof of the execution of the programs is claimed.
+
+\begin{thebibliography}{2}
+\bibitem{L} S. Leibrand.
+\emph{The second moment of the Erd\H os--Hooley Delta-function}.
+Version 1.0.1, 29 December 2026.
+\href{https://doi.org/10.5281/zenodo.25763504}{doi:10.5281/zenodo.25763504}.
+\bibitem{Y} H. Yoon.
+\emph{The concentration of divisors II. Sharp orders of the Erd\H os--Hooley $\Delta$-function in integers, permutations, and polynomials}.
+Version 1.0, 22 December 2026.
+\href{https://doi.org/10.5281/zenodo.25510714}{doi:10.5281/zenodo.25510714}.
+\end{thebibliography}
+\end{document}

@@ -190,6 +190,18 @@ The five-line instance needs exactly 21 buses with no timetable change. In the 3
 
 For any fixed logarithmic width w > 0, the sum of squared maximum divisor counts through x is asymptotic to c w² x log x, with the same c > 0.37672738274 at every width. The paper identifies c through the maximum of a random subset-sum density.
 
+### Bounds for the leading constant
+
+[A lower bound for the second-moment constant of the Erdős–Hooley Delta-function](hooley-lower/) · [Paper](hooley-lower/peaks.pdf) · [Verification archive](site/conditional-peaks.zip) · [DOI 10.5281/zenodo.25769834](https://doi.org/10.5281/zenodo.25769834)
+
+The leading constant c exceeds 0.425. Comparing the central density with extra peaks from three or four parts improves the previous explicit lower bound of 0.37672738.
+
+[An upper bound for the second-moment constant of the Erdős–Hooley Delta-function](hooley-upper/) · [Paper](hooley-upper/upper.pdf) · [Verification archive](site/fourier-upper.zip) · [DOI 10.5281/zenodo.25769832](https://doi.org/10.5281/zenodo.25769832)
+
+The leading constant c is less than 2.71. A convolution identity on a common random partition gives a two-frequency integral bound with an explicit infinite tail.
+
+Both proofs combine Lean implications with exhaustive external certificate calculations.
+
 ## Related project
 
 [Minimum test sets for CLDR plural rules](https://github.com/scottleibrand/cldr-plural-probes) · [DOI 10.5281/zenodo.25434348](https://doi.org/10.5281/zenodo.25434348)

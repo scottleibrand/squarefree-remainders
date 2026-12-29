@@ -1,0 +1,49 @@
+Exported 45 audited declarations with dependencies.
+Local export SHA-256 2aa18485df83a9bd5f0c512eb3eb0b595940aa6950edca24824b34994c9362eb
+Checked Peaks.Base.sound
+Checked Peaks.CompCell.sound
+Checked Peaks.Computation.result
+Checked Peaks.Correction.sound
+Checked Peaks.Marks.sound
+Checked Peaks.Pays.sound
+Checked Peaks.ProofGrid.hooley
+Checked Peaks.ProofGrid.lower
+Checked Peaks.ProofGrid.moment_gt
+Checked Peaks.Row.sound
+Checked Peaks.Tree.sound
+Checked Peaks.center_double
+Checked Peaks.center_single
+Checked Peaks.comp_int
+Checked Peaks.corner_cash
+Checked Peaks.corner_le
+Checked Peaks.cov_mass
+Checked Peaks.first_budget
+Checked Peaks.first_peel
+Checked Peaks.first_restore
+Checked Peaks.four_leaf
+Checked Peaks.four_order
+Checked Peaks.grid_row
+Checked Peaks.initial_gain
+Checked Peaks.kernel_unique
+Checked Peaks.largest
+Checked Peaks.marked_antitone
+Checked Peaks.mean_center
+Checked Peaks.peak_options
+Checked Peaks.peak_tail
+Checked Peaks.quadratic_bias
+Checked Peaks.roof_fixed
+Checked Peaks.scaled_grid
+Checked Peaks.score_exact
+Checked Peaks.second_restore
+Checked Peaks.signed_rows
+Checked Peaks.size_bias
+Checked Peaks.split_third
+Checked Peaks.switch_leaf
+Checked Peaks.switch_order
+Checked Peaks.switched
+Checked Peaks.triple_leaf
+Checked Peaks.triple_order
+Checked Peaks.two_sample
+Checked Peaks.unique_multiple
+Allowed axioms: propext, Classical.choice, Quot.sound
+Checked 65589 declarations with no errors

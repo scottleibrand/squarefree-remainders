@@ -1,0 +1,44 @@
+# A finite certificate for the 0.425 lower bound
+
+This package proves a lower bound for the coefficient in [Yoon II, Proposition 4.5(a)](https://doi.org/10.5281/zenodo.25510714). See [the paper](peaks.pdf) and its [source](peaks.tex).
+
+**Verification boundary.** [Computation.result](lean/Numerical.lean) in Lean derives the actual all-fixed-width limit with coefficient greater than 0.425 from a finite witness. All continuous model, integral and comparison arguments in that implication are formalized. The witness construction is external. Two C++ programs enumerate the required boxes with integer arithmetic. Neither binary is trusted by Lean or invoked through an axiom. There is no unconditional Lean inhabitant of Computation here. This is a computer-assisted proof with an explicit boundary between proof and calculation. It would be incorrect to describe the numerical constant as fully Lean certified.
+
+## Reduction
+
+Let m be the expected square of the maximum of the normalized density, R = 4.195. Under m ≤ R use the affine lower bounds A − D(R−m), allowing either sign of A. The constant center contributes exactly 3. Thus it suffices that the sum of the intercepts exceed 1.195 and that the sum of the D's be at most one. [FinalGrid](lean/FinalGrid.lean) proves the contradiction, then uses the upper bound on π. [Conclusion](lean/Conclusion.lean) ties it to the actual divisor sum. No initial numerical bound on m is needed.
+
+[Accounting](lean/Accounting.lean) charges the single-deletion baseline once. The region p > 3/8 admits a signed adjustment when the largest residual piece q exceeds p. A second adjustment applies when q < p, 2q+p > 1 and the switch test is nonnegative. On the latter set the center has been restored, so we can also charge the excess over the center. When p < 3/8 the entire excess is available. All comparisons hold for the actual continuous density. The [ordered integral](lean/Disintegrate.lean) retains the order restriction on the residual law.
+
+## Dictionary between the finite checks and Lean
+
+Run `bash compare.sh` with GCC, GNU coreutils and Python 3. Both programs are deterministic and have no data inputs. Work with assertions enabled. The first implementation visits decreasing marked lengths from the outside. The [second](independent.cpp) works from the residual out and evaluates pairs directly. Omitting any valid positive-gain cell from the marked grid is permitted. Omitting any negative baseline cell is not.
+
+* Take N = 32768, n = 1024, T = 10¹² and H = 10⁹. A fine row i runs from 1 to N−1. Put a = i/N, b = (i+1)/N, p = floor(i/32), l = p/n, u = (p+1)/n. Thus l ≤ a < b ≤ u. The row uses sw precisely for 8i ≥ 3N. All intervals are open. Individual endpoints have zero measure.
+* For sw false take both baseline fields zero. For sw true use [Correction](lean/AccountingGrid.lean) on indices N/4 ≤ j < 5N/8 at resolution N. Its height is the signed integer from the inner loop divided by H. Rows i ≥ N/2 have all heights zero. [CompCell](lean/CompCell.lean) uses empty when i+j ≥ N or 2i ≥ N. For j < i use skip at height zero and rebate for a positive height. For j ≥ i use full if i+1 ≤ j and i+j+2 ≤ N, and partialRow otherwise. The code uses the smaller of the two signed endpoint quotients. The gain J for rebate is evaluated at b and j/N. The lower bound H in the Lean file uses a, j/N and (j+1)/N. Both numerators in C++ have scale 1000N. Integrate by dividing the sum of heights by N. The signed-row lemma proves this even where the compensation is negative.
+* Write C for this integral lower bound. In Base.above take av to be the downward rounding, in trillionths, of ((1−b)R − 12 max(0,1−2a) + C)/(i+1), multiplied back by N. Round (1−b)/(i+1) upward in the same way for ad. These satisfy the two Base inequalities after multiplication by b.
+* [Marks](lean/Marked.lean) takes q at resolution n. The fine rows sharing p reuse one certificate. A switched q must pass both p+2q ≥ n and J(u,q/n) ≥ 0. The first two marks have denominator u(q+1). Each following mark appends its lower and upper endpoints to the lists and multiplies that denominator by the next index plus one. The cap on the following coordinate is the previous lower endpoint. The z branches are disjoint. A terminal triple has 2z ≥ n−p−q. A fourth mark is used only when 2z+4 ≤ n−p−q. In both cases the final marked index dominates the residual computed at the low corner. These are precisely the branch and endpoint conditions of [Tree](lean/BoxTree.lean). Use just the prefixes of retained leaves. Empty sums are allowed.
+* For k marks let r be n minus the sum of their indices, s = r−k and Q the product of all k upper indices. The Tree denominator is Q/n. At either corner a start a is the sum of some subset of the integer coordinates. At twice-location y the quantity max(0,r−|y−r−2a|) is twice the nonnegative distance to the nearer endpoint in grid units, with r replaced by s at the high corner. Thus the [score](lean/Mixture.lean) times n is three times the sum of the lesser heights over ordered pairs, retaining multiplicities. The primary implementation uses descending heights with weights 1,3,5,…, the second sums pairs directly. The low corner takes y=n. At the high corner choose whichever tested y attains the maximum, at physical location y/(2n). If the residual term wins, any x suffices. By [corner monotonicity](lean/Corners.lean) the score is bounded in the required direction throughout the entire box.
+* Let g be the positive integer difference between that high-corner best (including floor(4195s/1000)) and the low-corner center. Take the endpoint fields floor(Tg/Q)/T and ceil(Ts/Q)/T. Multiplication by Q/n proves the two endpoint comparisons. Sum without further rounding for inner nodes. This accounts for all coordinate denominators. [Payment](lean/Payment.lean) justifies using each upper denominator even when the affine lower bound turns negative, since the underlying excess is nonnegative.
+* The two sums for coarse p become mv and md in Row. For the fine row, divide these sums by N, round down and up respectively to trillionths, and add to the baseline integers for V and D. The output of the two programs is compared for every fine index, including rows of zeros. The final field types and total equalities appear in [Numerical](lean/Numerical.lean).
+
+| Contribution | Intercept in trillionths | Loss ceiling in trillionths |
+|---|---:|---:|
+| Baseline and signed corrections | 1123573627609 | 355803832413 |
+| Three and four marks | 72475267456 | 7725671520 |
+| Total | 1196048895065 | 363529503933 |
+
+The total intercept clears the target by 0.001048895065. The slope leaves substantial room. The result is an average coefficient bound. It gives no individual upper or lower bound on the peak of an arbitrary partition.
+
+## Proof replay
+
+Start from the [public 1.0.1 source archive](https://scottleibrand.github.io/squarefree-remainders/hooley/hooley-sources.zip). Build its 109 modules with the pinned dependencies, using its replay.py --build-dir checked. In the same environment with absolute Mathlib search paths run `python3 replay.py /absolute/path/to/hooley checked --kernel` from this directory. This last option requires leanexport and nanoda_bin. The kernel checker verifies the declarations in audit.txt with their dependencies. The independent C++ verification is separate from the kernel replay.
+
+## Local replay evidence
+
+* [Full clean replay of all 34 modules and Nanoda](replay34.txt) on the 109-module base from squarefree-remainders commit d09ee0cc9250bd5dca524fe02dd12dd463e3ae88. The independent export matched kernel34.txt byte for byte from the export count through the final declaration count.
+
+* The [33-module clean rebuild](clean33.txt) through the general limit used the fresh 109-module base. [Numerical](numerical-log.txt) then compiled separately. All 34 source digests are pinned in lean.sha256.
+* [First totals](grid.txt), [independent traversal](independent.txt), [byte comparison of the 32,767 row triples](compared.txt). Triples are written as the row index followed by V and D. The two traversals ran in opposite orders. The second used 2,213,491 triple boxes and 58,633,585 quadruple boxes. Terminal boxes were retained only for positive gain at the cap. The independent implementation recovered 1,917,354 and 34,965,758 retained boxes respectively.
+* For the next verification stage, construct the actual rows in Lean or prove a checker that accepts a more compact computational certificate. Repeating the analytic derivation or merely checking the two aggregate inequalities again will not remove the remaining external dependency.
+* [Nanoda](kernel34.txt) verified all 45 requested declarations including Computation.result, with 65,589 declarations in the dependency closure. The only permitted axioms were propext, Classical.choice and Quot.sound.

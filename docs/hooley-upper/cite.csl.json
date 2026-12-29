@@ -1,0 +1,26 @@
+[
+  {
+    "id": "leibrand2026-hooley-upper",
+    "type": "manuscript",
+    "title": "An upper bound for the second-moment constant of the Erdős–Hooley Delta-function",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          29
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.5281/zenodo.25769832",
+    "abstract": "The leading constant c is less than 2.71. A convolution identity on a common random partition gives a two-frequency integral bound with an explicit infinite tail.",
+    "DOI": "10.5281/zenodo.25769832",
+    "version": "1"
+  }
+]

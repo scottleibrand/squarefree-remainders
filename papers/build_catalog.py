@@ -18,7 +18,7 @@ GH = 'https://github.com/scottleibrand/squarefree-remainders'
 SNAP = '94caf5269f15fbc85d3edae981dc1185a9cc13fd'
 groups = {
     'Erdős problem 11 and powers of two': 'search upper-bounds window-costs horizon law spacing towell windows transfer omissions classes cost orders issue11 model',
-    'Concentration of divisors': 'hooley price-trees',
+    'Concentration of divisors': 'hooley hooley-lower hooley-upper price-trees',
     'Squarefree correlations and sieve methods': 'uniform progressions tuples property-q coverings retention squarefree-digits',
     'Distinct and shifted-prime coverings': 'sharp grid273 smooth chen odd-gaps',
     'Discrete geometry and scheduling': 'rulers radar aachen',
@@ -223,11 +223,12 @@ def publish(out, e, entries, topic, archive):
         write(folder, 'hooley-sources.zip', (ROOT / path(e['archive'])).read_bytes())
         write(folder, 'SHA256SUMS', hashes(folder, [local_pdf, 'hooley-sources.zip']))
         actions += [link('proof.html', 'Lean proof'), link('hooley-sources.zip','Source ZIP')]
-    elif key == 'price-trees':
-        archive_name = 'price-trees-sources.zip'
+    elif e.get('archive') and e.get('archive_url'):
+        archive_name = Path(e['archive']).name
         write(folder, archive_name, (ROOT / path(e['archive'])).read_bytes())
         write(folder, 'SHA256SUMS', hashes(folder, [local_pdf, archive_name]))
-        actions.append(link(archive_name, 'Download the Lean proofs'))
+        actions.append(link(archive_name, 'Verification archive'))
+        actions.append(link('SHA256SUMS', 'Checksums'))
     elif key == 'horizon':
         demo = (ROOT / guide).with_name('spare-tries.html').read_text(encoding='utf-8')
         write(folder, 'explore.html', demo.replace('href="'+SITE+'"', 'href="../"'))

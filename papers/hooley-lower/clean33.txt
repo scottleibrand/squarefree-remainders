@@ -1,0 +1,84 @@
+Checked Process
+Try this:
+  [apply] ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Checked Roof
+'Peaks.roof_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Peel
+'Peaks.first_peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Transport
+Checked Select
+Checked Invariant
+Checked Triangle
+Checked Uniqueness
+'Peaks.unique_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Largest
+'Peaks.size_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Normalize
+'Peaks.kernel_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Covariance
+'Peaks.cov_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Control
+Checked PairLaw
+'Peaks.two_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peaks.mean_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Quadratic
+'Peaks.quadratic_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Disintegrate
+'Peaks.largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Separated
+'Peaks.peak_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked CenterScore
+'Peaks.center_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peaks.center_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked SwitchScore
+'Peaks.first_restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peaks.second_restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Accounting
+'Peaks.initial_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peaks.switched' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked FirstBudget
+'Peaks.first_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Mixture
+'Peaks.score_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peaks.peak_options' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Ordered
+'Peaks.triple_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peaks.switch_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peaks.four_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peaks.split_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked GridRow
+'Peaks.grid_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Nested
+'Peaks.Pays.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peaks.triple_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peaks.switch_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peaks.four_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Corners
+'Peaks.marked_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peaks.corner_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Payment
+'Peaks.corner_cash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peaks.scaled_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Signed
+'Peaks.signed_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peaks.comp_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked CompCell
+'Peaks.CompCell.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked BoxTree
+'Peaks.Tree.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Marked
+'Peaks.Marks.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked AccountingGrid
+'Peaks.Correction.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peaks.Base.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked FinalGrid
+'Peaks.Row.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peaks.ProofGrid.moment_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peaks.ProofGrid.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Conclusion
+'Peaks.ProofGrid.hooley' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 33 additional modules

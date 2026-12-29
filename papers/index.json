@@ -2017,7 +2017,10 @@
       "CenterWindow.improved",
       "Hooley.rms_unit"
     ],
-    "related": [],
+    "related": [
+      "hooley-lower",
+      "hooley-upper"
+    ],
     "url": "https://scottleibrand.github.io/squarefree-remainders/hooley/",
     "version": "1.0.1",
     "pdf": "hooley/paper/hooley.pdf",
@@ -2193,5 +2196,150 @@
     },
     "pdf_url": "https://scottleibrand.github.io/squarefree-remainders/price-trees/price-trees.pdf",
     "archive_url": "https://scottleibrand.github.io/squarefree-remainders/price-trees/price-trees-sources.zip"
+  },
+  {
+    "id": "hooley-lower",
+    "title": "A lower bound for the second-moment constant of the Erdős–Hooley Delta-function",
+    "summary": "The leading constant c exceeds 0.425. Comparing the central density with extra peaks from three or four parts improves the previous explicit lower bound of 0.37672738.",
+    "research_credit": "OpenAI Codex (GPT-6.3 Astra) developed the mathematics, proofs and manuscript. Scott Leibrand directed the research and accepts responsibility. No human peer review has taken place.",
+    "scope": "For each fixed logarithmic width w > 0, the second moment is asymptotic to c w² x log x. Yoon’s Proposition 4.5(a) already gives the unit-width asymptotic and coefficient formula. Lean proves the implication from a finite certificate. Two external C++ enumerations agree on all 32,767 rows across 60,847,076 cells. The finite computation runs outside Lean. The replay requires the original 109-module proof linked below.",
+    "keywords": [
+      "Erdős–Hooley Delta-function",
+      "second moment",
+      "Poisson–Dirichlet distribution",
+      "concentration of divisors",
+      "Lean",
+      "subset sums"
+    ],
+    "date": "2026-12-29",
+    "license": "Apache-2.0",
+    "lean": "4.35.0",
+    "mathlib": "v4.35.0",
+    "instructions": "hooley-lower/README.md",
+    "sources": [
+      "hooley-lower/lean/Numerical.lean",
+      "hooley-lower/audit.cpp",
+      "hooley-lower/independent.cpp",
+      "hooley-lower/compare.sh",
+      "hooley-lower/replay.py"
+    ],
+    "declarations": [
+      "Peaks.Computation.result"
+    ],
+    "related": [
+      "hooley",
+      "hooley-upper"
+    ],
+    "url": "https://scottleibrand.github.io/squarefree-remainders/hooley-lower/",
+    "version": "1",
+    "pdf": "hooley-lower/peaks.pdf",
+    "tex": "hooley-lower/peaks.tex",
+    "archive": "site/conditional-peaks.zip",
+    "references": [
+      {
+        "doi": "10.5281/zenodo.25510714",
+        "authors": [
+          "Hoonseok Yoon"
+        ],
+        "title": "The concentration of divisors II. Sharp orders of the Erdős–Hooley Δ-function in integers, permutations, and polynomials",
+        "venue": "Paper II, Proposition 4.5(a), p. 33. Joint deposit of Papers I and II, version 1.0, 22 December 2026"
+      },
+      {
+        "doi": "10.5281/zenodo.25763504",
+        "authors": [
+          "Scott Leibrand"
+        ],
+        "title": "The second moment of the Erdős–Hooley Delta-function",
+        "venue": "Version 1.0.1, 29 December 2026"
+      },
+      {
+        "doi": "10.3150/08-BEJ180",
+        "authors": [
+          "Kenji Handa"
+        ],
+        "title": "The two-parameter Poisson–Dirichlet point process",
+        "venue": "Bernoulli 15 (2009), 1082–1116"
+      }
+    ],
+    "doi": "10.5281/zenodo.25769834",
+    "doi_url": "https://doi.org/10.5281/zenodo.25769834",
+    "concept_doi": "10.5281/zenodo.25769833",
+    "citation": {
+      "title": "A lower bound for the second-moment constant of the Erdős–Hooley Delta-function",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-29"
+    },
+    "pdf_url": "https://scottleibrand.github.io/squarefree-remainders/hooley-lower/peaks.pdf",
+    "archive_url": "https://scottleibrand.github.io/squarefree-remainders/hooley-lower/conditional-peaks.zip"
+  },
+  {
+    "id": "hooley-upper",
+    "title": "An upper bound for the second-moment constant of the Erdős–Hooley Delta-function",
+    "summary": "The leading constant c is less than 2.71. A convolution identity on a common random partition gives a two-frequency integral bound with an explicit infinite tail.",
+    "research_credit": "OpenAI Codex (GPT-6.3 Astra) developed the mathematics, proofs and manuscript. Scott Leibrand directed the research and accepts responsibility. No human peer review has taken place.",
+    "scope": "For each fixed logarithmic width w > 0, the second moment is asymptotic to c w² x log x. Yoon’s Proposition 4.5(a) already gives the unit-width asymptotic and coefficient formula. Lean proves the implication from a finite certificate. An exact integer computation covers 2,166,784 rectangles. An independent dyadic enclosure checks the budget. The finite computation runs outside Lean. The replay requires the original 109-module proof linked below.",
+    "keywords": [
+      "Erdős–Hooley Delta-function",
+      "second moment",
+      "Poisson–Dirichlet distribution",
+      "concentration of divisors",
+      "Lean",
+      "Fourier analysis"
+    ],
+    "date": "2026-12-29",
+    "license": "Apache-2.0",
+    "lean": "4.35.0",
+    "mathlib": "v4.35.0",
+    "instructions": "hooley-upper/README.md",
+    "sources": [
+      "hooley-upper/lean/Certificate.lean",
+      "hooley-upper/boxes.cpp",
+      "hooley-upper/verify.py",
+      "hooley-upper/replay.py"
+    ],
+    "declarations": [
+      "PeakUpper.Certificate.result"
+    ],
+    "related": [
+      "hooley",
+      "hooley-lower"
+    ],
+    "url": "https://scottleibrand.github.io/squarefree-remainders/hooley-upper/",
+    "version": "1",
+    "pdf": "hooley-upper/upper.pdf",
+    "tex": "hooley-upper/upper.tex",
+    "archive": "site/fourier-upper.zip",
+    "references": [
+      {
+        "doi": "10.5281/zenodo.25510714",
+        "authors": [
+          "Hoonseok Yoon"
+        ],
+        "title": "The concentration of divisors II. Sharp orders of the Erdős–Hooley Δ-function in integers, permutations, and polynomials",
+        "venue": "Paper II, Proposition 4.5(a), p. 33. Joint deposit of Papers I and II, version 1.0, 22 December 2026"
+      },
+      {
+        "doi": "10.5281/zenodo.25763504",
+        "authors": [
+          "Scott Leibrand"
+        ],
+        "title": "The second moment of the Erdős–Hooley Delta-function",
+        "venue": "Version 1.0.1, 29 December 2026"
+      }
+    ],
+    "doi": "10.5281/zenodo.25769832",
+    "doi_url": "https://doi.org/10.5281/zenodo.25769832",
+    "concept_doi": "10.5281/zenodo.25769831",
+    "citation": {
+      "title": "An upper bound for the second-moment constant of the Erdős–Hooley Delta-function",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-29"
+    },
+    "pdf_url": "https://scottleibrand.github.io/squarefree-remainders/hooley-upper/upper.pdf",
+    "archive_url": "https://scottleibrand.github.io/squarefree-remainders/hooley-upper/fourier-upper.zip"
   }
 ]

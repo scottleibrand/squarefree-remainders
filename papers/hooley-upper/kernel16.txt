@@ -1,0 +1,21 @@
+Exported 17 audited declarations with dependencies.
+Local export SHA-256 15d9bebc74042fe65700ac3e481f2bfc342210b87553b2299800171da77cb2e1
+Checked PeakUpper.Certificate.result
+Checked PeakUpper.Certificate.bound
+Checked PeakUpper.cell
+Checked PeakUpper.square_reduction
+Checked PeakUpper.finite_reduction
+Checked PeakUpper.wedge_bound
+Checked PeakUpper.inner_bound
+Checked PeakUpper.tail_price
+Checked PeakUpper.decay
+Checked PeakUpper.plane_bound
+Checked PeakUpper.envelope
+Checked PeakUpper.raw_deriv
+Checked PeakUpper.major
+Checked PeakUpper.comparison
+Checked PeakUpper.volterra
+Checked PeakUpper.z_break
+Checked PeakUpper.transfer
+Allowed axioms: propext, Classical.choice, Quot.sound
+Checked 65281 declarations with no errors

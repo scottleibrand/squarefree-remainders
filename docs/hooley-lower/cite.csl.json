@@ -1,0 +1,26 @@
+[
+  {
+    "id": "leibrand2026-hooley-lower",
+    "type": "manuscript",
+    "title": "A lower bound for the second-moment constant of the Erdős–Hooley Delta-function",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          29
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.5281/zenodo.25769834",
+    "abstract": "The leading constant c exceeds 0.425. Comparing the central density with extra peaks from three or four parts improves the previous explicit lower bound of 0.37672738.",
+    "DOI": "10.5281/zenodo.25769834",
+    "version": "1"
+  }
+]
