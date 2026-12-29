@@ -1,0 +1,869 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Checked Access.lean
+'Ties.input_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Accuracy.lean
+'Ties.floor_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.LoopAt.achievable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.accuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked AddressBook.lean
+'Ties.Link.Addresses.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.Addresses.offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked AllBranches.lean
+'Ties.Calibrated.branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked AllPrices.lean
+'Ties.all_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Allowance.lean
+'Ties.spends_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.spends_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Alphabet.lean
+'Ties.many_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.force_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Arrangement.lean
+'Ties.disjoint_buffers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.duration_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.duration_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Attach.lean
+'Ties.hang_rooted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.place_parents' depends on axioms: [propext, Quot.sound]
+Checked Balance.lean
+'Ties.Link.advance_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.child_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked BinMass.lean
+'Ties.choose_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.bin_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Blend.lean
+'Ties.Blend.soft' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked BlockBound.lean
+'Ties.Ledger.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked BlockExponent.lean
+'Ties.competitors_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.finite_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.eigenvalue_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Bracket.lean
+'Ties.lower_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.upper_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked BranchBound.lean
+'Ties.branch_accuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.LocalTests.pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.branch_bound_from_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked BranchValue.lean
+'Ties.Link.all_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.cap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.cap_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.superharmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Budget.lean
+'Ties.Ledger.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Buffered.lean
+'Ties.Window.readable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.LocalBounds.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Carry.lean
+'Ties.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Outside.sum_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked ChainCount.lean
+'Ties.enough_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked ChainPrices.lean
+'Ties.ChainPrices.comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Charts.lean
+'Ties.Replica.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Replica.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Children.lean
+'Ties.pay_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.pay_quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.pay_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Chronology.lean
+'Ties.Link.chronology' depends on axioms: [propext]
+Checked Combine.lean
+'Ties.combine_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Compare.lean
+'Ties.Ledger.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Consecutive.lean
+'Ties.Groups.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Continuity.lean
+'Ties.Varies.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Critical.lean
+'Ties.Current.funds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Current.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Current.lean
+'Ties.Current.level_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Current.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Curvature.lean
+'Ties.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked CutPack.lean
+'Ties.masked_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.LevelPacking.chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Cylinders.lean
+'Ties.Link.travel_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.travel_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.stationary_travel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Decay.lean
+'Ties.Capped.decays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Decode.lean
+'Ties.Sensor.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Ledger.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Deepest.lean
+'Ties.coefficient_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.common_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Defect.lean
+'Ties.SuffixAt.err_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Accuracy.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Delete.lean
+'Ties.next_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Directions.lean
+'Ties.OnBranch.income_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Earns.lean
+'Ties.earn_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.earns_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Endpoint.lean
+'Ties.benchmark_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.benchmark_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.ready_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.benchmark_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.benchmarkPacking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.PowerEstimates.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Endpoints.lean
+'Ties.small_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.large_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked EqualExponent.lean
+'Ties.Link.power_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.infinite_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.no_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.finite_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Events.lean
+'Ties.BelowMatch.events_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.drop_events' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Finite.lean
+'Ties.critical_rates_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.finite_type_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked FiniteGraph.lean
+'Ties.Presentation.current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Presentation.no_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked FiniteLaws.lean
+'Ties.Link.no_finite_menu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.no_finite_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.support_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked FiniteLimit.lean
+'Ties.competitor_to_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.finite_supremum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.approach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.current_approximated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.sharp_at_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked FiniteReduction.lean
+'Ties.infinite_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.no_finite_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked FiniteResult.lean
+'Ties.Link.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.fixed_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.main_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked FlatClock.lean
+'Ties.Block.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.reset_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Floor.lean
+'Ties.Actual.crossing_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Frontier.lean
+'Ties.Frontier.credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Frontier.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked FullCost.lean
+'Ties.score_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Paid.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked FundedDecay.lean
+'Ties.Current.distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Current.trial_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Current.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Funding.lean
+'Ties.Funding.trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.funded_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Groups.lean
+'Ties.Groups.priority' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Groups.order_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Growth.lean
+'Ties.Growth.stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Growth.price_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked HalfLife.lean
+'Ties.Capped.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Homogeneous.lean
+'Ties.Accounts.soft' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Identify.lean
+'Ties.Current.competitor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Improve.lean
+'Ties.Ready.achieves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.improve_finite_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Achievable.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.no_best_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Incoming.lean
+'Ties.incoming_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.mask_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked InfiniteRepeat.lean
+'Ties.LoopTree.paid_everywhere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.LoopTree.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked InsertTree.lean
+'Ties.initial_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.insert_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Insertion.lean
+'Ties.Later.abel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.insertion_shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked InsertionTail.lean
+'Ties.Along.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.later_events' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Interaction.lean
+'Ties.tie_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Interior.lean
+'Ties.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Island.lean
+'Ties.island_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.island_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Joint.lean
+'Ties.duo_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.duo_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.duo_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Ladder.lean
+'Ties.insert_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.route_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked LastSite.lean
+'Ties.last_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Layout.lean
+'Ties.layout_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Layout.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked LevelSplit.lean
+'Ties.split_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Distribution.inherit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.marked_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Levels.lean
+'Ties.layers_spaced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.layers_heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked LocalCost.lean
+'Ties.Ledger.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Ledger.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked LocalEquivalence.lean
+'Ties.Link.local_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.level_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked LocalRow.lean
+'Ties.local_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.buffer_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked LocalTimes.lean
+'Ties.Paid.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Paid.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Locality.lean
+'Ties.residual_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.local_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked LogEquality.lean
+'Ties.Link.exact_probabilities' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked LoopEigen.lean
+'Ties.LoopTree.eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked LoopMass.lean
+'Ties.LoopTree.bigger_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked LoopTree.lean
+'Ties.LoopTree.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.LoopTree.follows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.LoopTree.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Magnitude.lean
+'Ties.gate_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.birth_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Safe.inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Marginal.lean
+'Ties.insertion_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Maximizers.lean
+'Ties.Link.error_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.law_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.transitions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Measured.lean
+'Ties.Measured.trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.no_menu' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Minkowski.lean
+'Ties.bend_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Mirror.lean
+'Ties.mirror_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked NoTies.lean
+'Ties.Link.tie_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.travel_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.root_no_ties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.distinct_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.diffuse_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.diffuse_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.strong_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked NumberedUpdate.lean
+'Ties.Link.numbered_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Outgrow.lean
+'Ties.packing_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.larger_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.outgrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.pack_no_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Packing.lean
+'Ties.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Current.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Pair.lean
+'Ties.tie_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.pair_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked PathChange.lean
+'Ties.OffPath.update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.OffPath.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Paths.lean
+'Ties.every_root_tied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Pay.lean
+'Ties.pay_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.pay_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked PayLevel.lean
+'Ties.common_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.reset_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.pay_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked PayRange.lean
+'Ties.past_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked PowerClock.lean
+'Ties.watch_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.watch_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.power_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked PowerLoss.lean
+'Ties.power_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.transfer_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Prepend.lean
+'Ties.Times.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Preserve.lean
+'Ties.preserve_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.child_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked PressureLimit.lean
+'Ties.PowerEstimates.le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.PowerEstimates.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.PowerEstimates.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked PressureMatch.lean
+'Ties.Link.pressure_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked PriceBins.lean
+'Ties.band_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.sparse_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked PriceEquivalence.lean
+'Ties.Link.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.exact_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked PriceSpectrum.lean
+'Ties.Link.spectrum_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.product_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.diffuse_of_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked PriceVariation.lean
+'Ties.Raise.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.drop_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Priority.lean
+'Ties.Priority.sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Priority.restrict_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Projection.lean
+'Ties.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.other_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.no_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Propagation.lean
+'Ties.Outside.sum_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.swap_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked RareBlocks.lean
+'Ties.far_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.rare_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Reading.lean
+Checked Ready.lean
+'Ties.Calibrated.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Replica.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Reordering.lean
+'Ties.interchangeable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.price_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Reprice.lean
+'Ties.cost_congr_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.varying_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked ResetPrices.lean
+'Ties.ready_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.reset_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.beats_reset_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Residual.lean
+'Ties.LocalRun.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked ReturnPath.lean
+'Ties.Link.returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Rigidity.AtomCompare.lean
+Checked Rigidity.AtomCorners.lean
+Checked Rigidity.AtomFibre.lean
+Checked Rigidity.AtomHistory.lean
+Checked Rigidity.AtomInputs.lean
+Checked Rigidity.AtomProof.lean
+Checked Rigidity.AtomRatio.lean
+Checked Rigidity.BandCell.lean
+Checked Rigidity.BandFrame.lean
+Checked Rigidity.BandGrid.lean
+Checked Rigidity.BandPrice.lean
+Checked Rigidity.BandStarts.lean
+Checked Rigidity.BandTransfer.lean
+Checked Rigidity.BitRecovery.lean
+Checked Rigidity.BlockClock.lean
+Checked Rigidity.BlockLocality.lean
+Checked Rigidity.BottomBranches.lean
+Checked Rigidity.BottomBranchesProof.lean
+Checked Rigidity.BottomErase.lean
+Checked Rigidity.BottomNet.lean
+Checked Rigidity.BottomOrder.lean
+Checked Rigidity.BottomPrices.lean
+Checked Rigidity.BottomProjection.lean
+Checked Rigidity.BottomProof.lean
+Checked Rigidity.BottomReserve.lean
+Checked Rigidity.BottomStage.lean
+Checked Rigidity.BottomTangent.lean
+Checked Rigidity.Branches.lean
+Checked Rigidity.Bridge.lean
+Checked Rigidity.CellBatches.lean
+Checked Rigidity.CellInputs.lean
+Checked Rigidity.CellMarks.lean
+Checked Rigidity.CellProof.lean
+Checked Rigidity.ChargeCollapse.lean
+Checked Rigidity.ChargeLimit.lean
+Checked Rigidity.Collision.lean
+Checked Rigidity.CollisionMoment.lean
+Checked Rigidity.Comparison.lean
+Checked Rigidity.ComparisonInputs.lean
+Checked Rigidity.ConvAtomBounds.lean
+Checked Rigidity.ConvAtomTransport.lean
+Checked Rigidity.ConvAtoms.lean
+Checked Rigidity.ConvAttainment.lean
+Checked Rigidity.ConvBranch.lean
+Checked Rigidity.ConvDelay.lean
+Checked Rigidity.ConvDelayInputs.lean
+Checked Rigidity.ConvErasure.lean
+Checked Rigidity.ConvFork.lean
+Checked Rigidity.ConvMass.lean
+Checked Rigidity.ConvMixture.lean
+Checked Rigidity.ConvMove.lean
+Checked Rigidity.ConvOptimizer.lean
+Checked Rigidity.ConvPlan.lean
+Checked Rigidity.ConvProgram.lean
+Checked Rigidity.ConvRecovery.lean
+Checked Rigidity.ConvRetain.lean
+Checked Rigidity.ConvSaddle.lean
+Checked Rigidity.ConvSide.lean
+Checked Rigidity.ConvSort.lean
+Checked Rigidity.ConvSymmetry.lean
+Checked Rigidity.ConvTransport.lean
+Checked Rigidity.Counterexample.lean
+Checked Rigidity.CreditInputs.lean
+Checked Rigidity.CreditProof.lean
+Checked Rigidity.CutInputs.lean
+Checked Rigidity.CutTree.lean
+Checked Rigidity.DepthAll.lean
+Checked Rigidity.DepthCheck.lean
+Checked Rigidity.DepthFields.lean
+Checked Rigidity.DepthNumbers.lean
+Checked Rigidity.DepthProfile.lean
+Checked Rigidity.DepthRounding.lean
+Checked Rigidity.DepthSound.lean
+Checked Rigidity.Entropy.lean
+Checked Rigidity.EntropyTopology.lean
+Checked Rigidity.Eta.lean
+Checked Rigidity.ExchSub.lean
+Checked Rigidity.ExchSubBoxes.lean
+Checked Rigidity.ExchSubFree.lean
+Checked Rigidity.ExchSubFront.lean
+Checked Rigidity.ExchSubInputs.lean
+Checked Rigidity.ExchSubMix.lean
+Checked Rigidity.ExchSubPath.lean
+Checked Rigidity.ExchSubPower.lean
+Checked Rigidity.ExchSubRatio.lean
+Checked Rigidity.ExchSubSeg.lean
+Checked Rigidity.ExchSubSquare.lean
+Checked Rigidity.ExchSubState.lean
+Checked Rigidity.ExchSubSweep.lean
+Checked Rigidity.ExchSubUpdate.lean
+Checked Rigidity.ExchSubValue.lean
+Checked Rigidity.FGK.lean
+Checked Rigidity.FGKCounterexample.lean
+Checked Rigidity.FlagCredits.lean
+Checked Rigidity.FlagMargin.lean
+Checked Rigidity.ForkInputs.lean
+Checked Rigidity.ForkOpt.lean
+Checked Rigidity.ForkProduct.lean
+Checked Rigidity.ForkProof.lean
+Checked Rigidity.ForkScore.lean
+Checked Rigidity.ForkTilt.lean
+Checked Rigidity.FreshLaw.lean
+Checked Rigidity.GradeAxes.lean
+Checked Rigidity.GradeBudget.lean
+Checked Rigidity.GradeChain.lean
+Checked Rigidity.GradeEntropy.lean
+Checked Rigidity.GradeFlag.lean
+Checked Rigidity.GradeLaw.lean
+Checked Rigidity.GradeProof.lean
+Checked Rigidity.GradeRows.lean
+Checked Rigidity.HistoryMoment.lean
+Checked Rigidity.HistorySum.lean
+Checked Rigidity.HullCompact.lean
+Checked Rigidity.LocalPayments.lean
+Checked Rigidity.LogCertificate.lean
+Checked Rigidity.LowerOrderAtScale.lean
+Checked Rigidity.LowerOrderExchange.lean
+Checked Rigidity.LowerOrderExtend.lean
+Checked Rigidity.LowerOrderFinal.lean
+Checked Rigidity.LowerOrderFloor.lean
+Checked Rigidity.LowerOrderFork.lean
+Checked Rigidity.LowerOrderGibbs.lean
+Checked Rigidity.LowerOrderInitial.lean
+Checked Rigidity.LowerOrderInputs.lean
+Checked Rigidity.LowerOrderKernel.lean
+Checked Rigidity.LowerOrderMass.lean
+Checked Rigidity.LowerOrderMax.lean
+Checked Rigidity.LowerOrderMinimum.lean
+Checked Rigidity.LowerOrderMove.lean
+Checked Rigidity.LowerOrderOrbit.lean
+Checked Rigidity.LowerOrderPermutation.lean
+Checked Rigidity.LowerOrderPlan.lean
+Checked Rigidity.LowerOrderPressure.lean
+Checked Rigidity.LowerOrderRoot.lean
+Checked Rigidity.LowerOrderSeries.lean
+Checked Rigidity.LowerOrderSolve.lean
+Checked Rigidity.LowerOrderSorted.lean
+Checked Rigidity.LowerOrderStep.lean
+Checked Rigidity.LowerOrderSupport.lean
+Checked Rigidity.LowerOrderSwap.lean
+Checked Rigidity.LowerOrderTable.lean
+Checked Rigidity.LowerOrderTarget.lean
+Checked Rigidity.LowerOrderTilt.lean
+Checked Rigidity.LowerOrderValue.lean
+Checked Rigidity.LowerQuantBounds.lean
+Checked Rigidity.LowerQuantChild.lean
+Checked Rigidity.LowerQuantChrono.lean
+Checked Rigidity.LowerQuantInfo.lean
+Checked Rigidity.LowerQuantJoint.lean
+Checked Rigidity.LowerQuantPair.lean
+Checked Rigidity.LowerQuantPosterior.lean
+Checked Rigidity.LowerQuantProduct.lean
+Checked Rigidity.LowerQuantProof.lean
+Checked Rigidity.LowerQuantReserve.lean
+Checked Rigidity.LowerQuantSchedule.lean
+Checked Rigidity.LowerQuantSiblings.lean
+Checked Rigidity.LowerQuantWarp.lean
+Checked Rigidity.MarginalCredit.lean
+Checked Rigidity.MarginalExact.lean
+Checked Rigidity.MarginalState.lean
+Checked Rigidity.MarginalStep.lean
+Checked Rigidity.MemoryAgree.lean
+Checked Rigidity.MemoryAim.lean
+Checked Rigidity.MemoryBound.lean
+Checked Rigidity.MemoryChange.lean
+Checked Rigidity.MemoryChecks.lean
+Checked Rigidity.MemoryDecay.lean
+Checked Rigidity.MemoryDual.lean
+Checked Rigidity.MemoryImage.lean
+Checked Rigidity.MemoryLocal.lean
+Checked Rigidity.MemoryMarginal.lean
+Checked Rigidity.MemoryMatch.lean
+Checked Rigidity.MemoryMoment.lean
+Checked Rigidity.MemoryPower.lean
+Checked Rigidity.MemoryRoot.lean
+Checked Rigidity.MemoryRootBridge.lean
+Checked Rigidity.MemoryRootChain.lean
+Checked Rigidity.MemoryRootFree.lean
+Checked Rigidity.MemorySchedule.lean
+Checked Rigidity.MemoryScore.lean
+Checked Rigidity.MemoryStem.lean
+Checked Rigidity.MemorySwitch.lean
+Checked Rigidity.MemoryTrace.lean
+Checked Rigidity.MemoryUpper.lean
+Checked Rigidity.MemoryYoung.lean
+Checked Rigidity.MemoryZero.lean
+Checked Rigidity.MeshInputs.lean
+Checked Rigidity.MeshProof.lean
+Checked Rigidity.Minimax.lean
+Checked Rigidity.Mirror.lean
+Checked Rigidity.ModelChecks.lean
+Checked Rigidity.Models.lean
+Checked Rigidity.Multiplicity.lean
+Checked Rigidity.NecDecode.lean
+Checked Rigidity.NecDual.lean
+Checked Rigidity.NecGoal.lean
+Checked Rigidity.NecKraft.lean
+Checked Rigidity.NecLaw.lean
+Checked Rigidity.NecMoment.lean
+Checked Rigidity.NecProof.lean
+Checked Rigidity.NecRank.lean
+Checked Rigidity.NecRecord.lean
+Checked Rigidity.NecWitness.lean
+Checked Rigidity.Orbit.lean
+Checked Rigidity.PairCorrection.lean
+Checked Rigidity.PairInputs.lean
+Checked Rigidity.PairTransfer.lean
+Checked Rigidity.PatternCount.lean
+Checked Rigidity.PatternGrid.lean
+Checked Rigidity.PhiSlope.lean
+Checked Rigidity.PivotAssign.lean
+Checked Rigidity.PivotBasis.lean
+Checked Rigidity.PivotCode.lean
+Checked Rigidity.PivotSlice.lean
+Checked Rigidity.PositionBox.lean
+Checked Rigidity.PositionLaw.lean
+Checked Rigidity.PositionPivot.lean
+Checked Rigidity.Positions.lean
+Checked Rigidity.PositivePrices.lean
+Checked Rigidity.PressBound.lean
+Checked Rigidity.PressBudget.lean
+Checked Rigidity.PressComparison.lean
+Checked Rigidity.PressContinuity.lean
+Checked Rigidity.PressCosts.lean
+Checked Rigidity.PressFork.lean
+Checked Rigidity.PressGibbs.lean
+Checked Rigidity.PressGradient.lean
+Checked Rigidity.PressLayers.lean
+Checked Rigidity.PressLetters.lean
+Checked Rigidity.PressLinear.lean
+Checked Rigidity.PressLocal.lean
+Checked Rigidity.PressLoss.lean
+Checked Rigidity.PressPartition.lean
+Checked Rigidity.PressPieces.lean
+Checked Rigidity.PressPolicy.lean
+Checked Rigidity.PressProof.lean
+Checked Rigidity.PressRank.lean
+Checked Rigidity.PressSchedule.lean
+Checked Rigidity.PressStatic.lean
+Checked Rigidity.PressTangent.lean
+Checked Rigidity.PressTree.lean
+Checked Rigidity.PressureAnalysis.lean
+Checked Rigidity.PressureGame.lean
+Checked Rigidity.PriceAdmit.lean
+Checked Rigidity.PriceCopy.lean
+Checked Rigidity.PriceCut.lean
+Checked Rigidity.PriceGraft.lean
+Checked Rigidity.PriceImage.lean
+Checked Rigidity.PriceOptimum.lean
+Checked Rigidity.PriceRoot.lean
+Checked Rigidity.PriceScore.lean
+Checked Rigidity.PriceSpace.lean
+Checked Rigidity.ProblemOne.lean
+Checked Rigidity.ProblemOneProof.lean
+Checked Rigidity.ProductBits.lean
+Checked Rigidity.ProfileBridge.lean
+Checked Rigidity.ProfileInputs.lean
+Checked Rigidity.QuotientChain.lean
+Checked Rigidity.RateFinite.lean
+Checked Rigidity.RateInputs.lean
+Checked Rigidity.RateLimit.lean
+Checked Rigidity.RatePower.lean
+Checked Rigidity.RateProduct.lean
+Checked Rigidity.RateTheorem.lean
+Checked Rigidity.Recovery.lean
+Checked Rigidity.RestrictFinal.lean
+Checked Rigidity.RestrictMerge.lean
+Checked Rigidity.RestrictProjection.lean
+Checked Rigidity.RestrictSchedule.lean
+Checked Rigidity.RestrictThree.lean
+Checked Rigidity.RestrictThreshold.lean
+Checked Rigidity.ReverseEntropy.lean
+Checked Rigidity.RootExistence.lean
+Checked Rigidity.RowAssembly.lean
+Checked Rigidity.RowClock.lean
+Checked Rigidity.RowData.lean
+Checked Rigidity.RowLinear.lean
+Checked Rigidity.RowTree.lean
+Checked Rigidity.RowWiring.lean
+Checked Rigidity.Separation.lean
+Checked Rigidity.SeparationProof.lean
+Checked Rigidity.SharpAffine.lean
+Checked Rigidity.SharpAssembly.lean
+Checked Rigidity.SharpBeta.lean
+Checked Rigidity.SharpBetaDelete.lean
+Checked Rigidity.SharpBetaDeleteChain.lean
+Checked Rigidity.SharpBetaDeleteMarginal.lean
+Checked Rigidity.SharpBetaDeleteRoot.lean
+Checked Rigidity.SharpBetaDeleteSeries.lean
+Checked Rigidity.SharpBetaDeleteStep.lean
+Checked Rigidity.SharpBetaDeleteSuper.lean
+Checked Rigidity.SharpBetaDual.lean
+Checked Rigidity.SharpBetaInputs.lean
+Checked Rigidity.SharpBetaMinimum.lean
+Checked Rigidity.SharpBetaParameters.lean
+Checked Rigidity.SharpBetaPressure.lean
+Checked Rigidity.SharpBetaSupport.lean
+Checked Rigidity.SharpBetaUpdate.lean
+Checked Rigidity.SharpFactor.lean
+Checked Rigidity.SharpFinite.lean
+Checked Rigidity.SharpFlat.lean
+Checked Rigidity.SharpFlow.lean
+Checked Rigidity.SharpFlowBudget.lean
+Checked Rigidity.SharpFlowCases.lean
+Checked Rigidity.SharpFlowRanges.lean
+Checked Rigidity.SharpFlowRoot.lean
+Checked Rigidity.SharpFlowTotal.lean
+Checked Rigidity.SharpInsert.lean
+Checked Rigidity.SharpInsertContract.lean
+Checked Rigidity.SharpInsertFrame.lean
+Checked Rigidity.SharpInsertGain.lean
+Checked Rigidity.SharpInsertPath.lean
+Checked Rigidity.SharpInsertRatio.lean
+Checked Rigidity.SharpInsertState.lean
+Checked Rigidity.SharpInsertTrack.lean
+Checked Rigidity.SharpInsertU.lean
+Checked Rigidity.SharpInsertVacant.lean
+Checked Rigidity.SharpLines.lean
+Checked Rigidity.SharpLoad.lean
+Checked Rigidity.SharpMove.lean
+Checked Rigidity.SharpMoveCompare.lean
+Checked Rigidity.SharpMoveEdges.lean
+Checked Rigidity.SharpMoveInputs.lean
+Checked Rigidity.SharpMovePlace.lean
+Checked Rigidity.SharpMoveShape.lean
+Checked Rigidity.SharpPrecision.lean
+Checked Rigidity.SharpPrices.lean
+Checked Rigidity.SharpStage.lean
+Checked Rigidity.SharpThree.lean
+Checked Rigidity.SharpThreeCube.lean
+Checked Rigidity.SharpThreeHex.lean
+Checked Rigidity.SharpThreeRatio.lean
+Checked Rigidity.SharpThreeUpper.lean
+Checked Rigidity.SharpTied.lean
+Checked Rigidity.SharpTiedAtom.lean
+Checked Rigidity.SharpTiedBudget.lean
+Checked Rigidity.SharpTiedComparison.lean
+Checked Rigidity.SharpTiedFork.lean
+Checked Rigidity.SharpTiedLoss.lean
+Checked Rigidity.SharpTiedPolicy.lean
+Checked Rigidity.SharpTiedStep.lean
+Checked Rigidity.SharpTiedTangent.lean
+Checked Rigidity.SliceInputs.lean
+Checked Rigidity.SliceProof.lean
+Checked Rigidity.SpectralAlternative.lean
+Checked Rigidity.SpectralCompute.lean
+Checked Rigidity.SpectralCritical.lean
+Checked Rigidity.SpectralCut.lean
+Checked Rigidity.SpectralDual.lean
+Checked Rigidity.SpectralEstimates.lean
+Checked Rigidity.SpectralLabels.lean
+Checked Rigidity.SpectralMass.lean
+Checked Rigidity.SpectralPath.lean
+Checked Rigidity.SpectralRoot.lean
+Checked Rigidity.SpectralRows.lean
+Checked Rigidity.SpectralShell.lean
+Checked Rigidity.SpectralSpace.lean
+Checked Rigidity.SpectralTrace.lean
+Checked Rigidity.SpectralWords.lean
+Checked Rigidity.StageInputs.lean
+Checked Rigidity.StageProof.lean
+Checked Rigidity.Stationary.lean
+Checked Rigidity.StationaryApprox.lean
+Checked Rigidity.StationaryCone.lean
+Checked Rigidity.StationaryDual.lean
+Checked Rigidity.StationaryExpected.lean
+Checked Rigidity.StationaryInputs.lean
+Checked Rigidity.StationaryMeasure.lean
+Checked Rigidity.StationaryPriceInputs.lean
+Checked Rigidity.StationarySeparate.lean
+Checked Rigidity.StationaryUpper.lean
+Checked Rigidity.StationaryWitness.lean
+Checked Rigidity.StrictRange.lean
+Checked Rigidity.Surplus.lean
+Checked Rigidity.TernaryPressure.lean
+Checked Rigidity.TreeEntropy.lean
+Checked Rigidity.TreeGrowth.lean
+Checked Rigidity.TreeTable.lean
+Checked Rigidity.VariationalInputs.lean
+Checked Rigidity.WholeBands.lean
+Checked Rigidity.WholeData.lean
+Checked Rigidity.Windows.lean
+Checked Rigidity.Wiring.lean
+Checked RowGap.lean
+'Ties.absent_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.PairAt.row_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked SafeSweep.lean
+'Ties.Safe.at_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Safe.remains' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Sanity.lean
+'Ties.fives_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.positive_benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Scales.lean
+'Ties.Design.resolve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Schedules.lean
+'Ties.ScheduleInput.localBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.no_finite_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Seam.lean
+'Ties.Rooted.remove_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.LoopTree.passes_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Selected.lean
+'Ties.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Sensitivity.lean
+'Ties.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.propagate_birth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked SetPrices.lean
+'Ties.set_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.submodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Signal.lean
+'Ties.PairAt.strength' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked SignalRead.lean
+'Ties.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Signs.lean
+'Ties.score_ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.verified_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked SlotFee.lean
+'Ties.Link.end_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.extend_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Softplus.lean
+'Ties.soft_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.prefix_keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.leaf_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Sorting.lean
+'Ties.sort_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.cost_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Spine.lean
+'Ties.meet_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.part_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Splice.lean
+'Ties.splice_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.splice_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.splice_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked SplitMap.lean
+'Ties.Link.Labeling.bonus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.Labeling.closed_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked StationaryFlow.lean
+'Ties.Link.everywhere_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.flow_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.maximizer_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.infinite_rates_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked StationaryLimit.lean
+'Ties.Link.null_from_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Link.avoids_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Suffix.lean
+'Ties.TailOf.suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.SuffixAt.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Support.lean
+'Ties.supports' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked SwapValue.lean
+'Ties.mode_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.mode_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Sweep.lean
+'Ties.part_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.path_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.path_input_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Tangent.lean
+'Ties.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.loss_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Tests.lean
+'Ties.Groups.detected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Groups.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked TiesThin.lean
+'Ties.ties_thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Timing.lean
+'Ties.any_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.late_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Transmission.lean
+'Ties.mix_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.tied_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked TreeCost.lean
+'Ties.shrink_debt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.debt_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.cost_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Trunk.lean
+'Ties.trunk_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked TrunkLedger.lean
+'Ties.trunk_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Universal.lean
+'Ties.cheap_reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.compare_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Updates.lean
+'Ties.pressure_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.drop_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Vanishing.lean
+'Ties.TrialInput.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Window.lean
+'Ties.choose_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.Limit.sees' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 542 modules in a fresh directory. Only the standard axioms occurred.

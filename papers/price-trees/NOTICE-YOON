@@ -1,0 +1,39 @@
+Sharp orders of the Erdős–Hooley Δ-function and resolution of FGK Conjectures 1 and 2
+Copyright 2026 Hoonseok Yoon
+Lean companion, licensed under the Apache License, Version 2.0.
+
+Problem formulations and definitions in Challenge.lean and Rigidity/FGK.lean,
+Rigidity/Models.lean adapt the conventions of:
+  Kevin Ford, Ben Green, and Dimitris Koukoulopoulos,
+  Equal sums in random sets and the concentration of divisors,
+  Invent. Math. 232 (2023), 1027–1160 (arXiv:1908.00378v3, pp. 2–5, §1.4, Conjectures 1 and 2).
+
+The formal proof tree includes adapted modules from PrimeNumberTheoremAnd
+(https://github.com/AlexKontorovich/PrimeNumberTheoremAnd, Apache-2.0; detailed
+provenance in third_party/PNT.md inside the Zenodo v1.0 companion archive
+P008-CP13-Lean.zip):
+  Auxiliary.lean (Michael Stoll, 2024, Apache-2.0)
+  EulerMaclaurin.lean
+  Fourier.lean
+  Mathlib/Algebra/Notation/Support.lean
+  Mathlib/Analysis/SpecialFunctions/Log/Basic.lean
+  MediumPNT.lean
+  MellinCalculus.lean
+  Rectangle.lean
+  ResidueCalcOnRectangles.lean
+  SmoothExistence.lean
+  Sobolev.lean
+  StrongPNT.lean
+  Tactic/AdditiveCombination.lean (Abby J. Goldberg, Mario Carneiro,
+    Heather Macbeth, 2022, Apache-2.0)
+  ZetaBounds.lean
+  ZetaConj.lean
+Adapted for Lean 4.34.1 (blueprint annotations removed), and ported to Lean
+4.35.0-rc2 (Mathlib 06535612) using Lean's module system.
+
+The standalone Palomar repository layout (Challenge.lean, Solution.lean,
+comparator.json, formalization.yaml, lakefile.toml, PROOF-MAP.md) follows
+the passing layout of H. Yoon's prime-coverings Palomar submission
+(DOI 10.5281/zenodo.25373124, Apache-2.0).
+
+Built with Lean 4 and Mathlib (Apache-2.0).

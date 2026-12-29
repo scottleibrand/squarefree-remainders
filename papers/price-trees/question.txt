@@ -1,0 +1,32 @@
+Question.lean SHA-256 d5ef24ffd7311678113a96fdb90285d0edb97d608e3daeb0ceb9d702e6cea150
+'Question.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Question.answer :
+  And
+    (Exists
+      (fun (P : Rigidity.StationaryLaw Rigidity.priceChild) =>
+      forall (Q : Rigidity.StationaryLaw Rigidity.priceChild),
+      LE.le (Rigidity.StationaryLaw.ratio Q Rigidity.priceRatio) (Rigidity.StationaryLaw.ratio P Rigidity.priceRatio)))
+    (forall (P : Rigidity.StationaryLaw Rigidity.priceChild),
+    (forall (Q : Rigidity.StationaryLaw Rigidity.priceChild),
+      LE.le (Rigidity.StationaryLaw.ratio Q Rigidity.priceRatio)
+        (Rigidity.StationaryLaw.ratio P Rigidity.priceRatio)) →
+    (forall (A : Set Rigidity.PriceSpace),
+    Set.Countable A → Filter.Eventually
+      (fun (x : Rigidity.PriceSpace) =>
+      And (Function.Injective (Rigidity.priceAt (Subtype.val x)))
+        (forall (y : Rigidity.PriceSpace),
+        Membership.mem A y → Not
+          (Exists
+            (fun (e : Equiv.Perm (List Bool)) =>
+            forall (w : List Bool),
+            Eq (Rigidity.priceAt (Subtype.val x) w) (Rigidity.priceAt (Subtype.val y) (DFunLike.coe e w))))))
+      (MeasureTheory.ae (Rigidity.StationaryLaw.ν P)))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 54382 declarations with no errors

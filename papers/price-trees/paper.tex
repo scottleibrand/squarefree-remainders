@@ -1,0 +1,526 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[margin=27mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{15465C}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Maximizing price trees for equal subset sums have no repeated prices},
+pdfauthor={Scott Leibrand},pdfsubject={The finite-support question in Yoon's Paper I}}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo15\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\X}{\mathcal X}
+\newcommand{\W}{\mathcal W}
+\newcommand{\la}{\lambda}
+\newcommand{\ga}{\gamma}
+\newcommand{\pa}{\operatorname{par}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\Y}[1]{\cite[#1]{Yoon}}
+\allowdisplaybreaks[2]
+\title{\vspace{-1.25cm}\bfseries Maximizing price trees for equal subset sums\\ have no repeated prices}
+\author{Scott Leibrand}
+\date{\small 29 December 2026\\[3pt]
+\small AI disclosure. OpenAI Codex (GPT-6.3 Astra) developed the mathematics,\\
+Lean proofs and manuscript. Scott Leibrand directed the research\\
+and takes responsibility for this preprint.}
+\begin{document}
+\maketitle
+\vspace{-2.2ex}
+\begin{abstract}
+Yoon characterized the exponent for equal subset sums in a logarithmic random set by a stationary optimization on binary trees. He excluded a maximizer with a single unordered tree type and asked whether finitely many types could suffice. We prove that almost surely all vertices in a maximizing tree have distinct prices. Moreover, even the unlabelled set of prices has an atomless law. The key observation is that interchanging two equal prices leaves the optimum unchanged but alters how the value is divided between the vertices. Many such interchanges force a positive cost at too many scales.
+\end{abstract}
+
+\section{The question and the answer}
+
+Retain each positive integer $j$ independently with probability $1/j$.
+For $k\ge2$, let $\beta_k$ be the supremum of the $c<1$ for which, with
+probability tending to one as $X\to\infty$, the retained integers in
+$[X^c,X]$ have $k$ distinct subsets of equal sum. Write
+\[
+ \zeta=\lim_{k\to\infty}\frac{\log k}{\log(1/\beta_k)},
+ \qquad d=\frac{\zeta}{1-\zeta}.
+\]
+Yoon \cite{Yoon} disproved the proposed value of Ford, Green and
+Koukoulopoulos \cite[Conjecture~1]{FGK} and gave a variational formula
+for $d$. Our subject is the structure of the maximizers of this formula.
+
+A rule specifies the two price multipliers on leaving a vertex and the
+rule to use at each child. A finite list attaining the optimum would give a
+finite matrix description, even if the children could
+be interchanged at will. Yoon obtained the matrix criterion and excluded
+one type \Y{Proposition~7.30 and Theorem~7.31}. He asked about larger finite
+supports at the end of \S7.9. Let $\W=\{0,1\}^*$ index the vertices.
+
+\begin{theorem}\label{main}
+For every maximizing stationary pair $(\nu,q)$ in \Y{Theorem~7.7},
+the following hold.
+\begin{enumerate}
+\item For $\nu$-almost every tree $x$, the prices $p_w(x)$ are pairwise
+distinct over all vertices $w$.
+\item For each fixed set $E$ of prices,
+$\nu\{x:\{p_w(x):w\in\W\}=E\}=0$.
+In particular, no countable collection of unordered types supports $\nu$.
+\end{enumerate}
+\end{theorem}
+
+For a first indication of the obstruction, suppose only two multipliers
+$a,b$ are used. At depth $j$ there are $2^j$ vertices but at most $j+1$
+possible prices $a^i b^{j-i}$. The same comparison is exponential against
+polynomial for any finite list. The issue is to explain why equality of
+two prices should ever be forbidden.
+
+\paragraph{Proof strategy.}
+Each finite tree admits a schedule of nested tests. Each interior vertex
+must receive zero net surplus over the schedule. At a tie, reversing the
+order of the two vertices transfers a definite amount of surplus between
+them. Local balance then forces a detectable change in the schedule.
+With $m$ disjoint ties there are $2^m$ choices. A bounded number of
+observations of a single chain of sets can distinguish only polynomially
+many choices. Incomparability is therefore unavoidable. We charge it to
+a budget of one per schedule, simultaneously at every depth.
+
+\section{The finite tests and their schedules}
+
+Use root $o$ and prefix order $\preceq$ on $\W$.
+A test rooted at $v$ is a finite set of split vertices containing $v$
+and all intervening vertices on each path from $v$. Give the leaves
+of the resulting finite binary tree arbitrary random bits. At each
+split $i$, let $D_i$ be the bit on the leftmost leaf of its right child
+minus that on the leftmost leaf of its left child. For a test $S$, order
+its splits by increasing price, breaking ties by a fixed total order. Set
+\[
+ P_p(S)=\max\sum_{i\in S}p_i H(D_i\mid D_{\rm later}),\qquad
+ F_p(S)=P_p(S)-\sum_{i\in S}p_i .
+\]
+The maximum is over all joint laws of the leaf bits. Entropies use natural
+logarithms. The chain rule makes the value independent of tie order.
+For the empty set both quantities are zero. Write $S_v$ for the part of
+$S$ at or below $v$.
+
+Let $\la=\log 2$ and $\ga=\log 3-1$. Yoon's space $\X$ consists of prices with
+$p_o=1$, $5/2\le p_{wi}/p_w\le5$ and $F_p(S)\ge\ga p_v$ for every
+nonempty test rooted at every $v$. Each such test is evaluated in
+isolation. Put $(T_vx)_w=p_{vw}(x)/p_v(x)$. A stationary pair consists
+of a probability $\nu$ on $\X$ and measurable transition probabilities
+$q_0,q_1$ with $\nu=\sum_i(T_i)_*(q_i\nu)$. The maximum of
+\[
+ \frac{\int -\sum_i q_i\log q_i\,d\nu}
+      {\int \sum_i q_i\log p_i\,d\nu}
+\]
+is $d>0$, by \Y{Theorem~7.7}. Indices $i$ in this display range over the
+two children of the root.
+
+For almost every tree under a maximizing law, the probabilities $\mu_v$
+of following the paths $v$ give a positive flow, $\mu_o=1$ and
+$\mu_{v0}+\mu_{v1}=\mu_v$. By \Y{Theorems~7.14 and 7.16(c)}, for a uniform
+$C\ge1$ they satisfy
+\begin{equation}\label{flow}
+ C^{-1}\le\frac{\mu_w}{\mu_v}\left(\frac{p_w}{p_v}\right)^d\le C
+ \quad (v\preceq w).
+\end{equation}
+Indeed $\mu_w=p_w^{-d}\mathcal H(T_wx)/\mathcal H(x)$ for a capacity
+$1\le\mathcal H\le C$. Until the last section fix any $p\in\X$ with
+a flow satisfying \eqref{flow}. Write $s_v=\mu_v/p_v$. At distance $j$
+below $v$ we have
+\begin{equation}\label{scale}
+ C^{-1}5^{-j(1+d)}s_v\le s_w\le(2/5)^j s_v.
+\end{equation}
+
+\begin{lemma}[Comparable removal times]\label{peel}
+Truncate the splits through depth $n$ and choose any tie order. There are
+decreasing ancestral sets $S(t)$ for $t\ge0$ with $i\in S(t)$ exactly
+when $t<A_i$. On $S(t)$ let $g_i(t)=H(D_i\mid D_{\rm later})-1$ at
+the optimum and put $g_i(t)=0$ elsewhere. Uniformly in $n$ and the order,
+\begin{equation}\label{balance}
+ \int_0^\infty F_p(S(t))\,dt=1,\qquad
+ \int_0^\infty g_i(t)\,dt=0\quad (|i|<n),\qquad
+ c_-s_i\le A_i\le c_+s_i
+\end{equation}
+for constants $0<c_-<c_+$ depending only on $C,d$.
+\end{lemma}
+
+\begin{proof}
+Use the peeling in \Y{Lemma~5.7 and Proposition~5.8} with initial residuals
+$s_i$ at depth $n$ and zero elsewhere. On the current set, $g_i$ is
+positive exactly at bottom splits, those with no split child. All other
+entries are nonpositive. Subtract the row $g$ for the longest duration
+keeping the residuals nonnegative, then remove a bottom split of zero
+residual. Zero durations are allowed. The integrated row is the initial
+residual vector. Multiplication by the prices gives the first identity
+since the flow at depth $n$ sums to one.
+
+When $v$ is present, the proof of \Y{Lemma~7.32} gives
+$\sum_{i\in S_v}p_i g_i\ge .039p_v$. For the root this follows from the
+test. For a singleton branch use $3\la/2-1$, and otherwise use
+$\ga-\la(2/5)^3$. Both exceed $.039$. The integrated branch sum is
+$\mu_v$, proving the upper bound.
+
+For the reverse order of removal take Yoon's successive prices $b$,
+normalized by $b_o=1$. Every nonempty prefix has $F_b=\ga$, and these
+prices satisfy the local tests and edge bounds by \Y{Lemma~7.5}.
+For each such prefix containing $v$,
+\[
+ \sum_{i\in S_v} b_i g_i\le F_b(S_v)\le b_v .
+\]
+The first inequality drops exterior conditioning, then sorts by $b$
+and optimizes. Sorting gains the difference of the two inverted weights
+times a conditional mutual information at each adjacent exchange.
+For the second, if $v\ne o$ the exterior has surplus at least $\ga$,
+and joining the two parts costs at most $\la b_{\pa(v)}$ by the pinning
+estimate \Y{Lemma~7.4}. For $v=o$ the prefix equality suffices.
+
+For $i\succeq v$ at level $n$, put $R_i=(b_i/b_v)/(p_i/p_v)$ and
+$\alpha_i=\mu_i/\mu_v$. By \eqref{flow} and the packing bound for the
+normalized $b$-subtree \Y{Theorem~7.14 and Lemma~7.20},
+\[
+ \sum_i\alpha_i R_i^{-d}\le C\sum_i (b_i/b_v)^{-d}\ll 1 .
+\]
+Lemma~7.20 extends a finite tested subtree, and the singleton case
+is immediate. Jensen gives $\sum_i\alpha_iR_i\gg1$. Integration of the
+preceding branch inequality gives $b_v A_v\ge\sum_i\mu_i b_i/p_i$ over
+these terminal descendants. This is the required lower bound.
+\end{proof}
+
+\section{How much two tests can disagree}
+
+We need a strict version of submodularity which adds over vertices,
+including nested ones. Recall the recursion of \Y{Lemma~4.4}. Write
+\[
+ f(x)=\log(2+e^x),\qquad G_t(x)=t f(x/t),\qquad
+ Q(x)=f'(x),\qquad H_0(x)=f(x)-xQ(x).
+\]
+Insert splits in increasing price order. A leaf carries coefficient
+$B=\la p_{\pa(i)}$, or zero at the original root. Splitting it at price
+$t$ gives two leaves of coefficient $\la t$ each and an internal
+coefficient $G_t(B)-2\la t$. Each strict ancestor's old coefficient $c$
+is replaced by
+\[
+                  G_t(x+c)-G_t(x),
+\]
+where $x$ is the sum of the \emph{old} coefficients up the path from
+the leaf to just below that ancestor. The pressure is the sum of all
+final coefficients. Thus the increment is $G_t(x_*)-x_*$ for the whole
+old path sum $x_*$. The final internal coefficient at $a$ depends only
+on the test below $a$ and its arrival coefficient $B_a$.
+
+Write this coefficient as $-d_a(S)$. At birth
+$c_0p_a\le d_a\le p_a$, where $c_0=2\la-f(2\la/5)>0$.
+The normalized path inputs lie in $[-\la,\la]$ since the strict
+ancestor prices sum to at most $2t/3<\la t$ and all internal
+coefficients are nonpositive. Hence $1/5\le G_t'\le1/2$ there.
+Induction shows that each subsequent update of $a$ multiplies $d_a$
+by a factor between $1/5$ and $1/2$.
+
+\begin{lemma}[An insertion anywhere in the order]\label{insert}
+Adding one proper descendant to a test containing $a$, with the
+enlarged test still ancestral, multiplies $d_a$ by at most $2/5$.
+\end{lemma}
+\begin{proof}
+Compute just the subtree of $a$. Vary its initial coefficient $z$ from
+$B_a$ to $\la p_a$. The same bounds on the inputs hold, and the final
+coefficient at $a$ is zero at the upper endpoint. Only that coefficient
+depends on $z$. Its derivative is
+\[
+ T=\prod_j \exp(-\Delta_j/t_j),
+\]
+where $t_j$ are the successive prices and $\Delta_j$ the increments of
+the coefficient sum starting from $z$. Indeed each update at $a$
+multiplies the derivative by $G_{t_j}'(x_*)=
+\exp((x_*-G_{t_j}(x_*))/t_j)$. Thus $d_a=\int_{B_a}^{\la p_a}T\,dz$.
+
+Insert a zero increment in the shorter list at the position of the new
+split of price $t$. From that point on, the longer list has cumulative
+gain at least
+\[
+     G_t(B)-B\ \ge\ t\log(1+2e^{-2\la/5})>t\log(5/2).
+\]
+To see persistence of this gain, the new split has no descendants in
+either list. What remains to compare is the sum of changes along its
+strict ancestors. Number these upward, and let $D_k$ be the change in
+the sum over the first $k$, with $D_0=0$. Initially all are nonnegative
+by contraction. A later path first meeting this path at ancestor $m$
+leaves $D_k$ unchanged for $k<m$. For $k\ge m$ the update telescopes to
+\[
+ D'_k=D_{m-1}+G_u(x+D_k-D_{m-1})-G_u(x)
+        \ \ge\ \min(D_k,D_{m-1}),
+\]
+where $u$ is the later price and $x$ the old input through ancestor $k$
+in the shorter list. This uses monotonicity and the Lipschitz constant
+one. Only the partial sums need to have a sign.
+
+Abel summation against the nonincreasing $1/t_j$ now gives an increase
+of at least $\log(5/2)$ in $\sum_j\Delta_j/t_j$, since the weights on
+the cumulative gains sum to $1/t$ from the insertion onward. Integrate
+the resulting comparison of $T$.
+\end{proof}
+
+\begin{lemma}[Simultaneous cost]\label{cost}
+For two ancestral sets $U,V$ at the original root, let $\mathcal B$
+consist of all $b$ for which $U_b,V_b$ are incomparable by inclusion
+and each contains at most $M$ splits. Then
+\begin{equation}\label{bill}
+ F_p(U)+F_p(V)-F_p(U\cup V)-F_p(U\cap V)
+ \ge c_M\sum_{b\in\mathcal B}p_b,\qquad c_M=c_0\,5^{-M-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use a common tie order for the four values. The leaf contribution
+$\sum_{i\in S}(2\la p_i-B_i)$ and the sum of prices cancel.
+At a vertex appearing once or with comparable restrictions, the
+internal terms also cancel. Otherwise both restrictions strictly
+extend the intersection, so Lemma~\ref{insert} gives
+\[
+ d_b(U\cap V)+d_b(U\cup V)-d_b(U)-d_b(V)\ge d_b(U\cap V)/5.
+\]
+For $b\in\mathcal B$ use the lower bound at birth and at most $M$
+subsequent updates there. Each vertex contributes its own term.
+\end{proof}
+
+\section{Detecting the order of an equal pair}
+
+In this section keep each chosen order fixed when taking derivatives,
+including at ties. For such an order $\partial_{p_i}F_p=g_i$.
+Indeed the ordered recursion is smooth for positive weights. It
+optimizes over laws for that order by the reverse entropy calculation
+in \Y{Lemmas~3.6 and 4.4}, which only requires parents first for a fixed
+order. The maximizing law supplies a supporting linear function, hence
+its slopes are the derivatives. No derivative of a maximum over orders
+is needed.
+
+\begin{lemma}[Locality]\label{local}
+Isolate the part of a test below and including $r$, keeping its arrival
+coefficient $B_r$ and the induced order. For $i\succeq r$ the change
+in $g_i$ is at most $2p_r/p_i$ in absolute value.
+\end{lemma}
+\begin{proof}
+Let the prices have velocities $|U_j|\le p_j$. At every stage every
+internal coefficient $c_v$ satisfies $|\dot c_v|\le3p_v$. Indeed for the
+current price $t$ with velocity $U$, the derivative of $G_t(x)$ is
+\[
+ R(z)=H_0(z)U+Q(z)X,\qquad z=x/t,\quad X=\dot x.
+\]
+The induction hypothesis and the ancestor price sum give $|X|\le3t$,
+including the old leaf. Holding $X,U$ fixed, $|R'(z)|=
+|Q(z)(1-Q(z))(X-zU)|\le t$ on $[-\la,\la]$. Thus the updated velocity of
+an ancestor coefficient is at most $|c_v|+|\dot c_v|/2\le3p_v$.
+The birth estimate follows from $0\le H_0\le\log3$, $Q\le1/2$ and
+$|\dot B|\le t$.
+
+Now move only $p_i$, with velocity $p_i$. The only omitted terms with
+a possible nonzero derivative are at strict ancestors of $r$. Their
+total velocity is bounded by $3(2p_r/3)$. Divide by $p_i$.
+\end{proof}
+
+\begin{lemma}[A tie transfers surplus]\label{jump}
+Suppose $i,j$ occur consecutively at the same price and are at distance
+at most $D$ below $v$. Putting $i$ second instead of first increases
+$g_i$ weakly, and by at least $\eta(D,N)>0$ if the part at $v$ has at
+most $N$ splits. This holds also for the isolated calculations of
+Lemma~\ref{local} with $r\preceq v$.
+\end{lemma}
+\begin{proof}
+Use their common price as unit. Let $x,y$ be the old path sums strictly
+below the lowest common ancestor, and $c$ the sum from there through
+any one of the common ancestors. If the price of $i$ varies to $s$,
+the updated totals along the two paths through that ancestor, including
+the new leaves and counting the shared part once, are
+\[
+ \begin{aligned}
+ V_{\rm first}(s)&=G_s(x)+f(y+G_s(x+c)-G_s(x)),\\
+ V_{\rm second}(s)&=f(y)+G_s(x+f(y+c)-f(y)).
+ \end{aligned}
+\]
+This follows by telescoping the path updates. At $s=1$ both exponentials
+equal $4+2e^x+2e^y+e^{x+y+c}$. Put
+$u=x+f(y+c)-f(y)$ and $\rho=Q(y+f(x+c)-f(x))$. Then
+$Q(u)=(1-\rho)Q(x)+\rho Q(x+c)$. The difference of derivatives is
+\[
+ J(c)=H_0(u)-(1-\rho)H_0(x)-\rho H_0(x+c)\ \ge\ c^2/200 .
+\]
+Indeed $f''=Q(1-Q)\ge1/10$ on $[-\la,\la]$, which contains all these
+arguments. Use
+$f(u)\ge H_0(z)+uQ(z)+(u-z)^2/20$ at $z=x,x+c$ with weights
+$1-\rho,\rho$. The average squared deviation is at least
+$\rho(1-\rho)c^2$, and $1/5\le\rho\le1/2$.
+
+All coefficient values now agree. The derivative differences are confined
+to the common path. Number it upward from the lowest common ancestor and
+write $J_h$ for the cumulative difference through position $h$, $J_0=0$.
+A later update first meeting the path at $m$ changes these sums for $h\ge m$
+to
+\[
+                 J'_h=(1-Q_h)J_{m-1}+Q_h J_h,
+\]
+where $Q_h$ is the corresponding derivative of $G_t$.
+This is the differentiated path update from Lemma~\ref{insert}.
+Only $m=1$ can reduce the minimum over positive indices, by at worst a
+factor $1/5$. Under the size bound there are at most $N$ such updates.
+The coefficient of the lowest common ancestor contributes at least
+$c_0 5^{-N-D}$ to $|c|$, and every other contribution has the same sign.
+Thus the final difference is at least $c_0^2 5^{-3N-2D}/200$.
+\end{proof}
+
+\section{One binary choice requires a different schedule}
+
+Fix $D$. Mark a vertex $v$ if two distinct vertices at distance at most
+$D$ below it have equal prices. Select one pair $i,j$ at each mark.
+They are incomparable since prices increase strictly down paths.
+In a truncated tree use only pairs with $|v|+D<n$. Suppose
+$s\le s_v\le2s$ and put
+\[
+             a=\tfrac14 c_-C^{-1}5^{-D(1+d)}.
+\]
+Both vertices are present throughout $[as,2as]$ and gone by $2c_+s$ by
+\eqref{scale} and \eqref{balance}. During this interval the number of
+present splits at $v$ is bounded by a fixed $N$, since a split $j'$
+levels below $v$ leaves by $2c_+(2/5)^{j'}s$. Fix $\eta\le1$ as in
+Lemma~\ref{jump} for this $N$.
+
+Take an ancestor $r$ exactly $B$ levels above $v$, using marks deep
+enough to have one. Choose $B$ so large that
+$2(2/5)^B\le\eta a/(16c_+)$. We observe a finite part of the subtree at
+$r$ to determine which order was used for $i,j$.
+
+\begin{lemma}[Finite observations]\label{read}
+There are $h>0$ and integers $L,K$ independent of the truncation and
+of $s$ with the following property. Let $W_r$ be the vertices through
+relative depth $L$ at $r$. In two orders agreeing on $W_r$ except
+possibly for reversal of the consecutive pair $i,j$, equality of the
+records
+\[
+             \big(S(ukhs)\cap W_r\big)_{k=1}^K
+\]
+at any common $u\in[1,2]$ implies that the pair has the same order.
+\end{lemma}
+\begin{proof}
+Take $\epsilon<\min(a/2,\eta a/16)$ positive. By \eqref{scale},
+$s_r\le2C5^{B(1+d)}s$. Hence \eqref{balance} lets us choose $L\ge B+D$
+so that after $\epsilon s$ all remaining vertices below $r$ lie in $W_r$.
+Set $J=2^{L+1}-1$. Choose $2h<\epsilon$, $6hJ<\eta a/4$ and $Kh>2c_+$.
+
+If the records agree, the local sets can disagree in
+$[\epsilon s,2c_+s]$ for total length at most $2hJs$. Indeed each
+vertex disappears once, and its two disappearance times can straddle
+no sample in this interval. Suppose the orders at the chosen pair
+differ. Subtract $g_i$ with $i$ first from $g_i$ with $i$ second.
+The integral must be zero by \eqref{balance}. Omitting $[0,\epsilon s]$
+costs at most $2\epsilon s$ since $|g_i|\le1$. Where the local sets agree, replacing both quantities by the isolated
+ones costs at most $\eta as/4$ in total by Lemma~\ref{local}.
+There the isolated difference is nonnegative and at least $\eta$
+on $[as,2as]$ by Lemma~\ref{jump}. If only $i$ is present the restricted
+orders agree. On disagreements use the original difference, at least
+$-2$. Including the loss of the intended gain there costs at most $6hJs$. The integral is therefore strictly positive,
+a contradiction.
+\end{proof}
+
+\section{Counting at many depths}
+
+Choose $m$ so large that $2^m>(mJ+1)^K$. This choice is possible
+because $J,K$ were fixed before $m$. Take $\ell>B$. Call a vertex $b$
+rich if it has $m$ marked descendants at distance $\ell$ with distinct
+ancestors $r$ as above and with all $s_v$ in the same dyadic interval
+$[s,2s)$ relative to $s_b$. By \eqref{scale}, there are $O_{C,d}(\ell+1)$
+such intervals and $s\ge\sigma s_b$ for some $\sigma>0$ depending on
+$C,d,\ell$ only.
+
+\begin{lemma}\label{budget}
+For fixed $\ell$ the sum of $\mu_b$ over all rich $b$ is finite.
+\end{lemma}
+\begin{proof}
+Work first with $|b|+\ell+D<n$ and a single residue class of depths
+modulo $\ell+L+2$. Choose and number the $m$ marks at each such rich $b$.
+The sets $W_r$ are pairwise disjoint, even across the different depths in
+this class. Arrange each designated pair consecutively in a common
+price order. For each $\alpha\in\{0,1\}^m$ reverse the pairs according
+to the same vector $\alpha$ at every selected $b$ and form a schedule
+$S_\alpha$.
+
+Fix one selected $b$ and one $u\in[1,2]$. Restrict the $2^m K$ sampled
+sets to the union of the $m$ sets $W_r$ there. If all restrictions
+formed a chain under inclusion, there would be at most $mJ+1$ distinct
+sets, hence at most $(mJ+1)^K$ records. Lemma~\ref{read} distinguishes
+all $2^m$ records. Thus some two sampled sets, indexed by $(\alpha,k)$
+and $(\beta,l)$, are incomparable even when restricted to the entire
+subtree of $b$. Each has at most $M$ splits there for a fixed $M$
+since the sampling times are at least $h\sigma s_b$.
+
+Let $I_b^{\alpha,\beta,k,l}(u)$ indicate this incomparability at $b$.
+Their sum over the comparisons is at least one. For each fixed comparison
+change variables $t=ukhs$ separately at each $b$. The second time is
+always $(l/k)t$, even though $s$ varies with $b$. Since $\mu_b=p_b s_b$,
+\begin{align*}
+ \sum_b\mu_b\int_1^2 I_b^{\alpha,\beta,k,l}(u)\,du
+ &\le \frac1{h\sigma c_M}
+ \int_0^\infty\!\big[F_p(S_\alpha(t))+F_p(S_\beta((l/k)t))\big]\,dt\\
+ &=\frac{1+k/l}{h\sigma c_M}.
+\end{align*}
+Indeed at each $t$ apply \eqref{bill} to all contributing vertices with
+$t\in[khs,2khs]$. The surplus of the union and that of the intersection
+are nonnegative. The equality uses \eqref{balance}. Summing over the
+finitely many comparisons and depth classes gives a bound independent
+of $n$. Now let $n\to\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Below any $b$ that is not rich, at distance $\ell$ there are at most
+$O_{C,d}((\ell+1)m2^B)$ marked vertices. In each scale interval fewer
+than $m$ distinct ancestors $r$ occur and each has at most $2^B$ possible
+centers. By \eqref{flow}, the total marked mass at depth $j+\ell$ is
+therefore at most
+\[
+ \sum_{\substack{|b|=j\\ b\ {\rm rich}}}\mu_b
+       +O_{C,d}\big((\ell+1)m2^B(2/5)^{d\ell}\big).
+\]
+The first term tends to zero with $j$ by Lemma~\ref{budget}. Letting
+$\ell\to\infty$ shows that the marked mass tends to zero level by level.
+Under a maximizing law its expectation at every level is the probability
+of a mark at the root, by stationarity. The mass is bounded by one, so
+that probability vanishes. A countable union over $D$ proves part~1.
+
+For part~2 write $\Spec(x)=\{p_w(x):w\in\W\}$. We may take
+$E=\Spec(y)$ for a fixed tree $y$. Then $A=\{x:\Spec(x)=E\}$ is Borel
+by countably many comparisons. Let $B'=\bigcup_{w\in\W}T_w^{-1}A$.
+We have $\ind_{B'}\ge\sum_iq_i\ind_{B'}\circ T_i$. The integrals agree
+by stationarity and both transition probabilities are positive almost
+surely. Hence almost every $x\in A$ has descendants $u,v$ in different
+first branches with $T_u x,T_v x\in A$. But then the subtree at $u$
+has a relative price $p_v(x)$ and the subtree at $v$ has a relative
+price $p_u(x)$. This repeats $p_u(x)p_v(x)$ at distinct vertices.
+Part~1 forces $\nu(A)=0$. Arbitrary child swaps preserve the set of
+prices, so a countable union finishes the proof.
+\end{proof}
+
+\paragraph{Scope.}
+The theorem concerns equality of prices \emph{within} a sampled tree.
+It gives no separation distance between prices and does not decide
+uniqueness up to orientation or continuity of the transition kernel.
+
+\paragraph{Verification and disclosure.}
+The accompanying Lean development uses the price space, stationary laws
+and equal-sums exponent in Yoon's formalization. See \code{Question.lean} for a restatement in terms of comparison with all stationary pairs, derived from \code{Ties.Link.strong_answer} in \code{NoTies.lean}.
+The formal proof derives the needed packing and flow estimates from
+the spectral and stationary results, and uses a direct branch estimate
+in Lemma~\ref{peel}. Scott Leibrand directed this project. OpenAI Codex
+developed the argument, formalization and manuscript. The checks were
+automated. There has been no human peer review.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{FGK}
+K.~Ford, B.~Green and D.~Koukoulopoulos,
+\emph{Equal sums in random sets and the concentration of divisors},
+Invent. Math. \href{https://doi.org/10.1007/s00222-022-01177-y}{\textbf{232} (2023), 1027--1160}.
+\bibitem{Yoon}
+H.~Yoon, \emph{The concentration of divisors I. Equal subset sums,
+separation thresholds, and the Erd\H os--Hooley exponent},
+preprint, version~1.0, 22 December 2026,
+\href{https://doi.org/10.5281/zenodo.25510714}{doi:10.5281/zenodo.25510714}.
+\end{thebibliography}
+\end{document}
