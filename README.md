@@ -19,6 +19,12 @@ Can every odd integer greater than one be written as a positive squarefree integ
 
 - **Could finitely many prime squares block every exponent?** See the [necessary Wieferich orders and repetitions](papers/wieferich-orders/).
 
+## Concentration of divisors
+
+[The second moment of the Erdős–Hooley delta function](papers/hooley/) · [Formal theorem](papers/hooley/lean/Statement.lean) · [Lean replay](papers/hooley/replay.txt)
+
+For any fixed logarithmic width w > 0, the sum of squared maximum divisor counts through x is asymptotic to c w² x log x, with the same c ≥ 1/π² at every width.
+
 ## Squarefree correlations and sieve methods
 
 [Squarefree binary completions with any fixed positive fraction of free digits](papers/squarefree-digits/) · [PDF](papers/squarefree-digits/digits.pdf) · [Zenodo DOI 10.5281/zenodo.25696011](https://doi.org/10.5281/zenodo.25696011)

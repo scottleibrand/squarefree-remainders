@@ -182,6 +182,12 @@ The five-line instance needs exactly 21 buses with no timetable change. In the 3
 
 [Source](../applications/aachen/five.py) · [Zenodo DOI 10.5281/zenodo.25648455](https://doi.org/10.5281/zenodo.25648455)
 
+## Concentration of divisors
+
+[The second moment of the Erdős–Hooley delta function](hooley/) · [Formal theorem](hooley/lean/Statement.lean) · [Lean replay](hooley/replay.txt)
+
+For any fixed logarithmic width w > 0, the sum of squared maximum divisor counts through x is asymptotic to c w² x log x, with the same c ≥ 1/π² at every width.
+
 ## Related project
 
 [Minimum test sets for CLDR plural rules](https://github.com/scottleibrand/cldr-plural-probes) · [DOI 10.5281/zenodo.25434348](https://doi.org/10.5281/zenodo.25434348)

@@ -1,0 +1,13 @@
+DeltaOrder.hooley
+DeltaOrder.quadraticOrder
+DeltaOrder.rawPair
+DeltaOrder.normalizedPair
+DivisorProfile.band_of_moments
+DeltaLimit.primeMoment_first
+DeltaLimit.primeMoment_value
+DeltaLimit.bandConvergence
+DeltaLimit.fromBands
+DeltaLimit.constant_lower
+PrimeLogs.constant_fixed
+Hooley.with_bands
+Hooley.second_moment
