@@ -27,7 +27,7 @@ def tex_labels():
         aux = (Path(tmp) / 'hooley.aux').read_text()
     labels = dict(re.findall(r'\\newlabel\{([^}]+)\}\{\{([0-9.]+)\}', aux))
     refs = dict(re.findall(r'\\bibcite\{([^}]+)\}\{([0-9]+)\}', aux))
-    if len(refs) != 7 or sum(key.startswith('eq:') for key in labels) != 19:
+    if len(refs) != 8 or sum(key.startswith('eq:') for key in labels) != 19:
         raise ValueError('Unexpected bibliography or equation numbering')
     return labels, refs
 
@@ -111,7 +111,7 @@ def make_fragment():
             a = etree.SubElement(span, 'a', href='#ref-'+key)
             a.text = refs[key]
             a.tail = ', '
-        a.tail = (', '+note.replace(r'\S','§') if note else '')+']'
+        a.tail = (', '+note.replace(r'\S','§').replace('~','\u00a0') if note else '')+']'
     bib = doc.find('.//div[@class="thebibliography"]')
     bib.tag = 'ol'
     bib.set('id','references')

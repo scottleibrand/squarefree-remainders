@@ -34,7 +34,7 @@ quick = {
 extras = {'aachen':['Five-lines.md','audit.txt'], 'radar':['replay.sh','replay.txt'],
           'transfer':['EndCounts.zip','EndClean.txt'], 'rulers':['audit.log'], 'tuples':['TupleQuestion.lean']}
 
-HOOL_SNAPSHOT = '942875aac8bd835c6ff9437b07c7a6c800b74339'
+HOOL_SNAPSHOT = '1e88d8279f5ac2dd1900c3aa5baf8d7b5c9e4526'
 ZIP = 'research-sources.zip'
 
 
@@ -109,7 +109,7 @@ def author_line(e):
     if e.get('doi'):
         parts.append(link(e['doi_url'],e['doi']))
     if e.get('hexagon'):
-        parts.append(link(e['hexagon']['url'], 'Hexagon'))
+        parts.append(link(e['hexagon']['url'], 'Hexagon v1'))
     return '<p class="byline">' + ' · '.join(parts) + '</p>' if parts else ''
 
 
@@ -139,7 +139,7 @@ lake env python3 replay.py -j 2</code></pre>
         body += ('<p>The paper and proof archive on this site and Zenodo use Apache 2.0. '
                  + link(cross['url'], cross['identifier']) + ' uses the nonexclusive '
                  + esc(cross['license']) + ' distribution license and includes the paper, '
-                 'TeX sources and standalone Lean statement. Use the original '
+                 'TeX sources and standalone Lean statement for the first edition. Use the corrected '
                  + link('hooley-sources.zip', 'source ZIP') + ' for the 109-module proof.</p>')
     if key in quick:
         body += '<p>' + esc(quick[key]) + '</p>'
@@ -204,7 +204,10 @@ def publish(out, e, entries, topic, archive):
                  + date.fromisoformat(c['date']).strftime('%d %B %Y') + '</strong><p>'
                  + esc(c['statement']) + ' See ' + link(c['locator'], 'Paper II, Proposition 4.5(a), p. 33')
                  + ' in the ' + link('https://doi.org/'+c['doi'], '22 December preprint')
-                 + '. The original PDF and source ZIP predate this notice.</p></aside>')
+                 + '. All 109 Lean modules are unchanged. '
+                 + link(e['previous_edition']['url'], 'First edition')
+                 + ' · ' + link(GH+'/tree/'+e['previous_edition']['snapshot']+'/papers/hooley',
+                                'Original source snapshot') + '</p></aside>')
     body += author_line(e)
     actions = []
     if key == 'hooley':

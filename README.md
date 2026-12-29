@@ -21,9 +21,9 @@ Can every odd integer greater than one be written as a positive squarefree integ
 
 ## Concentration of divisors
 
-[The second moment of the Erdős–Hooley Delta-function](papers/hooley/) · [Read online](https://scottleibrand.github.io/squarefree-remainders/hooley/) · [Paper](papers/hooley/paper/hooley.pdf) · [Formal theorem](papers/hooley/lean/Statement.lean) · [Lean replay](papers/hooley/replay.txt) · [DOI 10.5281/zenodo.25751587](https://doi.org/10.5281/zenodo.25751587) · [Hexagon](https://hexagonmath.org/2612.11190v1)
+[The second moment of the Erdős–Hooley Delta-function](papers/hooley/) · [Read online](https://scottleibrand.github.io/squarefree-remainders/hooley/) · [Paper](papers/hooley/paper/hooley.pdf) · [Formal theorem](papers/hooley/lean/Statement.lean) · [Lean replay](papers/hooley/replay.txt) · [Corrected edition 1.0.1](https://doi.org/10.5281/zenodo.25763504) · [First edition](https://doi.org/10.5281/zenodo.25751587) · [Hexagon v1](https://hexagonmath.org/2612.11190v1)
 
-**Correction · 29 December 2026.** Hoonseok Yoon’s [Paper II, Proposition 4.5(a)](https://hexagonmath.org/pdf/2612.10832v1#page=33) in his [22 December preprint](https://doi.org/10.5281/zenodo.25510714) already gives the unit-width second-moment asymptotic and the same leading constant. We missed this in the first version. Our contribution is an independent Lean proof and an explicit lower bound on the constant.
+**Correction · 29 December 2026.** Hoonseok Yoon’s [Paper II, Proposition 4.5(a)](https://hexagonmath.org/pdf/2612.10832v1#page=33) in his [22 December preprint](https://doi.org/10.5281/zenodo.25510714) already gives the unit-width second-moment asymptotic and the same leading constant. We missed this in the first version. The revised edition credits Yoon and gives our independent Lean proof and explicit lower bound on the constant.
 
 For any fixed logarithmic width w > 0, the sum of squared maximum divisor counts through x is asymptotic to c w² x log x, with the same c > 0.37672738274 at every width. The paper identifies c through the maximum of a random subset-sum density.
 
