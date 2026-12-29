@@ -143,6 +143,8 @@ def check(out, base):
     assert 'correction' in main.ids and 'ref-YoonII' in main.ids
     assert main.meta['citation_doi'] == ['10.5281/zenodo.25763504']
     assert main.ld['version'] == '1.0.1'
+    assert 'https://hexagonmath.org/2612.11190v2' in main.ld['sameAs']
+    assert 'https://hexagonmath.org/2612.11190v1' in main.links
     assert 'https://doi.org/10.5281/zenodo.25751587' in main.links
     assert 'Proposition 4.5(a)' in main.ld['abstract']
     assert 'https://doi.org/10.5281/zenodo.25510714' in main.links

@@ -109,7 +109,7 @@ def author_line(e):
     if e.get('doi'):
         parts.append(link(e['doi_url'],e['doi']))
     if e.get('hexagon'):
-        parts.append(link(e['hexagon']['url'], 'Hexagon v1'))
+        parts.append(link(e['hexagon']['url'], 'Hexagon v2'))
     return '<p class="byline">' + ' · '.join(parts) + '</p>' if parts else ''
 
 
@@ -139,7 +139,7 @@ lake env python3 replay.py -j 2</code></pre>
         body += ('<p>The paper and proof archive on this site and Zenodo use Apache 2.0. '
                  + link(cross['url'], cross['identifier']) + ' uses the nonexclusive '
                  + esc(cross['license']) + ' distribution license and includes the paper, '
-                 'TeX sources and standalone Lean statement for the first edition. Use the corrected '
+                 'TeX sources and standalone Lean statement. Use the '
                  + link('hooley-sources.zip', 'source ZIP') + ' for the 109-module proof.</p>')
     if key in quick:
         body += '<p>' + esc(quick[key]) + '</p>'
@@ -205,7 +205,8 @@ def publish(out, e, entries, topic, archive):
                  + esc(c['statement']) + ' See ' + link(c['locator'], 'Paper II, Proposition 4.5(a), p. 33')
                  + ' in the ' + link('https://doi.org/'+c['doi'], '22 December preprint')
                  + '. All 109 Lean modules are unchanged. '
-                 + link(e['previous_edition']['url'], 'First edition')
+                 + link(e['previous_edition']['url'], 'First Zenodo edition')
+                 + ' · ' + link(e['previous_edition']['hexagon_url'], 'First Hexagon edition')
                  + ' · ' + link(GH+'/tree/'+e['previous_edition']['snapshot']+'/papers/hooley',
                                 'Original source snapshot') + '</p></aside>')
     body += author_line(e)
