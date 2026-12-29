@@ -109,7 +109,7 @@ def author_line(e):
     if e.get('doi'):
         parts.append(link(e['doi_url'],e['doi']))
     if e.get('hexagon'):
-        parts.append(link(e['hexagon']['url'], 'Hexagon v2'))
+        parts.append(link(e['hexagon']['url'], 'Hexagon v' + e['hexagon']['identifier'].rsplit('v', 1)[1]))
     return '<p class="byline">' + ' · '.join(parts) + '</p>' if parts else ''
 
 
@@ -134,7 +134,7 @@ lake env python3 replay.py -j 2</code></pre>
 <a href="SHA256SUMS">PDF and ZIP checksums</a></p>'''
         body += '<p>' + link(GH+'/tree/'+HOOL_SNAPSHOT+'/papers/hooley', 'Published source snapshot')
         body += ' · ' + link('proof.html#Hooley.rms_unit', 'Separate root mean square check') + '</p>'
-    if e.get('hexagon'):
+    if e.get('hexagon') and key == 'hooley':
         cross = e['hexagon']
         body += ('<p>The paper and proof archive on this site and Zenodo use Apache 2.0. '
                  + link(cross['url'], cross['identifier']) + ' uses the nonexclusive '

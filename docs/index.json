@@ -2195,7 +2195,13 @@
       "date": "2026-12-29"
     },
     "pdf_url": "https://scottleibrand.github.io/squarefree-remainders/price-trees/price-trees.pdf",
-    "archive_url": "https://scottleibrand.github.io/squarefree-remainders/price-trees/price-trees-sources.zip"
+    "archive_url": "https://scottleibrand.github.io/squarefree-remainders/price-trees/price-trees-sources.zip",
+    "hexagon": {
+      "identifier": "hexagon:2612.11542v1",
+      "url": "https://hexagonmath.org/2612.11542v1",
+      "license": "HEX 1.0",
+      "scope": "Paper and TeX source. The verification archive is available on this site and Zenodo."
+    }
   },
   {
     "id": "hooley-lower",
@@ -2272,7 +2278,13 @@
       "date": "2026-12-29"
     },
     "pdf_url": "https://scottleibrand.github.io/squarefree-remainders/hooley-lower/peaks.pdf",
-    "archive_url": "https://scottleibrand.github.io/squarefree-remainders/hooley-lower/conditional-peaks.zip"
+    "archive_url": "https://scottleibrand.github.io/squarefree-remainders/hooley-lower/conditional-peaks.zip",
+    "hexagon": {
+      "identifier": "hexagon:2612.11579v1",
+      "url": "https://hexagonmath.org/2612.11579v1",
+      "license": "HEX 1.0",
+      "scope": "Paper and TeX source. The verification archive is available on this site and Zenodo."
+    }
   },
   {
     "id": "hooley-upper",
@@ -2340,6 +2352,12 @@
       "date": "2026-12-29"
     },
     "pdf_url": "https://scottleibrand.github.io/squarefree-remainders/hooley-upper/upper.pdf",
-    "archive_url": "https://scottleibrand.github.io/squarefree-remainders/hooley-upper/fourier-upper.zip"
+    "archive_url": "https://scottleibrand.github.io/squarefree-remainders/hooley-upper/fourier-upper.zip",
+    "hexagon": {
+      "identifier": "hexagon:2612.11580v1",
+      "url": "https://hexagonmath.org/2612.11580v1",
+      "license": "HEX 1.0",
+      "scope": "Paper and TeX source. The verification archive is available on this site and Zenodo."
+    }
   }
 ]
