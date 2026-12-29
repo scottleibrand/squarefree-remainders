@@ -108,6 +108,8 @@ def author_line(e):
         parts.append('Version ' + esc(e['version']))
     if e.get('doi'):
         parts.append(link(e['doi_url'],e['doi']))
+    if e.get('hexagon'):
+        parts.append(link(e['hexagon']['url'], 'Hexagon'))
     return '<p class="byline">' + ' · '.join(parts) + '</p>' if parts else ''
 
 
@@ -132,6 +134,13 @@ lake env python3 replay.py -j 2</code></pre>
 <a href="SHA256SUMS">PDF and ZIP checksums</a></p>'''
         body += '<p>' + link(GH+'/tree/'+HOOL_SNAPSHOT+'/papers/hooley', 'Published source snapshot')
         body += ' · ' + link('proof.html#Hooley.rms_unit', 'Separate root mean square check') + '</p>'
+    if e.get('hexagon'):
+        cross = e['hexagon']
+        body += ('<p>The paper and proof archive on this site and Zenodo use Apache 2.0. '
+                 + link(cross['url'], cross['identifier']) + ' uses the nonexclusive '
+                 + esc(cross['license']) + ' distribution license and includes the paper, '
+                 'TeX sources and standalone Lean statement. Use the original '
+                 + link('hooley-sources.zip', 'source ZIP') + ' for the 109-module proof.</p>')
     if key in quick:
         body += '<p>' + esc(quick[key]) + '</p>'
     body += '<p>' + link('verification.txt', 'Local guide (text)') + ' · '

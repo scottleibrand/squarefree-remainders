@@ -39,6 +39,8 @@ def tags(entry):
     if entry.get('doi'):
         data['identifier'] = doi_link(entry['doi'])
         data['sameAs'] = doi_link(entry['doi'])
+    if entry.get('hexagon'):
+        data['sameAs'] = [doi_link(entry['doi']), entry['hexagon']['url']]
     if entry.get('pdf_url'):
         data['encoding'] = {'@type': 'MediaObject', 'encodingFormat': 'application/pdf',
                             'contentUrl': entry['pdf_url']}

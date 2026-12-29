@@ -110,6 +110,9 @@ def check(out, base):
                 assert (folder/local).read_bytes() == (ROOT/path(e['pdf'])).read_bytes()
                 assert doc.meta['citation_pdf_url'] == [e['pdf_url']]
                 assert doc.ld['encoding']['contentUrl'] == e['pdf_url']
+            if 'hexagon' in e:
+                assert e['hexagon']['url'] in doc.links
+                assert doc.ld['sameAs'] == [e['doi_url'], e['hexagon']['url']]
             if 'citation' not in e:
                 assert not doc.meta['citation_author'] and 'author' not in doc.ld
                 continue

@@ -2101,6 +2101,12 @@
     "pdf_url": "https://scottleibrand.github.io/squarefree-remainders/hooley/hooley.pdf",
     "archive_url": "https://scottleibrand.github.io/squarefree-remainders/hooley/hooley-sources.zip",
     "full_text": "rendered/hooley.html",
-    "abstract": "How many divisors of an integer can lie in a single interval of fixed logarithmic length? Write Δ_w(n) for the maximum at length w. We prove that ∑_{n ≤ x} Δ_w(n)² ∼ c w² x log x for every fixed w > 0, with one positive finite constant c. The main estimate bounds a pair of divisor Fourier transforms together. It saves a power of the distance between their absolute frequencies, enough to give an integrable majorant even at the unweighted second moment. We recover the constant from mixed moments of the logarithms of the prime divisors and give a probabilistic interpretation in terms of random subset sums. The asymptotic and the formula for the constant are formalized in Lean without unproved number-theoretic hypotheses."
+    "abstract": "How many divisors of an integer can lie in a single interval of fixed logarithmic length? Write Δ_w(n) for the maximum at length w. We prove that ∑_{n ≤ x} Δ_w(n)² ∼ c w² x log x for every fixed w > 0, with one positive finite constant c. The main estimate bounds a pair of divisor Fourier transforms together. It saves a power of the distance between their absolute frequencies, enough to give an integrable majorant even at the unweighted second moment. We recover the constant from mixed moments of the logarithms of the prime divisors and give a probabilistic interpretation in terms of random subset sums. The asymptotic and the formula for the constant are formalized in Lean without unproved number-theoretic hypotheses.",
+    "hexagon": {
+      "identifier": "hexagon:2612.11190v1",
+      "url": "https://hexagonmath.org/2612.11190v1",
+      "license": "HEX 1.0",
+      "scope": "The paper, TeX sources and standalone Lean statement. The 109-module proof is in the original source ZIP."
+    }
   }
 ]
