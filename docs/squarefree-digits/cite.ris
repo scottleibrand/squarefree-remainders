@@ -1,0 +1,11 @@
+TY  - UNPB
+TI  - Squarefree binary completions with any fixed positive fraction of free digits
+AU  - Leibrand, Scott
+PY  - 2026
+DA  - 2026/12/27
+UR  - https://doi.org/10.5281/zenodo.25696011
+DO  - 10.5281/zenodo.25696011
+N1  - Preprint, version 1.1.0
+AB  - The proportion of squarefree completions of an odd binary word tends to 8/π² whenever any fixed positive fraction of bits remains free. The estimate is uniform over all prescribed positions and values.
+L1  - https://scottleibrand.github.io/squarefree-remainders/squarefree-digits/paper.pdf
+ER  -

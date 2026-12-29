@@ -1,0 +1,10 @@
+TY  - UNPB
+TI  - Exact fleet sizes and timetable changes for the Aachen electric bus benchmark
+AU  - Leibrand, Scott
+PY  - 2026
+DA  - 2026/12/26
+UR  - https://doi.org/10.5281/zenodo.25648455
+DO  - 10.5281/zenodo.25648455
+N1  - Preprint, version 1.0.0
+AB  - The five-line instance needs exactly 21 buses with no timetable change. In the 347-trip daytime charging case at seven hours, retiming lowers the minimum from 22 to 21.
+ER  -

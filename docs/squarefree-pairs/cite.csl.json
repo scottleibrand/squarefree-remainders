@@ -1,0 +1,26 @@
+[
+  {
+    "id": "leibrand2026-progressions",
+    "type": "manuscript",
+    "title": "Squarefree pairs in progressions with error exponent 36/65",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          18
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.5281/zenodo.25403888",
+    "abstract": "The count of squarefree pairs n and n+h has error O(x^(36/65+ε)) for fixed positive h. The paper also treats arithmetic progressions and families of shifts including powers of two.",
+    "DOI": "10.5281/zenodo.25403888",
+    "version": "1.0.0"
+  }
+]

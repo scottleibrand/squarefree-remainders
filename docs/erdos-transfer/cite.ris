@@ -1,0 +1,10 @@
+TY  - UNPB
+TI  - Exception counts for Erdős problem 11 and sums of distinct powers of two
+AU  - Leibrand, Scott
+PY  - 2026
+DA  - 2026/12/26
+UR  - https://doi.org/10.5281/zenodo.25648385
+DO  - 10.5281/zenodo.25648385
+N1  - Preprint, version 1.0.0
+AB  - For each fixed β > 5/8, the original Erdős #11 exception count is O(X^β) exactly when the count of odd inputs failing at any eligible number of distinct positive powers is O(X^β).
+ER  -

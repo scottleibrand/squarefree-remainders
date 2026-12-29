@@ -1,0 +1,11 @@
+TY  - UNPB
+TI  - A conditional gap in the number of exceptions to Erdős problem 11
+AU  - Leibrand, Scott
+PY  - 2026
+DA  - 2026/12/26
+UR  - https://doi.org/10.5281/zenodo.25675928
+DO  - 10.5281/zenodo.25675928
+N1  - Preprint, version 1.0.0
+AB  - Under either of two hypotheses on base-two Wieferich orders, the exception count has growth exponent at most 5/8 or exactly one. In the second case every interval of length at least X^δ in [0,X] contains at least r^(1−ε) exceptions for length r and all sufficiently large X, for fixed δ > 0 and 0 < ε < 1.
+L1  - https://scottleibrand.github.io/squarefree-remainders/exception-gap/paper.pdf
+ER  -

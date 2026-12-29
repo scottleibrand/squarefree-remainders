@@ -1,0 +1,26 @@
+[
+  {
+    "id": "leibrand2026-odd-gaps",
+    "type": "manuscript",
+    "title": "Sharp bounds for consecutive integers covered by residue classes with odd or mixed moduli",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          27
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.5281/zenodo.25694057",
+    "abstract": "Ten residue classes with odd moduli can cover 242 consecutive integers without covering all integers. They cannot cover 243. We give the exact maximum for any number of classes and for individual upper bounds on the powers of two dividing their moduli.",
+    "DOI": "10.5281/zenodo.25694057",
+    "version": "1.0.0"
+  }
+]

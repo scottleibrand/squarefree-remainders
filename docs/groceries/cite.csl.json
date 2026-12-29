@@ -1,0 +1,24 @@
+[
+  {
+    "id": "leibrand2026-groceries",
+    "type": "manuscript",
+    "title": "Can the same grocery counts support opposite decisions about a milk rule?",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          27
+        ]
+      ]
+    },
+    "URL": "https://scottleibrand.github.io/squarefree-remainders/groceries/",
+    "abstract": "Among 9,835 baskets, changing only whole-milk membership can move rule confidence from 50% to 100% in steps of 1/34. Changing 38 baskets flips the 80% decision."
+  }
+]

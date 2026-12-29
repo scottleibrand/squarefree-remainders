@@ -1,0 +1,26 @@
+[
+  {
+    "id": "leibrand2026-uniform",
+    "type": "manuscript",
+    "title": "A uniform 5/8 error exponent for sums and differences of squarefree numbers",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          26
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.5281/zenodo.25646957",
+    "abstract": "Uniform two-sided error O(X^(5/8+ε)) for ordered squarefree sums and positive differences, including variable cutoffs.",
+    "DOI": "10.5281/zenodo.25646957",
+    "version": "1.0.0"
+  }
+]

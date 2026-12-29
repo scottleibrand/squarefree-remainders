@@ -1,0 +1,26 @@
+[
+  {
+    "id": "leibrand2026-transfer",
+    "type": "manuscript",
+    "title": "Exception counts for Erdős problem 11 and sums of distinct powers of two",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          26
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.5281/zenodo.25648385",
+    "abstract": "For each fixed β > 5/8, the original Erdős #11 exception count is O(X^β) exactly when the count of odd inputs failing at any eligible number of distinct positive powers is O(X^β).",
+    "DOI": "10.5281/zenodo.25648385",
+    "version": "1.0.0"
+  }
+]

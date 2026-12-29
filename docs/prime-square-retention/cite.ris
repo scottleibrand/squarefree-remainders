@@ -1,0 +1,11 @@
+TY  - UNPB
+TI  - How many prime-square hits must a sieve remember?
+AU  - Leibrand, Scott
+PY  - 2026
+DA  - 2026/12/26
+UR  - https://doi.org/10.5281/zenodo.25665990
+DO  - 10.5281/zenodo.25665990
+N1  - Preprint, version 1.0.0
+AB  - At half-loss tolerance and X = M³, one shift is asymptotically extremal for equal weights on distinct shifts. Arbitrary weights increase the worst exception count by a factor of order log log M.
+L1  - https://scottleibrand.github.io/squarefree-remainders/prime-square-retention/paper.pdf
+ER  -

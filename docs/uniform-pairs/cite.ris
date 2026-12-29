@@ -1,0 +1,11 @@
+TY  - UNPB
+TI  - A uniform 5/8 error exponent for sums and differences of squarefree numbers
+AU  - Leibrand, Scott
+PY  - 2026
+DA  - 2026/12/26
+UR  - https://doi.org/10.5281/zenodo.25646957
+DO  - 10.5281/zenodo.25646957
+N1  - Preprint, version 1.0.0
+AB  - Uniform two-sided error O(X^(5/8+ε)) for ordered squarefree sums and positive differences, including variable cutoffs.
+L1  - https://scottleibrand.github.io/squarefree-remainders/uniform-pairs/paper.pdf
+ER  -

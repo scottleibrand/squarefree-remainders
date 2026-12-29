@@ -1,0 +1,10 @@
+TY  - UNPB
+TI  - Squarefree tuples of growing size with error exponent 423/709
+AU  - Leibrand, Scott
+PY  - 2026
+DA  - 2026/12/26
+UR  - https://doi.org/10.5281/zenodo.25648746
+DO  - 10.5281/zenodo.25648746
+N1  - Preprint, version 1.0.0
+AB  - Uniform error bound for simultaneous squarefree shifts, including squarefree triples and r-tuples. The same bound controls every bounded statistic of the joint prime-square residue record. Includes an independent Lean statement and a self-contained proof.
+ER  -

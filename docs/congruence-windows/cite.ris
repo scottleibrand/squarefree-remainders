@@ -1,0 +1,9 @@
+TY  - UNPB
+TI  - Short intervals and periodic coverage by congruence classes
+AU  - Leibrand, Scott
+PY  - 2026
+DA  - 2026/12/26
+UR  - https://scottleibrand.github.io/squarefree-remainders/congruence-windows/
+N1  - Research note, version 1.0.0
+AB  - A digit representation transfers Boolean Fourier concentration to congruence classes. A one-sided estimate weakens the reciprocal-tail assumption in Towell’s Theorem 6 to o(1/(log z log log z)).
+ER  -

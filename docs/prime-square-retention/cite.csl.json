@@ -1,0 +1,26 @@
+[
+  {
+    "id": "leibrand2026-retention",
+    "type": "manuscript",
+    "title": "How many prime-square hits must a sieve remember?",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          26
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.5281/zenodo.25665990",
+    "abstract": "At half-loss tolerance and X = M³, one shift is asymptotically extremal for equal weights on distinct shifts. Arbitrary weights increase the worst exception count by a factor of order log log M.",
+    "DOI": "10.5281/zenodo.25665990",
+    "version": "1.0.0"
+  }
+]

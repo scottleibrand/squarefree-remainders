@@ -1,0 +1,26 @@
+[
+  {
+    "id": "leibrand2026-coverings",
+    "type": "manuscript",
+    "title": "Exact odd-prime residue covering endpoints from 61 to 89",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          19
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.5281/zenodo.25434240",
+    "abstract": "Strict and relaxed residue covering endpoints coincide at each of the seven primes from 61 through 89. At 89 both endpoints are 1373.",
+    "DOI": "10.5281/zenodo.25434240",
+    "version": "1.0.0"
+  }
+]

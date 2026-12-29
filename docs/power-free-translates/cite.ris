@@ -1,0 +1,11 @@
+TY  - UNPB
+TI  - Growth thresholds for power-free translates
+AU  - Leibrand, Scott
+PY  - 2026
+DA  - 2026/12/18
+UR  - https://doi.org/10.5281/zenodo.25403847
+DO  - 10.5281/zenodo.25403847
+N1  - Preprint, version 1.0.0
+AB  - For admissible sequences the growth threshold for property Q_k is log a_j of order j^(1/k), up to constants. For squarefree translates this gives √j.
+L1  - https://scottleibrand.github.io/squarefree-remainders/power-free-translates/paper.pdf
+ER  -

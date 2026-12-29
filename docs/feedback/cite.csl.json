@@ -1,0 +1,24 @@
+[
+  {
+    "id": "leibrand2026-feedback",
+    "type": "manuscript",
+    "title": "How many failure codes does a guaranteed retry need?",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          27
+        ]
+      ]
+    },
+    "URL": "https://scottleibrand.github.io/squarefree-remainders/feedback/",
+    "abstract": "On all 8,589,934,591 odd inputs from 3 through 2³⁴−1, five symbols per failure suffice with a shared code. A joint encoder needs three symbols total. Both minima have small certificates."
+  }
+]

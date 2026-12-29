@@ -1,0 +1,26 @@
+[
+  {
+    "id": "leibrand2026-sharp",
+    "type": "manuscript",
+    "title": "Sharp growth of the j-th smallest modulus in a distinct covering system",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          26
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.5281/zenodo.25673177",
+    "abstract": "The maximum j-th smallest modulus of a minimal distinct covering system, divided by 2ʲ, converges to a finite positive limit. Shifted primes p−1 satisfy a uniform o(2ʲ) bound.",
+    "DOI": "10.5281/zenodo.25673177",
+    "version": "1.0.0"
+  }
+]

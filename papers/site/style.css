@@ -1,0 +1,97 @@
+:root {
+  --ink: #192e36;
+  --muted: #475e64;
+  --teal: #005f56;
+  --rule: #b9cdc8;
+  --tint: #e7f0eb;
+  --paper: #fdfcf8;
+  --serif: Georgia, "Liberation Serif", "Times New Roman", serif;
+  font: 106.25%/1.58 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  scroll-padding-top: 1rem;
+}
+* { box-sizing: border-box }
+body { max-width: 54rem; margin: auto; padding: 0 clamp(1rem, 4vw, 3rem); overflow-wrap: anywhere }
+a { color: var(--teal); text-underline-offset: .18em; text-decoration-thickness: .06em }
+a:hover, a:focus { color: #933b16 }
+:focus-visible { outline: 3px solid #b65d18; outline-offset: 4px }
+.skip { position: absolute; top: -10rem; background: white; padding: .5rem }
+.skip:focus { top: .35rem }
+header, footer { padding: 1.15rem 0; font-size: .88rem; color: var(--muted) }
+header, nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem 1.15rem }
+header { justify-content: space-between; border-bottom: 2px solid var(--teal); margin-bottom: 2.15rem }
+header > a { font: bold 1.24rem/1.3 var(--serif); text-decoration: none }
+footer { border-top: 1px solid var(--rule); margin-top: 3rem }
+.eyebrow { color: var(--teal); font-size: .76rem; font-weight: 650; text-transform: uppercase; letter-spacing: .095em }
+h1, h2, .lead { font-family: var(--serif); text-wrap: pretty }
+h1 { font-size: clamp(2.02rem,5.6vw,3.32rem); line-height: 1.07; margin: .25em 0 .45em; letter-spacing: -.027em }
+h2 { font-size: 1.65rem; line-height: 1.16; margin: 1.65em 0 .6em; letter-spacing: -.012em }
+h3 { font-size: 1.08em; margin: 1.6em 0 .4em }
+p { margin: .9em 0 }
+.lead { font-size: 1.34rem; line-height: 1.45 }
+.byline, .credit { font-size: .92rem; color: var(--muted) }
+.credit strong { color: var(--ink) }
+.actions { margin: 1.15rem 0 1.65rem; gap: .5rem; align-items: center }
+.actions a { padding: .44rem .78rem; border: 1px solid var(--rule); border-radius: .32rem; text-decoration: none; font-size: .88rem; font-weight: 600 }
+.actions a:first-child { color: white; background: var(--teal); border-color: var(--teal) }
+.actions a:hover { color: white; background: #16403e }
+.example, .feature { padding: 1.2rem 1.35rem; background: var(--tint); border-left: 3px solid var(--teal); margin: 1.5rem 0 }
+.example { font-size: .93rem }
+.example h2 { font-size: 1.34rem; margin: 0 }
+.example p:last-child { margin-bottom: 0 }
+.feature .eyebrow, .feature h2 { margin-top: 0 }
+li { margin: .45em 0 }
+ul, ol { padding-left: 1.4em }
+.directory { list-style: none; padding: 0 }
+.directory li { margin: 0; display: flex; gap: 1rem; padding: .68rem 0; border-bottom: 1px solid #dce6e2; justify-content: space-between }
+.directory small { font-size: .78rem; padding-top: .18rem }
+details { padding: .72rem 0; border-top: 1px solid var(--rule) }
+summary { color: var(--teal); cursor: pointer; font-weight: 600 }
+.contents ul, .modules { list-style: none; padding: 0 .7rem }
+.modules { columns: 3 12em; font-size: .88rem }
+.modules li { margin: 0 0 .42rem }
+code { font: .91em/1.5 "DejaVu Sans Mono", monospace }
+pre { background: #f0f3ee; padding: 1rem; overflow-x: auto; font-size: .88rem; line-height: 1.45; tab-size: 4 }
+:target:not(body, main, article, section) { background-color: #fff0c4 }
+pre span:target { outline: 2px solid #e3bb5b }
+.paper { font: 1.21rem/1.56 var(--serif) }
+.paper h2 { font-size: 1.74rem; padding-top: 1.1rem; border-top: 1px solid var(--rule); margin-top: 2rem }
+.paper h2:first-child { margin-top: .1rem }
+.paper code { font-size: .85rem }
+.paper .theorem, .paper .proposition, .paper .lemma { border-left: .17rem solid var(--teal); padding: .12rem 0 .12rem 1rem; margin: 1.4rem 0 }
+.paper .theorem p, .paper .proposition p, .paper .lemma p { margin: .25rem 0 }
+.paper .proof { margin-bottom: 1.7rem }
+.paper .center { overflow-x: auto }
+table { font: .91rem/1.46 system-ui, sans-serif; width: 100%; border-collapse: collapse }
+td, th { border-bottom: 1px solid var(--rule); padding: .52rem .4rem; vertical-align: top }
+th { background: var(--tint) }
+.thebibliography { font-size: 1.08rem }
+math { font-family: "Latin Modern Math", "STIX Two Math", "DejaVu Math TeX Gyre", math; font-size: .96em; font-style: normal }
+.formula { display: flex; align-items: center; max-width: 100%; gap: .9rem; padding: .65em 0; margin: .45em 0 }
+.expression { flex: 1; max-width: 100%; overflow-x: auto; display: flex; padding-block: .1rem }
+.formula math { flex: none; margin: auto }
+.formula .number { flex: none; text-decoration: none; font-size: .9em; font-style: normal }
+.inline { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: middle }
+@media (max-width: 36rem) {
+  :root { font-size: 100% }
+  header { margin-bottom: 1.4rem }
+  .example, .feature { padding: 1rem }
+  .paper { font-size: 1.14rem }
+  .paper h2 { font-size: 1.45rem }
+  .formula { font-size: .97em; display: block }
+  .formula .number { display: block; text-align: right; margin-top: .25em; font-size: .81em }
+  .actions a { padding: .45rem .65rem }
+  .paper code { font-size: .78rem }
+  .paper .center tr, .paper .center td { display: block }
+  .paper .center thead { position: absolute; clip-path: inset(50%) }
+  .paper .center td:first-child { border: 0; padding-bottom: .06rem }
+  .paper .center td:last-child { padding-top: .06rem }
+}
+@media print {
+  :root { background: white; color: black; font-size: 11pt }
+  .formula, .expression, .inline, pre { overflow: visible }
+  .formula { font-size: .88em; break-inside: avoid }
+  h2, h3 { break-after: avoid }
+  header, footer, .actions, .example, .contents, .skip, #verify, #cite { display: none }
+}

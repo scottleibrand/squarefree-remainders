@@ -1,0 +1,26 @@
+[
+  {
+    "id": "leibrand2026-omissions",
+    "type": "manuscript",
+    "title": "Squarefree remainders after omitting two powers of two",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          26
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.5281/zenodo.25646559",
+    "abstract": "The failure proportion converges exactly when no finite covering by odd prime-square order classes exists. Its only possible limit is zero.",
+    "DOI": "10.5281/zenodo.25646559",
+    "version": "1.0.0"
+  }
+]

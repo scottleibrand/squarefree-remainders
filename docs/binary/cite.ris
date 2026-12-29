@@ -1,0 +1,9 @@
+TY  - UNPB
+TI  - When must the second sender know the first bit?
+AU  - Leibrand, Scott
+PY  - 2026
+DA  - 2026/12/27
+UR  - https://scottleibrand.github.io/squarefree-remainders/binary/
+N1  - Research note
+AB  - One bit per failure guarantees a successful third probe across all 8,589,934,591 tested odd inputs. Exactly ten of 11,025 public phases require the second sender to see the first bit.
+ER  -

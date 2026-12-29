@@ -1,0 +1,10 @@
+TY  - UNPB
+TI  - Transmitter selection in ISAC radar arrays with a contiguous sum co-array
+AU  - Leibrand, Scott
+PY  - 2026
+DA  - 2026/12/26
+UR  - https://doi.org/10.5281/zenodo.25648282
+DO  - 10.5281/zenodo.25648282
+N1  - Preprint, version 1.0.0
+AB  - Which sets of active transmitters preserve every virtual position while encoding data? We give the exact maximum number of selections with four active transmitters when 3r < M ≤ 4r, where r counts receivers and M counts virtual positions. In a separate example with 25 transmitters, 531 receivers and 1,594 virtual positions, seven active transmitters encode 15 bits with a gapped receiver layout. Equally spaced receivers require eight.
+ER  -

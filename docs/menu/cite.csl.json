@@ -1,0 +1,24 @@
+[
+  {
+    "id": "leibrand2026-menu",
+    "type": "manuscript",
+    "title": "Two bits after a failed squarefree test with 64 available powers",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          27
+        ]
+      ]
+    },
+    "URL": "https://scottleibrand.github.io/squarefree-remainders/menu/",
+    "abstract": "Four possible replies recover between 98.8911% and 98.8912% of the improvement from full prime information over a fixed pair of probes."
+  }
+]

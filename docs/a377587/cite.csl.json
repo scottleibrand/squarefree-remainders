@@ -1,0 +1,26 @@
+[
+  {
+    "id": "leibrand2026-search",
+    "type": "manuscript",
+    "title": "Squarefree remainders after subtracting powers of two",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          18
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.5281/zenodo.25386889",
+    "abstract": "a(14) = 218243035014578023 and a(15) = 2196376850869726373.",
+    "DOI": "10.5281/zenodo.25386889",
+    "version": "1.2.0"
+  }
+]

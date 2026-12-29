@@ -1,0 +1,11 @@
+TY  - UNPB
+TI  - The second moment of the Erdős–Hooley Delta-function
+AU  - Leibrand, Scott
+PY  - 2026
+DA  - 2026/12/29
+UR  - https://doi.org/10.5281/zenodo.25751587
+DO  - 10.5281/zenodo.25751587
+N1  - Preprint, version 1.0.0
+AB  - How many divisors of an integer can lie in a single interval of fixed logarithmic length? Write Δ_w(n) for the maximum at length w. We prove that ∑_{n ≤ x} Δ_w(n)² ∼ c w² x log x for every fixed w > 0, with one positive finite constant c. The main estimate bounds a pair of divisor Fourier transforms together. It saves a power of the distance between their absolute frequencies, enough to give an integrable majorant even at the unweighted second moment. We recover the constant from mixed moments of the logarithms of the prime divisors and give a probabilistic interpretation in terms of random subset sums. The asymptotic and the formula for the constant are formalized in Lean without unproved number-theoretic hypotheses.
+L1  - https://scottleibrand.github.io/squarefree-remainders/hooley/hooley.pdf
+ER  -

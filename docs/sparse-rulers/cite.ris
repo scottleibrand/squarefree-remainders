@@ -1,0 +1,10 @@
+TY  - UNPB
+TI  - Sparse rulers in integer grids and optimal two-set difference covers
+AU  - Leibrand, Scott
+PY  - 2026
+DA  - 2026/12/26
+UR  - https://doi.org/10.5281/zenodo.25648769
+DO  - 10.5281/zenodo.25648769
+N1  - Preprint, version 1.0.0
+AB  - Exact minimum product of set sizes for two sets covering all signed differences in a rectangular integer grid. For a single sparse ruler in {0, …, N}ᵈ at fixed N ≥ 1, the d-th root of the minimum mark count tends to √(2N+2).
+ER  -

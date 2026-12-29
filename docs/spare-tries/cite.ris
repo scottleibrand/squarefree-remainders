@@ -1,0 +1,9 @@
+TY  - UNPB
+TI  - How many powers of two are left after a run of failures?
+AU  - Leibrand, Scott
+PY  - 2026
+DA  - 2026/12/26
+UR  - https://scottleibrand.github.io/squarefree-remainders/spare-tries/
+N1  - Research note, version 1.0.0
+AB  - Explore 257 explicit examples for squarefree remainders. Subject to finite screens, a run exhausting every positive power at an odd input above 2^64 needs at least 14 distinct primes above 229 in the first 83 legal tries or fewer.
+ER  -

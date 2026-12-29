@@ -1,0 +1,9 @@
+TY  - UNPB
+TI  - When does a waiting probability predict actual exceptions?
+AU  - Leibrand, Scott
+PY  - 2026
+DA  - 2026/12/26
+UR  - https://scottleibrand.github.io/squarefree-remainders/waiting-counts/
+N1  - Research note, version 1.0.0
+AB  - An unconditional lower bound in short intervals gives a necessary decay rate for the probability that the first L tries fail. Eventual representation would force decay at least as fast as 2^(−γL) for every fixed γ < 1/2.
+ER  -

@@ -46,7 +46,18 @@
         "Leibrand, Scott"
       ],
       "date": "2026-12-26"
-    }
+    },
+    "pdf_url": "https://scottleibrand.github.io/squarefree-remainders/two-omission/paper.pdf",
+    "concept_doi": "10.5281/zenodo.25646558",
+    "references": [
+      {
+        "doi": "10.5281/zenodo.25440462",
+        "title": "Waiting for a squarefree remainder in Erdős problem 11",
+        "authors": [
+          "Alexander Richard Towell"
+        ]
+      }
+    ]
   },
   {
     "title": "Squarefree remainders after subtracting one power of two or several",
@@ -98,7 +109,52 @@
         "Leibrand, Scott"
       ],
       "date": "2026-12-26"
-    }
+    },
+    "concept_doi": "10.5281/zenodo.25648384",
+    "references": [
+      {
+        "doi": "10.5281/zenodo.25646957",
+        "title": "A uniform 5/8 error exponent for sums and differences of squarefree numbers",
+        "authors": [
+          "Scott Leibrand"
+        ]
+      },
+      {
+        "doi": "10.5281/zenodo.25440462",
+        "title": "Waiting for a squarefree remainder in Erdős problem 11",
+        "authors": [
+          "Alexander Richard Towell"
+        ]
+      },
+      {
+        "doi": "10.5281/zenodo.25434083",
+        "title": "How often does a power of two leave a squarefree remainder?",
+        "authors": [
+          "Scott Leibrand"
+        ]
+      },
+      {
+        "doi": "10.5281/zenodo.25646559",
+        "title": "Squarefree remainders after omitting two powers of two",
+        "authors": [
+          "Scott Leibrand"
+        ]
+      },
+      {
+        "doi": "10.5281/zenodo.25460655",
+        "title": "Long runs of nonsquarefree remainders in shorter intervals",
+        "authors": [
+          "Scott Leibrand"
+        ]
+      },
+      {
+        "doi": "10.5281/zenodo.25386889",
+        "title": "Squarefree remainders after subtracting powers of two",
+        "authors": [
+          "Scott Leibrand"
+        ]
+      }
+    ]
   },
   {
     "title": "A uniform 5/8 error exponent for sums and differences of squarefree numbers",
@@ -146,7 +202,75 @@
         "Leibrand, Scott"
       ],
       "date": "2026-12-26"
-    }
+    },
+    "pdf_url": "https://scottleibrand.github.io/squarefree-remainders/uniform-pairs/paper.pdf",
+    "concept_doi": "10.5281/zenodo.25646956",
+    "references": [
+      {
+        "doi": "10.1007/BF01475576",
+        "title": "The square sieve and consecutive square-free numbers",
+        "authors": [
+          "D. R. Heath-Brown"
+        ]
+      },
+      {
+        "doi": "10.4064/aa169-2-4",
+        "title": "Sums and differences of power-free numbers",
+        "authors": [
+          "Julia Brandes"
+        ]
+      },
+      {
+        "doi": "10.1112/S002461070500637X",
+        "title": "The 3-part of class numbers of quadratic fields",
+        "authors": [
+          "Lillian B. Pierce"
+        ]
+      },
+      {
+        "doi": "10.48550/arXiv.1602.00311",
+        "title": "Squarefree integers in large arithmetic progressions",
+        "authors": [
+          "Ramon M. Nunes"
+        ]
+      },
+      {
+        "doi": "10.1016/j.jnt.2005.04.001",
+        "title": "Using Stepanov’s method for exponential sums involving rational functions",
+        "authors": [
+          "Todd Cochrane",
+          "Christopher G. Pinner"
+        ]
+      },
+      {
+        "doi": "10.48550/arXiv.1212.3150",
+        "title": "Pairs of k-free numbers, consecutive square-full numbers",
+        "authors": [
+          "T. Reuss"
+        ]
+      },
+      {
+        "doi": "10.1112/S0025579300011049",
+        "title": "The distribution of r-tuples of square-free numbers",
+        "authors": [
+          "Kai-Man Tsang"
+        ]
+      },
+      {
+        "doi": "10.48550/arXiv.math/0505326",
+        "title": "On the distribution of r-tuples of squarefree numbers in short intervals",
+        "authors": [
+          "D. I. Tolev"
+        ]
+      },
+      {
+        "doi": "10.48550/arXiv.2611.29521",
+        "title": "A Goldbach-type problem for random multiplicative functions",
+        "authors": [
+          "Tian Cao Lin"
+        ]
+      }
+    ]
   },
   {
     "title": "Growth thresholds for power-free translates",
@@ -188,7 +312,9 @@
         "Leibrand, Scott"
       ],
       "date": "2026-12-18"
-    }
+    },
+    "pdf_url": "https://scottleibrand.github.io/squarefree-remainders/power-free-translates/paper.pdf",
+    "concept_doi": "10.5281/zenodo.25403846"
   },
   {
     "title": "Squarefree pairs in progressions with error exponent 36/65",
@@ -235,7 +361,9 @@
         "Leibrand, Scott"
       ],
       "date": "2026-12-18"
-    }
+    },
+    "pdf_url": "https://scottleibrand.github.io/squarefree-remainders/squarefree-pairs/paper.pdf",
+    "concept_doi": "10.5281/zenodo.25403887"
   },
   {
     "title": "How often does a power of two leave a squarefree remainder?",
@@ -279,7 +407,9 @@
         "Leibrand, Scott"
       ],
       "date": "2026-12-19"
-    }
+    },
+    "pdf_url": "https://scottleibrand.github.io/squarefree-remainders/one-power-law/paper.pdf",
+    "concept_doi": "10.5281/zenodo.25434082"
   },
   {
     "title": "Exact odd-prime residue covering endpoints from 61 to 89",
@@ -326,7 +456,9 @@
         "Leibrand, Scott"
       ],
       "date": "2026-12-19"
-    }
+    },
+    "pdf_url": "https://scottleibrand.github.io/squarefree-remainders/prime-coverings/paper.pdf",
+    "concept_doi": "10.5281/zenodo.25434239"
   },
   {
     "title": "Squarefree tuples of growing size with error exponent 423/709",
@@ -369,7 +501,33 @@
         "Leibrand, Scott"
       ],
       "date": "2026-12-26"
-    }
+    },
+    "concept_doi": "10.5281/zenodo.25648745",
+    "date": "2026-12-26",
+    "version": "1.0.0",
+    "references": [
+      {
+        "doi": "10.5281/zenodo.25403888",
+        "title": "Squarefree pairs in progressions with error exponent 36/65",
+        "authors": [
+          "Scott Leibrand"
+        ]
+      },
+      {
+        "doi": "10.5281/zenodo.25646957",
+        "title": "A uniform 5/8 error exponent for sums and differences of squarefree numbers",
+        "authors": [
+          "Scott Leibrand"
+        ]
+      },
+      {
+        "doi": "10.5281/zenodo.25434083",
+        "title": "How often does a power of two leave a squarefree remainder?",
+        "authors": [
+          "Scott Leibrand"
+        ]
+      }
+    ]
   },
   {
     "title": "Sparse rulers in integer grids",
@@ -409,7 +567,20 @@
         "Leibrand, Scott"
       ],
       "date": "2026-12-26"
-    }
+    },
+    "concept_doi": "10.5281/zenodo.25648768",
+    "date": "2026-12-26",
+    "version": "1.0.0",
+    "references": [
+      {
+        "doi": "10.1109/21.120066",
+        "title": "Linear imaging with sensor arrays on convex polygonal boundaries",
+        "authors": [
+          "R. J. Kozick",
+          "S. A. Kassam"
+        ]
+      }
+    ]
   },
   {
     "title": "One squarefree residue class per block suffices",
@@ -528,7 +699,9 @@
         "Leibrand, Scott"
       ],
       "date": "2026-12-20"
-    }
+    },
+    "pdf_url": "https://scottleibrand.github.io/squarefree-remainders/run-spacing/paper.pdf",
+    "concept_doi": "10.5281/zenodo.25460654"
   },
   {
     "title": "Two bounds for waiting for a squarefree remainder",
@@ -607,7 +780,35 @@
         "Leibrand, Scott"
       ],
       "date": "2026-12-18"
-    }
+    },
+    "pdf_url": "https://scottleibrand.github.io/squarefree-remainders/a377587/paper.pdf",
+    "concept_doi": "10.5281/zenodo.25367276",
+    "date": "2026-12-18",
+    "version": "1.2.0",
+    "references": [
+      {
+        "doi": "10.48550/arXiv.2411.01964",
+        "title": "On the sum of squarefree integers and a power of two",
+        "authors": [
+          "Christian Hercher"
+        ]
+      },
+      {
+        "doi": "10.48550/arXiv.2610.07214",
+        "title": "The one-power Erdős conjecture for primes p ≡ 7 (mod 36)",
+        "authors": [
+          "Shen Harman",
+          "Dana Paquin"
+        ]
+      },
+      {
+        "doi": "10.5281/zenodo.24889451",
+        "title": "The thirteenth term of OEIS A377587: a(13) = 9579717479644589",
+        "authors": [
+          "James Campbell Ross Stuart Kerr"
+        ]
+      }
+    ]
   },
   {
     "id": "radar",
@@ -652,7 +853,10 @@
         "doi": "10.1109/IEEECONF60004.2024.10942827",
         "preprint": "10.48550/arXiv.2412.21002"
       }
-    ]
+    ],
+    "concept_doi": "10.5281/zenodo.25648281",
+    "date": "2026-12-26",
+    "version": "1.0.0"
   },
   {
     "id": "aachen",
@@ -682,7 +886,22 @@
         "Leibrand, Scott"
       ],
       "date": "2026-12-26"
-    }
+    },
+    "concept_doi": "10.5281/zenodo.25648454",
+    "date": "2026-12-26",
+    "version": "1.0.0",
+    "references": [
+      {
+        "doi": "10.1016/j.ejtl.2025.100168",
+        "title": "Integrated optimization of timetabling and Electric Vehicle Scheduling",
+        "authors": [
+          "Vladimir Stadnichuk",
+          "Jenny Segschneider",
+          "Arie M. C. A. Koster",
+          "Grit Walther"
+        ]
+      }
+    ]
   },
   {
     "id": "upper-bounds",
@@ -809,7 +1028,32 @@
         "Leibrand, Scott"
       ],
       "date": "2026-12-26"
-    }
+    },
+    "pdf_url": "https://scottleibrand.github.io/squarefree-remainders/prime-square-retention/paper.pdf",
+    "concept_doi": "10.5281/zenodo.25665989",
+    "references": [
+      {
+        "doi": "10.48550/arXiv.math/0505326",
+        "title": "On the distribution of r-tuples of squarefree numbers in short intervals",
+        "authors": [
+          "D. I. Tolev"
+        ]
+      },
+      {
+        "doi": "10.48550/arXiv.2010.03696",
+        "title": "Moments of the distribution of k-free numbers in short intervals and arithmetic progressions",
+        "authors": [
+          "Ramon M. Nunes"
+        ]
+      },
+      {
+        "doi": "10.5281/zenodo.25440462",
+        "title": "Waiting for a squarefree remainder in Erdős problem 11",
+        "authors": [
+          "Alexander Richard Towell"
+        ]
+      }
+    ]
   },
   {
     "id": "grid273",
@@ -977,7 +1221,9 @@
         "Leibrand, Scott"
       ],
       "date": "2026-12-26"
-    }
+    },
+    "pdf_url": "https://scottleibrand.github.io/squarefree-remainders/sharp-coverings/paper.pdf",
+    "concept_doi": "10.5281/zenodo.25673176"
   },
   {
     "id": "windows",
@@ -1019,7 +1265,15 @@
     "version": "1.0.0",
     "license": "Apache-2.0",
     "lean": "4.35.0",
-    "mathlib": "v4.35.0"
+    "mathlib": "v4.35.0",
+    "citation": {
+      "title": "Short intervals and periodic coverage by congruence classes",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-26"
+    },
+    "research_credit": "OpenAI Codex generated the mathematical arguments, exposition and Lean proofs."
   },
   {
     "id": "smooth",
@@ -1064,7 +1318,15 @@
     "version": "1.0.0",
     "license": "Apache-2.0",
     "lean": "4.35.0",
-    "mathlib": "v4.35.0"
+    "mathlib": "v4.35.0",
+    "citation": {
+      "title": "Sharp residual density after removing moduli with large prime factors",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-26"
+    },
+    "research_credit": "OpenAI Codex generated the mathematical arguments, exposition and Lean proofs."
   },
   {
     "id": "issue11",
@@ -1125,7 +1387,9 @@
         "Leibrand, Scott"
       ],
       "date": "2026-12-26"
-    }
+    },
+    "pdf_url": "https://scottleibrand.github.io/squarefree-remainders/exception-gap/paper.pdf",
+    "concept_doi": "10.5281/zenodo.25675927"
   },
   {
     "id": "chen",
@@ -1208,7 +1472,9 @@
         "title": "On the Erdős covering problem: the density of the uncovered set",
         "doi": "10.48550/arXiv.1811.03547"
       }
-    ]
+    ],
+    "pdf_url": "https://scottleibrand.github.io/squarefree-remainders/ideal-coverings/paper.pdf",
+    "concept_doi": "10.5281/zenodo.25677557"
   },
   {
     "id": "model",
@@ -1258,7 +1524,15 @@
     "version": "1.0.0",
     "license": "Apache-2.0",
     "lean": "4.35.0",
-    "mathlib": "v4.35.0"
+    "mathlib": "v4.35.0",
+    "citation": {
+      "title": "When does a waiting probability predict actual exceptions?",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-26"
+    },
+    "research_credit": "OpenAI Codex generated the mathematical arguments, exposition and proof code."
   },
   {
     "id": "horizon",
@@ -1303,7 +1577,15 @@
     "version": "1.0.0",
     "license": "Apache-2.0",
     "lean": "4.35.0",
-    "mathlib": "v4.35.0"
+    "mathlib": "v4.35.0",
+    "citation": {
+      "title": "How many powers of two are left after a run of failures?",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-26"
+    },
+    "research_credit": "OpenAI Codex generated the mathematical arguments, exposition and proof code."
   },
   {
     "id": "odd-gaps",
@@ -1361,7 +1643,26 @@
       "authors": [
         "Leibrand, Scott"
       ]
-    }
+    },
+    "pdf_url": "https://scottleibrand.github.io/squarefree-remainders/odd-gaps/paper.pdf",
+    "concept_doi": "10.5281/zenodo.25694056",
+    "references": [
+      {
+        "doi": "10.1090/S0002-9939-1970-0258719-2",
+        "title": "Any n arithmetic progressions covering the first 2ⁿ integers cover all integers",
+        "authors": [
+          "R. B. Crittenden",
+          "C. L. Vanden Eynden"
+        ]
+      },
+      {
+        "doi": "10.1017/S1446788700000975",
+        "title": "On a conjecture of Crittenden and Vanden Eynden concerning coverings by arithmetic progressions",
+        "authors": [
+          "R. J. Simpson"
+        ]
+      }
+    ]
   },
   {
     "id": "squarefree-digits",
@@ -1425,7 +1726,35 @@
       "authors": [
         "Leibrand, Scott"
       ]
-    }
+    },
+    "pdf_url": "https://scottleibrand.github.io/squarefree-remainders/squarefree-digits/paper.pdf",
+    "concept_doi": "10.5281/zenodo.25696010",
+    "references": [
+      {
+        "doi": "10.48550/arXiv.2603.02549",
+        "title": "Distribution of square-free palindromes",
+        "authors": [
+          "Aleksandr Tuxanidy"
+        ]
+      },
+      {
+        "doi": "10.48550/arXiv.1601.04754",
+        "title": "Prescribing the binary digits of squarefree numbers and quadratic residues",
+        "authors": [
+          "R. Dietmann",
+          "C. Elsholtz",
+          "I. E. Shparlinski"
+        ]
+      },
+      {
+        "doi": "10.5281/zenodo.25664414",
+        "title": "MewBeyond/squarefree-palindromes: v1.0.0",
+        "authors": [
+          "Wei Xue"
+        ],
+        "type": "SoftwareSourceCode"
+      }
+    ]
   },
   {
     "id": "reliability",
@@ -1460,7 +1789,15 @@
     "url": "https://scottleibrand.github.io/squarefree-remainders/reliability/",
     "date": "2026-12-27",
     "license": "Apache-2.0",
-    "lean": "4.35.0"
+    "lean": "4.35.0",
+    "citation": {
+      "title": "How many complete outages can identical joint counts hide?",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-27"
+    },
+    "research_credit": "OpenAI Codex generated the arguments, exposition, implementation and Lean proof."
   },
   {
     "id": "feedback",
@@ -1497,7 +1834,15 @@
     "instructions": "../applications/feedback/README.md",
     "url": "https://scottleibrand.github.io/squarefree-remainders/feedback/",
     "date": "2026-12-27",
-    "license": "Apache-2.0"
+    "license": "Apache-2.0",
+    "citation": {
+      "title": "How many failure codes does a guaranteed retry need?",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-27"
+    },
+    "research_credit": "OpenAI Codex generated the experiment, implementation and exposition."
   },
   {
     "id": "groceries",
@@ -1531,7 +1876,15 @@
     "instructions": "../applications/groceries/README.md",
     "url": "https://scottleibrand.github.io/squarefree-remainders/groceries/",
     "date": "2026-12-27",
-    "license": "Apache-2.0"
+    "license": "Apache-2.0",
+    "citation": {
+      "title": "Can the same grocery counts support opposite decisions about a milk rule?",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-27"
+    },
+    "research_credit": "OpenAI Codex generated the analysis, exposition and checks."
   },
   {
     "id": "binary",
@@ -1562,7 +1915,15 @@
     "instructions": "../applications/feedback/binary/README.md",
     "url": "https://scottleibrand.github.io/squarefree-remainders/binary/",
     "date": "2026-12-27",
-    "license": "Apache-2.0"
+    "license": "Apache-2.0",
+    "citation": {
+      "title": "When must the second sender know the first bit?",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-27"
+    },
+    "research_credit": "OpenAI Codex generated the analysis, exposition and checks."
   },
   {
     "id": "menu",
@@ -1600,7 +1961,15 @@
     "url": "https://scottleibrand.github.io/squarefree-remainders/menu/",
     "date": "2026-12-27",
     "license": "Apache-2.0",
-    "lean": "4.35.0"
+    "lean": "4.35.0",
+    "citation": {
+      "title": "Two bits after a failed squarefree test with 64 available powers",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-27"
+    },
+    "research_credit": "OpenAI Codex generated the analysis, exposition and checks."
   },
   {
     "id": "hooley",
@@ -1653,7 +2022,7 @@
     "version": "1.0.0",
     "pdf": "hooley/paper/hooley.pdf",
     "tex": "hooley/paper/hooley.tex",
-    "archive": "../docs/hooley/hooley-sources.zip",
+    "archive": "site/hooley-sources.zip",
     "references": [
       {
         "doi": "10.48550/arXiv.1401.1555",
@@ -1730,6 +2099,8 @@
       "date": "2026-12-29"
     },
     "pdf_url": "https://scottleibrand.github.io/squarefree-remainders/hooley/hooley.pdf",
-    "archive_url": "https://scottleibrand.github.io/squarefree-remainders/hooley/hooley-sources.zip"
+    "archive_url": "https://scottleibrand.github.io/squarefree-remainders/hooley/hooley-sources.zip",
+    "full_text": "rendered/hooley.html",
+    "abstract": "How many divisors of an integer can lie in a single interval of fixed logarithmic length? Write Δ_w(n) for the maximum at length w. We prove that ∑_{n ≤ x} Δ_w(n)² ∼ c w² x log x for every fixed w > 0, with one positive finite constant c. The main estimate bounds a pair of divisor Fourier transforms together. It saves a power of the distance between their absolute frequencies, enough to give an integrable majorant even at the unweighted second moment. We recover the constant from mixed moments of the logarithms of the prime divisors and give a probabilistic interpretation in terms of random subset sums. The asymptotic and the formula for the constant are formalized in Lean without unproved number-theoretic hypotheses."
   }
 ]

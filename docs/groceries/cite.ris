@@ -1,0 +1,9 @@
+TY  - UNPB
+TI  - Can the same grocery counts support opposite decisions about a milk rule?
+AU  - Leibrand, Scott
+PY  - 2026
+DA  - 2026/12/27
+UR  - https://scottleibrand.github.io/squarefree-remainders/groceries/
+N1  - Research note
+AB  - Among 9,835 baskets, changing only whole-milk membership can move rule confidence from 50% to 100% in steps of 1/34. Changing 38 baskets flips the 80% decision.
+ER  -

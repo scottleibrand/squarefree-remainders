@@ -1,0 +1,24 @@
+[
+  {
+    "id": "leibrand2026-binary",
+    "type": "manuscript",
+    "title": "When must the second sender know the first bit?",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          27
+        ]
+      ]
+    },
+    "URL": "https://scottleibrand.github.io/squarefree-remainders/binary/",
+    "abstract": "One bit per failure guarantees a successful third probe across all 8,589,934,591 tested odd inputs. Exactly ten of 11,025 public phases require the second sender to see the first bit."
+  }
+]

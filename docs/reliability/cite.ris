@@ -1,0 +1,9 @@
+TY  - UNPB
+TI  - How many complete outages can identical joint counts hide?
+AU  - Leibrand, Scott
+PY  - 2026
+DA  - 2026/12/27
+UR  - https://scottleibrand.github.io/squarefree-remainders/reliability/
+N1  - Research note
+AB  - Two endpoint checks can certify every integer from zero to the smallest reported count. The construction gives explicit binary tables, including when only selected overlapping groups were measured.
+ER  -

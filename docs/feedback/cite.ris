@@ -1,0 +1,9 @@
+TY  - UNPB
+TI  - How many failure codes does a guaranteed retry need?
+AU  - Leibrand, Scott
+PY  - 2026
+DA  - 2026/12/27
+UR  - https://scottleibrand.github.io/squarefree-remainders/feedback/
+N1  - Research note
+AB  - On all 8,589,934,591 odd inputs from 3 through 2³⁴−1, five symbols per failure suffice with a shared code. A joint encoder needs three symbols total. Both minima have small certificates.
+ER  -

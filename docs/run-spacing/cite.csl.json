@@ -1,0 +1,26 @@
+[
+  {
+    "id": "leibrand2026-spacing",
+    "type": "manuscript",
+    "title": "Long runs of nonsquarefree remainders in shorter intervals",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          20
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.5281/zenodo.25460655",
+    "abstract": "A bound on the first odd integer for which subtracting each of the first L positive powers of two leaves a nonsquarefree remainder. Lean verifies the finite estimates, including the harmonic averaging step. The asymptotic theorem is proved in the paper.",
+    "DOI": "10.5281/zenodo.25460655",
+    "version": "1.0.0"
+  }
+]

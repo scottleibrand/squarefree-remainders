@@ -1,0 +1,25 @@
+[
+  {
+    "id": "leibrand2026-windows",
+    "type": "manuscript",
+    "title": "Short intervals and periodic coverage by congruence classes",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          26
+        ]
+      ]
+    },
+    "URL": "https://scottleibrand.github.io/squarefree-remainders/congruence-windows/",
+    "abstract": "A digit representation transfers Boolean Fourier concentration to congruence classes. A one-sided estimate weakens the reciprocal-tail assumption in Towell’s Theorem 6 to o(1/(log z log log z)).",
+    "version": "1.0.0"
+  }
+]

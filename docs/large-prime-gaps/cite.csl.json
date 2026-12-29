@@ -1,0 +1,25 @@
+[
+  {
+    "id": "leibrand2026-smooth",
+    "type": "manuscript",
+    "title": "Sharp residual density after removing moduli with large prime factors",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          26
+        ]
+      ]
+    },
+    "URL": "https://scottleibrand.github.io/squarefree-remainders/large-prime-gaps/",
+    "abstract": "For distinct covers the sharp leading constant in the decay of the largest uncovered fraction is 1/log 2. Allowing up to q^β copies at largest prime factor q reduces this constant to (1−β)/log 2 for 0 ≤ β < 1.",
+    "version": "1.0.0"
+  }
+]

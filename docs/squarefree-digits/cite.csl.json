@@ -1,0 +1,26 @@
+[
+  {
+    "id": "leibrand2026-squarefree-digits",
+    "type": "manuscript",
+    "title": "Squarefree binary completions with any fixed positive fraction of free digits",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          27
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.5281/zenodo.25696011",
+    "abstract": "The proportion of squarefree completions of an odd binary word tends to 8/π² whenever any fixed positive fraction of bits remains free. The estimate is uniform over all prescribed positions and values.",
+    "DOI": "10.5281/zenodo.25696011",
+    "version": "1.1.0"
+  }
+]

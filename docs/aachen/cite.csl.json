@@ -1,0 +1,26 @@
+[
+  {
+    "id": "leibrand2026-aachen",
+    "type": "manuscript",
+    "title": "Exact fleet sizes and timetable changes for the Aachen electric bus benchmark",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          26
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.5281/zenodo.25648455",
+    "abstract": "The five-line instance needs exactly 21 buses with no timetable change. In the 347-trip daytime charging case at seven hours, retiming lowers the minimum from 22 to 21.",
+    "DOI": "10.5281/zenodo.25648455",
+    "version": "1.0.0"
+  }
+]

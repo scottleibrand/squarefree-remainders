@@ -1,0 +1,24 @@
+[
+  {
+    "id": "leibrand2026-reliability",
+    "type": "manuscript",
+    "title": "How many complete outages can identical joint counts hide?",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          27
+        ]
+      ]
+    },
+    "URL": "https://scottleibrand.github.io/squarefree-remainders/reliability/",
+    "abstract": "Two endpoint checks can certify every integer from zero to the smallest reported count. The construction gives explicit binary tables, including when only selected overlapping groups were measured."
+  }
+]

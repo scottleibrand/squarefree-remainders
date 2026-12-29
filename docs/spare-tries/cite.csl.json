@@ -1,0 +1,25 @@
+[
+  {
+    "id": "leibrand2026-horizon",
+    "type": "manuscript",
+    "title": "How many powers of two are left after a run of failures?",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          26
+        ]
+      ]
+    },
+    "URL": "https://scottleibrand.github.io/squarefree-remainders/spare-tries/",
+    "abstract": "Explore 257 explicit examples for squarefree remainders. Subject to finite screens, a run exhausting every positive power at an odd input above 2^64 needs at least 14 distinct primes above 229 in the first 83 legal tries or fewer.",
+    "version": "1.0.0"
+  }
+]

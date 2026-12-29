@@ -184,7 +184,7 @@ The five-line instance needs exactly 21 buses with no timetable change. In the 3
 
 ## Concentration of divisors
 
-[The second moment of the Erdős–Hooley delta function](hooley/) · [Paper](hooley/paper/hooley.pdf) · [Formal theorem](hooley/lean/Statement.lean) · [Lean replay](hooley/replay.txt) · [DOI 10.5281/zenodo.25751587](https://doi.org/10.5281/zenodo.25751587)
+[The second moment of the Erdős–Hooley Delta-function](hooley/) · [Read online](https://scottleibrand.github.io/squarefree-remainders/hooley/) · [Paper](hooley/paper/hooley.pdf) · [Formal theorem](hooley/lean/Statement.lean) · [Lean replay](hooley/replay.txt) · [DOI 10.5281/zenodo.25751587](https://doi.org/10.5281/zenodo.25751587)
 
 For any fixed logarithmic width w > 0, the sum of squared maximum divisor counts through x is asymptotic to c w² x log x, with the same c > 0.37672738274 at every width. The paper identifies c through the maximum of a random subset-sum density.
 

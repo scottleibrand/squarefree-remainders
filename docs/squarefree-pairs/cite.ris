@@ -1,0 +1,11 @@
+TY  - UNPB
+TI  - Squarefree pairs in progressions with error exponent 36/65
+AU  - Leibrand, Scott
+PY  - 2026
+DA  - 2026/12/18
+UR  - https://doi.org/10.5281/zenodo.25403888
+DO  - 10.5281/zenodo.25403888
+N1  - Preprint, version 1.0.0
+AB  - The count of squarefree pairs n and n+h has error O(x^(36/65+ε)) for fixed positive h. The paper also treats arithmetic progressions and families of shifts including powers of two.
+L1  - https://scottleibrand.github.io/squarefree-remainders/squarefree-pairs/paper.pdf
+ER  -
