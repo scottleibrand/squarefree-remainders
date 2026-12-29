@@ -136,10 +136,27 @@ def check(out, base):
     with ZipFile(out/'hooley/hooley-sources.zip') as proof:
         assert len([n for n in proof.namelist() if n.endswith('.lean')]) == 109
         assert proof.read('hooley/paper/hooley.pdf') == (out/'hooley/hooley.pdf').read_bytes()
+        # Preserve the deposit byte for byte. The live guide adds a dated citation notice.
+        assert sha256(Path(proof.filename).read_bytes()).hexdigest() == (
+            '5ce5ae7d2a005f797c6c169ecb86a4f592a488375899181e534b7f9d3713604a')
+        guide = 'hooley/README.md'
+        live = (ROOT/'papers'/guide).read_bytes()
+        old = proof.read(guide)
+        note, = [p for p in live.split(b'\n\n') if p.startswith(b'**Correction')]
+        assert b'10.5281/zenodo.25510714' in note and b'Proposition 4.5(a)' in note
+        assert live.replace(note + b'\n\n', b'', 1) == old
         for n in proof.namelist():
-            if not n.endswith('/'):
-                assert proof.read(n) == (ROOT/'papers'/n).read_bytes()
+            if n.endswith('/') or n == guide:
+                continue
+            expected = proof.read(n)
+            if n == 'hooley/MANIFEST.sha256':
+                expected = expected.replace(sha256(old).hexdigest().encode(), sha256(live).hexdigest().encode())
+            assert expected == (ROOT/'papers'/n).read_bytes()
     main = documents[out/'hooley/index.html']
+    assert 'correction' in main.ids
+    assert 'https://doi.org/10.5281/zenodo.25510714' in main.links
+    assert 'https://hexagonmath.org/pdf/2612.10832v1#page=33' in main.links
+    assert len(main.meta['citation_reference']) == 8
     assert main.counts['math'] == main.counts['annotation'] == 436
     assert len([v for v in main.ids if v.startswith('eq:')]) == 19
     assert len([v for v in main.ids if v.startswith('ref-')]) == 7

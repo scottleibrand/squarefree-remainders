@@ -198,6 +198,13 @@ def publish(out, e, entries, topic, archive):
                  'question, developed the mathematics, wrote the Lean proofs and manuscript, '
                  'and ran the automated reviews. Scott Leibrand directed the research and accepts '
                  'responsibility for the publication. There has been no human peer review.</p>')
+    if 'correction' in e:
+        c = e['correction']
+        body += ('<aside id="correction"><strong>Correction · '
+                 + date.fromisoformat(c['date']).strftime('%d %B %Y') + '</strong><p>'
+                 + esc(c['statement']) + ' See ' + link(c['locator'], 'Paper II, Proposition 4.5(a), p. 33')
+                 + ' in the ' + link('https://doi.org/'+c['doi'], '22 December preprint')
+                 + '. The original PDF and source ZIP predate this notice.</p></aside>')
     body += author_line(e)
     actions = []
     if key == 'hooley':

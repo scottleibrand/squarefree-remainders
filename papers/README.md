@@ -186,6 +186,8 @@ The five-line instance needs exactly 21 buses with no timetable change. In the 3
 
 [The second moment of the Erdős–Hooley Delta-function](hooley/) · [Read online](https://scottleibrand.github.io/squarefree-remainders/hooley/) · [Paper](hooley/paper/hooley.pdf) · [Formal theorem](hooley/lean/Statement.lean) · [Lean replay](hooley/replay.txt) · [DOI 10.5281/zenodo.25751587](https://doi.org/10.5281/zenodo.25751587) · [Hexagon](https://hexagonmath.org/2612.11190v1)
 
+**Correction · 29 December 2026.** Hoonseok Yoon’s [Paper II, Proposition 4.5(a)](https://hexagonmath.org/pdf/2612.10832v1#page=33) in his [22 December preprint](https://doi.org/10.5281/zenodo.25510714) already gives the unit-width second-moment asymptotic and the same leading constant. We missed this in the first version. Our contribution is an independent Lean proof and an explicit lower bound on the constant.
+
 For any fixed logarithmic width w > 0, the sum of squared maximum divisor counts through x is asymptotic to c w² x log x, with the same c > 0.37672738274 at every width. The paper identifies c through the maximum of a random subset-sum density.
 
 ## Related project

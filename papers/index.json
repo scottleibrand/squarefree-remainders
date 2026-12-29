@@ -1974,7 +1974,7 @@
   {
     "id": "hooley",
     "title": "The second moment of the Erdős–Hooley Delta-function",
-    "summary": "For each integer, move a window of fixed width w along the logarithms of its divisors. The sum of the squared maximum counts through x is asymptotic to c w² x log x. The same positive constant c works for every fixed w > 0.",
+    "summary": "An independent Lean proof of the second-moment asymptotic in Hoonseok Yoon’s Paper II, Proposition 4.5(a), with an explicit lower bound c > 0.37672738274. For every fixed logarithmic width w > 0, the sum of squared maximum divisor counts through x is asymptotic to c w² x log x.",
     "research_credit": "OpenAI Codex (GPT-6.3 Astra) identified the problem, did all the mathematics, wrote the manuscript and Lean proofs and conducted the automated checks. Scott Leibrand directed the exploratory research program and accepts responsibility for this publication. No human peer review has taken place.",
     "scope": "The coefficient c exceeds 0.37672738274. It is the expected squared maximum of a random subset-sum density divided by π². The cutoff x may be real. The window is open on the left and closed on the right. The limit holds for each fixed w > 0. The ordinary mean is a separate problem.",
     "keywords": [
@@ -2086,6 +2086,14 @@
         ],
         "title": "An upper bound on the mean value of the Erdős–Hooley Delta function",
         "venue": "Proceedings of the London Mathematical Society 127 (2023), 1865–1885"
+      },
+      {
+        "doi": "10.5281/zenodo.25510714",
+        "authors": [
+          "Hoonseok Yoon"
+        ],
+        "title": "The concentration of divisors II. Sharp orders of the Erdős–Hooley Δ-function in integers, permutations, and polynomials",
+        "venue": "Paper II, Proposition 4.5(a), p. 33. Joint deposit of Papers I and II, version 1.0, 22 December 2026"
       }
     ],
     "doi": "10.5281/zenodo.25751587",
@@ -2107,6 +2115,12 @@
       "url": "https://hexagonmath.org/2612.11190v1",
       "license": "HEX 1.0",
       "scope": "The paper, TeX sources and standalone Lean statement. The 109-module proof is in the original source ZIP."
+    },
+    "correction": {
+      "date": "2026-12-29",
+      "doi": "10.5281/zenodo.25510714",
+      "locator": "https://hexagonmath.org/pdf/2612.10832v1#page=33",
+      "statement": "Hoonseok Yoon’s earlier preprint already gives the unit-width second-moment asymptotic and the same leading constant. We missed this in the first version. Our contribution is an independent Lean proof and an explicit lower bound on the constant."
     }
   }
 ]

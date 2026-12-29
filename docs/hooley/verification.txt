@@ -4,6 +4,8 @@
 
 **Research disclosure.** OpenAI Codex (GPT-6.3 Astra) generated the mathematics, Lean proofs and manuscript. Scott Leibrand directed the research and takes responsibility for the work. Multiple Codex sessions identified the question, developed the arguments, implemented the formalization and conducted automated reviews. Scott initiated the project, set its objectives and verification standards, and coordinated publication. He did not develop the proofs. There has been no human peer review.
 
+**Correction · 29 December 2026.** Hoonseok Yoon’s [Paper II, Proposition 4.5(a)](https://hexagonmath.org/pdf/2612.10832v1#page=33) in his [22 December preprint](https://doi.org/10.5281/zenodo.25510714) already gives the unit-width second-moment asymptotic and the same leading constant. We missed this in the first version. Our contribution is an independent Lean proof and an explicit lower bound on the constant. Yoon states the result at width one. His smoothing argument also allows any fixed positive width. We make no priority claim. The archived first edition predates this correction.
+
 ## What is being measured?
 
 Put a point at the natural logarithm of each positive divisor of an integer. Slide an interval of length $w$ along the line. Write $\Delta_w(n)$ for the largest number of points it can contain, counting the right endpoint and excluding the left.
