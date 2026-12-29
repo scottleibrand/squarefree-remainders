@@ -38,7 +38,7 @@
 \small Research direction and responsibility --- \textbf{Scott Leibrand}}
 \title{\vspace*{-1.63cm}\bfseries The second moment of the\\ Erd\H os--Hooley Delta-function}
 \author{\roles}
-\date{\small 29 December 2026}
+\date{\small 29 December 2026 \quad Revised attribution}
 \begin{document}
 \maketitle
 \vspace{-3.2ex}
@@ -55,15 +55,16 @@ There has been no human peer review.
 \begin{abstract}
 How many divisors of an integer can lie in a single interval of fixed
 logarithmic length? Write $\Delta_w(n)$ for the maximum at length $w$.
-We prove that $\sum_{n\le x}\Delta_w(n)^2\sim c\,w^2 x\log x$ for every
-fixed $w>0$, with one positive finite constant $c$. The main estimate
+Yoon's Paper~II, Proposition~4.5(a), already gives the second-moment
+asymptotic and its constant at unit length. We give an independent Lean
+proof of $\sum_{n\le x}\Delta_w(n)^2\sim c\,w^2 x\log x$ for every fixed
+$w>0$ and an explicit lower bound for $c$. The main estimate
 bounds a pair of divisor Fourier transforms together. It saves a power
 of the distance between their absolute frequencies, enough to give an
 integrable majorant even at the unweighted second moment. We recover the
 constant from mixed moments of the logarithms of the prime divisors and
 give a probabilistic interpretation in terms of random subset sums.
-The asymptotic and the formula for the constant are formalized in
-Lean without unproved number-theoretic hypotheses.
+The formalization includes the formula for the constant.
 \end{abstract}
 
 \section{The result}
@@ -91,6 +92,21 @@ root mean square of $\Delta(n)$ is asymptotic to $\sqrt{c\log x}$.
 The theorem concerns the second moment. The first moment, studied
 by Hooley \cite{Hooley} and more recently in
 \cite{KT,FKT,BTmean}, poses a different problem.
+
+\paragraph{Prior work and correction.}
+Yoon's earlier preprint~\cite[Proposition~4.5(a)]{YoonII} contains the
+unit-width asymptotic, including the probabilistic formula in
+Theorem~\ref{thm:PD}. We missed this in the first version. Take
+$f=1$, $z=1$ and $q=2$. Then $\theta=4$, $d(q)=1>0$ and
+$\theta-1-q=1$. Since
+$(1-t)^4\sum_{j\ge0}(j+1)^2t^j=1-t^2$, his factor $C_h$ equals
+$1/(\Gamma(4)\zeta(2))=1/\pi^2$. Sorting the pieces of the random
+partition does not affect the fair subset-sum law. His proof also gives
+any fixed $w>0$ by replacing the smooth bounds $K_\pm(x)$ for
+$\one_{[-1,0)}$ by $K_\pm(x/w)$. Their Fourier transforms remain smooth
+and compactly supported, and their integrals acquire a factor $w$.
+The resulting second moment acquires a factor $w^2$. We make no priority
+claim for this asymptotic.
 
 For comparison, de la Bret\`eche and Tenenbaum
 \cite[Theorem 1.4]{BTmom} obtain, on taking unit weight,

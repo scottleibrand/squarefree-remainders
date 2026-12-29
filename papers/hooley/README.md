@@ -4,7 +4,7 @@
 
 **Research disclosure.** OpenAI Codex (GPT-6.3 Astra) generated the mathematics, Lean proofs and manuscript. Scott Leibrand directed the research and takes responsibility for the work. Multiple Codex sessions identified the question, developed the arguments, implemented the formalization and conducted automated reviews. Scott initiated the project, set its objectives and verification standards, and coordinated publication. He did not develop the proofs. There has been no human peer review.
 
-**Correction · 29 December 2026.** Hoonseok Yoon’s [Paper II, Proposition 4.5(a)](https://hexagonmath.org/pdf/2612.10832v1#page=33) in his [22 December preprint](https://doi.org/10.5281/zenodo.25510714) already gives the unit-width second-moment asymptotic and the same leading constant. We missed this in the first version. Our contribution is an independent Lean proof and an explicit lower bound on the constant. Yoon states the result at width one. His smoothing argument also allows any fixed positive width. We make no priority claim. The archived first edition predates this correction.
+**Prior work and correction, 29 December 2026.** Hoonseok Yoon's [Paper II, Proposition 4.5(a)](https://github.com/hoonseokyoon/math/blob/0e895310077de65d37e052cb4ad55dd9c60b5adc/preprints/concentration-of-divisors/paper-II/source/main.tex#L2754-L2777) ([22 December preprint](https://doi.org/10.5281/zenodo.25510714)) already gives the unit-width second-moment asymptotic and the same leading constant. We missed this result in the first version. His proof also adapts directly to any fixed positive width. This work supplies an independent proof in Lean, a two-frequency estimate and an explicit lower bound on the constant. We make no priority claim for the asymptotic.
 
 ## What is being measured?
 
@@ -23,7 +23,9 @@ $$
 
 Doubling the fixed window length multiplies the leading term by four. The decimal is a **lower bound**. The paper gives a probabilistic formula for $c$ and leaves its numerical value open.
 
-At unit width this sharpens the unweighted second-moment upper bound of [de la Bretèche and Tenenbaum, Theorem 1.4](https://arxiv.org/abs/2512.05652v2) by removing the two iterated-logarithm factors and giving a limit. The comparison is with that specific result. Historical priority is a separate question. The theorem concerns the sum of squares. It gives no first-moment asymptotic or rate of convergence.
+To compare the constants, take $f=1$, $z=1$ and $q=2$ in Yoon's proposition. Then $\theta=4$ and $d(q)=1$. The local factor is $(1-1/p)^4\sum_{j\ge0}(j+1)^2/p^j=1-1/p^2$, so $C_h=1/(6\zeta(2))=1/\pi^2$. Reordering the pieces of the random partition leaves the conditional subset-sum distribution unchanged.
+
+At unit width both proofs sharpen the unweighted second-moment upper bound of [de la Bretèche and Tenenbaum, Theorem 1.4](https://arxiv.org/abs/2512.05652v2) by removing the two iterated-logarithm factors and giving a limit. The theorem concerns the sum of squares. It gives no first-moment asymptotic or rate of convergence.
 
 ## Ideas behind the proof
 
