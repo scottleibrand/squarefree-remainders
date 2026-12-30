@@ -18,8 +18,9 @@
         ]
       ]
     },
-    "URL": "https://scottleibrand.github.io/squarefree-remainders/hooley-upper/",
+    "URL": "https://doi.org/10.5281/zenodo.25815104",
     "abstract": "The leading constant c is less than 1.133. A degree-14 approximation bounds the two-frequency integral. A second polynomial detects cancellation when one part exceeds half the mass.",
+    "DOI": "10.5281/zenodo.25815104",
     "version": "2"
   }
 ]

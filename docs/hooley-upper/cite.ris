@@ -3,8 +3,9 @@ TI  - An upper bound for the second-moment constant of the Erdős–Hooley Delta
 AU  - Leibrand, Scott
 PY  - 2026
 DA  - 2026/12/30
-UR  - https://scottleibrand.github.io/squarefree-remainders/hooley-upper/
-N1  - Research note, version 2
+UR  - https://doi.org/10.5281/zenodo.25815104
+DO  - 10.5281/zenodo.25815104
+N1  - Preprint, version 2
 AB  - The leading constant c is less than 1.133. A degree-14 approximation bounds the two-frequency integral. A second polynomial detects cancellation when one part exceeds half the mass.
 L1  - https://scottleibrand.github.io/squarefree-remainders/hooley-upper/upper.pdf
 ER  -

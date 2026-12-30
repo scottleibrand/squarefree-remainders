@@ -18,8 +18,9 @@
         ]
       ]
     },
-    "URL": "https://scottleibrand.github.io/squarefree-remainders/close-divisors/",
+    "URL": "https://doi.org/10.5281/zenodo.25814880",
     "abstract": "How often are consecutive divisors at least a fixed factor apart? Keraitis obtained the logarithmic exponent β. We determine the remaining factor up to constants. The count has order x / ((log x)^β (log log x)^(3/2)), where β = 1 − (1 + log log 3)/log 3.",
+    "DOI": "10.5281/zenodo.25814880",
     "version": "1.0.0"
   }
 ]
