@@ -1,3 +1,5 @@
+**Revision 2 is [here](v2/README.md) with the improved bound c < 1.133.** The files below document [version 1](https://hexagonmath.org/2612.11580v1).
+
 # An upper bound for the second-moment constant of the Erdős–Hooley Delta-function
 
 See the [paper](upper.pdf) and [LaTeX source](upper.tex). The result concerns the leading coefficient of the second moment at fixed positive logarithmic width. The unit-width equivalent and coefficient formula are due to [Yoon, Proposition 4.5(a)](https://doi.org/10.5281/zenodo.25510714). The Lean development extends [the fixed-width release, version 1.0.1](https://doi.org/10.5281/zenodo.25763504).

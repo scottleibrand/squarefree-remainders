@@ -2289,9 +2289,9 @@
   {
     "id": "hooley-upper",
     "title": "An upper bound for the second-moment constant of the Erdős–Hooley Delta-function",
-    "summary": "The leading constant c is less than 2.71. A convolution identity on a common random partition gives a two-frequency integral bound with an explicit infinite tail.",
+    "summary": "The leading constant c is less than 1.133. A degree-14 approximation bounds the two-frequency integral. A second polynomial detects cancellation when one part exceeds half the mass.",
     "research_credit": "OpenAI Codex (GPT-6.3 Astra) developed the mathematics, proofs and manuscript. Scott Leibrand directed the research and accepts responsibility. No human peer review has taken place.",
-    "scope": "For each fixed logarithmic width w > 0, the second moment is asymptotic to c w² x log x. Yoon’s Proposition 4.5(a) already gives the unit-width asymptotic and coefficient formula. Lean proves the implication from a finite certificate. An exact integer computation covers 2,166,784 rectangles. An independent dyadic enclosure checks the budget. The finite computation runs outside Lean. The replay requires the original 109-module proof linked below.",
+    "scope": "For every fixed logarithmic width w > 0, the second moment is asymptotic to c w² x log x. Yoon’s Proposition 4.5(a) gives the unit-width asymptotic and coefficient formula. Lean proves the implication from a finite cover. Two external integer computations check 78,004,224 rectangles. The replay requires the 109-module base proof. Version 1 on Zenodo and Hexagon established 2.71.",
     "keywords": [
       "Erdős–Hooley Delta-function",
       "second moment",
@@ -2300,28 +2300,32 @@
       "Lean",
       "Fourier analysis"
     ],
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "license": "Apache-2.0",
     "lean": "4.35.0",
     "mathlib": "v4.35.0",
-    "instructions": "hooley-upper/README.md",
+    "instructions": "hooley-upper/v2/README.md",
     "sources": [
-      "hooley-upper/lean/Certificate.lean",
-      "hooley-upper/boxes.cpp",
-      "hooley-upper/verify.py",
-      "hooley-upper/replay.py"
+      "hooley-upper/v2/lean/Result.lean",
+      "hooley-upper/v2/lean/Gain.lean",
+      "hooley-upper/v2/lean/Tiles.lean",
+      "hooley-upper/v2/independent.cpp",
+      "hooley-upper/v2/check.py",
+      "hooley-upper/v2/replay.cpp",
+      "hooley-upper/v2/replay_grid.py",
+      "hooley-upper/v2/rebuild.py"
     ],
     "declarations": [
-      "PeakUpper.Certificate.result"
+      "Mesh.Certificate.result"
     ],
     "related": [
       "hooley",
       "hooley-lower"
     ],
     "url": "https://scottleibrand.github.io/squarefree-remainders/hooley-upper/",
-    "version": "1",
-    "pdf": "hooley-upper/upper.pdf",
-    "tex": "hooley-upper/upper.tex",
+    "version": "2",
+    "pdf": "hooley-upper/v2/upper.pdf",
+    "tex": "hooley-upper/v2/upper.tex",
     "archive": "site/fourier-upper.zip",
     "references": [
       {
@@ -2339,26 +2343,33 @@
         ],
         "title": "The second moment of the Erdős–Hooley Delta-function",
         "venue": "Version 1.0.1, 29 December 2026"
+      },
+      {
+        "doi": "10.5281/zenodo.25769834",
+        "authors": [
+          "Scott Leibrand"
+        ],
+        "title": "A lower bound for the second-moment constant of the Erdős–Hooley Delta-function",
+        "venue": "Version 1, 29 December 2026"
+      },
+      {
+        "doi": "10.5281/zenodo.25769832",
+        "authors": [
+          "Scott Leibrand"
+        ],
+        "title": "An upper bound for the second-moment constant of the Erdős–Hooley Delta-function",
+        "venue": "Previous version, 29 December 2026"
       }
     ],
-    "doi": "10.5281/zenodo.25769832",
-    "doi_url": "https://doi.org/10.5281/zenodo.25769832",
-    "concept_doi": "10.5281/zenodo.25769831",
     "citation": {
       "title": "An upper bound for the second-moment constant of the Erdős–Hooley Delta-function",
       "authors": [
         "Leibrand, Scott"
       ],
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     },
     "pdf_url": "https://scottleibrand.github.io/squarefree-remainders/hooley-upper/upper.pdf",
-    "archive_url": "https://scottleibrand.github.io/squarefree-remainders/hooley-upper/fourier-upper.zip",
-    "hexagon": {
-      "identifier": "hexagon:2612.11580v1",
-      "url": "https://hexagonmath.org/2612.11580v1",
-      "license": "HEX 1.0",
-      "scope": "Paper and TeX source. The verification archive is available on this site and Zenodo."
-    }
+    "archive_url": "https://scottleibrand.github.io/squarefree-remainders/hooley-upper/fourier-upper.zip"
   },
   {
     "id": "vector-sum-intersection",

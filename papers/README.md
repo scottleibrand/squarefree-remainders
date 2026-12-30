@@ -196,9 +196,9 @@ For any fixed logarithmic width w > 0, the sum of squared maximum divisor counts
 
 The leading constant c exceeds 0.425. Comparing the central density with extra peaks from three or four parts improves the previous explicit lower bound of 0.37672738.
 
-[An upper bound for the second-moment constant of the Erdős–Hooley Delta-function](hooley-upper/) · [Paper](hooley-upper/upper.pdf) · [Verification archive](site/fourier-upper.zip) · [DOI 10.5281/zenodo.25769832](https://doi.org/10.5281/zenodo.25769832)
+[An upper bound for the second-moment constant of the Erdős–Hooley Delta-function](hooley-upper/) · [Paper](hooley-upper/v2/upper.pdf) · [Verification archive](site/fourier-upper.zip) · [Version 1 DOI 10.5281/zenodo.25769832](https://doi.org/10.5281/zenodo.25769832)
 
-The leading constant c is less than 2.71. A convolution identity on a common random partition gives a two-frequency integral bound with an explicit infinite tail.
+The leading constant c is less than 1.133. A degree-14 approximation bounds the two-frequency integral. A second polynomial detects cancellation when one part exceeds half the mass.
 
 Both proofs combine Lean implications with exhaustive external certificate calculations.
 
