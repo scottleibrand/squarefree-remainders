@@ -2425,6 +2425,12 @@
     "research_credit": "OpenAI Codex conducted the mathematical research and formalization. Scott Leibrand directed the research program and accepts responsibility for publication.",
     "doi": "10.5281/zenodo.25776590",
     "doi_url": "https://doi.org/10.5281/zenodo.25776590",
-    "concept_doi": "10.5281/zenodo.25776589"
+    "concept_doi": "10.5281/zenodo.25776589",
+    "hexagon": {
+      "identifier": "hexagon:2612.11919v1",
+      "url": "https://hexagonmath.org/2612.11919v1",
+      "license": "HEX 1.0",
+      "scope": "Paper, TeX, Lean proofs and pinned project configuration."
+    }
   }
 ]
