@@ -1,0 +1,25 @@
+[
+  {
+    "id": "leibrand2026-vector-sum-intersection",
+    "type": "manuscript",
+    "title": "Strong vector sum-intersection with two coordinates per side",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          30
+        ]
+      ]
+    },
+    "URL": "https://scottleibrand.github.io/squarefree-remainders/vector-sum-intersection/",
+    "abstract": "The exact maximum is max(6, q+3) for every positive alphabet parameter q. Both bounds are verified in Lean. An overlap-dependent bound also limits the number of original tests needed to preserve a decision.",
+    "version": "1.0.0"
+  }
+]

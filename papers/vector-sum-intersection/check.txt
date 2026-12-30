@@ -1,0 +1,29 @@
+Checking Base
+Checking Events
+Checking Small
+Checking Center
+Checking Upper
+'Two.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Lower
+'Two.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bridge
+'Bridge.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.copies' depends on axioms: [propext, Quot.sound]
+'Bridge.weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Pivot
+'Pivot.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gap
+'Pivot.gap_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Chains
+Checking Tight
+Checking Audit
+'Two.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Two.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivot.gap_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chains.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tight.lower' depends on axioms: [propext, Classical.choice, Quot.sound]

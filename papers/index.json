@@ -2359,5 +2359,69 @@
       "license": "HEX 1.0",
       "scope": "Paper and TeX source. The verification archive is available on this site and Zenodo."
     }
+  },
+  {
+    "id": "vector-sum-intersection",
+    "title": "Strong vector sum-intersection with two coordinates per side",
+    "summary": "The exact maximum is max(6, q+3) for every positive alphabet parameter q. Both bounds are verified in Lean. An overlap-dependent bound also limits the number of original tests needed to preserve a decision.",
+    "date": "2026-12-30",
+    "version": "1.0.0",
+    "license": "Apache-2.0",
+    "url": "https://scottleibrand.github.io/squarefree-remainders/vector-sum-intersection/",
+    "pdf_url": "https://scottleibrand.github.io/squarefree-remainders/vector-sum-intersection/paper.pdf",
+    "archive_url": "https://scottleibrand.github.io/squarefree-remainders/vector-sum-intersection/sources.zip",
+    "pdf": "vector-sum-intersection/paper.pdf",
+    "tex": "vector-sum-intersection/paper.tex",
+    "archive": "vector-sum-intersection/sources.zip",
+    "instructions": "vector-sum-intersection/README.md",
+    "lean": "4.35.0",
+    "mathlib": "v4.35.0",
+    "sources": [
+      "vector-sum-intersection/Audit.lean",
+      "vector-sum-intersection/Base.lean",
+      "vector-sum-intersection/Bridge.lean",
+      "vector-sum-intersection/Center.lean",
+      "vector-sum-intersection/Chains.lean",
+      "vector-sum-intersection/Events.lean",
+      "vector-sum-intersection/Gap.lean",
+      "vector-sum-intersection/Lower.lean",
+      "vector-sum-intersection/Pivot.lean",
+      "vector-sum-intersection/Small.lean",
+      "vector-sum-intersection/Tight.lean",
+      "vector-sum-intersection/Upper.lean"
+    ],
+    "declarations": [
+      "Two.upper",
+      "Two.lower",
+      "Pivot.compress",
+      "Pivot.gap_size"
+    ],
+    "keywords": [
+      "extremal combinatorics",
+      "vector sum-intersection",
+      "Bollobás set pairs",
+      "Lean 4"
+    ],
+    "scope": "The exact two-support theorem covers all positive q. Lean checks the general overlap inequality given ordered tags. The interval-chain tag assignment is explained in the paper.",
+    "related": [],
+    "citation": {
+      "title": "Strong vector sum-intersection with two coordinates per side",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-30"
+    },
+    "references": [
+      {
+        "doi": "10.1016/j.disc.2023.113506",
+        "title": "Vector sum-intersection theorems",
+        "authors": [
+          "Balázs Patkós",
+          "Zsolt Tuza",
+          "Máté Vizer"
+        ]
+      }
+    ],
+    "research_credit": "OpenAI Codex conducted the mathematical research and formalization. Scott Leibrand directed the research program and accepts responsibility for publication."
   }
 ]

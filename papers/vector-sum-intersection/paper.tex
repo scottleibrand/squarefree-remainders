@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{184B63}
+\usepackage[colorlinks=true,allcolors=ink,pdfauthor={Scott Leibrand}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\small\color{ink}Preprint}\fancyhead[R]{\small 30 December 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newtheorem{theorem}{Theorem}
+\newcommand{\credit}{\par{\small\textbf{Research provenance.} OpenAI Codex (GPT-6.3 Astra) developed the mathematics, software, Lean proofs and manuscript and performed the automated reviews. Scott Leibrand directed the research and set the verification requirements. No human peer review is claimed.}\par}
+\newcommand{\heading}[1]{{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}Directed by Scott Leibrand\par}
+\begin{document}
+\emergencystretch=2em
+\heading{Strong vector sum-intersection with two coordinates per side}
+\textbf{Abstract.} A row consists of two nonnegative integer vectors. Adding them stays below $q+1$ everywhere. Adding the first vector to the second vector of any other row reaches $q+1$ somewhere. If each vector has at most two nonzero entries, the largest possible number of rows is $\max\{6,q+3\}$ for every positive integer $q$. Four coordinates suffice. For larger supports we bound the size in terms of how often both vectors use the same coordinate. This gives order $q^{k-1}$ for fixed support limit $k\ge1$ and yields a bound on the number of original tests needed to preserve a decision.
+\credit
+\section*{1. The question}
+Suppose every test in a collection has a private example that fails that test alone. Can a short description of each failure limit the number of tests? A model of this question leads directly to the vector pairs of Patk\'os, Tuza and Vizer \cite[Section 1.2]{ptv}.
+
+Fix $q\ge1$ and a finite set $H$ of coordinates. A strong system consists of rows $(x_i,y_i)$ over $\{0,\ldots,q\}^H$ satisfying
+\[
+  x_i(h)+y_i(h)\le q\quad\text{for all }i,h,\qquad
+  \forall i\ne j\ \exists h:\ x_i(h)+y_j(h)>q .
+\]
+Call the latter comparison a hit from $i$ to $j$. At a hit $x_i(h)>x_j(h)$ and $y_j(h)>y_i(h)$. Thus the reverse hit needs a different coordinate. Write $m(q,k)$ for the maximum over all ground sets with each support of size at most $k$. It suffices to bound finite systems since any larger example would have a larger finite subsystem on a finite union of supports.
+\begin{theorem}\label{two}
+For every $q\ge1$, $m(q,2)=\max\{6,q+3\}$.
+\end{theorem}
+For example, the maxima for $q=1,2,3,4,5$ are $6,6,6,7,8$. For $q=1$ this is Bollob\'as's set-pair theorem \cite{boll}. Theorem 1.8 of \cite{ptv} treats $q=2$ with variable $k$. Their Theorem 1.9 determines exponential growth in $k$ with $q$ fixed. Here we fix the support limit and allow the alphabet to grow.
+\newpage
+\section*{2. Proof of Theorem \ref{two}}
+Write $X_i,Y_i$ for the two supports. Call a row central if both supports equal the same two-element set.
+
+\textbf{No central row.} Choose a uniform random order of the coordinates. Give row $i$ the event that each member of $Y_i$ precedes every \emph{distinct} member of $X_i$. The two opposite hits between rows $i,j$ give distinct coordinates $a\in X_i\cap Y_j$ and $b\in X_j\cap Y_i$. The two events require opposite orders of $a,b$. They are disjoint.
+
+Pad shorter supports to size two with fresh distinct coordinates. This can only decrease event probability, since restricting a uniform order preserves uniformity. If the supports are disjoint, the padded event has probability $2!2!/4!=1/6$. With one shared coordinate it specifies a chain on three elements, also of probability $1/6$. This exhausts the cases. Hence there are at most six rows.
+
+\textbf{A central row on $\{a,b\}$.} Every other row must hit this row and receive a hit from it. The two hits use $a,b$ in some order. In particular every row uses both coordinates in the union of its supports.
+
+At most two rows have $x(a)=0$. Each such row has $y(a)>0$ and $x(b)>0$. Among them, if any, choose $j$ minimizing $x_j(b)$. To hit any other row in this class, $j$ cannot use $a$ or $b$. It has room for only one additional coordinate $c$ in $X_j$. Thus if there are other rows, all of them have $Y=\{a,c\}$. Between two of these others only $c$ could give hits, an impossibility. Exchanging $x,y$ bounds the number with $y(a)=0$ by two as well.
+
+The remaining rows have both entries positive at $a$. At $b$ either both are positive, only $x$ is positive, or only $y$ is positive. In the latter two classes there is at most one row each, since within either class only $a$ could give hits. Denote their sizes by $l,r$, respectively.
+
+Among the central rows on $a,b$, the values $x(a)$ are distinct, since opposite hits require both coordinates. They lie in $[1,q-1]$. If $l=1$, each central row must hit the $x$-only row at $a$, excluding $1$. If $r=1$, each central row must receive a hit there from the $y$-only row, forcing $y(a)>1$ and excluding $q-1$ for $x(a)$. Thus the central values lie in $[1+l,q-1-r]$. This interval is nonempty by our initial choice. The total is at most
+\[
+ 2+2+l+r+(q-1-l-r)=q+3 .
+\]
+\newpage
+\textbf{Attainment.} On four coordinates choose each two-element subset, putting $q$ there in $x$ and on its complement in $y$, all other entries zero. This gives six rows for every $q$.
+
+For $q+3$ rows split the coordinates into two pairs. In each pair independently choose $(q,0)$ or $(0,q)$ for $x$, and take the reversed pair for $y$. To these four rows adjoin
+\[
+ x=(i,q-i,0,0),\qquad y=(q-i,i,0,0),\qquad 1\le i\le q-1.
+\]
+Two of the four rows differ on a pair, giving opposite hits there. Two added rows give opposite hits on the first pair by the strict ordering of their indices. Between types, the two entries equal to $q$ on the first pair across $x,y$ of the original row meet positive entries of the added row. This proves Theorem \ref{two}.\hfill$\square$
+
+\section*{3. The cost of a shared coordinate}
+For each row suppose $|X_i\cup Y_i|\le u$ and $|X_i\cap Y_i|\le t$. A coordinate used by both sides has an interval of possible values
+\[
+ I_{ih}=[x_i(h),q-y_i(h)]\subseteq[1,q-1].
+\]
+At each coordinate assign shared intervals tags from $1$ to $L$ so that an interval strictly to the left of another has a smaller tag. One may always use $L=\max(1,q-1)$ and tag by left endpoint. Alternatively tag by the longest chain of disjoint intervals ending there in left-to-right order. Appending any strictly later interval increases the available length. Thus $L$ may be the largest number of pairwise disjoint intervals at any coordinate, floored at one.
+\begin{theorem}\label{bound}
+With these assumptions the number of rows is at most $3^u L^{\max(t-1,0)}$.
+\end{theorem}
+\begin{proof}
+Order the coordinates once. Independently give each a uniform role ($x$ only, $y$ only, both) and an independent uniform tag. Each row demands its exact roles wherever used and its tags wherever shared, except at its first shared coordinate. Its probability is at least the reciprocal of the asserted bound.
+
+If two rows were satisfied, at either hit the roles must agree, hence both rows share that coordinate. At the later of the two opposite hits neither row has its first shared coordinate. But the hit puts the two intervals strictly apart, requiring different tags. The events are therefore disjoint.
+\end{proof}
+\newpage
+\section*{4. Sharpness and original tests}
+Let $k\ge2$, $M=q-1$. For every nonnegative integer $k$-tuple $a$ of sum $M$ use the pair $(a,q\mathbf1-a)$. Distinct tuples of the same sum are incomparable, which gives both cross directions. There are at least
+\[
+ \left(1+\left\lfloor\frac{q-1}{k-1}\right\rfloor\right)^{k-1}
+\]
+such pairs. Choose the first $k-1$ entries freely between zero and the displayed floor, and let the last absorb the remainder. Taking $k=t$ gives union size $t$ and overlap at most $t$. For $t\le1$ one pair already witnesses constant order. Together with Theorem \ref{bound}, taking $u=2k,t=k$ proves $m(q,k)=\Theta_k(q^{k-1})$ for fixed $k\ge1$. This familiar layer of a product of chains is used only to show sharpness.
+
+Here is a reason to care about keeping \emph{original} tests. Suppose that a finite collection of tests is evaluated on some eligible plans in $\{0,\ldots,q\}^H$. For every failure of a test by $x$, suppose there is a list of positive coordinate thresholds $d_h$ such that $x$ reaches none and every eligible plan passing that test reaches at least one. Thresholds above $q$ can be deleted. Use zeros for absent entries. Require the support union and overlap of $x,d$ to be at most $u,t$.
+
+Delete tests while preserving the joint verdict on all eligible plans. In an inclusion-minimal collection each remaining test has a private plan failing only it. For its separating list put $y_h=q+1-d_h$ at present entries and zero elsewhere. The private plans and these vectors form a strong family. Theorem \ref{bound} thus limits the number of retained tests. This proves existence, without claiming an efficient way to find the private plans or a minimum subcollection.
+
+Even retaining just the minimum total expenditure may require the full layer above. Test $a$ asks that some coordinate exceed $a_h$. Every plan of sum at most $M$ can be padded to sum $M$ and fails that test. Every plan of sum $M+1$ passes all tests. Deleting test $a$ admits $a$ itself at cost $M$.
+
+\textbf{Relation to prior work and formal scope.} The disjoint-event method follows \cite[Theorem 3.4]{ptv}. Requiring hits in both directions lets us leave the first shared tag free. Under their weak condition one direction suffices, and all $(q+1)^k$ complementary pairs on $k$ coordinates are possible. We make no claim of historical priority.
+
+Lean checks both bounds in Theorem \ref{two} (\texttt{Two.upper}, \texttt{Two.lower}), the finite tag inequality given ordered tags (\texttt{Pivot.gap\_size}), test compression and the lower construction. The assignment of tags by chain length and the asymptotic interpretation are explained above. The supplement also contains an alternative argument using common shifts (\texttt{Chains}).
+\begin{thebibliography}{9}\small
+\bibitem{ptv} B. Patk\'os, Zs. Tuza and M. Vizer, \href{https://doi.org/10.1016/j.disc.2023.113506}{Vector sum-intersection theorems}. Numbering follows \href{https://arxiv.org/abs/2305.01328}{arXiv:2305.01328}.
+\bibitem{boll} B. Bollob\'as, On generalized graphs, Acta Math. Acad. Sci. Hungar. 16 (1965), 447--452.
+\end{thebibliography}
+\end{document}

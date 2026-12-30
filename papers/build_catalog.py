@@ -21,7 +21,7 @@ groups = {
     'Concentration of divisors': 'hooley hooley-lower hooley-upper price-trees',
     'Squarefree correlations and sieve methods': 'uniform progressions tuples property-q coverings retention squarefree-digits',
     'Distinct and shifted-prime coverings': 'sharp grid273 smooth chen odd-gaps',
-    'Discrete geometry and scheduling': 'rulers radar aachen',
+    'Discrete geometry and scheduling': 'rulers radar aachen vector-sum-intersection',
     'Incomplete observations and diagnostic information': 'reliability groceries feedback binary menu',
 }
 quick = {
