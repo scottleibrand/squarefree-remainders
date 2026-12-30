@@ -18,8 +18,9 @@
         ]
       ]
     },
-    "URL": "https://scottleibrand.github.io/squarefree-remainders/vector-sum-intersection/",
+    "URL": "https://doi.org/10.5281/zenodo.25776590",
     "abstract": "The exact maximum is max(6, q+3) for every positive alphabet parameter q. Both bounds are verified in Lean. An overlap-dependent bound also limits the number of original tests needed to preserve a decision.",
+    "DOI": "10.5281/zenodo.25776590",
     "version": "1.0.0"
   }
 ]
