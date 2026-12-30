@@ -184,6 +184,12 @@ The five-line instance needs exactly 21 buses with no timetable change. In the 3
 
 ## Concentration of divisors
 
+### [Integers without two close divisors](close-divisors/README.md)
+
+How often are consecutive divisors at least a fixed factor apart? Keraitis obtained the logarithmic exponent β. We determine the remaining factor up to constants. The count has order x / ((log x)^β (log log x)^(3/2)), where β = 1 − (1 + log log 3)/log 3.
+
+[Paper](close-divisors/close.pdf) · [Lean theorem](close-divisors/lean/StefComplete.lean) · [Source archive](close-divisors/close-sources.zip)
+
 [The second moment of the Erdős–Hooley Delta-function](hooley/) · [Read online](https://scottleibrand.github.io/squarefree-remainders/hooley/) · [Paper](hooley/paper/hooley.pdf) · [Formal theorem](hooley/lean/Statement.lean) · [Lean replay](hooley/replay.txt) · [Corrected edition 1.0.1](https://doi.org/10.5281/zenodo.25763504) · [First edition](https://doi.org/10.5281/zenodo.25751587) · [Hexagon v2](https://hexagonmath.org/2612.11190v2)
 
 **Correction · 29 December 2026.** Hoonseok Yoon’s [Paper II, Proposition 4.5(a)](https://hexagonmath.org/pdf/2612.10832v1#page=33) in his [22 December preprint](https://doi.org/10.5281/zenodo.25510714) already gives the unit-width second-moment asymptotic and the same leading constant. We missed this in the first version. The revised edition credits Yoon and gives our independent Lean proof and explicit lower bound on the constant.

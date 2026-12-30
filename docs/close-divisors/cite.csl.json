@@ -1,0 +1,25 @@
+[
+  {
+    "id": "leibrand2026-close-divisors",
+    "type": "manuscript",
+    "title": "Integers without two close divisors",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          30
+        ]
+      ]
+    },
+    "URL": "https://scottleibrand.github.io/squarefree-remainders/close-divisors/",
+    "abstract": "How often are consecutive divisors at least a fixed factor apart? Keraitis obtained the logarithmic exponent β. We determine the remaining factor up to constants. The count has order x / ((log x)^β (log log x)^(3/2)), where β = 1 − (1 + log log 3)/log 3.",
+    "version": "1.0.0"
+  }
+]

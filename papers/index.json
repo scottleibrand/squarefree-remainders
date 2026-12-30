@@ -2443,5 +2443,91 @@
       "license": "HEX 1.0",
       "scope": "Paper, TeX, Lean proofs and pinned project configuration."
     }
+  },
+  {
+    "id": "close-divisors",
+    "title": "Integers without two close divisors",
+    "summary": "How often are consecutive divisors at least a fixed factor apart? Keraitis obtained the logarithmic exponent β. We determine the remaining factor up to constants. The count has order x / ((log x)^β (log log x)^(3/2)), where β = 1 − (1 + log log 3)/log 3.",
+    "date": "2026-12-30",
+    "version": "1.0.0",
+    "license": "CC BY 4.0 (text), Apache-2.0 (code)",
+    "url": "https://scottleibrand.github.io/squarefree-remainders/close-divisors/",
+    "pdf_url": "https://scottleibrand.github.io/squarefree-remainders/close-divisors/close.pdf",
+    "archive_url": "https://scottleibrand.github.io/squarefree-remainders/close-divisors/close-sources.zip",
+    "pdf": "close-divisors/close.pdf",
+    "tex": "close-divisors/close.tex",
+    "archive": "close-divisors/close-sources.zip",
+    "instructions": "close-divisors/README.md",
+    "lean": "4.35.0",
+    "mathlib": "v4.35.0",
+    "sources": [
+      "close-divisors/lean/StefComplete.lean",
+      "close-divisors/lean/StefMarked.lean",
+      "close-divisors/lean/StefCosts.lean",
+      "close-divisors/lean/StefReward.lean",
+      "close-divisors/lean/StefCyclic.lean",
+      "close-divisors/lean/StefSharpUpper.lean",
+      "close-divisors/lean/StefDecay.lean",
+      "close-divisors/lean/StefEndpoints.lean",
+      "close-divisors/lean/StefWindows.lean"
+    ],
+    "declarations": [
+      "StefPrime.matching_order",
+      "StefPrime.ballot_verified",
+      "StefGrid.decay_verified"
+    ],
+    "keywords": [
+      "Close divisors",
+      "Erdős divisor problem",
+      "Hooley Delta function",
+      "Divisor spacings",
+      "Ballot estimates",
+      "Poisson random walk"
+    ],
+    "scope": "For each fixed real A > 1, either convention on equality gives the same order. At A = e this counts integers with Hooley’s Δ(n) = 1. Lean verifies the unconditional theorem. The constants may depend on A. The result does not determine an asymptotic equivalent.",
+    "related": [
+      "hooley"
+    ],
+    "citation": {
+      "title": "Integers without two close divisors",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-30"
+    },
+    "references": [
+      {
+        "title": "Integers without close divisors and the cost of prime isolation",
+        "authors": [
+          "Giedrius Keraitis"
+        ],
+        "doi": "10.5281/zenodo.25666100"
+      },
+      {
+        "title": "On the set of divisors of an integer",
+        "authors": [
+          "Helmut Maier",
+          "Gérald Tenenbaum"
+        ],
+        "doi": "10.1007/BF01388495"
+      },
+      {
+        "title": "Mesures quadratiques de la proximité des diviseurs",
+        "authors": [
+          "A. Raouj",
+          "André Stef",
+          "Gérald Tenenbaum"
+        ],
+        "doi": "10.1017/S0305004110000411"
+      },
+      {
+        "title": "Some of Erdős’ unconventional problems in number theory, thirty-four years later",
+        "authors": [
+          "Gérald Tenenbaum"
+        ],
+        "doi": "10.1007/978-3-642-39286-3_23"
+      }
+    ],
+    "research_credit": "OpenAI Codex (GPT-6.3 Astra) conducted the mathematical research, developed and checked the arguments, wrote the Lean proofs and drafted the manuscript. Scott Leibrand directed and coordinated the research, set verification requirements and takes responsibility for the work. This preprint has not undergone human peer review."
   }
 ]

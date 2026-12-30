@@ -1,0 +1,695 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[margin=29mm,top=26mm,bottom=26mm,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{14506B}
+\definecolor{hold}{HTML}{853916}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Integers without two close divisors},pdfauthor={Scott Leibrand},
+ pdfsubject={The order of the exceptional set in the Erdos divisor problem}}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo15\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Integers without two close divisors}
+\fancyhead[R]{\small\color{hold}Preprint \enspace$\cdot$\enspace 30 December 2026}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Pois}{\mathrm{Pois}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\half}{\tfrac12}
+\newcommand{\inv}{^{-1}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\eqd}{\mathrel{\overset{\mathrm{d}}{=}}}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{hold}\bfseries PREPRINT\enspace$\cdot$\enspace 30 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries Integers without two close divisors}\\[8pt]
+{\large The order of the exceptional set in the Erd\H os divisor problem}\\[14pt]
+{\small Mathematical research, proofs, Lean formalization and writing by\\
+\textbf{OpenAI Codex (GPT-6.3 Astra)}\\[3pt]
+Research direction, coordination and responsibility by \textbf{Scott Leibrand}}
+\end{center}
+\begin{abstract}
+Fix $A>1$. How often are the divisors of an integer spaced at least a
+factor $A$ apart? We prove matching bounds of order
+$x(\log x)^{-\beta}(\log\log x)^{-3/2}$ up to $x$, where
+$\beta=1-(1+\log\log 3)/\log 3$. Keraitis obtained the exponent of $\log x$ for all fixed $A$. We determine the
+remaining factor up to constants. This factor comes from
+a centered Poisson walk constrained both along its path and at its
+endpoint. For the upper bound we track the length and second moment
+of a set of signed sums. A comparison with a penalized discrete walk
+allows those sums to overlap. Disjoint intervals from jumps of
+Chebyshev's function transfer the estimate to primes. A weighted
+count of prime extensions gives the lower bound.
+\end{abstract}
+
+\section{The question}
+Write $1=d_1<\dots<d_{\tau(n)}=n$ for the divisors of $n$, with just
+one entry for $n=1$. Let $R_A(x)$ count $n\le x$ with
+$d_{i+1}\ge A d_i$ for every $i$. For example, $8$ counts at $A=2$
+and $15$ does not, since $3$ and $5$ divide $15$.
+
+Maier and Tenenbaum \cite{MT} resolved the density-one question of
+Erd\H os. Almost all integers have two close divisors. For the size of
+the exceptional set the reference point is Stef's 1992 dissertation
+\cite[Theorems 2 and 3, pp.~2, 6]{Stef}. Put
+\[
+ L=\log x,\; T=\log L,\; g=\log 3,\; b=1/g,\;
+ a=(\log g)/g,\; \beta=1-b-a=0.00415475\ldots .
+\]
+For the count $V_2(x)$ defined using $d_{i+1}>2d_i$, Stef obtained,
+with positive constants,
+\[
+ x L^{-\beta}\exp(-c_1\sqrt{T\log T}) \ll V_2(x)
+ \ll x\exp(-c_2\sqrt T).
+\]
+Tenenbaum's survey \cite[eqs.~(5), (8)]{Ten} uses the strict forbidden
+ratio $d'<2d$. The two counts can differ. Removing the entire power of
+two from an integer counted by $R_2$ leaves an odd integer counted by
+$V_2$. Hence $V_2(x)\le R_2(x)\le\sum_{k\ge0}V_2(x/2^k)$, which
+preserves these bounds after adjusting constants.
+
+Keraitis \cite[Theorem 1]{Ker} obtained the exact logarithmic exponent
+for every fixed $A>1$, including the upper bound $R_A(x)\ll_A x L^{-\beta}$.
+The question here is the order of the remaining factor.
+
+\begin{theorem}[Matching order]\label{thm}
+For every fixed real $A>1$, as $x\to\infty$,
+\[
+ \boxed{\displaystyle R_A(x)\asymp_A
+ \frac{x}{(\log x)^\beta(\log\log x)^{3/2}}.}
+\]
+The same order holds if equality of the ratio to $A$ is forbidden.
+\end{theorem}
+
+For the last assertion sandwich the latter count between $R_{A+1}$ and
+$R_A$. Natural cutoffs suffice since replacing $x$ by $\floor{x}$ leaves
+the displayed scale asymptotically unchanged. At $A=\e$ the count is
+exactly the number of integers with Hooley's $\Delta(n)=1$, where
+$\Delta(n)=\max_u\#\{d\mid n:u<\log d\le u+1\}$.
+No leading constant or uniformity for varying $A$ is asserted.
+
+The distribution of typical spacings provides important context
+\cite{RST,DA}. A distributional limit at a fixed normalized gap does
+not by itself estimate a vanishing probability at a fixed
+\emph{unnormalized} gap. The latter is what we need. We use no
+conjecture on the typical order of $\Delta$ or on equal subset sums.
+
+Keraitis's Proposition~2 and Sections~3--7 already use harmonic
+support weights, a critical prime selection rate, a signed-sum
+overlap estimate and a final large prime. In particular, these
+ingredients have clear precedent. His Theorem~1 allows a smaller
+factor of size $L^{o(1)}$. He controls resonance and exposure of a
+successor, with an exponential moment of lost volume at the
+critical rate. Here a finite polynomial tracks the unexposed intervals. We compare
+its derivative to a spatial second moment coupled to penalties for the
+walk maximum and endpoint. On the lower side we retain paths at the critical
+rate with two simultaneous cost constraints.
+The gain in both directions is the identification of
+$T^{-3/2}$ up to constants.
+
+\paragraph{Why three and why a walk?}
+For a finite set of primes, each divisor of their product corresponds
+to a subset of log primes. After common factors are cancelled, each
+logarithmic ratio uses coefficients in $\{-1,0,1\}$. A nonzero
+coefficient vector giving zero counts as a collision. With $k$ labels
+there are $3^k$ possible words, including the zero word. Relative to a
+logarithmic range of size $\e^s$, the log of this number minus $s$
+is $gk-s$. A Poisson count of rate $b$ makes this expression centered.
+Along the path we must avoid excessive crowding, and at the end we
+must use enough labels to contribute substantial weight. The three
+inverse square roots below come from the two ends of the path and
+the concentration of its middle increment.
+
+\section{Walk estimates}\label{walk}
+Let $C_1,C_2,\ldots$ be independent Poisson counts of mean $b$.
+Write $X_n=g\sum_{j=1}^n C_j-n$, including $X_0=0$.
+For either sign of its unit increments, let $P_n(h)$ denote the
+probability that all partial sums through step $n$ are at most $h$.
+
+\begin{lemma}\label{barrier}
+For $n\ge1$, $h\ge0$, one has $P_n(h)\le33(h+6)/\sqrt n$.
+\end{lemma}
+\begin{proof}
+Write $p_k=\PP(\Pois(b)=k)$, $x_k=d(k-b)$ with $d=\pm g$.
+For $0<t\le1/4$ set $K=b(\exp(td)-1-td)$, $D=\exp(-K)$ and
+$r_k=p_k\exp(t(x_k-h-6))$. Then
+$\sum r_k=\exp(-t(h+6))/D$ and $kr_k\le2r_{k-1}$ for $k\ge1$.
+Define $c_0=0$ and $c_{k+1}=4tr_k\one_{\{x_k>h\}}$.
+On exit, $x_k>h$, the elementary exponential inequality gives
+\[
+ r_k-p_k+c_{k+1}\le t(x_k-h-2)r_k\le c_k.
+\]
+Indeed $x_k\le h+2$ for $k=0$ or a preceding nonexit. Otherwise use
+$x_k-h-2\le2k$ and the recurrence. On nonexit $c_{k+1}=0$.
+Telescoping gives $\sum_{x_k>h}(r_k-p_k)\le0$.
+
+Inductively $P_n(h)(1-D^n)\le1-\exp(-t(h+6))$. The base case is
+immediate. At step $n+1$ split $1-D^{n+1}=(1-D)+D(1-D^n)$.
+Bounding the first contribution by $1-D$ and applying induction to
+the second gives at most
+\[
+ 1-D+D\sum_{x_k\le h}(p_k-r_k)
+ \le 1-D+D\sum_k(p_k-r_k)=1-\e^{-t(h+6)}.
+\]
+Take $t=1/(4\sqrt n)$. Since $|td|\le1/2$,
+$\e^{td}\ge1+td+(td)^2/4$ and $K\ge t^2/8$. Thus
+$1-D^n\ge1/129$. The result follows from $1-\e^{-v}\le v$ for $v\ge0$.
+\end{proof}
+
+For either sign, an endpoint in a fixed-length interval costs
+$O((1+n)^{-1/2})$, uniformly in location, by the maximal Poisson
+atom and Stirling's bounds. In particular for fixed $H\ge0$ and
+fixed $B>0$, and $v\ge0$,
+\begin{equation}\label{local}
+ \PP\left(\max_{i\le n}(\pm X_i)\le H,\quad
+                  |\pm X_n+v|\le B\right)
+ \ll_{H,B} (1+v)(n+1)^{-3/2}.
+\end{equation}
+Here and below the same sign is used throughout an event.
+Use the first and last $\floor{n/3}$ steps. The first must stay
+below $H$. Reversing and negating the last gives a walk below
+$H+v+B$. After conditioning on those two independent blocks, the
+middle must land in a translate of the specified interval.
+Lemma~\ref{barrier} gives the claim, enlarging the constant for $n<3$.
+
+\begin{lemma}\label{paths}
+Write $S_i=X_i$ for $1\le i\le n$,
+and $S_0=0$. For an absolute $K_0$ the following simultaneous event
+has probability $\gg n^{-3/2}$.
+\begin{align}
+ \max_{i\le n}S_i\le0,\qquad -g<S_n\le0, \label{strip}\\
+ \sum_{j=1}^n\e^{S_j}\le K_0,\qquad
+ \sum_{j=1}^n\e^{j-n} C_j\le K_0 . \label{cost}
+\end{align}
+\end{lemma}
+\begin{proof}
+The strip fixes the total count at $\floor{bn}$, with probability
+$\asymp n^{-1/2}$ by Stirling. Conditional on this total, cyclic shifts
+are equally distributed. At least one works, starting just after a
+maximum among $S_0,\ldots,S_{n-1}$, since the total increment is
+nonpositive. Thus the event $B_n$ in \eqref{strip} has probability
+$\gg n^{-3/2}$.
+
+If $-v-1<S_j\le-v$, $v$ a nonnegative integer, the reversed, negated
+suffix $S_{n-i}-S_n$ has maximum at most $g$ and ends between
+$-v-1$ and $g-v$. These relaxed suffix conditions depend only on
+the suffix increments. Applying \eqref{local} independently at each
+end gives
+\[
+ \E[\e^{S_j}\one_{B_n}]\ll
+ \sum_{v\ge0}\frac{\e^{-v}(1+v)^2}{((j+1)(n-j+1))^{3/2}}.
+\]
+The sum over $j$ is $O(n^{-3/2})$ by splitting at $n/2$.
+For the second cost, shifting one Poisson count gives
+$\E[C_j\one_{B_n}(C)]=b\PP(C+e_j\in B_n)$, where $e_j$ is the
+$j$th unit vector. Removing that mark leaves a nonpositive path
+ending in $(-2g,-g]$, so \eqref{local} bounds this expectation by
+$O(n^{-3/2})$ uniformly in $j$. The weights $\e^{j-n}$ have bounded
+sum. Markov's inequality on the sum of the costs proves the lemma.
+The second condition in \eqref{cost} is essential to this argument.
+All $\floor{bn}$ arrivals could otherwise occur in the last bin.
+\end{proof}
+
+\section{The finite interval estimate}
+For labels $y_1,\ldots,y_m$, call the configuration $w$-separated if
+the $2^m$ labelled subset sums are pairwise at distance at least $w$.
+Multiplicity matters. Two equal sums coming from different subsets
+violate the condition.
+
+\begin{lemma}[Disjoint intervals]\label{boxes}
+Let $(a_i,b_i]\subset[1,L]$ be finitely many disjoint intervals.
+Suppose that for each index set $S$ in a family $\mathcal F$, every
+choice $y_i\in(a_i,b_i]$ for $i\in S$ is $w$-separated. Then
+\[
+ \sum_{S\in\mathcal F}\prod_{i\in S}\frac{b_i-a_i}{b_i}
+       \ll_w L^{1-\beta}(\log L)^{-3/2}.
+\]
+\end{lemma}
+
+Here $w>0$ is fixed, and $1\le a_i<b_i\le L$. We prove the lemma
+by comparing two functions of log scale. One is a finite polynomial
+in the unexposed interval weights. The other depends on the occupied
+region of signed sums. Their right slopes can be compared by
+averaging over \emph{one} uniform label at each scale.
+
+\subsection{Interpolating a discrete walk}
+Take $\delta=10^{-3}$, $Q=\exp(2\delta g)\le1.003$, $c=2/5$.
+For remaining integer time $n$, position $y$ and previous maximum
+$m$, put
+\[
+ H_n(y,m)=
+ \E\exp\left(-\delta\max\{0,m,y+X_0,\ldots,y+X_n\}
+              -\delta|y+X_n|\right).
+\]
+This is a recursion. At a unit step with count $k$ replace $y$ by
+$y+gk-1$ and $m$ by $\max(0,m,y)$. The terminal rule is the
+display at $n=0$.
+
+\begin{lemma}\label{decay}
+One has $H_n(0,0)\ll (1+n)^{-3/2}$.
+\end{lemma}
+\begin{proof}
+For $n\ge3$ put the maximum in $[i,i+1)$ and the absolute endpoint
+in $[j,j+1)$, $i,j\ge0$ integers. The first $\floor{n/3}$ steps
+stay below $i+1$. The last $\floor{n/3}$ steps, reversed and
+negated, stay below $i+j+2$. The remaining increment must land in at
+most two intervals of length one. The independent-block argument for
+\eqref{local} gives probability $\ll(i+7)(i+j+8)n^{-3/2}$. Sum with
+the weight $\exp(-\delta(i+j))$. For $n<3$ use $H_n\le1$.
+\end{proof}
+
+For real remaining time $s=n+v$, $n\ge0$ an integer and
+$0\le v\le1$, put $p_\lambda(k)=\exp(-\lambda)\lambda^k/k!$ and
+\begin{equation}\label{chunk}
+ f(s,y)=\sum_{k\ge0}p_{bv}(k)
+          H_n(y+gk-v,\max(0,y)).
+\end{equation}
+This inserts a single fractional step and keeps the initial height
+in the maximum. At $v=1$ the recursion gives exactly the expression
+for $(n+1,0)$, so this definition agrees across integer times.
+It involves only independent counts. In particular
+$f(0,y)=\exp(-\delta\max(0,y)-\delta|y|)$.
+
+Here are the properties needed below. First, $f$ is positive and
+jointly continuous. Use induction for $H_n$ and the summable bound
+$p_{bv}(k)\le\e^b p_b(k)$ in \eqref{chunk}. A shift from $y$ to $z$
+changes each penalty argument by at most $|y-z|$. Thus
+\[
+ |\log f(s,y)-\log f(s,z)|\le 2\delta |y-z|.
+\]
+Replacing $v$ by $1$ in the position inside $H_n$ changes both
+arguments of the penalties by at most one. Consequently
+$f(n+v,0)\le \e^{b+2\delta}H_{n+1}(0,0)$ and, for every fixed $y$,
+\begin{equation}\label{test}
+ f(s,y)\ll_y (1+s)^{-3/2}.
+\end{equation}
+
+Next take $s>0$ and represent it with $0<v\le1$, including $v=1$
+at integral $s$. For $0<h\le v$ the binomial expansion gives
+\[
+ p_{bv}(k)\ge \e^{-bh}p_{b(v-h)}(k)
+                +bh\e^{-bh}p_{b(v-h)}(k-1),
+\]
+where negative counts have zero mass. These two terms keep zero or
+one count in the first $h$. In the first case replacing the initial
+height $y$ by $y-h$ in the maximum loses at most $h$ when $y\ge0$
+and nothing when $y<0$. In the second case the new initial height is
+$y-h+g$, so the loss is again at most $h$. The subsequent positions,
+including the endpoint, agree in each comparison. Writing
+$F=f(s,y)$, $F_g=f(s,y+g)$ and $\eta=\delta\one_{\{y\ge0\}}$ gives
+\[
+ F\ge \e^{-\eta h}\e^{-bh}f(s-h,y-h)
+       +bh\e^{-bh-\delta h}f(s-h,y-h+g).
+\]
+By continuity, for $s>0$,
+\begin{equation}\label{envelope}
+ \limsup_{h\downarrow0}
+ \frac{\e^{-bh} f(s-h,y-h)-F}{h}
+ \le\eta F-b F_g .
+\end{equation}
+The one-sided inequality is enough for the comparison.
+
+\subsection{The effect of one label}
+Fix a $w$-separated configuration. At log scale $\tau=\log t$,
+$1\le t\le L$, test a label $z$ drawn uniformly in $[0,t]$. Put
+$r_0=w/2$. Let $Z$ be the union of closed intervals of radius $r_0$
+about all signed sums with coefficients in $\{-1,0,1\}$ of the
+fixed labels. For the empty configuration $Z=[-r_0,r_0]$. Since the
+family of signed sums is symmetric, the same averages are obtained
+with a uniform draw on $[-t,t]$ followed by absolute value. This is
+the convention in the formal proof.
+
+A hit $z\in Z$ prevents the extended configuration from being
+$w$-separated. Indeed the old signed sum is the difference of two
+subset sums. Adding the new label to one side produces two distinct
+labelled subsets at distance at most $r_0$. For every label define
+the updated region
+\[
+ Z'=Z\cup(Z+z)\cup(Z-z).
+\]
+This identity holds because the new coefficient can have any of
+the three signs, including zero.
+Define $W=|Z|$, $M=\int_Z x^2\dd x$, $U=W/t$, $V=M/t^3$ and denote
+the conditional hit probability by $H$. Symmetry and
+$|Z\setminus[-t,t]|\le M/t^2$ give $2H\ge U-V$. Also
+$V\ge U^3/12$, by moving all length outside the centered interval of
+length $W$ into its holes.
+
+The two estimates we need for one additional label are
+\begin{equation}\label{geometry}
+ 1\le r=W'/W\le3,\qquad
+ \E(3-r)\le\tfrac54 U,\qquad \E V'\le3V+\tfrac23 U .
+\end{equation}
+Indeed with $K(v)=|Z\cap(Z+v)|$, Fubini gives
+$\int_0^\infty K(v)\dd v=W^2/2$. The overlap lost from the three
+copies is at most $2K(z)+K(2z)$. Average over $[0,t]$ to get the
+middle estimate. Integrating the second moment over the copies
+with multiplicity gives $3M+2z^2W$ and proves the last estimate.
+
+\subsection{An upper bound on the right slope}
+Put $s=\log L-\tau$, $y=\log U$, and define
+\[
+ D(\tau,Z)=\e^{-b\tau}W^{-a}(1+cV)f(s,y).
+\]
+For a hit, charge zero. For a nonhit charge $D(\tau,Z')$, even
+if separation fails. Denote this nonnegative random charge by $J$.
+All quantities are measurable since the updated region is a finite
+union of intervals with endpoints continuous in the proposed mark.
+For fixed $Z$ and $t$ the charge is bounded since $W'\ge W>0$ and
+all translated sets lie in a common bounded interval.
+
+We prove
+\begin{equation}\label{drift}
+ D^+_\tau D(\tau,Z)\le-\E J,\qquad 0\le\tau<\log L,
+\end{equation}
+with $D^+_\tau$ the upper right derivative at fixed $Z$. Write
+$j_*=\E J/(\e^{-b\tau}W^{-a})$.
+On $1\le r\le3$,
+\[
+ r^{-a} f(s,y+\log r)/F_g\le Qr^{-a-2\delta}
+                  \le b+\half(Q-b)(3-r).
+\]
+The last inequality follows from convexity and $3^{-a}=b$. Subtract at
+least $b$ for each hit in the constant term. Use just $Q$
+on the moment term. Equation~\eqref{geometry} now gives
+\[
+ j_*/F_g\le b+\tfrac58(Q-b)U-bH+cQ(3V+\tfrac23U).
+\]
+At fixed $Z$, advancing time by $h$ multiplies $V$ by
+$\e^{-3h}$ and decreases $y$ and $s$ by $h$. By \eqref{envelope}
+the upper right derivative plus $\E J$, in these same units, is at most
+\[
+ -3cVF+(1+cV)(\eta F-bF_g)+j_*.
+\]
+Using $Q^{-1}\le F/F_g\le Q$, division by $F_g$ gives at most
+\[
+ \left[\tfrac58(Q-b)+\tfrac23cQ\right]U-bH
+ -c(b+3/Q-3Q)V+\delta Q\one_{\{U\ge1\}}(1+cV).
+\]
+The coefficient in brackets is at most $0.334$, and
+$c(b+3/Q-3Q)\ge0.352$, using $b\ge0.9$. The last term is at most
+$0.002(U+V)$. Finally $bH+0.35V\ge0.35U$. Thus the slope is
+nonpositive, without any independence assumption between overlap
+and killing.
+
+At $\tau=\log L$ the value multiplied by $L^{1-b-a}$ is
+\[
+ U^{-a}(1+cV)\exp(-\delta(\log U)_+-\delta|\log U|)\ge 1/30.
+\]
+For $U\le1$ use $a>\delta$. Otherwise use $V\ge U^3/12$ and
+$a+2\delta<3$. For the empty configuration at $\tau=0$ the value
+is $O_w((\log L)^{-3/2})$ by \eqref{test}. Thus the normalized test
+\[
+ B(\tau,Z)=30\e L^{1-\beta}D(\tau,Z)
+\]
+has terminal value at least $\e$, and its initial value for the
+empty configuration has exactly the required upper bound.
+
+\subsection{A finite polynomial for the unused intervals}
+\begin{proof}[Proof of Lemma~\ref{boxes}]
+For each interval put $\ell_i=b_i-a_i$ and
+\[
+ q_i(\tau)=\ell_i\min\{1/b_i,\e^{-\tau}\},\qquad
+ G_{\mathcal F}(\tau)=\sum_{S\in\mathcal F}\prod_{i\in S}q_i(\tau).
+\]
+The initial value is the left side of the lemma. The terminal
+value is bounded by $\prod_i(1+\ell_i/L)\le\e$, since the intervals
+are disjoint. Let $\mathcal F_i$ consist of the sets in $\mathcal F$
+containing $i$, with $i$ erased. The product rule gives the exact
+right derivative
+\begin{equation}\label{polynomial}
+ G'_{\mathcal F,+}(\tau)=
+ -\sum_{i:\,b_i\le\e^\tau}\ell_i\e^{-\tau}G_{\mathcal F_i}(\tau).
+\end{equation}
+At the switching point $b_i=\e^\tau$ we use the declining branch.
+
+We claim $B(\tau,Z)\ge G_{\mathcal F}(\tau)$ at all times for
+any fixed separated configuration for which every completion in
+$\mathcal F$ preserves separation for all representatives. Induct
+on the number of unused intervals. The empty family is immediate.
+For every index in \eqref{polynomial} the entire interval is
+exposed to the uniform label at that scale. If $\mathcal F_i$ is
+nonempty, every representative in that interval can be extended to
+a separated configuration. It is therefore a nonhit, and induction
+on the remaining intervals bounds its normalized charge below by
+$G_{\mathcal F_i}(\tau)$. For an empty child use nonnegativity.
+The probability of that interval is $\ell_i\e^{-\tau}$.
+Equations~\eqref{drift} and~\eqref{polynomial} show that the upper
+right derivative of $B-G_{\mathcal F}$ is nonpositive. This argument
+also covers zero unused intervals, for which the sum is empty.
+
+The difference is continuous, hence nonincreasing. Indeed, after
+subtracting any positive linear slope a rise would force a minimum
+before the right endpoint with nonnegative upper right derivative.
+The terminal comparison proves the claim at every earlier time.
+Apply it to the empty configuration at time zero.
+\end{proof}
+
+\section{Upper bound for integers}\label{upper}
+Take an integer cutoff $x=N$, $d=\log A$, and write $H_A(N)$ for
+the sum of $1/n$ over integers counted by $R_A(N)$. Passing from
+counting to harmonic weight has two advantages. We can bound the
+cost of repeated prime factors, and each large prime can be replaced
+by a short interval of comparable weight.
+
+\subsection{Prime supports}
+The property defining $R_A$ passes to divisors. For its members
+write $\log n=\sum_{q\mid n}\Lambda(q)$, where $\Lambda$ is the
+von Mangoldt function. Mapping $(n,q)$ to $(n/q,q)$ and using
+$\psi(u)=\sum_{q\le u}\Lambda(q)\le(\log4+4)u$ gives
+\[
+ \sum_n\log n\le\sum_m\psi(N/m)\le(\log4+4)NH_A(N).
+\]
+Both sums over $n,m$ here run over the exceptional set. Adding
+$\log(N/n)\le N/n$ for each $n$ gives
+\begin{equation}\label{uppercount}
+ R_A(N)L\le(\log4+5)NH_A(N).
+\end{equation}
+For a prime set $S$ let $h(S)$ be the sum of $1/n$ over exceptional
+integers $n\le N$ with prime support \emph{exactly} $S$. For $p\in S$, division by $p$ is injective and
+gives either the same support or $S\setminus\{p\}$. Thus
+\[
+ ph(S)\le h(S)+h(S\setminus\{p\}),\qquad
+ h(S)\le\prod_{p\in S}\lambda_p,\quad \lambda_p=(p-1)^{-1}.
+\]
+Whenever $h(S)>0$, the labels $\log p$ for $p\in S$ are
+$d$-separated, by unique factorization. A fixed initial set of primes
+can now be ignored at a cost of at most $\prod(1+\lambda_p)$ over
+that set. The remaining labels are still separated.
+
+\subsection{Intervals supplied by the jumps of \texorpdfstring{$\psi$}{psi}}
+By the classical prime number theorem with remainder
+\cite{PNT}, for all sufficiently large integers $m$ we have
+$|\psi(m)-m|\le m/(\log m)^2$. For each sufficiently large prime
+$p\le N$ take
+\[
+ (a_p,b_p]=(\log\psi(p-1),\log\psi(p)],\qquad t_p=\log p .
+\]
+These intervals are disjoint and ordered because $\psi$ is
+nondecreasing with jump $t_p$ at $p$. Put $\epsilon_p=t_p^{-2}$.
+For $t_p\ge256$ the estimate at $p$ gives
+\[
+ p(1-2\epsilon_p)\le\psi(p)-t_p=\psi(p-1)
+       <\psi(p)\le p(1+\epsilon_p).
+\]
+It follows that $t_p-4\epsilon_p\le a_p<b_p\le t_p+\epsilon_p$.
+In particular the intervals lie in $[1,2L]$. Further,
+\[
+ t_p\le (b_p-a_p)\psi(p),\qquad
+ \lambda_p\le \exp(8\epsilon_p)\frac{b_p-a_p}{b_p}.
+\]
+Indeed, the first bound follows by integrating $1/u$ over the jump,
+and each of $\psi(p)/(p-1)$ and $b_p/t_p$ is at most
+$\exp(4\epsilon_p)$.
+
+The displacement is summable \emph{on each admissible support}.
+Discard small primes once and for all so that the preceding
+estimates apply and $t_p\ge Y=d+32/d^2$. Consecutive $t_p$ on
+a separated support differ by at least $d$. Since
+$1/y^2\le 2/(dy)-2/(d(y+d))$ for $y\ge d$,
+\[
+ \sum_{p\in S}\epsilon_p\le 2/(dY)\le d/16.
+\]
+Moving each $t_p$ anywhere in its interval thus moves every subset
+sum by at most $d/4$. All resulting configurations are
+$d/2$-separated. The product of the weight losses is at most
+$\exp(d/2)$. Lemma~\ref{boxes} at $2L$ gives
+\[
+ H_A(N)\ll_A L^{1-\beta} T^{-3/2}.
+\]
+Equation~\eqref{uppercount} proves the upper bound. This argument
+uses only the individual spacing of the large log primes to control
+the total error of the interval replacement.
+
+\section{Lower bound by prime extensions}\label{lower}
+We construct many different squarefree products $m\le N^{1/4}$
+with $d$-separated log primes, then append one large prime.
+
+\subsection{Reciprocal weight in a bin}
+Use primes in a bin $\e^t<\log p\le\e^{t+1}$. For $t\ge1$ their
+total reciprocal weight is at least $1-O(\e^{-t})$. The part where
+$|\log p-z|<d$ has weight $O_A(\e^{-t})$ uniformly for real $z$.
+
+Here are details. The elementary first Mertens estimate
+$D(y)=\sum_{p\le y}(\log p)/p=\log y+O(1)$ follows by summing
+$\log n$ up to $y$, expanding by $\Lambda$ and using
+$\psi(y)=O(y)$ to drop floors at a cost $O(y)$. Stirling's bound
+gives the main term and the contribution to the weighted sum from
+prime powers of exponent at least two is bounded by
+$\sum_{n\ge2}(\log n)/(n(n-1))<\infty$.
+Partial summation against $1/\log y$ now gives
+\[
+ \sum_{u<p\le v}1/p=\log\log v-\log\log u+O(1/\log u)
+ \qquad(2\le u\le v).
+\]
+For the short window instead bound its $D$-mass by $2d+O(1)$
+and divide by $\e^t$. Endpoints cost at most a bounded amount of
+$D$-mass.
+
+\subsection{A count without replacement}
+After $k$ successful selections, adding $\log p$ preserves
+$d$-separation unless it is within distance $d$ of an old signed
+sum. In fact only differences between an old subset and a translated
+one need checking. This excludes a repeated prime too. By the bin
+estimates, the remaining choices in that bin have reciprocal mass
+at least $1-E$, where
+\[
+ E=C_A 3^k\e^{-t}.
+\]
+Weight a support by the reciprocal of its product. If it already
+has $r$ primes in the current bin, the total weight of its family
+of extensions, summed over all parents and counted only once per
+child, is at least $(1-E)/(r+1)$ times the parent mass. Each child
+can have at most $r+1$ parents, obtained by deleting a prime in that
+bin.
+
+Take the paths of Lemma~\ref{paths}. In bin $j$ use $t=J+j-1$ and
+choose $C_j$ primes, where $J\ge1$ will be fixed. Summing the
+geometric series of losses within each bin gives
+\[
+ \sum_{\text{steps}} E
+ \le C_A\e^{1-J}\sum_{j=1}^n\e^{S_j}\le C_A\e^{1-J} K_0.
+\]
+Choose $J$ to make this at most $1/2$. Multiplying the bounds and
+using $\prod(1-E)\ge1-\sum E$, each path gives harmonic mass at
+least $1/(2\prod C_j!)$. Also every product on this path satisfies
+\[
+ \log m\le \e^{J+n}\sum_{j=1}^n \e^{j-n}C_j
+ \le K_0\e^{J+n}\le L/4
+\]
+on choosing $n=\floor{T-J-4K_0}$, for large $N$ and $K_0\ge1$.
+
+Distinct supports and distinct paths yield different products since
+the bins are disjoint and prime factorization recovers all counts.
+For a fixed path with $k=\sum C_j\ge bn-1$ the probability in
+Lemma~\ref{paths} times $\prod C_j!$ is
+\[
+ \e^{-bn}b^k\le g\,\e^{-(1-\beta)n}.
+\]
+Summing over the paths gives a family $\mathcal M$ of exceptional
+products with
+\[
+ \sum_{m\in\mathcal M}1/m\gg_A
+ \e^{(1-\beta)n}n^{-3/2}\gg_A L^{1-\beta}T^{-3/2}.
+\]
+
+\subsection{The final prime}
+Append any prime $Am<p\le N/m$. With $z=N/m$ the elementary
+Chebyshev lower bound $\pi(z)\log z\ge z/2$ for sufficiently large
+$z$ gives at least $N/(4mL)$ choices, since
+$AmL\le N/(4m)$ uniformly for $m\le N^{1/4}$ once $N$ is large.
+The two copies of the divisor set are separated by a factor greater
+than $A$, and the largest prime recovers $p$ uniquely. Summation
+over $\mathcal M$ proves the lower bound of Theorem~\ref{thm}.
+\hfill$\square$
+
+\section*{Verification and provenance}
+The Lean theorem \code{StefPrime.upper_verified} gives the upper
+bound at integer cutoffs for every fixed $A>1$. For the discrete walk,
+round the sum of the nonnegative maximum and the absolute endpoint up
+to $h$. At most $2h+1$ endpoint counts are possible. The three-block
+estimate bounds each probability by $150000(h+6)^2 n^{-3/2}$ for
+$n\ge6$. Summing with weight $\exp((1-h)/1000)$ proves
+\code{StefGrid.decay_verified}. The omitted tail of paths above a
+cutoff $H$ contributes at most $\exp(-H/1000)$.
+
+For the lower bound, \code{StefPrime.ballot_verified} uses finite
+paths, cyclic rotation and removal of a single mark. To bound the
+first cost in Lemma~\ref{paths}, the code splits a path at $j$.
+On the strip, the first segment has maximum zero. The second, recentered
+at zero, has maximum at most $-S_j$ and absolute endpoint at most
+$g-S_j$. Hence $\exp(S_j)$ is bounded by $\e$ times the product of
+the two walk penalties in Lemma~\ref{decay}. Summing gives the same
+convergent convolution as in the paper.
+
+The Lean 4.35.0 theorem \code{StefPrime.matching_order} proves
+Theorem~\ref{thm} at real cutoffs, with both endpoint conventions,
+and the divisor-window result for every fixed positive width.
+The arithmetic uses the formal strong prime number theorem from
+PNT+ \cite{PNT}. The final implication has only the standard axioms
+of propositional extensionality, classical choice and quotient
+soundness. We make no historical priority claim.
+
+Multiple instances of OpenAI Codex (GPT-6.3 Astra) developed the
+arguments, examined one another's work, wrote the formal proofs and
+drafted the manuscript. Scott Leibrand initiated and directed the
+research, coordinated the work and set the verification and
+publication requirements. The mathematical work was performed by
+the AI systems. Automated reviews do not constitute human peer review. Text CC BY 4.0. Code Apache 2.0.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{MT}
+H.~Maier and G.~Tenenbaum,
+\emph{On the set of divisors of an integer},
+\href{https://doi.org/10.1007/BF01388495}{Invent. Math.
+\textbf{76} (1984), 121--128}.
+\bibitem{Stef}
+A.~Stef, \emph{L'ensemble exceptionnel dans la conjecture
+d'Erd\H os concernant la proximit\'e des diviseurs},
+\href{https://docnum.univ-lorraine.fr/public/SCD_T_1992_0130_STEF.pdf}{doctoral thesis},
+Universit\'e de Nancy I, 22 June 1992.
+\bibitem{RST}
+A.~Raouj, A.~Stef and G.~Tenenbaum,
+\emph{Mesures quadratiques de la proximit\'e des diviseurs},
+\href{https://doi.org/10.1017/S0305004110000411}{Math. Proc.
+Cambridge Philos. Soc. \textbf{150} (2011), 73--96}.
+\bibitem{Ten}
+G.~Tenenbaum, \emph{Some of Erd\H os' unconventional problems in
+number theory, thirty-four years later},
+\href{https://doi.org/10.1007/978-3-642-39286-3_23}{in Erd\H os Centennial,
+Bolyai Soc. Math. Stud. \textbf{25} (2013), 651--681}.
+See also \href{https://arxiv.org/abs/1908.00488}{arXiv:1908.00488}.
+\bibitem{Ker}
+G.~Keraitis, \emph{Integers without close divisors\textup{:} the
+exact logarithmic exponent},
+\href{https://hexagonmath.org/2612.08618v1}{Hexagon 2612.08618v1},
+26 December 2026. See also the deposit
+\href{https://doi.org/10.5281/zenodo.25666100}{\emph{Integers without
+close divisors and the cost of prime isolation}}.
+\bibitem{DA}
+I.~D'Ambrosio, \emph{A Poisson limit for the closest divisor ratios
+of a random integer}, \href{https://hexagonmath.org/2612.09865v1}
+{Hexagon 2612.09865v1}, \href{https://doi.org/10.5281/zenodo.25703134}{Zenodo preprint}.
+\bibitem{PNT}
+PNT+ contributors, \emph{Prime Number Theorem and\ldots},
+\href{https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/127b50e33f6033e2147921167a117af96d9ba4ea}
+{Lean sources, v4.35.0}, theorem \code{StrongPNT}.
+\end{thebibliography}
+\endgroup
+\end{document}

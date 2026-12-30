@@ -1,0 +1,10 @@
+TY  - UNPB
+TI  - Integers without two close divisors
+AU  - Leibrand, Scott
+PY  - 2026
+DA  - 2026/12/30
+UR  - https://scottleibrand.github.io/squarefree-remainders/close-divisors/
+N1  - Research note, version 1.0.0
+AB  - How often are consecutive divisors at least a fixed factor apart? Keraitis obtained the logarithmic exponent β. We determine the remaining factor up to constants. The count has order x / ((log x)^β (log log x)^(3/2)), where β = 1 − (1 + log log 3)/log 3.
+L1  - https://scottleibrand.github.io/squarefree-remainders/close-divisors/close.pdf
+ER  -

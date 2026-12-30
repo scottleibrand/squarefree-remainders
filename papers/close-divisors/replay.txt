@@ -1,0 +1,229 @@
+Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+84ddc9af9c730e5dc67429c3350fc82df60acd2e1e738a40a1a546ab201df8f4 PrimeNumberTheoremAnd.Auxiliary
+0d342adfd4da6ed3c164fcc83b40b8f3147df6bb5faa235caf80fc98cd5b84b9 PrimeNumberTheoremAnd.EulerMaclaurin
+ed930191b7a5abef22e5b17430171f0d83629006302fad277d42e6bae3e2871d PrimeNumberTheoremAnd.Fourier
+6ca9a182031785bbe3bda123dd93dae6483e0ccb9bd14a313ae4337c3544e8a4 PrimeNumberTheoremAnd.Mathlib.Algebra.Notation.Support
+8967f40e945b241a6292e8eba048c58ed5393517993be4eecc49c423cdfcb7db PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Log.Basic
+4d4e36b91de97fce8a25a9d6160e330537f2d0fd5fa89421aeddd605310b5ea6 PrimeNumberTheoremAnd.MediumPNT
+'MediumPNT' depends on axioms: [propext, Classical.choice, Quot.sound]
+54953a42a04316e4c5966b647b994e3058844a4ad48b1245a2a701602b7e6669 PrimeNumberTheoremAnd.MellinCalculus
+907aef16b15a6fa9ad3047c49d0e7cdb4423ffe2031f65459d2e2a112c2c4457 PrimeNumberTheoremAnd.Rectangle
+4bda2019a9554017271b38bc4a669e4b3deabdaddb7db698fdb00530925c9181 PrimeNumberTheoremAnd.ResidueCalcOnRectangles
+c7b6b1ded876e04219ea71c5ff18e93244037376834aaece15d26c2e603c54e1 PrimeNumberTheoremAnd.SmoothExistence
+4b32d5c797d4809200bd1c7410aab5592276a5da37ea5a21e9252f4e520e0d55 PrimeNumberTheoremAnd.Sobolev
+128f117619c012066bd480628d05a72496fd035c4b039eb35ca04eb5bb1ed0d8 PrimeNumberTheoremAnd.StrongPNT
+'StrongPNT' depends on axioms: [propext, choice, Quot.sound]
+cea304a372714a3ae913004d8091d06fcd21000d91ef3e28479d1224940331ac PrimeNumberTheoremAnd.ZetaBounds
+4522cef43e246f16f8721c04cd514a1b335d59b1b488bc10d03409a526d742f5 PrimeNumberTheoremAnd.ZetaConj
+62cf3dbd724f08e081ee9e65fe8d0e615c85f49a6e64b948a7088791a17f4690 Stef
+'Stef.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stef.coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stef.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stef.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stef.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stef.exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+f4805dd5c6c14bf1338364095cead7b52c83099f1b51957ba298dc759896ce2a StefAtoms
+'StefWalk.atom_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefWalk.atom_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+436ad688b8f240dd3fa96262245176c4c50a61ba13e308d4d11026eab68344a2 StefAttach
+'StefCount.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefCount.attach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefCount.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefCount.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+1e934a0baa4354348647597014abe4e3728350483259f79dc022f097a3f886bd StefBarrier
+'StefWalk.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefWalk.survival_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ad4481a78826367ee16bf060ab7e74b57204c7f0f8923f74558814e268ef6175 StefBins
+'StefPrime.binMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefPrime.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+d0f520ea5dab2a24c0948c6b491f037fd38847a695239595859781bb42943d38 StefBlocks
+'StefWalk.mass_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefWalk.split_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefWalk.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefWalk.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefWalk.threeBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+956e8e1b804a8e648a9cdddeebb80dd16e69ffd5cb2d2b8700108ce34b9634a4 StefBoxes
+'StefPrime.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefPrime.fromBoxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+1a2f94847e0055d98be578bcd36f5534d8bb3ff9e1def009f85dcdc3382c0be1 StefBridge
+d8dd6215e04efff2ad4926434e3eda403dbd69268b366d524e983d8a1643de3f StefCap
+'StefGrid.bound_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+2dc3d9fa8c60cd951e82eb7258f7f59ff8737b1ffde7ae7a671e0dd66143a558 StefCharge
+'StefPrime.Compare.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefPrime.Compare.boxes_of_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+913613881db3788daebacc8671530da88bec69e987f51f46d3d3099f85e50fd1 StefChoices
+'StefPrime.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+b22220b2e9affde0da79145339747662dae7570f2dac012e037fff620e74398e StefChord
+'StefOrder.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefOrder.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+9224c6a57345118c16109472be8ef8a80cf399295739e4f1efad20f1936de540 StefCompare
+'StefOrder.Segment.slopeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefOrder.compareFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefOrder.terminalComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+00a7babb2a93b8cf6e522bda48d8fa34b9bb9e24cb81bf3f1ba6e108dc74c786 StefComparison
+'StefPrime.Compare.dominate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefPrime.Compare.boxes_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+8a4ff01e369e5cd2edc831294da9203144af3a34bd34ea05ce67a7ef414f0afc StefComplete
+'StefPrime.ballot_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefPrime.matching_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+d611472e850fdc8d3faefdbd541ad9440888ab437958efe2ee02aad7dab2bf6c StefCosts
+'StefPrime.first_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+85894e00b6f62721b6f98994579d0bbf676cd2a713f6c437bea643b443fa2426 StefCountOrder
+'StefCount.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefCount.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+d76b2ddc02d1002b5c8a6cfe1fe4b945015192b9017b4895a1157e908c42b4c4 StefCouple
+'StefCouple.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefCouple.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefCouple.lastBad' depends on axioms: [propext, Classical.choice, Quot.sound]
+a35b25a65fdc413ca85e22d47f8cd43c322e0a0520120eeb5f6a42fb48fcc9e5 StefCyclic
+'StefPrime.cycle_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefPrime.pool_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+2636caeb0a8e3f481a67c9cdf35442a04fc6f1b99f4a1b10590326a0b53e4440 StefDecay
+'StefGrid.decay_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+f62c41e4c9c6f847ce06aef017d9606d7257194e45aeaf7c0a7d14b0af0e740d StefDiscrete
+'StefGrid.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefGrid.boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+1f9958f4efa64d01e111269690c73e36fc5dcdb2709573ca5f9aff35bb6cc0fe StefEndpoints
+'StefPrime.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefPrime.allEndpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+ebabb0ea0b718a640052edf6730bce5cf2ea5b3cfd613f572c6219a3bb3f3a20 StefFamily
+'StefPrime.totalMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefPrime.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefPrime.smallBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefPrime.costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+e74b1b15d3fafba17d37d4d6c160000a63f1d6936c89285ed2b2e7c91dd1facb StefFibres
+'StefPrime.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+c300f497106cb6dbce47da7a71ad65668818528e784db5891c1063ac3cfc684c StefFirst
+8092e72398d663fd7bf604bd93b4dd5a570fdfc7e8ba0db1cf618c67be1a219b StefFlow
+'StefOrder.joinWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefOrder.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefOrder.localStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefOrder.integrateLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+c0ec0ee90f8effbd62163b58db8a778271dcdb0e642c3ab485280ba7d6d8ef47 StefGeometry
+'StefGeom.minMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefGeom.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+882118cb997a737428af7db0d7fbc3875f1cc349ae70a052e69e260f497f8d4f StefGrid
+'StefGrid.path_cmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefGrid.seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+8c2a2132e0ead935d9eb02db9dc22c23fa5676ef8b08083bc355e62469d971e1 StefGrow
+'StefPrime.incoming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefPrime.transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+2b3c7b9f8b8bc9c6b06263286001e6ea94133c8c6b016142f14bb0b34d2408da StefHarmonic
+'StefPrime.harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+78d17402d7e1c63b7f41961aee05a97b198a729141aab9264677165a97e92455 StefIntegers
+'StefCount.hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefCount.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefCount.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+39a224e86c881c52eacfa263a9e123c1aaec3a4bdc5c525e42027b58bab45667 StefJoin
+'StefGrid.continuous_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefGrid.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+4b73387ecfba8081f91cbffb64b18dad2b615d5e15e6555ce051d113a32f9a43 StefJump
+'StefOrder.jumpPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefOrder.jumpAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefOrder.checkedDrift' depends on axioms: [propext, Classical.choice, Quot.sound]
+486f2d50e7dfa8a117a17f6d00d03ce50abad36d685d69e9b22e948575eb04c4 StefKernel
+'StefOrder.firstArrival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefOrder.unroll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefOrder.chordAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+a8c1072e0051aa2f0dda0e5b4e645fcd187553e4c388d127d9a37ffb08adc783 StefLocal
+'StefPrime.Compare.raw_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefPrime.Compare.localTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefPrime.Compare.fromSoft' depends on axioms: [propext, Classical.choice, Quot.sound]
+9f368344af7c8a9aa97b22c339a5fcb1612d22640e3c1d85fd0d666957c3aab2 StefLower
+'StefLower.shiftMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefLower.shiftedBarrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefLower.logBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+e61c134b84febe33dafeb54e755213ee57b29513ac49b40439569955cec466bb StefLowerTransfer
+'StefPrime.lowerTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefPrime.lowerCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+5d3565a662cfbdf5ed2c411f5a13c30cb1ff61f1d3df29012e70ae7f778b0019 StefMark
+'StefPrime.Compare.intLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefPrime.Compare.intNext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefPrime.Compare.intJumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+6694c3f88176c750e0188ac4f36b7494c7e7d38216ca6a52e447dd758be8e1aa StefMarked
+'StefPrime.last_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+68887f5ac6035560c840861d9d6a22f5adec598bf3a8b06b9a297376d70e1ec5 StefNormalize
+'StefPrime.Compare.raw_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefPrime.Compare.raw_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+cc6428d250cda29cea84409251bd0799e6c0adc080775acc59100e2f5138c813 StefOrder
+'StefOrder.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefOrder.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefOrder.generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefOrder.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+bcc2e49942306152789d957a24bc068ddd5272257d4298ffe591fc77c8f815f6 StefOverlap
+'StefGeom.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefGeom.Jbound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefGeom.avgLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+88c279a7c8a01a1fd2bc9f708a33ef89f376ef57c59008181ead185992471670 StefPNT
+'StefPrime.discrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongPNT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefPrime.psiEstimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefPrime.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefPrime.closeDivisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+67ee52bdb7d209be03b797743920861d5ab58b266d7f022feba474febf387e1b StefPacking
+'StefPrime.sumEps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefPrime.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefPrime.weightBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+e8b389f447572ea168ff947a228880d76a2c3bfb29e42fe7a62698dd9a6908ae StefPaths
+'StefPrime.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+67b3100b19b05d8f5aaa460c4f91ab64923a1a70051dbf9bd096ddc47eb1ceba StefPolynomial
+'StefPrime.Compare.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefPrime.Compare.poly_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+24fb4dd8ea4d34e24546b8c0119e6a698fd48d45114bfe57047203e673fe47c9 StefReward
+'StefPrime.split_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+fc024a61c347b9aaac202b490443332d842371492db144b0da8cb60e82a59f56 StefRotation
+'StefBallot.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefBallot.rotateMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefBallot.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+72fc6c8cd7a6618799f2a960b52ef637583888b3e611aaa4cf4b11478b3459da StefSharpUpper
+'StefPrime.upper_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefPrime.fromBallot' depends on axioms: [propext, Classical.choice, Quot.sound]
+f336244654ddda31a5daa21a1271d6a431c8555f7e182c16892a3c865f556a0c StefSlice
+bda92126e0a828fde2370a21e2bbcdf474f7a474e34766dbb07273ddcb939810 StefSplit
+'StefGrid.chunk_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+b5bc1e8f345827adf96bff1f2eb907c41c3ed4b4a471ec4edac44d91d481483c StefSpread
+'StefGeom.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefGeom.meanSpread' depends on axioms: [propext, Classical.choice, Quot.sound]
+5088dd5abbc30ce8e7c0e24e22a4f166d2e1e976749318a4b02b5e720173f38a StefSupply
+'StefCount.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefCount.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefCount.produce' depends on axioms: [propext, Classical.choice, Quot.sound]
+617a320e07818bdea6905ae3375f8afe658609fd7ed4da5143edc1e810b0f77a StefTest
+'StefPrime.Compare.raw_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefPrime.Compare.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+563260a2a03725e8239cc1459ba910f061d980add70e5e4ef7ee97a387325375 StefUniform
+'StefGeom.prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefGeom.ratioRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefGeom.normalizedHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefGeom.normalizedSpread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefGeom.normalizedLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefGeom.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefGeom.varyingScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+fea470638a3c1f344d352d18c8a56f66663186f12758627fb253a0562fc21f68 StefUpperTransfer
+'StefPrime.normalizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefPrime.harmonicUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefPrime.fromTwoEstimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+4584ae7050d734aef5da3f98bb812b507106f97b18bc6527b54ffb80b3316d6f StefWalk
+'StefWalk.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefWalk.mgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefWalk.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefWalk.payExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+8e5eb67b316dcc722af916069bda2462f26547e7a9426798b624131452270870 StefWeight
+'StefPrime.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+4c5cb4e67e4cbf954331fe13c56c52c63eb3b44e48dde9fcc1b1b7a80c087fb4 StefWindow
+'StefPrime.fromPNT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefPrime.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+d56504962a83b0fae0bf833709cd5053df5bc838f828e8b2de1ba3b4ffce3557 StefWindows
+'StefPrime.delta_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefPrime.quiet_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefPrime.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+46727f36814935ce5dcadb58b9a435b5fa149110e065317ddc08d6a7eeb925df StefWords
+'StefCount.divisorSubset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefCount.uniqueProducts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefCount.productSparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefCount.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+8488e5f9f3267fb22631cc65c07ae9b91f94a91a9c68381787e4838556e95bbf StefZone
+'StefPrime.Compare.zone_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StefPrime.Compare.zone_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+90cbf007e1cc4a4ccc84bcb6b61765c20b1d6bf0d2445c6138852633d9864373 Translates
+Checked 77 modules. Unconditional theorem: StefPrime.matching_order.
