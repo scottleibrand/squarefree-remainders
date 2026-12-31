@@ -1,22 +1,74 @@
-Integers without three close divisors
-31 December 2026
-
-The release was built from sources in a clean proof directory, in stages.
-The integer theorem used 406 modules. The real-cutoff extension added 6.
-The constant calculations and compact uniformity added 21, for 433 in all.
-These include 14 modules reconstructed from PNT+ and 419 bundled modules.
-The 433 hashes in inputs.sha256 match the inputs used for elaboration.
-Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
-PNT+ 127b50e33f6033e2147921167a117af96d9ba4ea
-Axiom reports checked across the build: 1027 (1022 distinct).
-No proof placeholders or nonstandard axioms found.
-The extracted source archive passed all internal checks and reproduced the PDF.
-The final independent export and kernel check covers the 13 targets below.
-Proof bodies are suppressed in this report. See PROOF.md to replay them.
-
+Independent replay, 2026-12-31. Version 2.0.0.
+463 Lean inputs. Re-elaborated 30 new modules against 433 unchanged inputs independently rebuilt for version 1. Checked source hashes. Only standard axioms in 1080 reports (1070 distinct names). Rechecked the combined dependency closure below, including TripleCount.threeDivisorRemainder and TripleCount.measuredError.
+Source archive verified. PDF reproduced byte for byte.
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': 'eb6cafb7290e8bd5f2937522d8d804f58f02bafc', 'version': '4.35.0'}}
-611013080 bytes, sha256 36a068e92eb3109b951361239e3f7a92a1cfa29b89a2320dfa1a899c2838bd72
+618464901 bytes, sha256 66a1194678fa218184d48c12673a8c67303f6aa9eae1704e7564cdfdc5ae5f1e
+theorem TripleCount.threeDivisorRemainder :
+  forall {a b : Real},
+  LT.lt (OfNat.ofNat 1) a → LE.le a b → Exists
+    (fun (c : Real) =>
+    Exists
+      (fun (C : Real) =>
+      And (LT.lt (OfNat.ofNat 0) c)
+        (And (LT.lt (OfNat.ofNat 0) C)
+          (Filter.Eventually
+            (fun (x : Real) =>
+            forall (A : Real),
+            Membership.mem (Set.Icc a b) A → (let n : Nat := Nat.floor x;
+            let R : Real :=
+              Nat.cast
+                (Finset.card
+                  (Finset.filter
+                    (fun (m : Nat) =>
+                    forall (d e f : Nat),
+                    Dvd.dvd d m → Dvd.dvd e m → Dvd.dvd f m → LT.lt d e → LT.lt e f → LE.le
+                      (HMul.hMul A (Nat.cast d)) (Nat.cast f)) (Finset.Ioc (OfNat.ofNat 0) n)));
+            let S : Real := Nat.cast (Finset.card (TripleCount.strict A n));
+            let D : Real :=
+              Nat.cast
+                (Finset.card
+                  (Finset.filter (fun (m : Nat) => LE.le (StefPrime.delta (Real.log A) m) (OfNat.ofNat 2))
+                    (Finset.Ioc (OfNat.ofNat 0) n)));
+            let T : Real := Real.log (Real.log x);
+            let F : Real :=
+              HDiv.hDiv
+                (HMul.hMul (HDiv.hDiv x (HPow.hPow (Real.log x) (TripleCount.leadingCost TripleCount.root)))
+                  (Real.exp
+                    (HMul.hMul (Neg.neg (TripleCount.airyCost TripleCount.root))
+                      (HPow.hPow T (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 3))))))
+                (HPow.hPow T (TripleCount.polynomial TripleCount.root));
+            And (Eq D R)
+              (And
+                (LE.le
+                  (HDiv.hDiv (HMul.hMul c F)
+                    (HPow.hPow (Real.log T)
+                      (HMul.hMul (OfNat.ofNat 20)
+                        (HSub.hSub (OfNat.ofNat 1) (TripleCount.leadingCost TripleCount.root))))) S)
+                (And (LE.le S R) (LE.le R (HMul.hMul (HMul.hMul C (HPow.hPow (Real.log T) (OfNat.ofNat 5))) F))))))
+            Filter.atTop)))) :=
+  _
+theorem TripleCount.measuredError :
+  forall {a b : Real},
+  LT.lt (OfNat.ofNat 1) a → LE.le a b → Exists
+    (fun (D : Real) =>
+    Filter.Eventually
+      (fun (x : Real) =>
+      forall (A : Real),
+      Membership.mem (Set.Icc a b) A → (let Lx : Real := Real.log (Real.log (Real.log x));
+      And
+        (LE.le (HDiv.hDiv (Neg.neg (HAdd.hAdd (HMul.hMul (OfNat.ofNat 5) (Real.log Lx)) D)) Lx)
+          (HSub.hSub (TripleCount.Endpoint.measuredPower TripleCount.root A x)
+            (TripleCount.polynomial TripleCount.root)))
+        (LE.le
+          (HSub.hSub (TripleCount.Endpoint.measuredPower TripleCount.root A x)
+            (TripleCount.polynomial TripleCount.root))
+          (HDiv.hDiv
+            (HAdd.hAdd
+              (HMul.hMul
+                (HMul.hMul (OfNat.ofNat 20) (HSub.hSub (OfNat.ofNat 1) (TripleCount.leadingCost TripleCount.root)))
+                (Real.log Lx)) D) Lx)))) Filter.atTop) :=
+  _
 theorem TripleCount.threeDivisorLaw (A ε : Real) (ha : LT.lt (OfNat.ofNat 1) A) (he : LT.lt (OfNat.ofNat 0) ε) :
   Filter.Eventually
     (fun (x : Real) =>
@@ -47,13 +99,11 @@ theorem TripleCount.threeDivisorLaw (A ε : Real) (ha : LT.lt (OfNat.ofNat 1) A)
           (LE.le R (HDiv.hDiv F (HPow.hPow t (HSub.hSub (TripleCount.polynomial TripleCount.root) ε)))))))
     Filter.atTop :=
   _
-
 theorem TripleCount.measuredLimit :
   forall {A : Real},
   LT.lt (OfNat.ofNat 1) A → Filter.Tendsto (TripleCount.Endpoint.measuredPower TripleCount.root A) Filter.atTop
     (nhds (TripleCount.polynomial TripleCount.root)) :=
   _
-
 theorem TripleCount.positiveTerms :
   And (LT.lt (OfNat.ofNat 0) (TripleCount.leadingCost TripleCount.root))
     (And (LT.lt (TripleCount.leadingCost TripleCount.root) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 400)))
@@ -61,7 +111,6 @@ theorem TripleCount.positiveTerms :
         (And (LT.lt (OfNat.ofNat 0) (TripleCount.polynomial TripleCount.root))
           (LT.lt (TripleCount.polynomial TripleCount.root) (HDiv.hDiv (OfNat.ofNat 5) (OfNat.ofNat 6)))))) :=
   _
-
 theorem TripleCount.beyondPowers :
   forall {A : Real},
   LT.lt (OfNat.ofNat 1) A → (forall (r : Real),
@@ -71,7 +120,6 @@ theorem TripleCount.beyondPowers :
       (HDiv.hDiv (HDiv.hDiv x (HPow.hPow (Real.log x) (TripleCount.leadingCost TripleCount.root)))
         (HPow.hPow (Real.log (Real.log x)) r))) Filter.atTop (nhds (OfNat.ofNat 0))) :=
   _
-
 theorem TripleCount.coefficientRanges :
   And
     (And (LT.lt (HDiv.hDiv (OfNat.ofNat 7) (OfNat.ofNat 10000)) (TripleCount.leadingCost TripleCount.root))
@@ -79,7 +127,6 @@ theorem TripleCount.coefficientRanges :
     (And (LT.lt (HDiv.hDiv (OfNat.ofNat 79) (OfNat.ofNat 100)) (TripleCount.polynomial TripleCount.root))
       (LT.lt (TripleCount.polynomial TripleCount.root) (HDiv.hDiv (OfNat.ofNat 80) (OfNat.ofNat 100)))) :=
   _
-
 theorem TripleCount.uniformBand :
   forall {a b ε : Real},
   LT.lt (OfNat.ofNat 1) a → LE.le a b → LT.lt (OfNat.ofNat 0) ε → Filter.Eventually
@@ -98,7 +145,6 @@ theorem TripleCount.uniformBand :
           (HDiv.hDiv F (HPow.hPow (Real.log (Real.log x)) (HSub.hSub (TripleCount.polynomial TripleCount.root) ε)))))))
     Filter.atTop :=
   _
-
 theorem TripleCount.decimalIntervals :
   And
     (And
@@ -118,7 +164,6 @@ theorem TripleCount.decimalIntervals :
         (LT.lt (TripleCount.polynomial TripleCount.root)
           (HDiv.hDiv (OfNat.ofNat 795248646187809234) (HPow.hPow (OfNat.ofNat 10) (OfNat.ofNat 18)))))) :=
   _
-
 theorem TripleCount.Endpoint.expansion :
   forall {A : Real},
   LT.lt (OfNat.ofNat 1) A → Exists
@@ -135,20 +180,15 @@ theorem TripleCount.Endpoint.expansion :
             (HPow.hPow (Real.log (Real.log x)) (HAdd.hAdd (TripleCount.polynomial TripleCount.root) (e x)))))
         Filter.atTop)) :=
   _
-
 theorem TripleCount.rootUnique : forall {v : Real}, TripleBend.RootRate v → Eq v TripleCount.root := _
-
 theorem TripleCount.matched : TripleCount.Band TripleCount.exceptions TripleCount.predicted TripleCount.L := _
-
 theorem TripleCount.matchedStrict : TripleCount.Band TripleCount.strict TripleCount.predicted TripleCount.L := _
-
 theorem TripleCount.matchedDelta :
   TripleCount.Band
     (fun (A : Real) (N : Nat) =>
     Finset.filter (fun (n : Nat) => LE.le (StefPrime.delta (Real.log A) n) (OfNat.ofNat 2))
       (Finset.Ioc (OfNat.ofNat 0) N)) TripleCount.predicted TripleCount.L :=
   _
-
 theorem TripleCount.jointArithmetic (A ε : Real) (ha : LT.lt (OfNat.ofNat 1) A) (he : LT.lt (OfNat.ofNat 0) ε) :
   Filter.Eventually
     (fun (N : Nat) =>
@@ -171,12 +211,7 @@ theorem TripleCount.jointArithmetic (A ε : Real) (ha : LT.lt (OfNat.ofNat 1) A)
     And (LE.le (Real.exp (HSub.hSub y (HMul.hMul ε (Real.log t)))) R)
       (LE.le R (Real.exp (HAdd.hAdd y (HMul.hMul ε (Real.log t)))))) Filter.atTop :=
   _
-
 axiom propext {a b : Sort 0} : Iff a b → Eq a b
-
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
-
 axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
-
-Checked 72638 declarations with no errors
-
+Checked 72776 declarations with no errors

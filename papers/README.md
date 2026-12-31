@@ -186,9 +186,9 @@ The five-line instance needs exactly 21 buses with no timetable change. In the 3
 
 ### [Integers without three close divisors](three-close-divisors/README.md)
 
-How often can every logarithmic window of a fixed positive width contain at most two divisors? We give a three-term estimate for the count. A positive Airy term separates the leading logarithmic power from the final power of log log x. Lean verifies both directions and the numerical enclosures.
+How often can every logarithmic window of a fixed positive width contain at most two divisors? Version 2 bounds the remaining factor in the three-term estimate by explicit powers of log log log x. A positive Airy term separates the leading logarithmic power from the final power of log log x. Lean verifies both directions and the numerical enclosures.
 
-[Paper](three-close-divisors/triples.pdf) · [DOI 10.5281/zenodo.25825340](https://doi.org/10.5281/zenodo.25825340) · [Lean theorem](three-close-divisors/lean/TripleRelease.lean) · [Source archive](three-close-divisors/triples-sources.zip)
+[Paper](three-close-divisors/triples.pdf) · [DOI 10.5281/zenodo.25825726](https://doi.org/10.5281/zenodo.25825726) · [Lean theorem](three-close-divisors/lean/Remainder.lean) · [Source archive](three-close-divisors/triples-sources.zip)
 
 ### [Integers without two close divisors](close-divisors/README.md)
 

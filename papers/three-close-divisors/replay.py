@@ -38,7 +38,7 @@ def prepare(src, pnt):
             raise ValueError((mod, set(local)-inputs.keys()))
         graph.add(mod, *local)
         inputs[mod] = rel
-    if len(inputs) != 433 or set(inputs.values()) != {p.relative_to(src).as_posix() for p in src.rglob('*.lean')}:
+    if len(inputs) != 463 or set(inputs.values()) != {p.relative_to(src).as_posix() for p in src.rglob('*.lean')}:
         raise ValueError('unexpected input set')
     print(len(inputs), 'hashed Lean inputs', flush=True)
     graph.prepare()
@@ -84,6 +84,10 @@ def build(src, inputs, graph, jobs):
     for name in ('uniformBand', 'decimalIntervals', 'Endpoint.expansion'):
         if "'TripleCount."+name+"' depends on axioms:" not in done['TriplePaper']:
             raise ValueError('missing axiom report for '+name)
+    for name in ('threeDivisorRemainder','measuredError'):
+        if f"'TripleCount.{name}' depends on axioms:" not in done['ReleaseSharp']:
+            raise ValueError(name)
+    print(done['ReleaseSharp'], end='')
     print(done['TriplePaper'], end='')
     print(done['TripleRelease'], end='')
     print('Lean verified all', len(done), 'modules.', flush=True)

@@ -2,11 +2,17 @@
 
 How many integers up to x have no three divisors in a fixed multiplicative window? Let R count those for which every triple d < e < f satisfies Ad ≤ f. At A = exp(1), this counts the integers with Hooley’s Δ at most two.
 
-[Paper](triples.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25825340) · [Source archive](triples-sources.zip) · [Main theorem](lean/TripleRelease.lean) · [Numerical bounds and uniformity](lean/TriplePaper.lean) · [Replay instructions](PROOF.md) · [Verification report](replay.txt)
+[Paper](triples.pdf) · [Zenodo record family](https://doi.org/10.5281/zenodo.25825339) · [Source archive](triples-sources.zip) · [Main theorem](lean/Remainder.lean) · [Numerical bounds and uniformity](lean/TriplePaper.lean) · [Replay instructions](PROOF.md) · [Verification report](replay.txt)
 
 With T = log log x, the answer for each fixed A > 1 is
 
     R = x exp(−C T^(1/3)) / ((log x)^β T^(p+o(1))).
+
+**Version 2** bounds the error explicitly. Let F be the expression above with the o(1) omitted and put L = log T. For positive constants c and D, eventually
+
+    c F / L^(20(1−β)) ≤ R ≤ D L^5 F.
+
+These powers bound the remaining uncertainty. They do not identify a fourth asymptotic term. See Section 8 of the paper.
 
 The estimate includes an Airy correction larger in the log count than the final power of T. The same bounds hold with either convention at equality and uniformly on each fixed closed ratio interval inside (1,∞). We do not obtain a limiting prefactor. The exact constants are on page 2. These strict enclosures are verified in Lean.
 

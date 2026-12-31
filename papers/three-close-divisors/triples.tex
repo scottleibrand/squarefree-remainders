@@ -8,7 +8,7 @@
 \definecolor{hold}{HTML}{853916}
 \usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
 \hypersetup{pdftitle={Integers without three close divisors},pdfauthor={Scott Leibrand},
- pdfsubject={A three-term estimate for the exceptional set}}
+ pdfsubject={A three-term estimate with a quantitative remainder}}
 \ifdefined\pdftrailerid\pdftrailerid{}\fi
 \ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo15\fi
 \pagestyle{fancy}\fancyhf{}
@@ -28,11 +28,11 @@
 \raggedbottom
 \begin{document}
 \thispagestyle{plain}
-\noindent{\small\bfseries\color{hold} NUMBER THEORY \qquad PREPRINT \qquad 31 DECEMBER 2026}
+\noindent{\small\bfseries\color{hold} NUMBER THEORY \qquad PREPRINT V2 \qquad 31 DECEMBER 2026}
 \par\medskip
 \noindent{\LARGE\bfseries\color{ink} Integers without three close divisors\par}
 \smallskip
-\noindent{\large A three-term estimate for the exceptional set\par}
+\noindent{\large A three-term estimate with a quantitative remainder\par}
 \medskip
 \noindent\rule{\textwidth}{0.55pt}\par
 {\small\noindent\textbf{Research provenance.} OpenAI Codex (GPT-6.3 Astra) conducted
@@ -51,7 +51,8 @@ positive Airy cost. It arises on the part of a counting boundary where
 a pair of nearby divisors must retain enough choices to accommodate a
 third. We prove matching estimates for both conventions at equality.
 The accompanying Lean proof includes the arithmetic transfers and the
-probability estimates.
+probability estimates. This revision bounds the remaining multiplicative
+error by explicit powers of $\log\log\log x$.
 \end{abstract}
 
 \section{The count}
@@ -67,12 +68,12 @@ For $A=\e$ this is the lower tail of Hooley's unit-window function.
 
 \begin{theorem}\label{main}
 Let $T=\log\log x$ and use the constants in Section~\ref{coeff}.
-For every fixed real $A>1$ and every $\varepsilon>0$, all sufficiently
-large real $x$ satisfy
+Put $L=\log T$ and $F=x\exp(-CT^{1/3})/((\log x)^\beta T^p)$.
+For every $1<a\le b$ there exist $c_0,C_0>0$ such that for all
+sufficiently large real $x$, simultaneously for $a\le A\le b$,
 \[
- \frac{x\,\exp(-C T^{1/3})}{(\log x)^\beta\,T^{p+\varepsilon}}
- \ \le\ S_A(x)\ \le\ R_A(x)\ \le\
- \frac{x\,\exp(-C T^{1/3})}{(\log x)^\beta\,T^{p-\varepsilon}}.
+ \frac{c_0 F}{L^{20(1-\beta)}}\ \le\ S_A(x)\ \le\ R_A(x)\
+       \le\ C_0 L^5 F .
 \]
 In particular,
 \[
@@ -81,11 +82,12 @@ In particular,
 \]
 \end{theorem}
 \noindent
-The inequalities hold uniformly for $A$ in any fixed compact interval
-$[a,b]\subset(1,\infty)$. We give no bounded multiplicative error
-or limiting prefactor. See \code{TripleCount.threeDivisorLaw},
-\code{measuredLimit} and \code{uniformBand} in \code{TripleRelease}
-and \code{TriplePaper}.
+Version 1 bounded the ratio to $F$ between $T^{-\varepsilon}$ and
+$T^\varepsilon$ for every fixed $\varepsilon>0$. The new bounds
+give error $O(\log L)$ in the logarithm of the count. The powers of
+$L$ are bounds on the error. Whether a bounded factor suffices remains
+open here. See \code{TripleCount.threeDivisorRemainder} in
+\code{Remainder.lean} and Section~8.
 
 \newpage
 \section{The constants}\label{coeff}
@@ -140,7 +142,7 @@ from an adjustment of the last exponent.
 
 \subhead{How to read the proof}
 The complete proof is in the accompanying Lean sources.
-Sections 3--7 explain the reductions and identify where to check the
+Sections 3--8 explain the reductions and identify where to check the
 estimates. All parameters in the theorem are defined by integrals,
 elementary operations and solutions of the displayed equations. No
 numerical quadrature or fitted constant enters the argument.
@@ -374,7 +376,7 @@ modified means on the bend have the form
 Choose the amplitudes so that each change has total magnitude
 $L/2$. This lowers the cumulative boundary in the interior while
 returning to the original endpoint. The means remain nonincreasing.
-The width is fixed in terms of the allowable error before $N$ tends
+In the first version the width was fixed in terms of the allowable error before $N$ tends
 to infinity. The last reciprocal-mean increment can be larger than a
 regular full-cell estimate because of the rounded join. We bound
 it separately. See \code{TripleTentRealize}, \code{TripleLastCharge}
@@ -402,7 +404,59 @@ give \code{jointArithmetic}. Rounding $x$ down uses half the available
 slack in \code{RealCount}. Finally
 $R_{A+1}(x)\le S_A(x)\le R_A(x)$, and the half-open window excludes
 exactly the triples with $f<Ad$. Monotonicity gives the uniform bounds by using $a$ and $b+1$ at the two ends.
-This proves Theorem~\ref{main}.
+This gives the first version of the estimate.
+
+\newpage
+\section{Quantitative remainder}\label{remainder}
+The error in the final exponent has a useful asymmetric form. Put
+\[
+ P_A(x)=\frac{\log x-\log R_A(x)-\beta T-C T^{1/3}}{L}.
+\]
+The declaration \code{measuredError} supplies a constant $D$ for each
+compact ratio interval as in Theorem~\ref{main}, with
+\[
+ -\frac{5\log L+D}{L}\le P_A(x)-p\le
+ \frac{20(1-\beta)\log L+D}{L}.
+\]
+The lower estimate on the count gives the upper estimate on $P_A$.
+
+\subhead{Lower bound}
+Choose the tent width $w=1/L$. The mean profile falls with slope of
+magnitude at most two. A band of width $w$ thus occupies at least
+$w/2$ in the rank coordinate. With rounding, each tent has mass at
+least $w^2 K/8$ once $wK\ge8$. Since $H=T^{1/3}$ eventually exceeds
+any fixed multiple of $L^2$, the tents can move $L/2$ of mean while
+keeping the changes of slope small. The visit allowance grows like
+$1/w$, within the $L^2$ budget. The estimates on the variance, scaled
+charges and their variation use one common set of bounds as $w$
+shrinks. This uniformity is essential when using the walk estimate.
+
+After summation over the disjoint counts, the unbounded loss comes
+from shortening the clock by $20\log L$. This costs $L^{20}$ in
+volume while recovering $L^{20\beta}$ in the exponential price.
+See \code{FineTent}, \code{FineRealize}, \code{FineWindow},
+\code{FineVolume} and \code{FineCount}.
+
+\subhead{Upper bound}
+Let $\mu(n,k)$ be the mean support size among the $B(n,k)$ words.
+Symmetry gives $B(n-1,k)/B(n,k)=1-\mu(n,k)/n$ for $n>0$.
+The mean is nondecreasing in the cap. If $\mu(n,k)<qn$ for
+$0<q<2/3$, Pascal's recurrence bounds the ratio of old to newly
+admitted words by $q/(2-3q)$. Induction then bounds $k-\mu(n,k)$
+by the same quantity. With $q=1-\exp(-1/v)\le16/25$, eight suffices.
+For $n\le K/q$ the mean at cap $K+8$ is therefore at least $qn$.
+
+The auxiliary lower wall $\log B(n,K+8)-8\log 5$ is concave with
+increments at least $1/v$ on the required range. Each cap increment
+costs at most a factor five there. The actual search uses $K$.
+Translating all arrivals to compare the walls changes just the first
+gap, so the bounded translation cost is paid once. A fixed terminal
+penalty now suffices. After summing over deficits and budgets, the
+support radius contributes degree three and the displaced entrance
+degree two in $L$. See \code{HardGrowth}, \code{HardWall},
+\code{HardTransfer}, \code{HardTime} and \code{HardJoint}.
+Together with the lower estimate and the endpoint comparison this
+proves Theorem~\ref{main}.
 
 \newpage
 \section{Relation to earlier work}
@@ -447,7 +501,7 @@ rounded numbers for the exact constants in a limiting formula is
 not justified.
 
 \subhead{Verification and limits}
-The proof archive contains 419 Lean modules and instructions for
+The proof archive contains 449 Lean modules and instructions for
 reconstructing 14 additional PNT+ modules from pinned sources.
 The main declarations use only propositional extensionality, classical
 choice and the quotient axiom. See \code{PROOF.md} for the replay,
