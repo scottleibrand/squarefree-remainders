@@ -2,7 +2,7 @@
 
 How many integers up to x have no three divisors in a fixed multiplicative window? Let R count those for which every triple d < e < f satisfies Ad ≤ f. At A = exp(1), this counts the integers with Hooley’s Δ at most two.
 
-[Paper](triples.pdf) · [Source archive](triples-sources.zip) · [Main theorem](lean/TripleRelease.lean) · [Numerical bounds and uniformity](lean/TriplePaper.lean) · [Replay instructions](PROOF.md) · [Verification report](replay.txt)
+[Paper](triples.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25825340) · [Source archive](triples-sources.zip) · [Main theorem](lean/TripleRelease.lean) · [Numerical bounds and uniformity](lean/TriplePaper.lean) · [Replay instructions](PROOF.md) · [Verification report](replay.txt)
 
 With T = log log x, the answer for each fixed A > 1 is
 

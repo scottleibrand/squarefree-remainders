@@ -3,8 +3,9 @@ TI  - Integers without three close divisors
 AU  - Leibrand, Scott
 PY  - 2026
 DA  - 2026/12/31
-UR  - https://scottleibrand.github.io/squarefree-remainders/three-close-divisors/
-N1  - Research note, version 1.0.0
+UR  - https://doi.org/10.5281/zenodo.25825340
+DO  - 10.5281/zenodo.25825340
+N1  - Preprint, version 1.0.0
 AB  - How many integers up to x have no three divisors in a fixed multiplicative window? With T = log log x, the count is x exp(−C T^(1/3)) / ((log x)^β T^(p+o(1))). Lean proves the result and encloses the three coefficients. Approximately, β = 0.00113513238, C = 0.07600211074 and p = 0.79524864619.
 L1  - https://scottleibrand.github.io/squarefree-remainders/three-close-divisors/triples.pdf
 ER  -

@@ -2670,6 +2670,8 @@
         "doi": "10.48550/arXiv.1403.5073"
       }
     ],
-    "research_credit": "OpenAI Codex (GPT-6.3 Astra) conducted the mathematical research, developed and checked the arguments, wrote the Lean proofs and drafted the manuscript. Scott Leibrand directed and coordinated the research, set verification requirements and takes responsibility for the work. This preprint has not undergone human peer review."
+    "research_credit": "OpenAI Codex (GPT-6.3 Astra) conducted the mathematical research, developed and checked the arguments, wrote the Lean proofs and drafted the manuscript. Scott Leibrand directed and coordinated the research, set verification requirements and takes responsibility for the work. This preprint has not undergone human peer review.",
+    "doi": "10.5281/zenodo.25825340",
+    "doi_url": "https://doi.org/10.5281/zenodo.25825340"
   }
 ]
