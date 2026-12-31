@@ -1,0 +1,525 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[margin=29mm,top=26mm,bottom=26mm,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{14506B}
+\definecolor{hold}{HTML}{853916}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Integers without three close divisors},pdfauthor={Scott Leibrand},
+ pdfsubject={A three-term estimate for the exceptional set}}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo15\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Integers without three close divisors}
+\fancyhead[R]{\small\color{hold}Preprint \enspace$\cdot$\enspace 31 December 2026}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\Ai}{\mathcal A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{\mathrm e}
+\newcommand{\llA}{\ll_{A}}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\quad}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\bfseries\color{hold} NUMBER THEORY \qquad PREPRINT \qquad 31 DECEMBER 2026}
+\par\medskip
+\noindent{\LARGE\bfseries\color{ink} Integers without three close divisors\par}
+\smallskip
+\noindent{\large A three-term estimate for the exceptional set\par}
+\medskip
+\noindent\rule{\textwidth}{0.55pt}\par
+{\small\noindent\textbf{Research provenance.} OpenAI Codex (GPT-6.3 Astra) conducted
+the mathematical research, developed and checked the proofs, formalized them
+in Lean and wrote the manuscript. Scott Leibrand directed and coordinated
+the research, set the verification requirements and takes responsibility
+for the work.\par}
+\noindent\rule{\textwidth}{0.55pt}
+
+\begin{abstract}
+How often can every interval of fixed logarithmic width contain at
+most two divisors of an integer? We determine the logarithm of this
+count through the term of order $\log\log\log x$. Between the leading
+logarithmic power and the power of $\log\log x$ there is a strictly
+positive Airy cost. It arises on the part of a counting boundary where
+a pair of nearby divisors must retain enough choices to accommodate a
+third. We prove matching estimates for both conventions at equality.
+The accompanying Lean proof includes the arithmetic transfers and the
+probability estimates.
+\end{abstract}
+
+\section{The count}
+Fix $A>1$. Write $R_A(x)$ for the number of positive integers $n\le x$
+such that
+\[
+ d<e<f,\qquad d,e,f\mid n \quad\Longrightarrow\quad Ad\le f.
+\]
+Only the two outer divisors determine the span. Let $S_A(x)$ use $Ad<f$ instead. Write
+$\Delta_w(n)=\sup_{u\in\R}\#\{d\mid n:u<\log d\le u+w\}$, with
+positive divisors throughout. Then $R_A$ counts $\Delta_{\log A}\le2$.
+For $A=\e$ this is the lower tail of Hooley's unit-window function.
+
+\begin{theorem}\label{main}
+Let $T=\log\log x$ and use the constants in Section~\ref{coeff}.
+For every fixed real $A>1$ and every $\varepsilon>0$, all sufficiently
+large real $x$ satisfy
+\[
+ \frac{x\,\exp(-C T^{1/3})}{(\log x)^\beta\,T^{p+\varepsilon}}
+ \ \le\ S_A(x)\ \le\ R_A(x)\ \le\
+ \frac{x\,\exp(-C T^{1/3})}{(\log x)^\beta\,T^{p-\varepsilon}}.
+\]
+In particular,
+\[
+ \lim_{x\to\infty}\frac{\log x-\log R_A(x)-\beta T-C T^{1/3}}
+                         {\log T}=p .
+\]
+\end{theorem}
+\noindent
+The inequalities hold uniformly for $A$ in any fixed compact interval
+$[a,b]\subset(1,\infty)$. We give no bounded multiplicative error
+or limiting prefactor. See \code{TripleCount.threeDivisorLaw},
+\code{measuredLimit} and \code{uniformBand} in \code{TripleRelease}
+and \code{TriplePaper}.
+
+\newpage
+\section{The constants}\label{coeff}
+Put $g=\log 3$, $c=\log(3/2)$ and $\lambda=1/g$. Let $v$ be the unique
+solution in $(\lambda,1)$ of
+\begin{equation}\label{balance}
+ \int_1^g\frac{\max(0,v-1/u)}{1-\exp(-u)}\,\dd u
+       +\frac{c\log v}{g}=0 .
+\end{equation}
+The integral is nondecreasing in $v$ and the second term is strictly
+increasing. The proof brackets the root by $0.981<v<0.99$. Define
+\[
+ s_*=\frac{1}{1-\exp(-1/v)},\qquad
+ f(s)=\log\frac{\max(s,3/2)}{\max(s,3/2)-1},
+ \qquad
+ \kappa=\frac{v-\lambda}{v\int_0^{s_*}f(s)\,\dd s-s_*+c/g}.
+\]
+The function $f$ is constant at $g$ until $3/2$ and reaches $1/v$ at
+$s_*$. Only the intervening arc contributes to the Airy integral.
+Its scaled rate of change of reciprocal mean is
+\[
+ b(s)=\frac{1}{\kappa s(s-1) f(s)^2},\qquad 3/2\le s\le s_*.
+\]
+
+\subhead{Airy normalization}
+Let $U,V$ solve $y''=xy$ with initial data $(1,0)$ and $(0,1)$
+respectively at zero. In the formalization
+$\Ai=U-V\inf_{x>0}U(x)/V(x)$ and
+$z=\sup\{x:\Ai(x)\le0\}$. This fixes the recessive solution at
+$\Ai(0)=1$. Its rightmost zero $z$ is negative.
+For variance $a$ and scaled charge $d$ write
+$E(a,d)=(-z)(ad^2/2)^{1/3}$. The coefficients are
+\begin{equation}\label{coeffs}
+\boxed{\begin{aligned}
+ \beta &=1-v+\frac{\log v}{g},\\
+ C &=\kappa\int_{3/2}^{s_*} E\big(f(s)^2,b(s)\big)\,\dd s,\\
+ p &=\frac56-\frac{v-\lambda}{2}.
+\end{aligned}}
+\end{equation}
+Each coefficient lies strictly between the rational endpoints below,
+by \code{decimalIntervals} in \code{TriplePaper}.
+\[
+\begin{aligned}
+ 0.001135132382713655 &< \beta < 0.001135132382713656,\\
+ 0.076002110736457206 &< C    < 0.076002110736457207,\\
+ 0.795248646187809233 &< p    < 0.795248646187809234.
+\end{aligned}
+\]
+In particular $R_A(x)=o(x(\log x)^{-\beta}T^{-r})$ for every fixed
+real $r$ (\code{beyondPowers}). This distinguishes the middle term
+from an adjustment of the last exponent.
+
+\subhead{How to read the proof}
+The complete proof is in the accompanying Lean sources.
+Sections 3--7 explain the reductions and identify where to check the
+estimates. All parameters in the theorem are defined by integrals,
+elementary operations and solutions of the displayed equations. No
+numerical quadrature or fitted constant enters the argument.
+
+\newpage
+\section{The first pair determines the search for a third}
+For a squarefree integer, choosing a divisor means choosing a subset
+of its prime factors. Taking logarithms turns products into sums.
+Describe the difference of two subset sums by a word with alphabet
+$\{-1,0,1\}$. In a coordinate with a nonzero digit we know which
+member of the pair contains the prime. The third divisor can then
+give two differences from the first one. In a zero coordinate the
+pair may both use the prime or both omit it. Taking the union gives
+three possible differences. Thus a word with $j$ disagreements among
+$i$ coordinates has $2^j3^{i-j}$ possible extension words before the
+tests on their values.
+
+This count explains the trade-off. Allowing extra disagreements makes
+a pair easier to find but reduces the opportunities to extend it.
+For a budget $K$ the two relevant counts have the forms
+\[
+ B(i,K)=\sum_{j\le K}\binom ij 2^j,\qquad
+ B^+(i,K)=\sum_{j=0}^i\binom ij 2^j\min\{1,\exp(c(K-j))\}.
+\]
+Here a binomial coefficient past $i$ is zero. The first count enforces
+a hard cap in the upper estimate. The second allows all words, but
+discounts those above the cap when bounding the probability of finding
+a triple in the lower construction. Disagreements are counted before
+a new hit in the stopped search. One extra slot there changes the
+bookkeeping at the boundary.
+
+\subhead{Shape of the boundary}
+For $K>0$ the continuous comparison for the log count through the bend
+is $F(i,K)=K\int_0^{i/K} f(s)\,\dd s$. Up to $i/K=3/2$ this is
+$i\log 3$. Beyond it the entropy expression is
+\[
+ i\log i-K\log K-(i-K)\log(i-K)+K\log 2 .
+\]
+Differentiating in $i$ gives $\log(i/(i-K))$. A single boundary term
+in the binomial sum has a square-root denominator. Inside a closed
+subinterval of $(3/2,s_*)$ the two tails of the discounted sum are
+controlled geometrically. The resulting half-logarithmic displacement
+of the boundary matters at the precision of Theorem~\ref{main}.
+The proof treats the joins separately.
+
+\subhead{Why the root occurs}
+Write $\ell_v(u)=vu-1-\log(vu)$. The cost along the mean profile
+satisfies
+\[
+ \int_0^{s_*}\ell_v(f(s))\,\dd s
+  =\int_1^g\frac{\max(0,v-1/u)}{1-\exp(-u)}\,\dd u .
+\]
+Indeed, the length of the part where $f\ge u$ for $1/v\le u\le g$
+is $1/(1-\exp(-u))$. The constant part of the profile is included.
+Equation~\eqref{balance} cancels the term linear in $K$ against the
+change in total arrival count. See \code{Root}, \code{TripleProfile},
+\code{TripleSharpLower}, \code{TripleBend} and \code{TripleTiltPrice}.
+
+\newpage
+\section{From integers to random marks}
+It suffices first to work at integer $N$ with $T=\log\log N$. The two
+directions require different comparisons. The upper bound must retain
+all exceptional integers, including those divisible by squares. The
+lower bound can select integers constructed from distinct primes.
+
+\subhead{Upper comparison}
+The condition defining $R_A$ passes to divisors. A von Mangoldt
+double count reduces the estimate to a sum with reciprocal weights.
+Grouping by prime support accounts for repeated prime factors. Intervals
+arising from jumps of Chebyshev's function give disjoint boxes
+$[a_i,b_i]$ on the log-prime axis. In the notation of
+\code{upperBoxes} in \code{TripleUpper}, for a family
+$\mathcal F$ satisfying the separation test one obtains
+\[
+ R_A(N)\log N\llA N\sum_{I\in\mathcal F}
+                  \prod_{i\in I}\frac{b_i-a_i}{b_i}.
+\]
+Here the test concerns triples of distinct subsets, even if their sums
+coincide. The strong prime number theorem used to control the boxes
+comes from PNT+ \cite{PNT}.
+
+\subhead{Random order}
+Use exponential waiting times. At an arrival of clock time $u$, draw
+a signed mark with density
+\[
+ \frac{3}{4r}\left(1-\frac{y^2}{r^2}\right)
+ {\bf1}_{|y|\le r},\qquad r=\exp u .
+\]
+Changing the sign of one mark translates the entire set of subset sums
+after exchanging membership at that coordinate. It preserves the
+spacing test. Integrating the first labelled arrival, then the
+remaining labels and the final waiting condition, compares the box
+sum to integrals of paths with no triple. Distinct supports have to be
+recoverable from the labelled paths. The decoding argument is in
+\code{CapAtom}, \code{CapSigns}, \code{CapDecode} and \code{CapUnion}.
+
+\subhead{Lower comparison}
+For a family of sets of distinct cells $I$ the weight is now
+$\prod_{i\in I}\log(b_i/a_i)$. Require at most $T^2$ cells, total
+upper endpoints at most $\log N/4$ and a witness in the cells
+avoiding triples even at log width $\log A+1$. The extra unit absorbs
+the simultaneous perturbation on filling the cells with actual
+log primes. A large additional prime separates the two copies of the
+divisor set and converts harmonic weight into a count. The resulting
+inequality in \code{TripleMesh} is
+\[
+ \frac{N}{4\log N}\sum_{I\in\mathcal F}\prod_{i\in I}\log(b_i/a_i)
+      \le \exp(12/T)R_A(N).
+\]
+The proof constructs witnesses using positive marks and a shortened
+time horizon. The clock-to-cell comparison keeps sets of cells, so
+permutations of the same primes introduce no multiplicity.
+
+\newpage
+\section{Two searches and the upper bound}
+The upper bound must charge the failure of a third divisor to appear
+even when many extension words point to nearly identical locations.
+
+\subhead{Searching for a pair}
+Keep a union of intervals at each disagreement budget. When the next
+mark $y$ arrives, retain each union and add both translates by $\pm y$
+of the preceding level. A hit occurs when the mark lands in the last
+union. Before any overlaps the level lengths evolve according to
+$(DW)_k=W_k+2W_{k-1}$, with $W_{-1}=0$. Projecting the lengths to
+the target rank by a power of $D$ measures lost coverage. Location
+also matters. For a test set of length $W$ and second spatial moment
+$V=\int_{\rm set} y^2\,\dd y$, the signed density gives the lower
+bound $3(W/r-V/r^3)/4$ on the hit probability. Keeping this second
+quantity controls the effect of translations far from the origin.
+
+\subhead{Restarting after a hit}
+A hit determines a nearby pair. Use the extension words to seed a new
+search. If $D_0$ is the number of words, let $Q$ count ordered pairs
+of their centres at distance at most the internal tolerance $w$,
+divided by $D_0$. Grouping centres into cells of width $w$ and applying
+Cauchy--Schwarz bounds the seed length below by $wD_0/Q$. This
+penalizes near coincidences among the possible third divisors.
+
+Selecting the first hit changes the distribution of its history.
+The proof bounds the continuation for every eligible word. It pays
+the constant part once and sums only the nonnegative collision
+charges over the possible triggers. The latter can be integrated
+without postulating a typical selected word. The two searches are
+combined in \code{CapPair}, \code{CapHitPaths}, \code{CapVisits}
+and \code{CapUnbounded}.
+
+\subhead{The time constraint}
+At clock horizon $U$, total count $n$ and budget $K$, the proof
+groups paths by the least nonnegative integer $m$ for which the tested
+arrivals obey $u_i\ge\log B(i,K)-m-1$. In the middle range the
+chosen budget satisfies
+\[
+ 0\le U+cK+3m-ng\le c+3(1+\log 45).
+\]
+Positive $m$ forces a visit near the wall. The stopped comparison
+gives a penalty $\exp(-m/8)$ together with weighted visit integrals.
+The estimates retain the endpoint weight and the dependence on
+the count. This avoids paying a full factor of the horizon for
+the possible ranks of a visit. See \code{CapChoose}, \code{CapCover},
+\code{CapTails} and \code{CapTarget}.
+
+\newpage
+\section{Where the two correction terms come from}
+Change the means of the exponential gaps to follow the boundary.
+Let $s_i$ denote a mean, $l_i=1/s_i$ and $X_i$ the surplus of the
+arrival over the cumulative means. Summation by parts in the likelihood
+ratio produces a factor
+\[
+ \exp\left(-\sum_i (l_{i+1}-l_i)X_i\right).
+\]
+The surplus is constrained to be nonnegative through the bend.
+The sign matters. Large surpluses cost mass on the curved part.
+The remaining factors include the deterministic entropy cost and
+the boundary terms from the initial and terminal times.
+
+\subhead{The curved part}
+Put $H=T^{1/3}$ on the lower side. With
+$d_i=H^3(l_{i+1}-l_i)$ and a centred gap $Z_i$ of variance $a_i$,
+a typical step on the half-line acts by
+\[
+ h(x)\longmapsto
+ {\bf1}_{x\ge0}\,\mathbb E\left[
+ {\bf1}_{x+Z_i\ge0}\exp\{-d_i(x+Z_i)/H^3\}\,h(x+Z_i)\right].
+\]
+The sum of the local energies is $H^{-2}\sum_i E(a_i,d_i)$.
+The scaled height balances a second derivative with a potential
+linear in height. The corresponding differential equation supplies
+the Airy test function. In the proof the estimates are made on the
+discrete operators themselves. A comparison with an unspecified
+$o(H)$ error in the logarithm could mask the entire power of $T$.
+
+The formal argument controls products by one-step inequalities.
+On the lower side, a second test controls mass away from the useful
+part of the Airy profile. Moving compactly supported tests transport
+mass between height intervals. Bounded total variation of the scale
+$(2d_i/a_i)^{1/3}$ controls the changes of profile. On the upper
+side a displaced start and a terminal exponential weight are allowed.
+The two specialized comparisons are \code{physical\_lower} and
+\code{novel\_upper} in the namespace \code{AiryODE.Bend}.
+
+\subhead{Power accounting}
+On the straight part an entrance of order $T$ steps is followed by a
+height interval of scale $H$. The ballot density contributes the
+scale $H T^{-3/2}$ there. Integrating over the interval gives
+$H^2 T^{-3/2}=T^{-5/6}$. In the bend, the half-logarithmic change
+from the binomial prefactor earns $(v-\lambda)\log T/2$ in the log
+likelihood. Thus the exponent paid is $5/6-(v-\lambda)/2$.
+The upper proof uses the scale $H^3=K/\kappa$ and estimates the
+remaining count and time deviations before summation. The
+normalization is converted in \code{BendRectangle},
+\code{BendConclusion} and \code{JointWalk}.
+
+\newpage
+\section{Realizing the lower estimate}
+Write $L=\log T$ and $t=T-20\log L$. Take every third integer $K$
+starting just above $\kappa t$ through a window of width $4\sqrt t$.
+The counts $\lfloor(t+cK)/g\rfloor$ are distinct. At least
+$\sqrt T/4$ choices survive for sufficiently large $N$. This use of
+disjoint counts is important because ending the clock in a unit
+interval costs a factor of order $T^{-1/2}$.
+
+\subhead{A realizable boundary}
+Start with the cell means $a_i=K\int_{i/K}^{(i+1)/K} f(s)\,\dd s$
+up to the rounded join and then use mean $1/v$. Modify the means by
+two triangular functions. With $\psi_w(x)=\max(0,w-|x|)$, the
+modified means on the bend have the form
+\[
+ a_i-u\,\psi_w(a_i-(g-2w))
+     +u'\,\psi_w(a_i-(1/v+2w)).
+\]
+Choose the amplitudes so that each change has total magnitude
+$L/2$. This lowers the cumulative boundary in the interior while
+returning to the original endpoint. The means remain nonincreasing.
+The width is fixed in terms of the allowable error before $N$ tends
+to infinity. The last reciprocal-mean increment can be larger than a
+regular full-cell estimate because of the rounded join. We bound
+it separately. See \code{TripleTentRealize}, \code{TripleLastCharge}
+and \code{TripleShapeCost}. The integral comparison gives the same
+$C$ as on the upper side.
+
+\subhead{Finishing with enough admissible marks}
+The entrance and curved walk end in $[H,2H]$. A relative occupation
+bound controls the weighted sum of visits near the wall. The
+remaining gaps satisfy a forward curved lower constraint and
+two reverse linear constraints together with the endpoint condition
+(\code{TripleTerminal}). For the mark test, use the last coordinate
+where the three subsets differ. Two of them agree there. Their
+last earlier disagreement gives a second coordinate. Fix the other
+marks and integrate these two slots in order, testing the pair
+before the possible extensions. The cap estimate bounds the loss.
+The proof controls the total size and repeat-cell losses in the
+same construction. Summing the disjoint counts compensates for
+the terminal density cost.
+
+\subhead{Conclusion}
+The lower estimate \code{geometricLower} and upper estimate
+\code{upperGeometry} use the same root. The arithmetic transfers
+give \code{jointArithmetic}. Rounding $x$ down uses half the available
+slack in \code{RealCount}. Finally
+$R_{A+1}(x)\le S_A(x)\le R_A(x)$, and the half-open window excludes
+exactly the triples with $f<Ad$. Monotonicity gives the uniform bounds by using $a$ and $b+1$ at the two ends.
+This proves Theorem~\ref{main}.
+
+\newpage
+\section{Relation to earlier work}
+Maier and Tenenbaum's theorem on close divisors, Stef's exceptional-set
+estimates and Tenenbaum's survey \cite{MT,Stef,Ten} put the question
+in the setting of divisor spacings. Keraitis \cite{Ker} treated
+isolation of pairs. Our earlier paper \cite{Pair} concerned the case
+where each window contains at most one divisor. The triple problem
+allows close pairs. It requires controlling how many different
+opportunities remain once a pair has been found.
+
+Ford, Green and Koukoulopoulos \cite{FGK} develop the connection with
+equal subset sums. The results of Hou and Zhao \cite{HZ} and Mao and
+Song \cite{MS} concern close divisors of typical integers in shrinking
+windows. Here the width stays fixed and we count the exceptional
+integers. We leave the typical comparison of the closest pair and
+triple spacings discussed in \cite{Ten} aside.
+
+The appearance of Airy functions in this type of walk has substantial
+precedent. Compare Mallein \cite[Theorem 2.1]{Mal} for time-dependent
+walks, Maillard and Zeitouni \cite[Appendix A]{MZ} for diffusion
+kernel estimates and Ioffe, Shlosman and Velenik \cite{ISV} for
+confined walks. Our use requires control of the accumulated error for
+a varying discrete walk, including the entrance and the terminal
+weights, at the precision of the last term in \eqref{coeffs}.
+
+\subhead{Certifying the numbers}
+The enclosures in Section~\ref{coeff} refer to the exact quantities
+in \eqref{coeffs}. The arithmetic uses rational intervals.
+The Airy calculation brackets the initial slope by evaluating the
+two fundamental solutions at a positive argument. Sign tests at
+negative arguments, together with a Wronskian comparison, locate
+the rightmost zero. The code checks power series tails and the
+integer inequalities used in these tests. For the integral and
+implicit root, polynomial residual bounds control the error of the
+approximations. A lower bound on the change in the left side of
+\eqref{balance} turns a residual into a root enclosure. The proof
+then propagates the errors through the time conversion and all three
+coefficients. See \code{AiryZeroDigits}, \code{ArcRoot},
+\code{ArcCoefficient} and \code{TripleDigits}. Substituting the
+rounded numbers for the exact constants in a limiting formula is
+not justified.
+
+\subhead{Verification and limits}
+The proof archive contains 419 Lean modules and instructions for
+reconstructing 14 additional PNT+ modules from pinned sources.
+The main declarations use only propositional extensionality, classical
+choice and the quotient axiom. See \code{PROOF.md} for the replay,
+the exact dependency pins and the statement map. The formal proof
+certifies the mathematical statements. The exposition, interpretation
+of the literature and reproducibility scripts are outside the kernel.
+This preprint has not undergone human peer review. We make no
+historical priority claim.
+
+\medskip
+\noindent{\small Text and documentation \copyright\ 2026 Scott Leibrand,
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+Original code and Lean proofs
+\href{https://www.apache.org/licenses/LICENSE-2.0}{Apache 2.0}.
+External dependencies retain their own licenses.}
+
+\newpage
+\begingroup\small
+\begin{thebibliography}{99}
+\bibitem{MT}
+H.~Maier and G.~Tenenbaum,
+\emph{On the set of divisors of an integer},
+\href{https://doi.org/10.1007/BF01388495}{Invent. Math.
+\textbf{76} (1984), 121--128}.
+\bibitem{Stef}
+A.~Stef, \emph{L'ensemble exceptionnel dans la conjecture
+d'Erd\H os concernant la proximit\'e des diviseurs},
+\href{https://docnum.univ-lorraine.fr/public/SCD_T_1992_0130_STEF.pdf}{doctoral thesis},
+Universit\'e de Nancy I, 22 June 1992.
+\bibitem{Ten}
+G.~Tenenbaum, \emph{Some of Erd\H os' unconventional problems in
+number theory, thirty-four years later},
+\href{https://doi.org/10.1007/978-3-642-39286-3_23}{in Erd\H os Centennial,
+Bolyai Soc. Math. Stud. \textbf{25} (2013), 651--681}.
+See also \href{https://arxiv.org/abs/1908.00488}{arXiv:1908.00488}.
+\bibitem{Ker}
+G.~Keraitis, \emph{Integers without close divisors\textup{:} the
+exact logarithmic exponent},
+\href{https://hexagonmath.org/2612.08618v1}{Hexagon 2612.08618v1},
+26 December 2026. See also the deposit
+\href{https://doi.org/10.5281/zenodo.25666100}{\emph{Integers without
+close divisors and the cost of prime isolation}}.
+\bibitem{Pair}
+S.~Leibrand, \emph{Integers without two close divisors},
+\href{https://doi.org/10.5281/zenodo.25814880}{Zenodo preprint}, 2026.
+\bibitem{FGK}
+K.~Ford, B.~Green and D.~Koukoulopoulos,
+\emph{Equal sums in random sets and the concentration of divisors},
+\href{https://arxiv.org/abs/1908.00378}{arXiv:1908.00378}.
+\bibitem{HZ}
+J.~Hou and H.~Zhao, \emph{Equal subset sums and close divisors},
+\href{https://arxiv.org/abs/2609.26014}{arXiv:2609.26014}.
+\bibitem{MS}
+Y.~Mao and Y.~Song, \emph{Close divisors of typical integers\textup{:}
+the Ford--Green--Koukoulopoulos conjecture},
+\href{https://arxiv.org/abs/2609.22296}{arXiv:2609.22296}.
+\bibitem{Mal}
+B.~Mallein, \emph{Maximal displacement of a branching random walk
+in time-inhomogeneous environment},
+\href{https://arxiv.org/abs/1307.4496}{arXiv:1307.4496}.
+\bibitem{MZ}
+P.~Maillard and O.~Zeitouni,
+\emph{Slowdown in branching Brownian motion with inhomogeneous variance},
+\href{https://arxiv.org/abs/1307.3583}{arXiv:1307.3583}.
+\bibitem{ISV}
+D.~Ioffe, S.~Shlosman and Y.~Velenik,
+\emph{An invariance principle to Ferrari--Spohn diffusions},
+\href{https://arxiv.org/abs/1403.5073}{arXiv:1403.5073}.
+\bibitem{PNT}
+PNT+ contributors, \emph{Prime Number Theorem and\ldots},
+\href{https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/127b50e33f6033e2147921167a117af96d9ba4ea}
+{Lean sources, v4.35.0}, theorem \code{StrongPNT}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -184,6 +184,12 @@ The five-line instance needs exactly 21 buses with no timetable change. In the 3
 
 ## Concentration of divisors
 
+### [Integers without three close divisors](three-close-divisors/README.md)
+
+How often can every logarithmic window of a fixed positive width contain at most two divisors? We give a three-term estimate for the count. A positive Airy term separates the leading logarithmic power from the final power of log log x. Lean verifies both directions and the numerical enclosures.
+
+[Paper](three-close-divisors/triples.pdf) · [Lean theorem](three-close-divisors/lean/TripleRelease.lean) · [Source archive](three-close-divisors/triples-sources.zip)
+
 ### [Integers without two close divisors](close-divisors/README.md)
 
 How often are consecutive divisors at least a fixed factor apart? Keraitis obtained the logarithmic exponent β. We determine the remaining factor up to constants. The count has order x / ((log x)^β (log log x)^(3/2)), where β = 1 − (1 + log log 3)/log 3.
