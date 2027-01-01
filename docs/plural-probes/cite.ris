@@ -1,0 +1,10 @@
+TY  - UNPB
+TI  - Minimum test sets for CLDR plural rules
+AU  - Leibrand, Scott
+PY  - 2026
+DA  - 2026/12/19
+UR  - https://doi.org/10.5281/zenodo.25434348
+DO  - 10.5281/zenodo.25434348
+N1  - Preprint, version 1.0.0
+AB  - For CLDR 48 and 49, the minimum common test sets have 12 integer inputs or 16 ordinary decimal inputs. A stronger fault detection requirement raises the minimum to 29.
+ER  -

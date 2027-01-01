@@ -1,0 +1,10 @@
+TY  - UNPB
+TI  - A logarithmic comparison for failures of squarefree subtraction at prime inputs
+AU  - Leibrand, Scott
+PY  - 2026
+DA  - 2026/12/29
+UR  - https://doi.org/10.5281/zenodo.25735509
+DO  - 10.5281/zenodo.25735509
+N1  - Preprint, version 1.0
+AB  - The paper compares the limiting probability of a full run of failures at prime and odd inputs. The logarithmic upper bound is unconditional. Matching growth requires an additional hypothesis.
+ER  -

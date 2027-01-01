@@ -1,0 +1,10 @@
+TY  - UNPB
+TI  - Exact streaming threshold selection requires the labeled histogram
+AU  - Leibrand, Scott
+PY  - 2026
+DA  - 2026/12/29
+UR  - https://doi.org/10.5281/zenodo.25735083
+DO  - 10.5281/zenodo.25735083
+N1  - Preprint, version 1.0
+AB  - Even a single final query at a known stream length can require distinguishing every labeled histogram at an earlier point. The result uses a specific objective and tie rule.
+ER  -

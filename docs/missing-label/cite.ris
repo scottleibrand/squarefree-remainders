@@ -1,0 +1,10 @@
+TY  - UNPB
+TI  - One missing label in a stream with repetitions
+AU  - Leibrand, Scott
+PY  - 2026
+DA  - 2026/12/29
+UR  - https://doi.org/10.5281/zenodo.25735045
+DO  - 10.5281/zenodo.25735045
+N1  - Preprint, version 1.0
+AB  - For 30 labels and at least 57 observations, identifying the unique absent label requires exactly 29 working bits. The paper also treats longer streams asymptotically.
+ER  -

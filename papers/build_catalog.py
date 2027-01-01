@@ -17,12 +17,13 @@ SITE = 'https://scottleibrand.github.io/squarefree-remainders/'
 GH = 'https://github.com/scottleibrand/squarefree-remainders'
 SNAP = '94caf5269f15fbc85d3edae981dc1185a9cc13fd'
 groups = {
-    'Erdős problem 11 and powers of two': 'search upper-bounds window-costs horizon law spacing towell windows transfer omissions classes cost orders issue11 model',
+    'Erdős problem 11 and powers of two': 'search upper-bounds window-costs horizon law spacing towell windows transfer omissions classes cost orders issue11 model covers-257 two-power-covers six-seven',
     'Concentration of divisors': 'three-close-divisors close-divisors hooley hooley-lower hooley-upper price-trees',
-    'Squarefree correlations and sieve methods': 'uniform progressions tuples property-q coverings retention squarefree-digits',
+    'Squarefree correlations and sieve methods': 'uniform progressions tuples property-q coverings retention squarefree-digits prime-failures prime-patterns',
     'Distinct and shifted-prime coverings': 'sharp grid273 smooth chen odd-gaps',
     'Discrete geometry and scheduling': 'rulers radar aachen vector-sum-intersection',
-    'Incomplete observations and diagnostic information': 'reliability groceries feedback binary menu',
+    'Incomplete observations and diagnostic information': 'joint-counts reliability groceries feedback binary menu plural-probes',
+    'Streaming algorithms and coding': 'threshold-memory missing-label missing-short missing-memory missing-codes sparse-sets',
 }
 quick = {
     'radar': 'Run bash replay.sh in applications/radar with Lean and Mathlib 4.35.0 and Python 3.10 or later. The script rebuilds eleven modules and compares the finite checks.',
@@ -186,12 +187,14 @@ Each integer gets its own best window.</p>
 def publish(out, e, entries, topic, archive):
     folder = out / slug(e)
     key = e['id']
-    guide = path(e['instructions'])
-    files = list(dict.fromkeys([path(s) for s in e['sources']] +
-                 [path(str(Path(e['instructions']).parent/x)) for x in extras.get(key,[])]))
-    if not {guide, *files} <= archive:
-        raise ValueError(f'Missing project files for {key}')
-    write(folder, 'verification.txt', (ROOT / guide).read_bytes())
+    external = e.get('hosting') == 'zenodo'
+    if not external:
+        guide = path(e['instructions'])
+        files = list(dict.fromkeys([path(s) for s in e['sources']] +
+                     [path(str(Path(e['instructions']).parent/x)) for x in extras.get(key,[])]))
+        if not {guide, *files} <= archive:
+            raise ValueError(f'Missing project files for {key}')
+        write(folder, 'verification.txt', (ROOT / guide).read_bytes())
     body = f'<p class="eyebrow">{esc(topic)}</p><h1>{esc(title(e))}</h1>'
     if key == 'hooley':
         body += ('<p class="credit"><strong>OpenAI Codex (GPT-6.3 Astra)</strong> identified the '
@@ -233,11 +236,14 @@ def publish(out, e, entries, topic, archive):
         demo = (ROOT / guide).with_name('spare-tries.html').read_text(encoding='utf-8')
         write(folder, 'explore.html', demo.replace('href="'+SITE+'"', 'href="../"'))
         actions.append(link('explore.html', 'Explore the interactive graph'))
-    if key != 'hooley':
+    if external:
+        actions.append(link(e['doi_url'], 'Paper and files on Zenodo'))
+    elif key != 'hooley':
         actions.append(link(GH+'/blob/main/'+guide, 'Read on GitHub'))
         if e.get('release'):
             actions.append(link(e['release'], 'Release'))
-    actions.append(link('#verify','Verify'))
+    if not external:
+        actions.append(link('#verify','Verify'))
     if 'citation' in e:
         actions.append(link('#cite','Cite'))
     body += '<nav aria-label="Paper links" class="actions">' + ''.join(actions) + '</nav>'
@@ -247,7 +253,8 @@ def publish(out, e, entries, topic, archive):
         body += '<p class="lead">' + esc(e['summary']) + '</p>'
         if e.get('research_credit'):
             body += '<p class="credit">' + esc(e['research_credit']) + '</p>'
-        body += '<h2>Scope</h2><p>' + esc(e['scope']) + '</p>'
+        if not external:
+            body += '<h2>Scope</h2><p>' + esc(e['scope']) + '</p>'
         if key == 'chen':
             body += '<p>' + link('https://arxiv.org/pdf/2610.35139v1#page=18', 'Chen’s Problem 6.3') + '</p>'
         if key == 'radar':
@@ -268,7 +275,8 @@ def publish(out, e, entries, topic, archive):
         url = e.get('doi_url', e['url'])
         body += link(url,url) + '</p><p>' + ' · '.join(
             link('cite.'+ext,label) for ext,label in FORMATS) + '</p></section>'
-    body += verification(e,guide,files)
+    if not external:
+        body += verification(e,guide,files)
     if e['related']:
         body += '<h2>Related results</h2>' + items(
             link('../'+slug(entries[i])+'/', entries[i]['title']) for i in e['related'])
@@ -313,8 +321,8 @@ def build(out, base):
         home += '</ul>'
     home += ('<h2>Download the collection</h2><p>' + link(ZIP,'Public sources and proof files')
              + ' · ' + link('SHA256SUMS', 'Site checksums') + ' · ' + link('sitemap.xml', 'Sitemap')
-             + '</p><p>The archive contains the site builder, all projects in this catalog, and instructions '
-             'in <code>research/REUSE.md</code>. Toolchains and third-party data may require separate downloads.</p>')
+             + '</p><p>The archive contains the site builder, locally hosted projects, and instructions '
+             'in <code>research/REUSE.md</code>. For entries hosted on Zenodo, download the files from the linked deposit.</p>')
     write(out,'index.html',page(base,heading,lead,home,prefix='./',kind='website'))
     urls = [base] + [e['url'] for e in raw]
     write(out,'sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n'

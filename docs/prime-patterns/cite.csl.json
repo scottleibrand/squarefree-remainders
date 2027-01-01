@@ -1,0 +1,26 @@
+[
+  {
+    "id": "leibrand2026-prime-patterns",
+    "type": "manuscript",
+    "title": "Extremal support and probability for squarefree differences at primes",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          29
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.5281/zenodo.25738824",
+    "abstract": "At length 257, four patterns attain the maximum of 207 successes. This second version also treats adaptive scans and lagged estimates.",
+    "DOI": "10.5281/zenodo.25738824",
+    "version": "2.0"
+  }
+]

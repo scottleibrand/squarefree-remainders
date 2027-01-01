@@ -1,0 +1,26 @@
+[
+  {
+    "id": "leibrand2026-joint-counts",
+    "type": "manuscript",
+    "title": "When joint counts leave a decision open — Integer certificates for grocery rules and complete outages",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          27
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.5281/zenodo.25700153",
+    "abstract": "The same reported counts can support different decisions. The combined paper gives integer certificates for a grocery association rule and a synthetic outage archive.",
+    "DOI": "10.5281/zenodo.25700153",
+    "version": "1.0"
+  }
+]

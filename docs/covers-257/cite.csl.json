@@ -1,0 +1,26 @@
+[
+  {
+    "id": "leibrand2026-covers-257",
+    "type": "manuscript",
+    "title": "Minimum prime-square covers of consecutive powers of two through length 257",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          28
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.5281/zenodo.25705080",
+    "abstract": "The minimum number of distinct odd prime squares needed to witness consecutive failures is determined through length 257. At that length the minimum is 185.",
+    "DOI": "10.5281/zenodo.25705080",
+    "version": "1.0"
+  }
+]

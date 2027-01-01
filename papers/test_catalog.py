@@ -82,6 +82,8 @@ def check(out, base):
     sitemap = ElementTree.parse(out/'sitemap.xml')
     urls = [e.text for e in sitemap.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
     data = json.loads((out/'index.json').read_text(encoding='utf-8'))
+    dois = [e['doi'] for e in data if e.get('doi')]
+    assert len(dois) == len(set(dois))
     assert len(urls) == len(set(urls)) == 1 + len(data)
     assert set(urls) == {base, *(e['url'] for e in data)}
     if base == SITE:
@@ -101,9 +103,15 @@ def check(out, base):
             assert slug(e)+'/' in documents[out/'index.html'].links
             assert doc.ld['name'] == title(e) and doc.ld['url'] == e['url']
             assert doc.ld['description'] == e['summary']
-            for src in [e['instructions'], *e['sources']]:
-                assert archive.read('research/'+path(src)) == (ROOT/path(src)).read_bytes()
-            assert (folder/'verification.txt').read_bytes() == (ROOT/path(e['instructions'])).read_bytes()
+            if e.get('hosting') == 'zenodo':
+                assert e['doi_url'] == 'https://doi.org/' + e['doi']
+                assert e['doi_url'] in doc.links and e['doi_url'] in documents[out/'index.html'].links
+                assert doc.ld['identifier'] == e['doi_url'] and e['citation']['title'] == e['title']
+                assert 'verification.txt' not in doc.links and '#verify' not in doc.links
+            else:
+                for src in [e['instructions'], *e['sources']]:
+                    assert archive.read('research/'+path(src)) == (ROOT/path(src)).read_bytes()
+                assert (folder/'verification.txt').read_bytes() == (ROOT/path(e['instructions'])).read_bytes()
             if e.get('pdf'):
                 local = e['pdf_url'].removeprefix(e['url'])
                 assert '/' not in local and local in doc.links

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "leibrand2026-missing-memory",
+    "type": "manuscript",
+    "title": "When does finding the unique missing item require n−1 bits?",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          29
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.5281/zenodo.25745518",
+    "abstract": "How long must a stream be before finding one missing label costs n−1 bits? The paper gives sufficient lengths for several classes of algorithms. The exact transition remains open.",
+    "DOI": "10.5281/zenodo.25745518",
+    "version": "1.0"
+  }
+]

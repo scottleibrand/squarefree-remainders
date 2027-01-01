@@ -1,0 +1,10 @@
+TY  - UNPB
+TI  - Coding sparse sets without false negatives
+AU  - Leibrand, Scott
+PY  - 2026
+DA  - 2026/12/28
+UR  - https://doi.org/10.5281/zenodo.25722854
+DO  - 10.5281/zenodo.25722854
+N1  - Preprint, version 1.0
+AB  - How much can false positives cost when a set must be encoded without false negatives? A ranking of input sets gives bounds within constant factors under the stated source assumptions.
+ER  -

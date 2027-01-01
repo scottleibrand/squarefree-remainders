@@ -1,0 +1,26 @@
+[
+  {
+    "id": "leibrand2026-sparse-sets",
+    "type": "manuscript",
+    "title": "Coding sparse sets without false negatives",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          28
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.5281/zenodo.25722854",
+    "abstract": "How much can false positives cost when a set must be encoded without false negatives? A ranking of input sets gives bounds within constant factors under the stated source assumptions.",
+    "DOI": "10.5281/zenodo.25722854",
+    "version": "1.0"
+  }
+]

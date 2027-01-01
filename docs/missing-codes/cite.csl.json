@@ -1,0 +1,26 @@
+[
+  {
+    "id": "leibrand2026-missing-codes",
+    "type": "manuscript",
+    "title": "Saving one bit on a missing-label stream would force binary codes above the Gilbert–Varshamov rate",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          29
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.5281/zenodo.25741285",
+    "abstract": "A hypothetical streaming algorithm that saves one bit would yield binary codes above a classical rate benchmark. This is a conditional implication.",
+    "DOI": "10.5281/zenodo.25741285",
+    "version": "1.0"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "leibrand2026-six-seven",
+    "type": "manuscript",
+    "title": "Squarefree remainders after subtracting six or seven powers of two",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          28
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.5281/zenodo.25705669",
+    "abstract": "How often does the number of ways to subtract distinct powers of two and leave a positive squarefree remainder differ from a periodic probability model? The paper distinguishes six summands from seven or more.",
+    "DOI": "10.5281/zenodo.25705669",
+    "version": "1.0"
+  }
+]

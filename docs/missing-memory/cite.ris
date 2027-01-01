@@ -1,0 +1,10 @@
+TY  - UNPB
+TI  - When does finding the unique missing item require n−1 bits?
+AU  - Leibrand, Scott
+PY  - 2026
+DA  - 2026/12/29
+UR  - https://doi.org/10.5281/zenodo.25745518
+DO  - 10.5281/zenodo.25745518
+N1  - Preprint, version 1.0
+AB  - How long must a stream be before finding one missing label costs n−1 bits? The paper gives sufficient lengths for several classes of algorithms. The exact transition remains open.
+ER  -

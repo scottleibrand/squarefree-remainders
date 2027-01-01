@@ -1,0 +1,26 @@
+[
+  {
+    "id": "leibrand2026-threshold-memory",
+    "type": "manuscript",
+    "title": "Exact streaming threshold selection requires the labeled histogram",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          29
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.5281/zenodo.25735083",
+    "abstract": "Even a single final query at a known stream length can require distinguishing every labeled histogram at an earlier point. The result uses a specific objective and tie rule.",
+    "DOI": "10.5281/zenodo.25735083",
+    "version": "1.0"
+  }
+]

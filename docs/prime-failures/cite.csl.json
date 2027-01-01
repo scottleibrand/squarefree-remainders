@@ -1,0 +1,26 @@
+[
+  {
+    "id": "leibrand2026-prime-failures",
+    "type": "manuscript",
+    "title": "A logarithmic comparison for failures of squarefree subtraction at prime inputs",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          29
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.5281/zenodo.25735509",
+    "abstract": "The paper compares the limiting probability of a full run of failures at prime and odd inputs. The logarithmic upper bound is unconditional. Matching growth requires an additional hypothesis.",
+    "DOI": "10.5281/zenodo.25735509",
+    "version": "1.0"
+  }
+]

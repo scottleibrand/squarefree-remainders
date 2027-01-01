@@ -1,0 +1,26 @@
+[
+  {
+    "id": "leibrand2026-missing-label",
+    "type": "manuscript",
+    "title": "One missing label in a stream with repetitions",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          29
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.5281/zenodo.25735045",
+    "abstract": "For 30 labels and at least 57 observations, identifying the unique absent label requires exactly 29 working bits. The paper also treats longer streams asymptotically.",
+    "DOI": "10.5281/zenodo.25735045",
+    "version": "1.0"
+  }
+]

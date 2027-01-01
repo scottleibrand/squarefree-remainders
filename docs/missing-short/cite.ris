@@ -1,0 +1,10 @@
+TY  - UNPB
+TI  - Exact state bounds for one missing label in short streams
+AU  - Leibrand, Scott
+PY  - 2026
+DA  - 2026/12/29
+UR  - https://doi.org/10.5281/zenodo.25739308
+DO  - 10.5281/zenodo.25739308
+N1  - Preprint, version 1.0
+AB  - A weighted sum saves memory for short streams with repetitions. The bounds count states and make no runtime guarantee.
+ER  -

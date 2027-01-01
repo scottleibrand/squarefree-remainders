@@ -1,0 +1,10 @@
+TY  - UNPB
+TI  - Saving one bit on a missing-label stream would force binary codes above the Gilbert–Varshamov rate
+AU  - Leibrand, Scott
+PY  - 2026
+DA  - 2026/12/29
+UR  - https://doi.org/10.5281/zenodo.25741285
+DO  - 10.5281/zenodo.25741285
+N1  - Preprint, version 1.0
+AB  - A hypothetical streaming algorithm that saves one bit would yield binary codes above a classical rate benchmark. This is a conditional implication.
+ER  -

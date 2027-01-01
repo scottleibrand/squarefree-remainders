@@ -1,0 +1,26 @@
+[
+  {
+    "id": "leibrand2026-plural-probes",
+    "type": "manuscript",
+    "title": "Minimum test sets for CLDR plural rules",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          19
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.5281/zenodo.25434348",
+    "abstract": "For CLDR 48 and 49, the minimum common test sets have 12 integer inputs or 16 ordinary decimal inputs. A stronger fault detection requirement raises the minimum to 29.",
+    "DOI": "10.5281/zenodo.25434348",
+    "version": "1.0.0"
+  }
+]

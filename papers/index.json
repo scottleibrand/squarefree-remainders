@@ -35,7 +35,9 @@
     "scope": "Positive exponents only. A limiting failure frequency for two omissions must be zero. This leaves isolated exceptions open.",
     "related": [
       "law",
-      "transfer"
+      "transfer",
+      "six-seven",
+      "two-power-covers"
     ],
     "doi": "10.5281/zenodo.25646559",
     "doi_url": "https://doi.org/10.5281/zenodo.25646559",
@@ -976,7 +978,8 @@
     "related": [
       "search",
       "upper-bounds",
-      "horizon"
+      "horizon",
+      "covers-257"
     ],
     "url": "https://scottleibrand.github.io/squarefree-remainders/square-covers/",
     "release": "https://github.com/scottleibrand/squarefree-remainders/releases/tag/squarefree-windows-v1.0.0"
@@ -1114,7 +1117,8 @@
       "sharp",
       "windows",
       "smooth",
-      "issue11"
+      "issue11",
+      "two-power-covers"
     ],
     "sources": [
       "wieferich-orders/JointCoordinates.md",
@@ -1550,7 +1554,8 @@
     "related": [
       "search",
       "upper-bounds",
-      "window-costs"
+      "window-costs",
+      "covers-257"
     ],
     "sources": [
       "spare-tries/surface.csv",
@@ -1771,7 +1776,8 @@
       "Lean 4"
     ],
     "related": [
-      "groceries"
+      "groceries",
+      "joint-counts"
     ],
     "sources": [
       "../applications/reliability/Axioms.txt",
@@ -1857,7 +1863,8 @@
       "contingency tables"
     ],
     "related": [
-      "reliability"
+      "reliability",
+      "joint-counts"
     ],
     "sources": [
       "../applications/groceries/basket-table.mjs",
@@ -2678,5 +2685,360 @@
     "research_credit": "OpenAI Codex (GPT-6.3 Astra) conducted the mathematical research, developed and checked the arguments, wrote the Lean proofs and drafted the manuscript. Scott Leibrand directed and coordinated the research, set verification requirements and takes responsibility for the work. This preprint has not undergone human peer review.",
     "doi": "10.5281/zenodo.25825726",
     "doi_url": "https://doi.org/10.5281/zenodo.25825726"
+  },
+  {
+    "id": "missing-memory",
+    "title": "When does finding the unique missing item require n−1 bits?",
+    "summary": "How long must a stream be before finding one missing label costs n−1 bits? The paper gives sufficient lengths for several classes of algorithms. The exact transition remains open.",
+    "keywords": [
+      "missing labels",
+      "streaming algorithms",
+      "memory lower bounds"
+    ],
+    "related": [
+      "missing-label",
+      "missing-short",
+      "missing-codes"
+    ],
+    "url": "https://scottleibrand.github.io/squarefree-remainders/missing-memory/",
+    "date": "2026-12-29",
+    "version": "1.0",
+    "doi": "10.5281/zenodo.25745518",
+    "doi_url": "https://doi.org/10.5281/zenodo.25745518",
+    "hosting": "zenodo",
+    "citation": {
+      "title": "When does finding the unique missing item require n−1 bits?",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-29"
+    },
+    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing."
+  },
+  {
+    "id": "missing-codes",
+    "title": "Saving one bit on a missing-label stream would force binary codes above the Gilbert–Varshamov rate",
+    "summary": "A hypothetical streaming algorithm that saves one bit would yield binary codes above a classical rate benchmark. This is a conditional implication.",
+    "keywords": [
+      "binary codes",
+      "Gilbert–Varshamov bound",
+      "streaming algorithms"
+    ],
+    "related": [
+      "missing-memory",
+      "missing-short"
+    ],
+    "url": "https://scottleibrand.github.io/squarefree-remainders/missing-codes/",
+    "date": "2026-12-29",
+    "version": "1.0",
+    "doi": "10.5281/zenodo.25741285",
+    "doi_url": "https://doi.org/10.5281/zenodo.25741285",
+    "hosting": "zenodo",
+    "citation": {
+      "title": "Saving one bit on a missing-label stream would force binary codes above the Gilbert–Varshamov rate",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-29"
+    },
+    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing."
+  },
+  {
+    "id": "missing-short",
+    "title": "Exact state bounds for one missing label in short streams",
+    "summary": "A weighted sum saves memory for short streams with repetitions. The bounds count states and make no runtime guarantee.",
+    "keywords": [
+      "missing labels",
+      "streaming algorithms",
+      "state complexity"
+    ],
+    "related": [
+      "missing-label",
+      "missing-memory"
+    ],
+    "url": "https://scottleibrand.github.io/squarefree-remainders/missing-short/",
+    "date": "2026-12-29",
+    "version": "1.0",
+    "doi": "10.5281/zenodo.25739308",
+    "doi_url": "https://doi.org/10.5281/zenodo.25739308",
+    "hosting": "zenodo",
+    "citation": {
+      "title": "Exact state bounds for one missing label in short streams",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-29"
+    },
+    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing."
+  },
+  {
+    "id": "prime-patterns",
+    "title": "Extremal support and probability for squarefree differences at primes",
+    "summary": "At length 257, four patterns attain the maximum of 207 successes. This second version also treats adaptive scans and lagged estimates.",
+    "keywords": [
+      "squarefree differences",
+      "prime inputs",
+      "extremal support"
+    ],
+    "related": [
+      "prime-failures"
+    ],
+    "url": "https://scottleibrand.github.io/squarefree-remainders/prime-patterns/",
+    "date": "2026-12-29",
+    "version": "2.0",
+    "doi": "10.5281/zenodo.25738824",
+    "doi_url": "https://doi.org/10.5281/zenodo.25738824",
+    "hosting": "zenodo",
+    "citation": {
+      "title": "Extremal support and probability for squarefree differences at primes",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-29"
+    },
+    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing."
+  },
+  {
+    "id": "prime-failures",
+    "title": "A logarithmic comparison for failures of squarefree subtraction at prime inputs",
+    "summary": "The paper compares the limiting probability of a full run of failures at prime and odd inputs. The logarithmic upper bound is unconditional. Matching growth requires an additional hypothesis.",
+    "keywords": [
+      "squarefree differences",
+      "prime inputs",
+      "powers of two"
+    ],
+    "related": [
+      "prime-patterns"
+    ],
+    "url": "https://scottleibrand.github.io/squarefree-remainders/prime-failures/",
+    "date": "2026-12-29",
+    "version": "1.0",
+    "doi": "10.5281/zenodo.25735509",
+    "doi_url": "https://doi.org/10.5281/zenodo.25735509",
+    "hosting": "zenodo",
+    "citation": {
+      "title": "A logarithmic comparison for failures of squarefree subtraction at prime inputs",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-29"
+    },
+    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing."
+  },
+  {
+    "id": "threshold-memory",
+    "title": "Exact streaming threshold selection requires the labeled histogram",
+    "summary": "Even a single final query at a known stream length can require distinguishing every labeled histogram at an earlier point. The result uses a specific objective and tie rule.",
+    "keywords": [
+      "streaming algorithms",
+      "threshold classification",
+      "histograms"
+    ],
+    "related": [
+      "missing-label"
+    ],
+    "url": "https://scottleibrand.github.io/squarefree-remainders/threshold-memory/",
+    "date": "2026-12-29",
+    "version": "1.0",
+    "doi": "10.5281/zenodo.25735083",
+    "doi_url": "https://doi.org/10.5281/zenodo.25735083",
+    "hosting": "zenodo",
+    "citation": {
+      "title": "Exact streaming threshold selection requires the labeled histogram",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-29"
+    },
+    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing."
+  },
+  {
+    "id": "missing-label",
+    "title": "One missing label in a stream with repetitions",
+    "summary": "For 30 labels and at least 57 observations, identifying the unique absent label requires exactly 29 working bits. The paper also treats longer streams asymptotically.",
+    "keywords": [
+      "missing labels",
+      "streaming algorithms",
+      "state complexity"
+    ],
+    "related": [
+      "missing-short",
+      "missing-memory"
+    ],
+    "url": "https://scottleibrand.github.io/squarefree-remainders/missing-label/",
+    "date": "2026-12-29",
+    "version": "1.0",
+    "doi": "10.5281/zenodo.25735045",
+    "doi_url": "https://doi.org/10.5281/zenodo.25735045",
+    "hosting": "zenodo",
+    "citation": {
+      "title": "One missing label in a stream with repetitions",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-29"
+    },
+    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing."
+  },
+  {
+    "id": "sparse-sets",
+    "title": "Coding sparse sets without false negatives",
+    "summary": "How much can false positives cost when a set must be encoded without false negatives? A ranking of input sets gives bounds within constant factors under the stated source assumptions.",
+    "keywords": [
+      "approximate membership",
+      "false positives",
+      "source coding"
+    ],
+    "related": [],
+    "url": "https://scottleibrand.github.io/squarefree-remainders/sparse-sets/",
+    "date": "2026-12-28",
+    "version": "1.0",
+    "doi": "10.5281/zenodo.25722854",
+    "doi_url": "https://doi.org/10.5281/zenodo.25722854",
+    "hosting": "zenodo",
+    "citation": {
+      "title": "Coding sparse sets without false negatives",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-28"
+    },
+    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing."
+  },
+  {
+    "id": "six-seven",
+    "title": "Squarefree remainders after subtracting six or seven powers of two",
+    "summary": "How often does the number of ways to subtract distinct powers of two and leave a positive squarefree remainder differ from a periodic probability model? The paper distinguishes six summands from seven or more.",
+    "keywords": [
+      "squarefree integers",
+      "powers of two",
+      "exceptional sets"
+    ],
+    "related": [
+      "omissions"
+    ],
+    "url": "https://scottleibrand.github.io/squarefree-remainders/six-seven/",
+    "date": "2026-12-28",
+    "version": "1.0",
+    "doi": "10.5281/zenodo.25705669",
+    "doi_url": "https://doi.org/10.5281/zenodo.25705669",
+    "hosting": "zenodo",
+    "citation": {
+      "title": "Squarefree remainders after subtracting six or seven powers of two",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-28"
+    },
+    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing."
+  },
+  {
+    "id": "covers-257",
+    "title": "Minimum prime-square covers of consecutive powers of two through length 257",
+    "summary": "The minimum number of distinct odd prime squares needed to witness consecutive failures is determined through length 257. At that length the minimum is 185.",
+    "keywords": [
+      "prime squares",
+      "covering systems",
+      "powers of two"
+    ],
+    "related": [
+      "window-costs",
+      "horizon"
+    ],
+    "url": "https://scottleibrand.github.io/squarefree-remainders/covers-257/",
+    "date": "2026-12-28",
+    "version": "1.0",
+    "doi": "10.5281/zenodo.25705080",
+    "doi_url": "https://doi.org/10.5281/zenodo.25705080",
+    "hosting": "zenodo",
+    "citation": {
+      "title": "Minimum prime-square covers of consecutive powers of two through length 257",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-28"
+    },
+    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing."
+  },
+  {
+    "id": "two-power-covers",
+    "title": "Prime-square covers of sums of two powers of two",
+    "summary": "Covering every sum of two powers of two with prescribed residues modulo odd prime squares would require at least 37,078 additional base-two Wieferich primes beyond 1093 and 3511.",
+    "keywords": [
+      "Wieferich primes",
+      "covering systems",
+      "powers of two"
+    ],
+    "related": [
+      "orders",
+      "omissions"
+    ],
+    "url": "https://scottleibrand.github.io/squarefree-remainders/two-power-covers/",
+    "date": "2026-12-28",
+    "version": "1.0",
+    "doi": "10.5281/zenodo.25701609",
+    "doi_url": "https://doi.org/10.5281/zenodo.25701609",
+    "hosting": "zenodo",
+    "citation": {
+      "title": "Prime-square covers of sums of two powers of two",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-28"
+    },
+    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing."
+  },
+  {
+    "id": "joint-counts",
+    "title": "When joint counts leave a decision open — Integer certificates for grocery rules and complete outages",
+    "summary": "The same reported counts can support different decisions. The combined paper gives integer certificates for a grocery association rule and a synthetic outage archive.",
+    "keywords": [
+      "contingency tables",
+      "association rules",
+      "outages"
+    ],
+    "related": [
+      "groceries",
+      "reliability"
+    ],
+    "url": "https://scottleibrand.github.io/squarefree-remainders/joint-counts/",
+    "date": "2026-12-27",
+    "version": "1.0",
+    "doi": "10.5281/zenodo.25700153",
+    "doi_url": "https://doi.org/10.5281/zenodo.25700153",
+    "hosting": "zenodo",
+    "citation": {
+      "title": "When joint counts leave a decision open — Integer certificates for grocery rules and complete outages",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-27"
+    },
+    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing."
+  },
+  {
+    "id": "plural-probes",
+    "title": "Minimum test sets for CLDR plural rules",
+    "summary": "For CLDR 48 and 49, the minimum common test sets have 12 integer inputs or 16 ordinary decimal inputs. A stronger fault detection requirement raises the minimum to 29.",
+    "keywords": [
+      "Unicode CLDR",
+      "plural rules",
+      "minimum test sets"
+    ],
+    "related": [],
+    "url": "https://scottleibrand.github.io/squarefree-remainders/plural-probes/",
+    "date": "2026-12-19",
+    "version": "1.0.0",
+    "doi": "10.5281/zenodo.25434348",
+    "doi_url": "https://doi.org/10.5281/zenodo.25434348",
+    "hosting": "zenodo",
+    "citation": {
+      "title": "Minimum test sets for CLDR plural rules",
+      "authors": [
+        "Leibrand, Scott"
+      ],
+      "date": "2026-12-19"
+    },
+    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing."
   }
 ]

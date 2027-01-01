@@ -1,0 +1,26 @@
+[
+  {
+    "id": "leibrand2026-missing-short",
+    "type": "manuscript",
+    "title": "Exact state bounds for one missing label in short streams",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Leibrand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          29
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.5281/zenodo.25739308",
+    "abstract": "A weighted sum saves memory for short streams with repetitions. The bounds count states and make no runtime guarantee.",
+    "DOI": "10.5281/zenodo.25739308",
+    "version": "1.0"
+  }
+]
