@@ -2713,7 +2713,11 @@
       ],
       "date": "2026-12-29"
     },
-    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing."
+    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing.",
+    "scope": "Use the hypotheses and verification statement in the linked preprint, version 1.0.",
+    "sources": [],
+    "declarations": [],
+    "instructions": "zenodo.md#missing-memory"
   },
   {
     "id": "missing-codes",
@@ -2741,7 +2745,11 @@
       ],
       "date": "2026-12-29"
     },
-    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing."
+    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing.",
+    "scope": "Use the hypotheses and verification statement in the linked preprint, version 1.0.",
+    "sources": [],
+    "declarations": [],
+    "instructions": "zenodo.md#missing-codes"
   },
   {
     "id": "missing-short",
@@ -2769,7 +2777,11 @@
       ],
       "date": "2026-12-29"
     },
-    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing."
+    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing.",
+    "scope": "Use the hypotheses and verification statement in the linked preprint, version 1.0.",
+    "sources": [],
+    "declarations": [],
+    "instructions": "zenodo.md#missing-short"
   },
   {
     "id": "prime-patterns",
@@ -2796,7 +2808,11 @@
       ],
       "date": "2026-12-29"
     },
-    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing."
+    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing.",
+    "scope": "Use the hypotheses and verification statement in the linked preprint, version 2.0.",
+    "sources": [],
+    "declarations": [],
+    "instructions": "zenodo.md#prime-patterns"
   },
   {
     "id": "prime-failures",
@@ -2823,7 +2839,11 @@
       ],
       "date": "2026-12-29"
     },
-    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing."
+    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing.",
+    "scope": "Use the hypotheses and verification statement in the linked preprint, version 1.0.",
+    "sources": [],
+    "declarations": [],
+    "instructions": "zenodo.md#prime-failures"
   },
   {
     "id": "threshold-memory",
@@ -2850,7 +2870,11 @@
       ],
       "date": "2026-12-29"
     },
-    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing."
+    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing.",
+    "scope": "Use the hypotheses and verification statement in the linked preprint, version 1.0.",
+    "sources": [],
+    "declarations": [],
+    "instructions": "zenodo.md#threshold-memory"
   },
   {
     "id": "missing-label",
@@ -2878,7 +2902,11 @@
       ],
       "date": "2026-12-29"
     },
-    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing."
+    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing.",
+    "scope": "Use the hypotheses and verification statement in the linked preprint, version 1.0.",
+    "sources": [],
+    "declarations": [],
+    "instructions": "zenodo.md#missing-label"
   },
   {
     "id": "sparse-sets",
@@ -2903,7 +2931,11 @@
       ],
       "date": "2026-12-28"
     },
-    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing."
+    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing.",
+    "scope": "Use the hypotheses and verification statement in the linked preprint, version 1.0.",
+    "sources": [],
+    "declarations": [],
+    "instructions": "zenodo.md#sparse-sets"
   },
   {
     "id": "six-seven",
@@ -2930,7 +2962,11 @@
       ],
       "date": "2026-12-28"
     },
-    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing."
+    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing.",
+    "scope": "Use the hypotheses and verification statement in the linked preprint, version 1.0.",
+    "sources": [],
+    "declarations": [],
+    "instructions": "zenodo.md#six-seven"
   },
   {
     "id": "covers-257",
@@ -2958,7 +2994,11 @@
       ],
       "date": "2026-12-28"
     },
-    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing."
+    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing.",
+    "scope": "Use the hypotheses and verification statement in the linked preprint, version 1.0.",
+    "sources": [],
+    "declarations": [],
+    "instructions": "zenodo.md#covers-257"
   },
   {
     "id": "two-power-covers",
@@ -2986,7 +3026,11 @@
       ],
       "date": "2026-12-28"
     },
-    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing."
+    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing.",
+    "scope": "Use the hypotheses and verification statement in the linked preprint, version 1.0.",
+    "sources": [],
+    "declarations": [],
+    "instructions": "zenodo.md#two-power-covers"
   },
   {
     "id": "joint-counts",
@@ -3014,7 +3058,11 @@
       ],
       "date": "2026-12-27"
     },
-    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing."
+    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing.",
+    "scope": "Use the hypotheses and verification statement in the linked preprint, version 1.0.",
+    "sources": [],
+    "declarations": [],
+    "instructions": "zenodo.md#joint-counts"
   },
   {
     "id": "plural-probes",
@@ -3039,6 +3087,10 @@
       ],
       "date": "2026-12-19"
     },
-    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing."
+    "research_credit": "OpenAI Codex conducted the research under Scott Leibrand’s direction. See the deposit for attribution, verification scope and licensing.",
+    "scope": "Use the hypotheses and verification statement in the linked preprint, version 1.0.0.",
+    "sources": [],
+    "declarations": [],
+    "instructions": "zenodo.md#plural-probes"
   }
 ]

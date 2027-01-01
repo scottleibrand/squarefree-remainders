@@ -1,6 +1,6 @@
 # Finding and reusing a result
 
-Start with the [catalog](papers/README.md) or fetch [index.json](https://raw.githubusercontent.com/scottleibrand/squarefree-remainders/main/papers/index.json). Paths in that JSON are relative to papers/. Each entry has a stable id, search terms, summary, scope, source files, declarations, instructions and related ids. Related ids describe mathematical connections. For exact build dependencies use the imports and manifest in each project.
+Start with the [catalog](papers/README.md) or fetch [index.json](https://raw.githubusercontent.com/scottleibrand/squarefree-remainders/main/papers/index.json). Paths in that JSON are relative to papers/. Each entry has a stable id, search terms, summary, scope, source files, declarations, instructions and related ids. For [entries hosted on Zenodo](papers/zenodo.md), `hosting` is `zenodo`, the local source and declaration lists are empty, and `doi_url` leads to the deposited files. Related ids describe mathematical connections. For exact build dependencies use the imports and manifest in each project.
 
 ## Find a theorem
 

@@ -103,7 +103,11 @@ def check(out, base):
             assert slug(e)+'/' in documents[out/'index.html'].links
             assert doc.ld['name'] == title(e) and doc.ld['url'] == e['url']
             assert doc.ld['description'] == e['summary']
+            for field in ('scope', 'sources', 'declarations', 'instructions'):
+                assert field in e, (e['id'], field)
             if e.get('hosting') == 'zenodo':
+                guide = archive.read('research/' + path(e['instructions'])).decode()
+                assert '### '+e['id']+'\n' in guide and e['doi_url'] in guide
                 assert e['doi_url'] == 'https://doi.org/' + e['doi']
                 assert e['doi_url'] in doc.links and e['doi_url'] in documents[out/'index.html'].links
                 assert doc.ld['identifier'] == e['doi_url'] and e['citation']['title'] == e['title']
