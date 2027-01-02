@@ -2153,7 +2153,9 @@
       "url": "https://hexagonmath.org/2612.11190v3",
       "license": "HEX 1.0",
       "scope": "Second attribution correction, TeX and standalone Lean statement. The full 109-module proof is in the source ZIP on this site."
-    }
+    },
+    "doi": "10.5281/zenodo.25891183",
+    "doi_url": "https://doi.org/10.5281/zenodo.25891183"
   },
   {
     "id": "price-trees",

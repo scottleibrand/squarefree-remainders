@@ -157,6 +157,8 @@ def check(out, base):
     assert 'Preprint, version 1.0.2' in (out/'hooley/cite.bib').read_text()
     assert 'ref-GS' in main.ids and 'Gounder and Schmidt' in main.ld['abstract']
     assert main.ld['version'] == '1.0.2'
+    assert main.meta['citation_doi'] == ['10.5281/zenodo.25891183']
+    assert 'https://doi.org/10.5281/zenodo.25891183' in main.ld['sameAs']
     assert 'https://hexagonmath.org/2612.11190v3' in main.ld['sameAs']
     assert 'https://hexagonmath.org/2612.11190v2' in main.links
     assert 'https://hexagonmath.org/2612.11190v1' in main.links
