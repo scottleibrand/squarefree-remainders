@@ -38,7 +38,7 @@
 \small Research direction and responsibility --- \textbf{Scott Leibrand}}
 \title{\vspace*{-1.63cm}\bfseries The second moment of the\\ Erd\H os--Hooley Delta-function}
 \author{\roles}
-\date{\small 29 December 2026 \quad Revised attribution}
+\date{\small 2 January 2027 \quad Second attribution correction}
 \begin{document}
 \maketitle
 \vspace{-3.2ex}
@@ -55,8 +55,9 @@ There has been no human peer review.
 \begin{abstract}
 How many divisors of an integer can lie in a single interval of fixed
 logarithmic length? Write $\Delta_w(n)$ for the maximum at length $w$.
-Yoon's Paper~II, Proposition~4.5(a), already gives the second-moment
-asymptotic and its constant at unit length. We give an independent Lean
+Gounder and Schmidt (Theorems~1--2) and Yoon (Paper~II,
+Proposition~4.5(a)) already give the second-moment asymptotic
+and its constant at unit length. We give an independent Lean
 proof of $\sum_{n\le x}\Delta_w(n)^2\sim c\,w^2 x\log x$ for every fixed
 $w>0$ and an explicit lower bound for $c$. The main estimate
 bounds a pair of divisor Fourier transforms together. It saves a power
@@ -94,10 +95,23 @@ by Hooley \cite{Hooley} and more recently in
 \cite{KT,FKT,BTmean}, poses a different problem.
 
 \paragraph{Prior work and correction.}
-Yoon's earlier preprint~\cite[Proposition~4.5(a)]{YoonII} contains the
-unit-width asymptotic, including the probabilistic formula in
-Theorem~\ref{thm:PD}. We missed this in the first version. Take
-$f=1$, $z=1$ and $q=2$. Then $\theta=4$, $d(q)=1>0$ and
+Gounder and Schmidt~\cite[Theorems~1--2]{GS} and
+Yoon~\cite[Paper~II, Proposition~4.5(a)]{YoonII} both give the unit-width
+asymptotic and the constant in Theorem~\ref{thm:PD}. We missed both
+references initially and added Yoon on 29 December. We thank Robin
+Gounder for pointing out the overlap.
+
+In Gounder and Schmidt's Theorem~2, take $t=2$, $z=1$ and $a=1$.
+Then $\theta=4$ and the strict inequality is $2<3$. Their retained
+fraction $V$ has density $4v^3$, so the removed fraction $1-V$ has
+our density $4(1-v)^3$. The arithmetic factor is $1/\pi^2$, as
+in the calculation below. Their theorem also allows
+$h=(\log x)^{-\delta}$ for fixed $0\le\delta<1/2$ by taking
+$a=1+\delta$. Their statement requires $h\le1$. Our Lean theorem
+treats every fixed positive width and does not address shrinking widths.
+
+Take
+$f=1$, $z=1$ and $q=2$ in Yoon's proposition. Then $\theta=4$, $d(q)=1>0$ and
 $\theta-1-q=1$. Since
 $(1-t)^4\sum_{j\ge0}(j+1)^2t^j=1-t^2$, his factor $C_h$ equals
 $1/(\Gamma(4)\zeta(2))=1/\pi^2$. Sorting the pieces of the random

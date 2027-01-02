@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -eu
 cd "$(dirname "$0")"
-export SOURCE_DATE_EPOCH=1798502400
+export SOURCE_DATE_EPOCH=1798848000
 d="$(mktemp -d)"
 trap 'rm -rf "$d"' EXIT
 for i in 1 2 3; do
