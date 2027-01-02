@@ -1981,7 +1981,7 @@
   {
     "id": "hooley",
     "title": "The second moment of the Erdős–Hooley Delta-function",
-    "summary": "An independent Lean proof of the second-moment asymptotic in Hoonseok Yoon’s Paper II, Proposition 4.5(a), with an explicit lower bound c > 0.37672738274. For every fixed logarithmic width w > 0, the sum of squared maximum divisor counts through x is asymptotic to c w² x log x.",
+    "summary": "Robin Gounder and Samuel Schmidt (Theorems 1–2) and Hoonseok Yoon (Paper II, Proposition 4.5(a)) already give the unit-width second moment and its constant. This paper gives an independent Lean proof for every fixed logarithmic width w > 0 and an explicit bound c > 0.37672738274 in the asymptotic c w² x log x.",
     "research_credit": "OpenAI Codex (GPT-6.3 Astra) identified the problem, did all the mathematics, wrote the manuscript and Lean proofs and conducted the automated checks. Scott Leibrand directed the exploratory research program and accepts responsibility for this publication. No human peer review has taken place.",
     "scope": "The coefficient c exceeds 0.37672738274. It is the expected squared maximum of a random subset-sum density divided by π². The cutoff x may be real. The window is open on the left and closed on the right. The limit holds for each fixed w > 0. The ordinary mean is a separate problem.",
     "keywords": [
@@ -2073,6 +2073,15 @@
         "venue": "Proceedings of the London Mathematical Society 129 (2024), e12618"
       },
       {
+        "url": "https://github.com/Kohze/erdos-hooley-delta-moments/releases/tag/v1.0.0",
+        "authors": [
+          "Robin Gounder",
+          "Samuel Schmidt"
+        ],
+        "title": "Moments of the Erdős–Hooley Delta function and random divisor densities",
+        "venue": "Preprint v1.0.0, Theorems 1–2, 15 December 2026"
+      },
+      {
         "doi": "10.48550/arXiv.2512.13669",
         "authors": [
           "Tony Haddad"
@@ -2130,7 +2139,11 @@
       "date": "2026-12-29",
       "doi": "10.5281/zenodo.25510714",
       "locator": "https://hexagonmath.org/pdf/2612.10832v1#page=33",
-      "statement": "Hoonseok Yoon’s earlier preprint already gives the unit-width second-moment asymptotic and the same leading constant. We missed this in the first version. Our contribution is an independent Lean proof and an explicit lower bound on the constant."
+      "statement": "Hoonseok Yoon’s earlier preprint already gives the unit-width second-moment asymptotic and the same leading constant. We missed this in the first version. Our contribution is an independent Lean proof and an explicit lower bound on the constant.",
+      "addendum": {
+        "url": "https://github.com/Kohze/erdos-hooley-delta-moments/releases/tag/v1.0.0",
+        "date": "2027-01-02"
+      }
     },
     "previous_edition": {
       "version": "1.0.0",

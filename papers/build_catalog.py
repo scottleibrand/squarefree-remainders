@@ -9,7 +9,7 @@ import re
 from urllib.parse import urlsplit
 
 from site_assets import bundle, proof_view
-from site_metadata import FORMATS, citations, full_name, tags
+from site_metadata import FORMATS, citations, full_name, tags, reference_url
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'docs'
@@ -201,8 +201,23 @@ def publish(out, e, entries, topic, archive):
                  'question, developed the mathematics, wrote the Lean proofs and manuscript, '
                  'and ran the automated reviews. Scott Leibrand directed the research and accepts '
                  'responsibility for the publication. There has been no human peer review.</p>')
+    if key in ('hooley-lower', 'hooley-upper'):
+        body += ('<aside><strong>Additional context · 2 January 2027</strong><p>'
+                 + link('https://github.com/Kohze/erdos-hooley-delta-moments/releases/tag/v1.0.0',
+                        'Gounder and Schmidt, Theorems 1–2')
+                 + ' also give the second-moment formula whose constant is estimated here. '
+                 'See the ' + link('../hooley/#prior-work', 'attribution update') + '.</p></aside>')
     if 'correction' in e:
         c = e['correction']
+        if 'addendum' in c:
+            add = c['addendum']
+            body += ('<aside id="prior-work"><strong>Additional prior work · '
+                     + date.fromisoformat(add['date']).strftime('%d %B %Y') + '</strong><p>'
+                     + link(add['url'], 'Robin Gounder and Samuel Schmidt, Theorems 1–2')
+                     + ' (15 December 2026) also give the unit-width second moment and its '
+                     'leading constant, with extensions to shrinking windows. Both December '
+                     'editions missed this reference. We claim no priority for the asymptotic. '
+                     'The archived paper and proof below are unchanged.</p></aside>')
         body += ('<aside id="correction"><strong>Correction · '
                  + date.fromisoformat(c['date']).strftime('%d %B %Y') + '</strong><p>'
                  + esc(c['statement']) + ' See ' + link(c['locator'], 'Paper II, Proposition 4.5(a), p. 33')
@@ -261,7 +276,7 @@ def publish(out, e, entries, topic, archive):
             body += '<p>We study the codebook bounds in Section 4 under the coverage condition in equation (5) of the paper below.</p>'
         if e.get('references'):
             body += '<h2>Selected references</h2>' + items(
-                esc(', '.join(r['authors'])) + '. ' + link('https://doi.org/'+r['doi'],r['title'])
+                esc(', '.join(r['authors'])) + '. ' + link(reference_url(r),r['title'])
                 + (' · '+link('https://doi.org/'+r['preprint'], 'arXiv') if r.get('preprint') else '')
                 for r in e['references'])
     if 'citation' in e:

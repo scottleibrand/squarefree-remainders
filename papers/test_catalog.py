@@ -136,10 +136,10 @@ def check(out, base):
             assert doc.meta['citation_abstract_html_url'] == [e['url']]
             assert doc.meta['citation_doi'] == ([e['doi']] if e.get('doi') else [])
             refs = e.get('references',[])
-            assert len(doc.meta['citation_reference']) == len({r['doi'] for r in refs}) == len(refs)
-            assert [r['url'] for r in doc.ld.get('citation',[])] == ['https://doi.org/'+r['doi'] for r in refs]
+            assert len(doc.meta['citation_reference']) == len({r.get('doi') or r['url'] for r in refs}) == len(refs)
+            assert [r['url'] for r in doc.ld.get('citation',[])] == ['https://doi.org/'+r['doi'] if 'doi' in r else r['url'] for r in refs]
             for ref, citation in zip(refs,doc.meta['citation_reference']):
-                assert ref['doi'] in citation and ref['title'] in citation
+                assert (ref.get('doi') or ref['url']) in citation and ref['title'] in citation
             csl, = json.loads((folder/'cite.csl.json').read_text(encoding='utf-8'))
             assert csl['title'] == c['title'] and csl.get('DOI') == e.get('doi')
             assert csl['URL'] == e.get('doi_url',e['url'])
@@ -161,7 +161,11 @@ def check(out, base):
     assert 'Proposition 4.5(a)' in main.ld['abstract']
     assert 'https://doi.org/10.5281/zenodo.25510714' in main.links
     assert 'https://hexagonmath.org/pdf/2612.10832v1#page=33' in main.links
-    assert len(main.meta['citation_reference']) == 8
+    assert len(main.meta['citation_reference']) == 9
+    for note in ('hooley-lower', 'hooley-upper'):
+        assert '../hooley/#prior-work' in documents[out/note/'index.html'].links
+    assert 'prior-work' in main.ids and 'https://github.com/Kohze/erdos-hooley-delta-moments/releases/tag/v1.0.0' in main.links
+    assert any('Robin Gounder' in v and 'Samuel Schmidt' in v for v in main.meta['citation_reference'])
     assert main.counts['math'] == main.counts['annotation'] == 452
     assert len([v for v in main.ids if v.startswith('eq:')]) == 19
     assert len([v for v in main.ids if v.startswith('ref-')]) == 8

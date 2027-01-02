@@ -16,6 +16,10 @@ def full_name(display):
     return author['given'] + ' ' + author['family']
 
 
+def reference_url(ref):
+    return doi_link(ref['doi']) if ref.get('doi') else ref['url']
+
+
 def doi_link(doi):
     return 'https://doi.org/' + doi
 
@@ -49,7 +53,7 @@ def tags(entry):
                                    'contentUrl': entry['archive_url']}
     if entry.get('references'):
         data['citation'] = [{'@type': r.get('type', 'ScholarlyArticle'), 'name': r['title'],
-                             'url': doi_link(r['doi']), 'identifier': doi_link(r['doi']),
+                             'url': reference_url(r), 'identifier': reference_url(r),
                              'author': [{'@type': 'Person', 'name': a} for a in r['authors']]}
                             for r in entry['references']]
     if entry.get('research_credit'):
@@ -69,7 +73,7 @@ def tags(entry):
             text = ', '.join(ref['authors']) + '. ' + ref['title'] + '. '
             if ref.get('venue'):
                 text += ref['venue'] + '. '
-            fields.append(('reference', text + doi_link(ref['doi'])))
+            fields.append(('reference', text + reference_url(ref)))
     highwire = ''.join(f'<meta name="citation_{k}" content="{escape(v)}">\n' for k, v in fields)
     payload = json.dumps(data, ensure_ascii=False, sort_keys=True).replace('<', r'\u003c')
     return highwire + '<script type="application/ld+json">' + payload + '</script>\n'
