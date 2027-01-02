@@ -40,3 +40,4 @@ Checked ShrinkStrip.lean
 'Shrink.divisor_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Shrink.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
 Passed 13 extension modules and 26 standard-axiom checks.
+Nanoda confirmed all 26 targets. Checked 63111 declarations with no errors
