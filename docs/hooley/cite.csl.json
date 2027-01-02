@@ -1,6 +1,6 @@
 [
   {
-    "id": "leibrand2026-hooley",
+    "id": "leibrand2027-hooley",
     "type": "manuscript",
     "title": "The second moment of the Erdős–Hooley Delta-function",
     "author": [
@@ -12,15 +12,14 @@
     "issued": {
       "date-parts": [
         [
-          2026,
-          12,
-          29
+          2027,
+          1,
+          2
         ]
       ]
     },
-    "URL": "https://doi.org/10.5281/zenodo.25763504",
-    "abstract": "How many divisors of an integer can lie in a single interval of fixed logarithmic length? Write Δ_w(n) for the maximum at length w. Yoon’s Paper II, Proposition 4.5(a), already gives the second-moment asymptotic and its constant at unit length. We give an independent Lean proof of ∑_{n ≤ x} Δ_w(n)² ∼ c w² x log x for every fixed w > 0 and an explicit lower bound for c. The main estimate bounds a pair of divisor Fourier transforms together. It saves a power of the distance between their absolute frequencies, enough to give an integrable majorant even at the unweighted second moment. We recover the constant from mixed moments of the logarithms of the prime divisors and give a probabilistic interpretation in terms of random subset sums. The formalization includes the formula for the constant.",
-    "DOI": "10.5281/zenodo.25763504",
-    "version": "1.0.1"
+    "URL": "https://scottleibrand.github.io/squarefree-remainders/hooley/",
+    "abstract": "How many divisors of an integer can lie in a single interval of fixed logarithmic length? Write Δ_w(n) for the maximum at length w. Gounder and Schmidt (Theorems 1–2) and Yoon (Paper II, Proposition 4.5(a)) already give the second-moment asymptotic and its constant at unit length. We give an independent Lean proof of ∑_{n ≤ x} Δ_w(n)² ∼ c w² x log x for every fixed w > 0 and an explicit lower bound for c. The main estimate bounds a pair of divisor Fourier transforms together. It saves a power of the distance between their absolute frequencies, enough to give an integrable majorant even at the unweighted second moment. We recover the constant from mixed moments of the logarithms of the prime divisors and give a probabilistic interpretation in terms of random subset sums. The formalization includes the formula for the constant.",
+    "version": "1.0.2"
   }
 ]

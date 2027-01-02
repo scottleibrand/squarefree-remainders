@@ -44,7 +44,7 @@ def tags(entry):
         data['identifier'] = doi_link(entry['doi'])
         data['sameAs'] = doi_link(entry['doi'])
     if entry.get('hexagon'):
-        data['sameAs'] = [doi_link(entry['doi']), entry['hexagon']['url']]
+        data['sameAs'] = ([entry['doi_url']] if entry.get('doi') else []) + [entry['hexagon']['url']]
     if entry.get('pdf_url'):
         data['encoding'] = {'@type': 'MediaObject', 'encodingFormat': 'application/pdf',
                             'contentUrl': entry['pdf_url']}
@@ -97,7 +97,7 @@ def citations(entry):
         fields.append(('doi', entry['doi']))
         ris.append('DO  - ' + entry['doi'])
         csl['DOI'] = entry['doi']
-    note = 'Preprint' if entry.get('doi') else 'Research note'
+    note = 'Preprint' if entry.get('doi') or entry.get('concept_doi') else 'Research note'
     if entry.get('version'):
         note += ', version ' + entry['version']
         csl['version'] = entry['version']

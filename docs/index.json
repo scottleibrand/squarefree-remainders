@@ -1999,7 +1999,7 @@
       "Lean 4",
       "Nanoda"
     ],
-    "date": "2026-12-29",
+    "date": "2027-01-02",
     "license": "Apache-2.0",
     "lean": "4.35.0",
     "mathlib": "v4.35.0",
@@ -2029,7 +2029,7 @@
       "hooley-upper"
     ],
     "url": "https://scottleibrand.github.io/squarefree-remainders/hooley/",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "pdf": "hooley/paper/hooley.pdf",
     "tex": "hooley/paper/hooley.tex",
     "archive": "site/hooley-sources.zip",
@@ -2115,26 +2115,18 @@
         "venue": "Paper II, Proposition 4.5(a), p. 33. Joint deposit of Papers I and II, version 1.0, 22 December 2026"
       }
     ],
-    "doi": "10.5281/zenodo.25763504",
-    "doi_url": "https://doi.org/10.5281/zenodo.25763504",
     "concept_doi": "10.5281/zenodo.25751586",
     "citation": {
       "title": "The second moment of the Erdős–Hooley Delta-function",
       "authors": [
         "Leibrand, Scott"
       ],
-      "date": "2026-12-29"
+      "date": "2027-01-02"
     },
     "pdf_url": "https://scottleibrand.github.io/squarefree-remainders/hooley/hooley.pdf",
     "archive_url": "https://scottleibrand.github.io/squarefree-remainders/hooley/hooley-sources.zip",
     "full_text": "rendered/hooley.html",
-    "abstract": "How many divisors of an integer can lie in a single interval of fixed logarithmic length? Write Δ_w(n) for the maximum at length w. Yoon’s Paper II, Proposition 4.5(a), already gives the second-moment asymptotic and its constant at unit length. We give an independent Lean proof of ∑_{n ≤ x} Δ_w(n)² ∼ c w² x log x for every fixed w > 0 and an explicit lower bound for c. The main estimate bounds a pair of divisor Fourier transforms together. It saves a power of the distance between their absolute frequencies, enough to give an integrable majorant even at the unweighted second moment. We recover the constant from mixed moments of the logarithms of the prime divisors and give a probabilistic interpretation in terms of random subset sums. The formalization includes the formula for the constant.",
-    "hexagon": {
-      "identifier": "hexagon:2612.11190v2",
-      "url": "https://hexagonmath.org/2612.11190v2",
-      "license": "HEX 1.0",
-      "scope": "Corrected paper, TeX and standalone Lean statement. The full 109-module proof is in the source ZIP on this site and Zenodo."
-    },
+    "abstract": "How many divisors of an integer can lie in a single interval of fixed logarithmic length? Write Δ_w(n) for the maximum at length w. Gounder and Schmidt (Theorems 1–2) and Yoon (Paper II, Proposition 4.5(a)) already give the second-moment asymptotic and its constant at unit length. We give an independent Lean proof of ∑_{n ≤ x} Δ_w(n)² ∼ c w² x log x for every fixed w > 0 and an explicit lower bound for c. The main estimate bounds a pair of divisor Fourier transforms together. It saves a power of the distance between their absolute frequencies, enough to give an integrable majorant even at the unweighted second moment. We recover the constant from mixed moments of the logarithms of the prime divisors and give a probabilistic interpretation in terms of random subset sums. The formalization includes the formula for the constant.",
     "correction": {
       "date": "2026-12-29",
       "doi": "10.5281/zenodo.25510714",
@@ -2143,6 +2135,10 @@
       "addendum": {
         "url": "https://github.com/Kohze/erdos-hooley-delta-moments/releases/tag/v1.0.0",
         "date": "2027-01-02"
+      },
+      "edition_101": {
+        "zenodo": "https://doi.org/10.5281/zenodo.25763504",
+        "hexagon": "https://hexagonmath.org/2612.11190v2"
       }
     },
     "previous_edition": {

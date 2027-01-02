@@ -124,7 +124,7 @@ def check(out, base):
                 assert doc.ld['encoding']['contentUrl'] == e['pdf_url']
             if 'hexagon' in e:
                 assert e['hexagon']['url'] in doc.links
-                assert doc.ld['sameAs'] == [e['doi_url'], e['hexagon']['url']]
+                assert doc.ld['sameAs'] == ([e['doi_url']] if 'doi' in e else []) + [e['hexagon']['url']]
             if 'citation' not in e:
                 assert not doc.meta['citation_author'] and 'author' not in doc.ld
                 continue
@@ -153,9 +153,11 @@ def check(out, base):
                 assert proof.read(n) == (ROOT/'papers'/n).read_bytes()
     main = documents[out/'hooley/index.html']
     assert 'correction' in main.ids and 'ref-YoonII' in main.ids
-    assert main.meta['citation_doi'] == ['10.5281/zenodo.25763504']
-    assert main.ld['version'] == '1.0.1'
-    assert 'https://hexagonmath.org/2612.11190v2' in main.ld['sameAs']
+    assert 'https://doi.org/10.5281/zenodo.25763504' in main.links
+    assert 'Preprint, version 1.0.2' in (out/'hooley/cite.bib').read_text()
+    assert 'ref-GS' in main.ids and 'Gounder and Schmidt' in main.ld['abstract']
+    assert main.ld['version'] == '1.0.2'
+    assert 'https://hexagonmath.org/2612.11190v2' in main.links
     assert 'https://hexagonmath.org/2612.11190v1' in main.links
     assert 'https://doi.org/10.5281/zenodo.25751587' in main.links
     assert 'Proposition 4.5(a)' in main.ld['abstract']
@@ -166,9 +168,9 @@ def check(out, base):
         assert '../hooley/#prior-work' in documents[out/note/'index.html'].links
     assert 'prior-work' in main.ids and 'https://github.com/Kohze/erdos-hooley-delta-moments/releases/tag/v1.0.0' in main.links
     assert any('Robin Gounder' in v and 'Samuel Schmidt' in v for v in main.meta['citation_reference'])
-    assert main.counts['math'] == main.counts['annotation'] == 452
+    assert main.counts['math'] == main.counts['annotation'] == 466
     assert len([v for v in main.ids if v.startswith('eq:')]) == 19
-    assert len([v for v in main.ids if v.startswith('ref-')]) == 8
+    assert len([v for v in main.ids if v.startswith('ref-')]) == 9
     assert len([i for i in documents[out/'hooley/proof.html'].ids if i.startswith('file-')]) == 110
     print('OK',base,len(files),'files,',len(data),'entries,',
           sum('citation' in e for e in data),'citable,',sum('pdf' in e for e in data),'PDFs,',

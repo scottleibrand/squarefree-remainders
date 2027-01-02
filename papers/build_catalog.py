@@ -35,7 +35,7 @@ quick = {
 extras = {'aachen':['Five-lines.md','audit.txt'], 'radar':['replay.sh','replay.txt'],
           'transfer':['EndCounts.zip','EndClean.txt'], 'rulers':['audit.log'], 'tuples':['TupleQuestion.lean']}
 
-HOOL_SNAPSHOT = '1e88d8279f5ac2dd1900c3aa5baf8d7b5c9e4526'
+HOOL_SNAPSHOT = '38979314a307fc01e022487a28d056201c8e42a6'
 ZIP = 'research-sources.zip'
 
 
@@ -217,7 +217,10 @@ def publish(out, e, entries, topic, archive):
                      + ' (15 December 2026) also give the unit-width second moment and its '
                      'leading constant, with extensions to shrinking windows. Both December '
                      'editions missed this reference. We claim no priority for the asymptotic. '
-                     'The archived paper and proof below are unchanged.</p></aside>')
+                     'Version 1.0.2 updates the abstract, prior work and references. '
+                     'The Lean proof is unchanged. Previous edition · '
+                     + link(c['edition_101']['zenodo'], 'Zenodo 1.0.1') + ' · '
+                     + link(c['edition_101']['hexagon'], 'Hexagon v2') + '</p></aside>')
         body += ('<aside id="correction"><strong>Correction · '
                  + date.fromisoformat(c['date']).strftime('%d %B %Y') + '</strong><p>'
                  + esc(c['statement']) + ' See ' + link(c['locator'], 'Paper II, Proposition 4.5(a), p. 33')
@@ -282,7 +285,7 @@ def publish(out, e, entries, topic, archive):
     if 'citation' in e:
         for extension, text in citations(e).items():
             write(folder, 'cite.'+extension, text)
-        body += '<section id="cite"><h2>Cite this ' + ('preprint' if 'doi' in e else 'note') + '</h2>'
+        body += '<section id="cite"><h2>Cite this ' + ('preprint' if 'doi' in e or 'concept_doi' in e else 'note') + '</h2>'
         body += '<p>' + esc(' and '.join(full_name(a) for a in e['citation']['authors']))
         body += ' (' + e['date'][:4] + '). <i>' + esc(title(e)) + '</i>. '
         if e.get('version'):
