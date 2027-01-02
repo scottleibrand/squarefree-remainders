@@ -1,0 +1,42 @@
+Reusing compiled Hooley objects after source comparison.
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Checked ShrinkCover.lean
+'Shrink.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shrink.floor_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shrink.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked ShrinkSlow.lean
+'Shrink.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shrink.slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked ShrinkNorm.lean
+'Shrink.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shrink.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked ShrinkSharp.lean
+'Shrink.root_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shrink.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked ShrinkNoise.lean
+'Shrink.noise_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shrink.via_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked ShrinkTail.lean
+'Shrink.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shrink.osc_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked ShrinkTent.lean
+'Shrink.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shrink.tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked ShrinkBands.lean
+'Shrink.from_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked ShrinkAnnulus.lean
+'Shrink.annulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shrink.osc_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked ShrinkPower.lean
+'Shrink.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shrink.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked ShrinkFourier.lean
+'Shrink.symbol_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shrink.fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked ShrinkWeighted.lean
+'Shrink.of_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shrink.pilot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked ShrinkStrip.lean
+'Shrink.divisor_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shrink.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 13 extension modules and 26 standard-axiom checks.
