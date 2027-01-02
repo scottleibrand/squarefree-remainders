@@ -137,7 +137,7 @@ lake env python3 replay.py -j 2</code></pre>
         body += ' · ' + link('proof.html#Hooley.rms_unit', 'Separate root mean square check') + '</p>'
     if e.get('hexagon') and key == 'hooley':
         cross = e['hexagon']
-        body += ('<p>The paper and proof archive on this site and Zenodo use Apache 2.0. '
+        body += ('<p>The paper and proof archive on this site use Apache 2.0. '
                  + link(cross['url'], cross['identifier']) + ' uses the nonexclusive '
                  + esc(cross['license']) + ' distribution license and includes the paper, '
                  'TeX sources and standalone Lean statement. Use the '

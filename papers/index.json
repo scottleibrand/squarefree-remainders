@@ -2147,6 +2147,12 @@
       "url": "https://doi.org/10.5281/zenodo.25751587",
       "snapshot": "942875aac8bd835c6ff9437b07c7a6c800b74339",
       "hexagon_url": "https://hexagonmath.org/2612.11190v1"
+    },
+    "hexagon": {
+      "identifier": "hexagon:2612.11190v3",
+      "url": "https://hexagonmath.org/2612.11190v3",
+      "license": "HEX 1.0",
+      "scope": "Second attribution correction, TeX and standalone Lean statement. The full 109-module proof is in the source ZIP on this site."
     }
   },
   {
